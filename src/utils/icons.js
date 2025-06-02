@@ -8,10 +8,8 @@ import Fontisto from 'react-native-vector-icons/Fontisto';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Feather from 'react-native-vector-icons/Feather';
 import Entypo from 'react-native-vector-icons/Entypo';
-import Octicons from 'react-native-vector-icons/Octicons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import SimpleLineIcons from "react-native-vector-icons/SimpleLineIcons"
 
 export const icons = {
 
@@ -41,7 +39,7 @@ export const icons = {
 
 	job: (color = colors.icon, size = 20) => <FontAwesome6 name="route" size={size} color={color} />,
 
-cross: (color = colors.icon, size = 20) => <AntDesign name="close" size={size} color={color} />,
+	cross: (color = colors.icon, size = 20) => <AntDesign name="close" size={size} color={color} />,
 	camera: (color = colors.icon, size = 20) => <Fontisto name="camera" size={size} color={color} />,
 	gallery: (color = colors.icon, size = 20) => <Feather name="phone" size={size} color={color} />,
 	images: (color = colors.icon, size = 20) => <Ionicons name="images" size={size} color={color} />,
