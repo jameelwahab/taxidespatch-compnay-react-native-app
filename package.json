@@ -8,7 +8,7 @@
     "lint": "eslint .",
     "start": "react-native start",
     "test": "jest",
-    "pod":"cd ios && pod install --repo-update && cd .."
+    "pod": "cd ios && pod install --repo-update && cd .."
   },
   "dependencies": {
     "@react-navigation/drawer": "^7.4.0",
@@ -21,8 +21,8 @@
     "react-native-reanimated": "^3.18.0",
     "react-native-safe-area-context": "^5.4.1",
     "react-native-screens": "^4.11.1",
-    "react-native-swiper-flatlist": "^3.2.5",
     "react-native-splash-view": "0.0.18",
+    "react-native-swiper-flatlist": "^3.2.5",
     "react-native-vector-icons": "^10.2.0",
     "yup": "^1.6.1"
   },

@@ -1,7 +1,6 @@
 import RootView from "../../components/RootView"
 import MyHeader from "../../components/MyHeader"
-import { SwiperFlatList } from 'react-native-swiper-flatlist';
-import { Dimensions, Pressable, View } from "react-native"
+import { Dimensions, KeyboardAvoidingView, Pressable, View, ScrollView } from "react-native"
 import { Regular, Title } from "../../components/Typography";
 import { Row } from "../../UIComponents/FlexViews";
 import { IconButton, MyButton, formRatioBtn } from "../../components/Buttons";
@@ -29,7 +28,7 @@ const EditAddDriver = ({ navigation, route }) => {
 				<Formik
 					initialValues={{ firstName: "", lastName: "", gender: "Male", date: "", number: "", address: "" }}
 				>
-					{({ handleChange, values, handleSubmit }) => (
+					{({ handleChange, values, handleSubmit, setFieldValue }) => (
 						<View>
 							<MyInputs
 								label="First Name"
@@ -44,7 +43,7 @@ const EditAddDriver = ({ navigation, route }) => {
 								handleChange={handleChange('lastName')}
 							/>
 
-							{formRatioBtn()}
+							{formRatioBtn({ title: "Gender", list: ["Male", "Female"], selected: values.gender, handleSelect: (el) => setFieldValue("gender", el) })}
 
 							<MyInputs
 								label="Date of Birth"
@@ -94,31 +93,45 @@ const EditAddDriver = ({ navigation, route }) => {
 		)
 	}
 
+	const authForms = () => {
+		return (
+			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: 20 }}>
+				<Title>Account Credentials</Title>
+			</View>
+		)
+	}
+
 	return (
 		<RootView>
-			<MyHeader title={type} />
-			{headerViews()}
-			<View style={{ flex: 1, marginHorizontal: -10 }}>
-				<SwiperFlatList
-					ref={swiperRef}
-					scrollEnabled={false}
-					data={[...Array(4)]}
-					renderItem={({ _, index }) =>
-						index == 0 ? infoForms() :
-							<View
-								style={{ flex: 1, width: width, }}
-							>
-								<Regular>{index}</Regular>
-							</View>
-					}
-				/>
-			</View>
-			<MyButton
-				handlePress={() => currSwiper != 3 && setCurrSwiper(currSwiper + 1)}
-				customView={() => currSwiper == 3 ? <Regular color={colors.white}>Submit</Regular> : icons.right2(colors.white)}
-				color={colors.primary}
-				style={{ marginBottom: 10 }}
-			/>
+			<KeyboardAvoidingView style={{ flex: 1, }} enabled behavior="padding">
+				<ScrollView style={{}} showsVerticalScrollIndicator={false}>
+					<MyHeader title={type} />
+					{headerViews()}
+					<View style={{ flex: 1, marginHorizontal: -10 }}>
+						<FlatList
+							horizontal
+							ref={swiperRef}
+							scrollEnabled={false}
+							data={[...Array(4)]}
+							renderItem={({ _, index }) =>
+								index == 0 ? infoForms() :
+									index == 1 ? authForms() :
+										<View
+											style={{ flex: 1, width: width, }}
+										>
+											<Regular>{index}</Regular>
+										</View>
+							}
+						/>
+					</View>
+					<MyButton
+						handlePress={() => currSwiper != 3 && setCurrSwiper(currSwiper + 1)}
+						customView={() => currSwiper == 3 ? <Regular color={colors.white}>Submit</Regular> : icons.right2(colors.white)}
+						color={colors.primary}
+						style={{ marginBottom: 10, marginTop: 50 }}
+					/>
+				</ScrollView>
+			</KeyboardAvoidingView>
 		</RootView>
 
 	)

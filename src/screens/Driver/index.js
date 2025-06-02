@@ -17,7 +17,6 @@ const Driver = ({ navigation }) => {
 				subTitle="Driver 10 : 10"
 				hideBackButton
 				showDrawer
-				style={{ paddingHorizontal: 10 }}
 			/>
 			<FlatList
 				data={[...Array(10)]}
@@ -65,7 +64,7 @@ const __styles = StyleSheet.create({
 const list = [
 	{
 		name: "John Smith",
-		profile: icons.john,
+		profile: icons.johnSmith,
 		email: "johnsmith@gmail.com"
 	}
 ]
