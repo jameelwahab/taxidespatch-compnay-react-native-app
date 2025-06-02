@@ -11,9 +11,9 @@ const Stack = createNativeStackNavigator();
 
 const MainStack = () => {
 
-	useEffect(()=>{
+	useEffect(() => {
 		hideSplash()
-	},[])
+	}, [])
 
 	return (
 		<Stack.Navigator screenOptions={{ headerShown: false }}>
