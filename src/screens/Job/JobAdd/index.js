@@ -27,7 +27,7 @@ const JobAdd = ({ navigation }) => {
 
   const informationView = () => {
     return (
-      <View style={{ width }}>
+      <View style={{ width, flex: 1 }}>
         <ScrollView showsVerticalScrollIndicator={false}>
           <MyInputs
             label="Customer Name"
@@ -63,10 +63,12 @@ const JobAdd = ({ navigation }) => {
 
             {taskslist.map((item, index) => {
               return (
-                <View style={__styles.taskView} >
+                <Pressable
+                  onPress={() => navigation.navigate(routes?.addLocation)}
+                  style={__styles.taskView} >
 
                   <Row>
-                    <Flex/>
+                    <Flex />
                     <Flex>
                       <Title style={{ textTransform: "capitalize" }} >{item?.type}
                         <Regular> {item?.person} persons</Regular>
@@ -75,7 +77,7 @@ const JobAdd = ({ navigation }) => {
                       <Regular>{item?.address}</Regular>
                     </Flex>
                   </Row>
-                </View>
+                </Pressable>
               )
             })}
 

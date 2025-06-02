@@ -11,7 +11,7 @@ import { Regular, Title } from '../../../components/Typography'
 
 const LocationAdd = ({ navigation }) => {
   const [type, setType] = useState({ title: "Pickup", value: "pickup" });
-  const [tasks, Tasks] = useState(taskslist)
+
   return (
     <RootView>
       <MyHeader />

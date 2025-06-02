@@ -179,7 +179,6 @@ const EditAddDriver = ({ navigation, route }) => {
 								label="Name"
 								value={values?.name}
 								handleChange={handleChange('name')}
-								placeholder="Nissan GTR"
 								style={{ width: "100%" }}
 							/>
 
@@ -187,7 +186,6 @@ const EditAddDriver = ({ navigation, route }) => {
 								label="Model Number"
 								value={values?.model}
 								handleChange={handleChange('model')}
-								placeholder="Nissan GTR"
 								style={{ width: "100%" }}
 							/>
 
