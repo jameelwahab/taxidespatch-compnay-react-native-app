@@ -5,6 +5,9 @@ const routes = {
 
 	drawerDriver: "DRAWER_DRIVER_SCREEN",
 	addEditDriver: "ADD_EDIT_DRIVER_SCREEN",
+
+	joblist:"JOB_LIST_SCREEN",
+	addJob:"ADD_JOB_SCREEN"
 }
 
 export default routes

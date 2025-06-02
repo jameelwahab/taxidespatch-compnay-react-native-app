@@ -40,7 +40,10 @@ const MyHeader = ({
 				<Image source={{ uri: icons.profile2 }} style={{ width: 40, height: 40, marginLeft: 10, borderRadius: 50, }} />
 			}
 			{showDrawer &&
-				<IconButton icon={() => icons.menu(colors.white)} color={colors.primary} handlePress={() => navigation.openDrawer()} />
+				<IconButton
+					icon={() => icons.menu(colors.icon,22)}
+					// color={colors.primary}
+					handlePress={() => navigation.openDrawer()} />
 			}
 			{!hideBackButton &&
 				<Pressable onPress={onBackButtonPress} style={__header.leftButtonView}>
@@ -97,7 +100,7 @@ export default MyHeader
 const __header = StyleSheet.create({
 	rootView: {
 		height: Platform.OS == "ios" ? 40 : 45,
-		marginHorizontal: -10,
+		// marginHorizontal: -10,
 		flexDirection: "row",
 		alignItems: "center",
 	},
