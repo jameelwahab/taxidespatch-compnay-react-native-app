@@ -1,14 +1,15 @@
 import RootView from "../../components/RootView"
 import MyHeader from "../../components/MyHeader"
 import { Dimensions, KeyboardAvoidingView, Pressable, View, ScrollView } from "react-native"
-import { Regular, Title } from "../../components/Typography";
+import { Description, Regular, Title } from "../../components/Typography";
 import { Row } from "../../UIComponents/FlexViews";
 import { IconButton, MyButton, formRatioBtn } from "../../components/Buttons";
 import { colors, icons } from "../../utils";
 import { FlatList } from "react-native"
 import { useEffect, useRef, useState } from "react";
-import { Formik } from "formik";
+import { Formik, isObject } from "formik";
 import MyInputs from "../../components/MyInputs";
+import ImageUploader from "../../components/ImageUploader";
 
 const width = Dimensions.get("screen").width
 
@@ -42,6 +43,8 @@ const EditAddDriver = ({ navigation, route }) => {
 								values={values.lastName}
 								handleChange={handleChange('lastName')}
 							/>
+
+							<ImageUploader style={{ marginTop: 10, marginBottom: 5 }} />
 
 							{formRatioBtn({ title: "Gender", list: ["Male", "Female"], selected: values.gender, handleSelect: (el) => setFieldValue("gender", el) })}
 
@@ -97,6 +100,125 @@ const EditAddDriver = ({ navigation, route }) => {
 		return (
 			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: 20 }}>
 				<Title>Account Credentials</Title>
+				<Formik
+					initialValue={{ email: "", password: "" }}
+				>
+					{({ values, handleChange, handleSubmit, handleBlur }) => (
+						<View style={{ marginTop: 10 }}>
+							<MyInputs
+								label="Email"
+								value={values?.email}
+								handleChange={handleChange('email')}
+								placeholder="Johnsmith@gmail.com"
+								style={{ width: "100%" }}
+							/>
+
+							<MyInputs
+								label="Password"
+								placeholder="**********"
+								value={values?.password}
+								handleChange={handleChange("password")}
+								onBlur={handleBlur("password")}
+								isPassword={true}
+							/>
+						</View>
+					)}
+				</Formik>
+			</View>
+		)
+	}
+
+	const licenceView = () => {
+		return (
+			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: 20 }}>
+				<Title>Licence Credentials</Title>
+				<Formik
+					initialValue={{ number: "", expiry: "" }}
+				>
+					{({ values, handleChange, handleSubmit, handleBlur }) => (
+						<View style={{ marginTop: 0 }}>
+							<MyInputs
+								label="Licence"
+								value={values?.number}
+								handleChange={handleChange('number')}
+								placeholder="**************"
+								style={{ width: "100%" }}
+							/>
+
+							<MyInputs
+								label="Expiry Date"
+								value={values?.expiry}
+								handleChange={handleChange('expiry')}
+								placeholder="01/01/01"
+								style={{ width: "100%" }}
+							/>
+
+							<ImageUploader label="Licence's Front Image" style={{ marginVertical: 10 }} />
+							<ImageUploader label="Licence's Back Image" />
+
+
+						</View>
+					)}
+				</Formik>
+
+			</View>
+		)
+	}
+
+	const carForms = () => {
+		return (
+			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: 10 }}>
+				<Formik
+					initialValue={{ name: "", model: "" }}
+				>
+					{({ values, handleChange, handleSubmit, handleBlur }) => (
+						<View style={{ marginTop: 0 }}>
+							<Title>Car information</Title>
+
+							<MyInputs
+								label="Name"
+								value={values?.name}
+								handleChange={handleChange('name')}
+								placeholder="Nissan GTR"
+								style={{ width: "100%" }}
+							/>
+
+							<MyInputs
+								label="Model Number"
+								value={values?.model}
+								handleChange={handleChange('model')}
+								placeholder="Nissan GTR"
+								style={{ width: "100%" }}
+							/>
+
+							<ImageUploader label="Car's Front Image" style={{ marginVertical: 10 }} />
+							<ImageUploader label="Car's Back Image" />
+
+
+							<Title style={{ marginTop: 10, marginBottom: -5 }}>Insurance information</Title>
+							<MyInputs
+								label="Number"
+								value={values?.insurance}
+								handleChange={handleChange('insurance')}
+								placeholder="000000000"
+								style={{ width: "100%" }}
+							/>
+
+							<MyInputs
+								label="Expiry Date"
+								value={values?.insuranceExpiryDate}
+								handleChange={handleChange('insuranceExpiryDate')}
+								placeholder="01/01/01"
+								style={{ width: "100%" }}
+							/>
+
+							<ImageUploader label="Licence Image" style={{ marginVertical: 10 }} />
+
+
+
+						</View>
+					)}
+				</Formik>
 			</View>
 		)
 	}
@@ -104,33 +226,39 @@ const EditAddDriver = ({ navigation, route }) => {
 	return (
 		<RootView>
 			<KeyboardAvoidingView style={{ flex: 1, }} enabled behavior="padding">
-				<ScrollView style={{}} showsVerticalScrollIndicator={false}>
-					<MyHeader title={type} />
-					{headerViews()}
-					<View style={{ flex: 1, marginHorizontal: -10 }}>
-						<FlatList
-							horizontal
-							ref={swiperRef}
-							scrollEnabled={false}
-							data={[...Array(4)]}
-							renderItem={({ _, index }) =>
-								index == 0 ? infoForms() :
-									index == 1 ? authForms() :
-										<View
-											style={{ flex: 1, width: width, }}
-										>
-											<Regular>{index}</Regular>
-										</View>
-							}
-						/>
-					</View>
+				<MyHeader title={type} />
+				<FlatList
+					data={[0]}
+					ListHeaderComponent={headerViews()}
+					contentContainerStyle={{ paddingBottom: 40 }}
+					renderItem={() =>
+						<>
+							<View style={{ marginHorizontal: -10, height: "100%" }}>
+								<FlatList
+									horizontal
+									ref={swiperRef}
+									scrollEnabled={false}
+									data={[...Array(4)]}
+									renderItem={({ _, index }) =>
+										index == 0 ? infoForms() :
+											index == 1 ? authForms() :
+												index == 2 ? licenceView() :
+													index == 3 ? carForms() :
+														null
+									}
+								/>
+							</View>
+
+						</>
+					}
+				/>
+				<View style={{ paddingBottom: 10, paddingTop: 5 }}>
 					<MyButton
 						handlePress={() => currSwiper != 3 && setCurrSwiper(currSwiper + 1)}
 						customView={() => currSwiper == 3 ? <Regular color={colors.white}>Submit</Regular> : icons.right2(colors.white)}
 						color={colors.primary}
-						style={{ marginBottom: 10, marginTop: 50 }}
 					/>
-				</ScrollView>
+				</View>
 			</KeyboardAvoidingView>
 		</RootView>
 
