@@ -9,15 +9,15 @@
 /* Begin PBXBuildFile section */
 		0C80B921A6F3F58F76C31292 /* libPods-taxi_operator_app.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-taxi_operator_app.a */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		1681357DAADD4EAD98C5CB17 /* Nunito-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 381F211833E042BAA6D3CA80 /* Nunito-Bold.ttf */; };
 		2D86BB8F73272057EF672EE5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
+		4E7E7C6416344509A62FF34C /* Nunito-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8127F2EC001544E59E5415F8 /* Nunito-Regular.ttf */; };
+		52319D43C22049209C528974 /* Nunito-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E1F2AB2D74384B38A2EF6464 /* Nunito-Medium.ttf */; };
+		705AB5290D3A4BAFA7FAFD47 /* Nunito-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FB1B5CD834184EDC8C022796 /* Nunito-Italic.ttf */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		1681357DAADD4EAD98C5CB17 /* Nunito-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 381F211833E042BAA6D3CA80 /* Nunito-Bold.ttf */; };
-		705AB5290D3A4BAFA7FAFD47 /* Nunito-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FB1B5CD834184EDC8C022796 /* Nunito-Italic.ttf */; };
-		96A6FC7D6CEF4AFC9F04C5FE /* Nunito-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D0252C0E5F9E4BADA8614DDF /* Nunito-Light.ttf */; };
-		52319D43C22049209C528974 /* Nunito-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E1F2AB2D74384B38A2EF6464 /* Nunito-Medium.ttf */; };
-		4E7E7C6416344509A62FF34C /* Nunito-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8127F2EC001544E59E5415F8 /* Nunito-Regular.ttf */; };
 		8CF2142139594028BF4F0475 /* Nunito-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 20FEA188CAA14835BF87CD7B /* Nunito-SemiBold.ttf */; };
+		96A6FC7D6CEF4AFC9F04C5FE /* Nunito-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D0252C0E5F9E4BADA8614DDF /* Nunito-Light.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -25,18 +25,18 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = taxi_operator_app/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = taxi_operator_app/Info.plist; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = taxi_operator_app/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		20FEA188CAA14835BF87CD7B /* Nunito-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-SemiBold.ttf"; path = "../src/assets/fonts/Nunito-SemiBold.ttf"; sourceTree = "<group>"; };
+		381F211833E042BAA6D3CA80 /* Nunito-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-Bold.ttf"; path = "../src/assets/fonts/Nunito-Bold.ttf"; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-taxi_operator_app.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-taxi_operator_app.debug.xcconfig"; path = "Target Support Files/Pods-taxi_operator_app/Pods-taxi_operator_app.debug.xcconfig"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-taxi_operator_app.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-taxi_operator_app.release.xcconfig"; path = "Target Support Files/Pods-taxi_operator_app/Pods-taxi_operator_app.release.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-taxi_operator_app.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-taxi_operator_app.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = taxi_operator_app/AppDelegate.swift; sourceTree = "<group>"; };
+		8127F2EC001544E59E5415F8 /* Nunito-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-Regular.ttf"; path = "../src/assets/fonts/Nunito-Regular.ttf"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = taxi_operator_app/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		D0252C0E5F9E4BADA8614DDF /* Nunito-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-Light.ttf"; path = "../src/assets/fonts/Nunito-Light.ttf"; sourceTree = "<group>"; };
+		E1F2AB2D74384B38A2EF6464 /* Nunito-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-Medium.ttf"; path = "../src/assets/fonts/Nunito-Medium.ttf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		381F211833E042BAA6D3CA80 /* Nunito-Bold.ttf */ = {isa = PBXFileReference; name = "Nunito-Bold.ttf"; path = "../src/assets/fonts/Nunito-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		FB1B5CD834184EDC8C022796 /* Nunito-Italic.ttf */ = {isa = PBXFileReference; name = "Nunito-Italic.ttf"; path = "../src/assets/fonts/Nunito-Italic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		D0252C0E5F9E4BADA8614DDF /* Nunito-Light.ttf */ = {isa = PBXFileReference; name = "Nunito-Light.ttf"; path = "../src/assets/fonts/Nunito-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		E1F2AB2D74384B38A2EF6464 /* Nunito-Medium.ttf */ = {isa = PBXFileReference; name = "Nunito-Medium.ttf"; path = "../src/assets/fonts/Nunito-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		8127F2EC001544E59E5415F8 /* Nunito-Regular.ttf */ = {isa = PBXFileReference; name = "Nunito-Regular.ttf"; path = "../src/assets/fonts/Nunito-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		20FEA188CAA14835BF87CD7B /* Nunito-SemiBold.ttf */ = {isa = PBXFileReference; name = "Nunito-SemiBold.ttf"; path = "../src/assets/fonts/Nunito-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		FB1B5CD834184EDC8C022796 /* Nunito-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-Italic.ttf"; path = "../src/assets/fonts/Nunito-Italic.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -61,6 +61,19 @@
 				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
 			);
 			name = taxi_operator_app;
+			sourceTree = "<group>";
+		};
+		215C179CCC9142128AD6CA5A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				381F211833E042BAA6D3CA80 /* Nunito-Bold.ttf */,
+				FB1B5CD834184EDC8C022796 /* Nunito-Italic.ttf */,
+				D0252C0E5F9E4BADA8614DDF /* Nunito-Light.ttf */,
+				E1F2AB2D74384B38A2EF6464 /* Nunito-Medium.ttf */,
+				8127F2EC001544E59E5415F8 /* Nunito-Regular.ttf */,
+				20FEA188CAA14835BF87CD7B /* Nunito-SemiBold.ttf */,
+			);
+			name = Resources;
 			sourceTree = "<group>";
 		};
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
@@ -110,20 +123,6 @@
 			);
 			path = Pods;
 			sourceTree = "<group>";
-		};
-		215C179CCC9142128AD6CA5A /* Resources */ = {
-			isa = "PBXGroup";
-			children = (
-				381F211833E042BAA6D3CA80 /* Nunito-Bold.ttf */,
-				FB1B5CD834184EDC8C022796 /* Nunito-Italic.ttf */,
-				D0252C0E5F9E4BADA8614DDF /* Nunito-Light.ttf */,
-				E1F2AB2D74384B38A2EF6464 /* Nunito-Medium.ttf */,
-				8127F2EC001544E59E5415F8 /* Nunito-Regular.ttf */,
-				20FEA188CAA14835BF87CD7B /* Nunito-SemiBold.ttf */,
-			);
-			name = Resources;
-			sourceTree = "<group>";
-			path = "";
 		};
 /* End PBXGroup section */
 
@@ -306,7 +305,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.taxi-operator.app";
 				PRODUCT_NAME = taxi_operator_app;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -333,7 +332,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.taxi-operator.app";
 				PRODUCT_NAME = taxi_operator_app;
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -409,10 +408,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
@@ -481,10 +477,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
