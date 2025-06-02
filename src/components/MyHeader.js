@@ -3,6 +3,7 @@ import React from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { colors, icons } from '../utils';
 import { Heading } from './Typography';
+import { IconButton } from './Buttons';
 
 
 const MyHeader = ({
@@ -12,7 +13,7 @@ const MyHeader = ({
 	customTitleView,
 	showLogo = false,
 	profile = false,
-
+	showDrawer = false,
 }) => {
 	const user = "";
 	const unreadCount = 2;
@@ -35,6 +36,9 @@ const MyHeader = ({
 		<View style={[__header.rootView]}>
 			{profile &&
 				<Image source={{ uri: icons.profile2 }} style={{ width: 40, height: 40, marginLeft: 10, borderRadius: 50, }} />
+			}
+			{showDrawer &&
+				<IconButton icon={() => icons.menu(colors.white)} color={colors.primary} handlePress={() => navigation.openDrawer()} />
 			}
 			{!hideBackButton &&
 				<Pressable onPress={onBackButtonPress} style={__header.leftButtonView}>
