@@ -18,9 +18,8 @@ const MainStack = () => {
 	return (
 		<Stack.Navigator screenOptions={{ headerShown: false }}>
 			<Stack.Screen name={routes.login} component={Login} />
-
-			<Stack.Screen name={routes.addEditDriver} component={EditAddDriver} />
 			<Stack.Screen name={routes.drawer} component={MyDrawer} />
+			<Stack.Screen name={routes.addEditDriver} component={EditAddDriver} />
 			<Stack.Screen name={routes.addJob} component={JobAdd} />
 		</Stack.Navigator>
 	);

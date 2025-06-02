@@ -1,14 +1,17 @@
 import { colors } from ".";
-import Feather from "react-native-vector-icons/Feather"
-import Ionicons from "react-native-vector-icons/Ionicons"
-import Entypo from "react-native-vector-icons/Entypo"
-import MaterialIcons from "react-native-vector-icons/MaterialIcons"
-import AntDesign from "react-native-vector-icons/AntDesign"
-import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons"
-import FontAwesome6 from "react-native-vector-icons/FontAwesome6"
-import FontAwesome from "react-native-vector-icons/FontAwesome"
 import { Image } from "react-native"
-
+import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
+import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import Fontisto from 'react-native-vector-icons/Fontisto';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import Feather from 'react-native-vector-icons/Feather';
+import Entypo from 'react-native-vector-icons/Entypo';
+import Octicons from 'react-native-vector-icons/Octicons';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import SimpleLineIcons from "react-native-vector-icons/SimpleLineIcons"
 
 export const icons = {
 
@@ -38,6 +41,16 @@ export const icons = {
 
 	job: (color = colors.icon, size = 20) => <FontAwesome6 name="route" size={size} color={color} />,
 
+cross: (color = colors.icon, size = 20) => <AntDesign name="close" size={size} color={color} />,
+	camera: (color = colors.icon, size = 20) => <Fontisto name="camera" size={size} color={color} />,
+	gallery: (color = colors.icon, size = 20) => <Feather name="phone" size={size} color={color} />,
+	images: (color = colors.icon, size = 20) => <Ionicons name="images" size={size} color={color} />,
+	document: (color = colors.icon, size = 20) => <Ionicons name="document" size={size} color={color} />,
+	trashFilled: (color = colors.icon, size = 20) => <Ionicons name="trash" size={size} color={color} />,
+	down2: (color = colors.icon, size = 20) => <FontAwesome5 name="caret-down" size={size} color={color} />,
+	phone: (color = colors.icon, size = 20) => <Feather name="phone" size={size} color={color} />,
+	clock: (color = colors.icon, size = 20) => { return (<AntDesign name="clockcircle" color={color} size={size} />) },
+	calendar: (color = colors.icons, size = 20) => <Ionicons name="calendar-number" color={color} size={size} />,
 
 
 }

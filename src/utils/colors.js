@@ -3,6 +3,8 @@ export const colors = {
 	primaryLight: "#efedf7",
 	text: "#2D2D2D",
 	icons: "#2D2D2D",
+	border: "#888A91",
+	inputView: "#F1F3FA",
 
 	rootBg: "#ffffff",
 	lightBG: "#F4F6F8",

@@ -3,7 +3,7 @@ import {
   DrawerItemList,
 } from '@react-navigation/drawer';
 import { colors, icons } from '../../utils';
-import { Heading, Regular, Title } from '../../components/Typography';
+import { Description, Heading, Regular, Title } from '../../components/Typography';
 import { ScrollView, StyleSheet, TouchableHighlight, View } from 'react-native';
 import { Flex, Row } from '../../UIComponents/FlexViews';
 import { ComponentList } from './ComponentList';
@@ -21,7 +21,7 @@ export default function CustomDrawerContent(props) {
           </View>
           <Flex ml={10}>
             <Heading color={colors.text} >John Smith</Heading>
-            <Regular  >JohnSmith98@gmail.com</Regular>
+            <Regular fontFamily='L'  >JohnSmith98@gmail.com</Regular>
           </Flex>
         </Row>
       </View>
@@ -43,7 +43,7 @@ export default function CustomDrawerContent(props) {
             <View style={[__styles.itemInnerView, { backgroundColor: isSelected ? colors.primaryLight : undefined, }]} >
               {x?.icon(isSelected ? colors.primary : colors.icon, 18)}
               <Flex ml={10}>
-                <Title color={isSelected ? colors.primary : colors.icon} >{x?.title}</Title>
+                <Title fontFamily={isSelected ? "B" : "M"} color={isSelected ? colors.primary : colors.icon} >{x?.title}</Title>
               </Flex>
             </View>
           </TouchableHighlight>
