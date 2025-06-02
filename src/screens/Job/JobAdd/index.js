@@ -88,13 +88,14 @@ const __renderLocation = ()=>{
     <RootView>
       <MyHeader title='Add Job' />
       <Flex flex={1}>
-        <SwiperFlatList
+        {informationView()}
+        {/* <SwiperFlatList
         index={1}
           scrollEnabled={false}
           ref={ref_swiper}>
           {informationView()}
           {LoctionView()}
-        </SwiperFlatList>
+        </SwiperFlatList> */}
 
       </Flex>
     </RootView>
