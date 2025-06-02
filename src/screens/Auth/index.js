@@ -10,7 +10,7 @@ import routes from "../../navigations/routes"
 
 const Login = ({ navigation }) => {
 	return (
-		<RootView statusColor={colors.primary} barStyle="light-content">
+		<RootView >
 			<View style={__styles.container}>
 
 				<View style={{ alignItems: 'center', }}>

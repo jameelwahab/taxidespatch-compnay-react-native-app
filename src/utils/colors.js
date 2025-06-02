@@ -1,5 +1,5 @@
 export const colors = {
-	primary: "purple",
+	primary: "#7163BB",
 	rootBg: "#ffffff",
 	lightBG: "#F4F6F8",
 	white: '#ffffff',
