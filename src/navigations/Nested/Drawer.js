@@ -8,15 +8,19 @@ const Drawer = createDrawerNavigator();
 
 function MainDrawer() {
 	return (
-		<Drawer.Navigator screenOptions={{ headerShown: false }}>
-			<Drawer.Screen
+		<Drawer.Navigator
+			screenOptions={{
+				headerShown: false,
+				drawerType: "front"
+			}}>
+			{/* <Drawer.Screen
 				name={routes.dashboard}
 				component={Dashboard}
 				options={{
 					title: "Dashboard",
 					drawerIcon: ({ focused }) =>
 						icons.menu(focused ? colors.primary : colors.icon)
-				}} />
+				}} /> */}
 			<Drawer.Screen
 				name={routes.drawerDriver}
 				component={Driver}
