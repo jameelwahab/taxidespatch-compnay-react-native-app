@@ -1,5 +1,9 @@
 export const colors = {
 	primary: "#7163BB",
+	primaryLight: "#efedf7",
+	text: "#2D2D2D",
+	icons: "#2D2D2D",
+
 	rootBg: "#ffffff",
 	lightBG: "#F4F6F8",
 	white: '#ffffff',
