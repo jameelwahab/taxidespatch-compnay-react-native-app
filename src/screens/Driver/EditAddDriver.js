@@ -88,7 +88,7 @@ const EditAddDriver = ({ navigation, route }) => {
 							<Regular>{el.title}</Regular>
 						</Pressable>
 						{index != 3 && <View
-							style={{ width: 47, backgroundColor: currSwiper > index ? colors.primary : colors.lightBG, height: 5, borderRadius: 50, marginTop: 17, marginHorizontal: 3 }}
+							style={{ width: width / 7.6, backgroundColor: currSwiper > index ? colors.primary : colors.lightBG, height: 5, borderRadius: 50, marginTop: 17, marginHorizontal: 3 }}
 						/>}
 					</Row>
 				)}
