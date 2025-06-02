@@ -1,0 +1,113 @@
+import { View, Text, StyleSheet, TextInput, TouchableOpacity } from 'react-native'
+import React, { useState } from 'react'
+import { Flex } from '../UIComponents/FlexViews'
+import countriesList from '../assets/data/countryList.json'
+import CountryModal from './CountryModal'
+import { Description, Regular, Title } from './Typography'
+import { icons, colors, fonts } from '../utils'
+
+const PhoneInput = ({
+  rightIcon,
+  label,
+  handleBlur,
+  value,
+  handleChange,
+  error,
+  touched,
+  isPassword,
+  isEmail,
+  placeholder,
+  onCountryChange,
+  selectCounrtyCode,
+  onChange
+}) => {
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [country, setCountry] = useState(countriesList[0]);
+  const [isCountryPickterVisible, setIsCountryPickterVisible] = useState(false);
+  return (
+    <>
+      <View style={{ marginTop: 10 }}>
+        {label &&
+          <Regular fontFamily='B' style={{ marginVertical: 5 }} >{label}</Regular>}
+        <View style={__styles.text_input_view}>
+          {/* {icons.phone(colors.black3)} */}
+
+          <TouchableOpacity
+            onPress={() => setIsCountryPickterVisible(true)}
+            style={__styles.countryView}>
+            <Regular type={"M"} >{`${country?.flag} ${country?.dial_code}`}</Regular>
+            <View style={{ marginLeft: 2 }}>
+              {icons.down2(colors.icon, 15)}
+            </View>
+          </TouchableOpacity>
+          <Flex flex={1}>
+            <TextInput
+              style={__styles.text_input}
+              onBlur={handleBlur}
+              value={value}
+              autoComplete="off"
+              autoCapitalize="none"
+              autoCorrect={false}
+              placeholderTextColor={colors.black3}
+              placeholder={"Contact Number"}
+              onChangeText={handleChange}
+              keyboardType={"phone-pad"}
+            />
+          </Flex>
+        </View>
+        {touched && error &&
+          <Description color={colors.danger} style={{ marginTop: 2 }} >{error}</Description>}
+      </View>
+      <CountryModal
+        isVisible={isCountryPickterVisible}
+        selectCountry={(country1) => {
+          setCountry(country1)
+          onChange?.(country1?.dial_code.replace("+", "") + phoneNumber)
+          onCountryChange?.(country1)
+        }}
+        closeModal={() => setIsCountryPickterVisible(false)}
+        showCountryCode
+      />
+    </>
+  )
+}
+
+
+export default PhoneInput
+
+
+const __styles = StyleSheet.create({
+
+  text_input_view: {
+    borderWidth: 0.1,
+    borderColor: colors.border,
+    backgroundColor: colors.inputView,
+    height: 40,
+    paddingHorizontal: 5,
+    // paddingHorizontal: 10,
+    // paddingVertical: 7,
+    borderRadius: 7,
+    fontFamily: fonts.medium,
+    color: colors.black,
+    flexDirection: "row",
+    alignItems: "center"
+  },
+  text_input: {
+    flex: 1,
+    // paddingLeft: 10,
+    fontFamily: fonts.medium,
+    color: colors.black2
+
+  },
+
+  countryView: {
+    height: 40,
+    width: 90,
+    // backgroundColor:"pink",
+    alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "row",
+    // backgroundColor:"pink"
+
+  }
+})

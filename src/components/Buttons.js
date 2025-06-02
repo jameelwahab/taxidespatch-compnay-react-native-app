@@ -4,7 +4,7 @@ import { Regular, Title } from "./Typography"
 import { Row } from "../UIComponents/FlexViews"
 
 export const MyButton = ({
-	fontSize = 13,
+	fontSize = 15,
 	fontType = undefined,
 	style,
 	outline = false,
@@ -12,7 +12,7 @@ export const MyButton = ({
 	textColor = "white",
 	color = undefined,
 	subText = undefined,
-	radius = 5,
+	radius = 10,
 	letterSpacing = 0,
 	customView = undefined,
 	handlePress = () => { },
@@ -24,7 +24,7 @@ export const MyButton = ({
 				backgroundColor: !outline ? (!!color ? color : colors.primary) : "white",
 				paddingHorizontal: 10,
 				// paddingVertical: 5,
-				height: 40,
+				height: 45,
 				marginTop: 15,
 				borderRadius: radius,
 				alignItems: "center",
@@ -76,10 +76,10 @@ export const IconsBtnWithTitle = (
 	{
 		icon = undefined,
 		handlePress = () => { },
-		color = "white",
+		color = colors.primary,
 		style,
 		title = undefined,
-		radius = 50,
+		radius = 12,
 	}
 ) => {
 	return (
@@ -90,15 +90,18 @@ export const IconsBtnWithTitle = (
 				backgroundColor: color,
 				alignItems: "center",
 				justifyContent: "center",
-				paddingHorizontal: 10,
+				paddingHorizontal: 20,
 				paddingVertical: 10,
+				position:"absolute",
+				bottom:10,
+				right:10,
 				...style,
 			}}
 		>
-			<Row>
+			<Row alignItems="center">
 				{icon()}
 				{!!title &&
-					<Regular color={colors.white} fontFamily="s" style={{ marginLeft: 5 }} >{title}</Regular>
+					<Regular color={colors.white} fontFamily="b" style={{ marginLeft: 5 }} >{title}</Regular>
 				}
 			</Row>
 		</TouchableOpacity>

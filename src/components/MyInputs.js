@@ -53,7 +53,7 @@ const MyInputs = ({
 							style={__styles.eyeButton} >
 							{showPassword ? icons.eyeOpen(colors.icon, 18) : icons.eyeClose(colors.icon, 18)}
 						</TouchableOpacity> :
-						leftIcon ? leftIcon() : null}
+						rightIcon ? rightIcon() : null}
 				</View>
 			</View>
 		)
@@ -85,7 +85,7 @@ const __styles = StyleSheet.create({
 
 	text_input_view: {
 		borderWidth: 0.1,
-		borderColor: colors.border,
+		// borderColor: colors.border,
 		backgroundColor: colors.inputView,
 		height: 45,
 		paddingHorizontal: 10,

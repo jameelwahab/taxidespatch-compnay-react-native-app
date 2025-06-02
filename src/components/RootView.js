@@ -13,7 +13,7 @@ const RootView = ({
 	style,
 }) => {
 
-	const { top, left, right } = useSafeAreaInsets();
+	const { top, left, right, bottom } = useSafeAreaInsets();
 
 	return (
 		<View
@@ -30,6 +30,7 @@ const RootView = ({
 					paddingTop: top,
 					paddingLeft: left,
 					paddingRight: right,
+					paddingBottom: bottom,
 				}}>
 					<View style={{ flex: 1, paddingHorizontal: 10 }}>
 						{children}

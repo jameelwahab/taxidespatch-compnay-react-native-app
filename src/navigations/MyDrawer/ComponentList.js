@@ -6,7 +6,7 @@ import routes from "../routes";
 export const ComponentList = [
   {
     name: routes.joblist,
-    title: "Routes",
+    title: "Jobs",
     component: JobList,
     icon: icons.job
   },

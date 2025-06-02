@@ -47,8 +47,8 @@ const Driver = ({ navigation }) => {
 				}
 				icon={() => icons.plus(colors.white)}
 				color={colors.primary}
-				style={{ position: "absolute", bottom: 20, right: 20 }}
-				title="Add a driver"
+				// style={{ position: "absolute", bottom: 20, right: 20 }}
+				title="Add Driver"
 			/>
 		</RootView>
 	)
