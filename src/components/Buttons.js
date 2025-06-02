@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity } from "react-native"
 import { colors } from "../utils"
-import { Title } from "./Typography"
+import { Regular, Title } from "./Typography"
+import { Row } from "../UIComponents/FlexViews"
 
 export const MyButton = ({
 	fontSize = 13,
@@ -13,6 +14,7 @@ export const MyButton = ({
 	subText = undefined,
 	radius = 5,
 	letterSpacing = 0,
+	customView = undefined,
 	handlePress = () => { },
 }) => {
 	return (
@@ -31,11 +33,13 @@ export const MyButton = ({
 				borderColor: colors.black2
 			}, style]}
 		>
-			<Title fontSize={fontSize} type={fontType} color={colors.white} style={{
-				letterSpacing
-			}} >
-				{title}
-			</Title>
+			{!!customView ? customView() :
+				<Title fontSize={fontSize} type={fontType} color={colors.white} style={{
+					letterSpacing
+				}} >
+					{title}
+				</Title>
+			}
 		</TouchableOpacity>
 	)
 }
@@ -67,3 +71,56 @@ export const IconButton = ({
 		</TouchableOpacity>
 	)
 }
+
+export const IconsBtnWithTitle = (
+	{
+		icon = undefined,
+		handlePress = () => { },
+		color = "white",
+		style,
+		title = undefined,
+		radius = 50,
+	}
+) => {
+	return (
+		<TouchableOpacity
+			onPress={handlePress}
+			style={{
+				borderRadius: radius,
+				backgroundColor: color,
+				alignItems: "center",
+				justifyContent: "center",
+				paddingHorizontal: 10,
+				paddingVertical: 10,
+				...style,
+			}}
+		>
+			<Row>
+				{icon()}
+				{!!title &&
+					<Regular color={colors.white} fontFamily="s" style={{ marginLeft: 5 }} >{title}</Regular>
+				}
+			</Row>
+		</TouchableOpacity>
+	)
+}
+
+
+export const formRatioBtn = ({
+	title = 'Form',
+	list = ["1", "2", "3"],
+}) => {
+
+	return <Row>
+		<Regular>{title}</Regular>
+		<View>
+			<Row>
+				{list.map((el, index) =>
+					<View>
+						<Regular>{el}</Regular>
+					</View>
+				)}
+			</Row>
+		</View>
+	</Row>
+} 

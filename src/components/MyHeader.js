@@ -2,18 +2,20 @@ import { View, StyleSheet, Pressable, Image, Platform, } from 'react-native'
 import React from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { colors, icons } from '../utils';
-import { Heading } from './Typography';
+import { Description, Heading } from './Typography';
 import { IconButton } from './Buttons';
 
 
 const MyHeader = ({
 	title = "",
+	subTitle = undefined,
 	hideBackButton = false,
 	customBackPress,
 	customTitleView,
 	showLogo = false,
 	profile = false,
 	showDrawer = false,
+	style,
 }) => {
 	const user = "";
 	const unreadCount = 2;
@@ -33,7 +35,7 @@ const MyHeader = ({
 
 
 	return (
-		<View style={[__header.rootView]}>
+		<View style={[__header.rootView, style]}>
 			{profile &&
 				<Image source={{ uri: icons.profile2 }} style={{ width: 40, height: 40, marginLeft: 10, borderRadius: 50, }} />
 			}
@@ -56,11 +58,18 @@ const MyHeader = ({
 						}}
 					/> :
 					customTitleView ? customTitleView() :
-						<Heading
-							color={colors.text}
-							numberOfLines={1}>
-							{title}
-						</Heading>}
+						<View>
+							<Heading
+								style={{ textTransform: 'capitalize' }}
+								color={colors.text}
+								numberOfLines={1}>
+								{title}
+							</Heading>
+							{!!subTitle &&
+								<Description style={__header.subTitle}>{subTitle}</Description>
+							}
+						</View>
+				}
 
 			</View>
 
@@ -93,11 +102,10 @@ const __header = StyleSheet.create({
 		alignItems: "center",
 	},
 	subTitle: {
-		fontSize: 10,
+		fontSize: 11,
 		// color: colors.lightText2,
 		// fontFamily: fonts.medium,
 		includeFontPadding: false,
-		marginTop: 3
 	},
 
 	titleView: {

@@ -26,7 +26,7 @@ const Title = ({
 	children,
 	...props }) => {
 	return (
-		<Text style={[{ fontSize, fontFamily: type[fontFamily], color }, style]}
+		<Text style={[{ fontSize, fontFamily: type[fontFamily], color, includeFontPadding: false }, style]}
 			{...props}
 		>{children}</Text>
 	)

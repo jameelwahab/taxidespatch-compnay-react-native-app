@@ -1,23 +1,54 @@
 import RootView from "../../components/RootView"
 import MyHeader from "../../components/MyHeader"
-import { icons } from "../../utils"
+import { colors, icons } from "../../utils"
 import { FlatList, StyleSheet, TouchableOpacity, View } from "react-native"
-import { Heading, Regular } from "../../components/Typography"
+import { Regular } from "../../components/Typography"
+import { Row } from "../../UIComponents/FlexViews"
+import { IconsBtnWithTitle } from "../../components/Buttons"
+import { Description } from "../../components/Typography"
+import routes from "../../navigations/routes"
 
 
-const Driver = () => {
+const Driver = ({ navigation }) => {
 	return (
-		<RootView style={{ paddingHorizontal: 10 }}>
-			<MyHeader title="Drivers" hideBackButton showDrawer />
+		<RootView>
+			<MyHeader
+				title="Drivers"
+				subTitle="Driver 10 : 10"
+				hideBackButton
+				showDrawer
+				style={{ paddingHorizontal: 10 }}
+			/>
 			<FlatList
-				style={{ paddingTop: 10 }}
 				data={[...Array(10)]}
+				ItemSeparatorComponent={<View style={{ height: 10 }} />}
+				contentContainerStyle={{ paddingTop: 10, paddingBottom: 50 }}
 				KeyExtractor={(_, index) => index.toString()}
 				renderItem={() =>
 					<TouchableOpacity style={__styles.profile_container}>
-						<Heading>{list[0].name}</Heading>
+						<Row alignItems="center" justifyContent="space-between">
+							<Row>
+								<View style={{}}>
+									{list[0].profile(undefined, 40)}
+								</View>
+								<View style={{ marginLeft: 10 }}>
+									<Regular>{list[0].name}</Regular>
+									<Description>{list[0].email}</Description>
+								</View>
+							</Row>
+							{icons.right()}
+						</Row>
 					</TouchableOpacity>
 				}
+			/>
+			<IconsBtnWithTitle
+				handlePress={() =>
+					navigation.navigate(routes.addEditDriver, { type: "add" })
+				}
+				icon={() => icons.plus(colors.white)}
+				color={colors.primary}
+				style={{ position: "absolute", bottom: 20, right: 20 }}
+				title="Add a driver"
 			/>
 		</RootView>
 	)
@@ -25,6 +56,9 @@ const Driver = () => {
 
 const __styles = StyleSheet.create({
 	profile_container: {
+		backgroundColor: colors.lightBG,
+		padding: 10,
+		borderRadius: 5
 	}
 })
 

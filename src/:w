@@ -1,0 +1,115 @@
+import RootView from "../../components/RootView"
+import MyHeader from "../../components/MyHeader"
+import { SwiperFlatList } from 'react-native-swiper-flatlist';
+import { Dimensions, View } from "react-native"
+import { Regular, Title } from "../../components/Typography";
+import { Row } from "../../UIComponents/FlexViews";
+import { IconButton, MyButton } from "../../components/Buttons";
+import { colors, icons } from "../../utils";
+import { FlatList } from "react-native"
+import { useEffect, useRef, useState } from "react";
+import { Formik } from "formik";
+import MyInputs from "../../components/MyInputs";
+
+const width = Dimensions.get("screen").width
+
+const EditAddDriver = ({ navigation, route }) => {
+	const { type } = route.params;
+	const swiperRef = useRef(null)
+	const [currSwiper, setCurrSwiper] = useState(0)
+
+	useEffect(() => {
+		swiperRef.current?.scrollToIndex({ index: currSwiper, animated: true })
+	}, [currSwiper])
+
+	const infoForms = () => {
+		return (
+			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: 20 }}>
+				<Title>Personal Info</Title>
+				<Formik
+					initialValues={{ firstName: "", lastName: "", gender: "Male", date: "", number: "", address: "" }}
+				>
+					{({ handleChange, values, handleSubmit }) => (
+						<View>
+							<MyInputs
+								values={values.firstName}
+								handleChange={handleChange('firstName')}
+							/>
+							<MyInputs
+								values={values.lastName}
+								handleChange={handleChange('lastName')}
+							/>
+							<MyInputs
+								values={values.gender}
+								handleChange={handleChange('gender')}
+							/>
+							<MyInputs
+								values={values.data}
+								handleChange={handleChange('date')}
+							/>
+							<MyInputs
+								values={values.number}
+								handleChange={handleChange('number')}
+							/>
+							<MyInputs
+								values={values.address}
+								handleChange={handleChange('address')}
+							/>
+						</View>
+					)}
+				</Formik>
+			</View>
+		)
+	}
+
+	const headerViews = () => {
+		return (
+			<FlatList
+				horizontal
+				data={[...Array(4)]}
+				style={{ maxHeight: 60 }}
+				ItemSeparatorComponent={<View style={{ paddingHorizontal: 5, paddingTop: 20 }} >
+					<View style={{ width: 50, backgroundColor: colors.primary, height: 5, borderRadius: 50 }} />
+				</View>}
+				renderItem={() =>
+					<View style={{ alignItems: 'center', justifyContent: 'center' }}>
+						<IconButton icon={icons.person} color={colors.lightBG} size={40} />
+						<Regular>Info</Regular>
+					</View>
+				}
+			/>
+		)
+	}
+
+	return (
+		<RootView>
+			<MyHeader title={type} />
+			{headerViews()}
+			<View style={{ flex: 1, marginHorizontal: -10 }}>
+				<SwiperFlatList
+					ref={swiperRef}
+					scrollEnabled={false}
+					data={[...Array(4)]}
+					renderItem={({ _, index }) =>
+						index == 0 ? infoForms() :
+							<View
+								style={{ flex: 1, width: width, }}
+							>
+								<Regular>{index}</Regular>
+							</View>
+					}
+				/>
+			</View>
+			<MyButton
+				handlePress={() => currSwiper != 3 && setCurrSwiper(currSwiper + 1)}
+				customView={() => currSwiper == 3 ? <Regular color={colors.white}>Submit</Regular> : icons.right2(colors.white)}
+				color={colors.primary}
+				style={{ marginBottom: 10 }}
+			/>
+		</RootView>
+
+	)
+}
+
+
+export default EditAddDriver

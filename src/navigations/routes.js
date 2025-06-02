@@ -4,6 +4,7 @@ const routes = {
 	dashboard: "DASHBOARD_SCREEN",
 
 	drawerDriver: "DRAWER_DRIVER_SCREEN",
+	addEditDriver: "ADD_EDIT_DRIVER_SCREEN",
 }
 
 export default routes
