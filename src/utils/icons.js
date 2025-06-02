@@ -51,6 +51,7 @@ cross: (color = colors.icon, size = 20) => <AntDesign name="close" size={size} c
 	phone: (color = colors.icon, size = 20) => <Feather name="phone" size={size} color={color} />,
 	clock: (color = colors.icon, size = 20) => { return (<AntDesign name="clockcircle" color={color} size={size} />) },
 	calendar: (color = colors.icons, size = 20) => <Ionicons name="calendar-number" color={color} size={size} />,
+	location: (color = colors.icons, size = 20) => <Entypo name="location" color={color} size={size} />,
 
 
 }

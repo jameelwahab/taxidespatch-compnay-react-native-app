@@ -1,4 +1,4 @@
-import { View, Text, ScrollView, useWindowDimensions, FlatList } from 'react-native'
+import { View, Text, ScrollView, useWindowDimensions, FlatList, Pressable } from 'react-native'
 import React, { useRef, useState } from 'react'
 import RootView from '../../../components/RootView'
 import MyHeader from '../../../components/MyHeader'
@@ -8,8 +8,10 @@ import { MyButton } from '../../../components/Buttons'
 import PhoneInput from '../../../components/PhoneInput'
 import { colors, icons } from '../../../utils'
 import { SwiperFlatList } from 'react-native-swiper-flatlist';
-import { Title } from '../../../components/Typography'
+import { Regular, Title } from '../../../components/Typography'
 import { __styles } from './__styles'
+import routes from '../../../navigations/routes'
+
 
 
 
@@ -54,10 +56,37 @@ const JobAdd = ({ navigation }) => {
             </Flex>
           </Row>
 
+
+
           <Flex mt={10}>
-            <MyButton title='NEXT'
-              handlePress={() => onNextSlide()}
-            />
+            <Regular fontFamily='B' style={{ marginVertical: 5 }} >{"Job"}</Regular>
+
+            {taskslist.map((item, index) => {
+              return (
+                <View style={__styles.taskView} >
+
+                  <Row>
+                    <Flex/>
+                    <Flex>
+                      <Title style={{ textTransform: "capitalize" }} >{item?.type}
+                        <Regular> {item?.person} persons</Regular>
+                      </Title>
+                      {/* <Title><Regular>No. of persons: </Regular>{item?.person}</Title> */}
+                      <Regular>{item?.address}</Regular>
+                    </Flex>
+                  </Row>
+                </View>
+              )
+            })}
+
+            <Pressable
+              onPretaskViewss={() => navigation.navigate(routes?.addLocation)}
+              style={__styles.addView}>
+              {icons.plus(colors.primary)}
+              <Title color={colors.primary} >{"Add Location"}</Title>
+            </Pressable>
+
+
           </Flex>
 
         </ScrollView>
@@ -66,13 +95,13 @@ const JobAdd = ({ navigation }) => {
   }
 
 
-const __renderLocation = ()=>{
-  return(
-    <View style={__styles.locationRootView}>
+  const __renderLocation = () => {
+    return (
+      <View style={__styles.locationRootView}>
 
-    </View>
-  )
-}
+      </View>
+    )
+  }
   const LoctionView = () => {
     return (
       <View style={{ width, flex: 1, }}>
@@ -103,3 +132,21 @@ const __renderLocation = ()=>{
 }
 
 export default JobAdd
+
+const taskslist = [
+  {
+    type: "pickup",
+    person: 2,
+    address: "Saeed Center 1st Floor office no 2, Sahiwal, 57000, Pakistan",
+  },
+  {
+    type: "pickup",
+    person: 1,
+    address: "Scheme 2 Farid Town, Sahiwal, Pakistan",
+  },
+  {
+    type: "drop",
+    person: 2,
+    address: "M3MQ+PFR، Naiki Midhali Road, Sahiwal, Pakistan",
+  }
+]
