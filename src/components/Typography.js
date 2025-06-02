@@ -1,0 +1,87 @@
+import { Text } from 'react-native'
+import React from 'react'
+import { colors } from '../utils'
+import { fonts } from '../utils/fonts'
+
+
+const Heading = ({
+	fontSize = 17,
+	fontFamily = "B",
+	color = colors.primary,
+	style,
+	children,
+	...props }) => {
+	return (
+		<Text style={[{ fontSize, fontFamily: type[fontFamily], color }, style]}
+			{...props}
+		>{children}</Text>
+	)
+}
+
+const Title = ({
+	fontSize = 15,
+	fontFamily = "B",
+	color = colors.text,
+	style,
+	children,
+	...props }) => {
+	return (
+		<Text style={[{ fontSize, fontFamily: type[fontFamily], color }, style]}
+			{...props}
+		>{children}</Text>
+	)
+}
+
+
+const Regular = ({
+	fontSize = 13,
+	fontFamily = "M",
+	color = colors.text,
+	style,
+	children,
+	...props }) => {
+	return (
+		<Text style={[{ fontSize, fontFamily: type[fontFamily], color }, style]}
+			{...props}
+		>{children}</Text>
+	)
+}
+
+
+const Description = ({
+	fontSize = 11,
+	fontFamily = "R",
+	color = colors.text,
+	style,
+	align = 'start',
+	children,
+	...props }) => {
+	return (
+		<Text style={[{ fontSize, fontFamily: type[fontFamily], color, textAlign: align }, style]}
+			{...props}
+		>{children}</Text>
+	)
+}
+
+const type = {
+	"m": fonts.medium,
+	"l": fonts.light,
+	"r": fonts.regular,
+	"b": fonts.bold,
+	"s": fonts.semibold,
+	"M": fonts.medium,
+	"L": fonts.light,
+	"R": fonts.regular,
+	"B": fonts.bold,
+	"S": fonts.semibold,
+}
+
+
+export {
+	Heading,
+	Title,
+	Regular,
+	Description
+}
+
+
