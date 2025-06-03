@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { hideSplash } from 'react-native-splash-view';
 import JobAdd from '../screens/Job/JobAdd';
 import MyDrawer from './MyDrawer';
+import LocationAdd from '../screens/Job/LocationAdd';
 
 const Stack = createNativeStackNavigator();
 
@@ -21,6 +22,7 @@ const MainStack = () => {
 			<Stack.Screen name={routes.drawer} component={MyDrawer} />
 			<Stack.Screen name={routes.addEditDriver} component={EditAddDriver} />
 			<Stack.Screen name={routes.addJob} component={JobAdd} />
+			<Stack.Screen name={routes.addLocation} component={LocationAdd} />
 		</Stack.Navigator>
 	);
 }
