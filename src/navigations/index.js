@@ -7,6 +7,7 @@ import { hideSplash } from 'react-native-splash-view';
 import JobAdd from '../screens/Job/JobAdd';
 import LocationAdd from '../screens/Job/LocationAdd';
 import MyBottomTabs from './MyBottomTabs';
+import JobDetail from '../screens/Job/JobDetail';
 
 const Stack = createNativeStackNavigator();
 
@@ -23,6 +24,7 @@ const MainStack = () => {
 			<Stack.Screen name={routes.addEditDriver} component={EditAddDriver} />
 			<Stack.Screen name={routes.addJob} component={JobAdd} />
 			<Stack.Screen name={routes.addLocation} component={LocationAdd} />
+			<Stack.Screen name={routes.jobDetail} component={JobDetail} />
 		</Stack.Navigator>
 	);
 }

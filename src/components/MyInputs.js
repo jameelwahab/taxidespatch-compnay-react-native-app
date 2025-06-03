@@ -1,4 +1,4 @@
-import { View, StyleSheet, TextInput, TouchableOpacity, Pressable } from 'react-native'
+import { View, StyleSheet, TextInput, TouchableOpacity, Pressable, Platform } from 'react-native'
 import React, { useState } from 'react'
 import { colors, fonts, icons } from '../utils'
 import { Flex } from '../UIComponents/FlexViews'
@@ -11,6 +11,7 @@ const MyInputs = ({
 	value,
 	handleChange,
 	isPassword,
+	isNumber,
 	isEmail,
 	placeholder,
 	onPress,
@@ -34,12 +35,14 @@ const MyInputs = ({
 							onBlur={handleBlur}
 							value={value}
 							autoComplete="off"
+							cursorColor={colors.primary}
+							selectionColor={Platform.OS == "ios" ? colors.primary : colors.primary + "44"}
 							autoCapitalize="none"
 							autoCorrect={false}
 							placeholderTextColor={colors.inputPlaceholder}
 							placeholder={placeholder}
 							onChangeText={handleChange}
-							keyboardType={isEmail ? "email-address" : "default"}
+							keyboardType={isNumber ? "decimal-pad" : isEmail ? "email-address" : "default"}
 							secureTextEntry={isPassword ? !showPassword : false}
 							render={innerProps => (
 								<NativeTextInput {...innerProps}
@@ -84,7 +87,8 @@ export default MyInputs
 const __styles = StyleSheet.create({
 
 	text_input_view: {
-		borderWidth: 0.1,
+		borderWidth: Platform.OS == "android" ? 0.2 : 0.2,
+		borderColor: colors.primary + "99",
 		// borderColor: colors.border,
 		backgroundColor: colors.inputView,
 		height: 45,

@@ -106,6 +106,8 @@ const __header = StyleSheet.create({
 		// marginHorizontal: -10,
 		flexDirection: "row",
 		alignItems: "center",
+		// borderBottomWidth: 1,
+		// borderColor: colors.icons,
 	},
 	subTitle: {
 		fontSize: 11,

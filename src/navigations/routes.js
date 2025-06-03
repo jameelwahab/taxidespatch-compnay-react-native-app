@@ -6,10 +6,12 @@ const routes = {
 	drawerDriver: "DRAWER_DRIVER_SCREEN",
 	addEditDriver: "ADD_EDIT_DRIVER_SCREEN",
 
-	joblist:"JOB_LIST_SCREEN",
-	addJob:"ADD_JOB_SCREEN",
-	addLocation:"ADD_LOCATION_SCREEN",
-	accounts:"ACCOUNTS_SCREEN"
+	joblist: "JOB_LIST_SCREEN",
+	addJob: "ADD_JOB_SCREEN",
+	addLocation: "ADD_LOCATION_SCREEN",
+	jobDetail: "JOB_DETAIL_SCREEN",
+	accounts: "ACCOUNTS_SCREEN",
+
 }
 
 export default routes
