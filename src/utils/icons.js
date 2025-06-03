@@ -57,5 +57,6 @@ export const icons = {
 	doubleArrow: (color = colors.icons, size = 20) => <Octicons name="arrow-both" color={color} size={size} />,
 	drag: (color = colors.icons, size = 20) => <MaterialIcons name="drag-indicator" color={color} size={size} />,
 	pound: (color = colors.icons, size = 20) => <MaterialIcons name="currency-pound" color={color} size={size} />,
+	copy: (color = colors.icons, size = 20) => <Ionicons name="copy" color={color} size={size} />,
 
 }

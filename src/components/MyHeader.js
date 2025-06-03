@@ -1,4 +1,4 @@
-import { View, StyleSheet, Pressable, Image, Platform, } from 'react-native'
+import { View, StyleSheet, Pressable, Image, Platform, TouchableOpacity, } from 'react-native'
 import React from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { colors, icons } from '../utils';
@@ -13,6 +13,7 @@ const MyHeader = ({
 	customBackPress,
 	customTitleView,
 	showLogo = false,
+	showEdit = false,
 	style,
 	rightIcon,
 	rightIconOnPress,
@@ -69,6 +70,17 @@ const MyHeader = ({
 
 			</View>
 
+			{showEdit &&
+				<View style={__header.RightButtonsView}>
+					<TouchableOpacity>
+						{icons.edit(undefined, 17)}
+					</TouchableOpacity>
+				</View>
+			}
+
+
+			{/* <View style={__header.RightButtonsView}>
+				{!hideNotificaitonIcon &&
 			<View style={__header.RightButtonsView}>
 				{!!rightView && rightView()}
 				{!!rightIcon &&
@@ -93,7 +105,6 @@ const MyHeader = ({
 								<Text style={__header.badgeText}> {unreadCount > 99 ? "+99" : unreadCount}</Text>
 							</View> : null}
 					</TouchableOpacity>}*/}
-			</View>
 		</View>
 	)
 }
