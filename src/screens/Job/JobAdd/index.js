@@ -1,4 +1,4 @@
-import { View, Text, ScrollView, useWindowDimensions, FlatList, Pressable } from 'react-native'
+import { View, Text, ScrollView, useWindowDimensions, FlatList, Pressable, TouchableOpacity } from 'react-native'
 import React, { useRef, useState } from 'react'
 import RootView from '../../../components/RootView'
 import MyHeader from '../../../components/MyHeader'
@@ -8,17 +8,19 @@ import { MyButton } from '../../../components/Buttons'
 import PhoneInput from '../../../components/PhoneInput'
 import { colors, icons } from '../../../utils'
 import { SwiperFlatList } from 'react-native-swiper-flatlist';
-import { Regular, Title } from '../../../components/Typography'
+import { Description, Regular, Title } from '../../../components/Typography'
 import { __styles } from './__styles'
 import routes from '../../../navigations/routes'
-
+import DraggableFlatList, {
+  ScaleDecorator,
+} from "react-native-draggable-flatlist";
 
 
 
 const JobAdd = ({ navigation }) => {
   const ref_swiper = useRef();
   const width = useWindowDimensions().width - 20;
-  const [locationList, setLocationList] = useState(["2"])
+  const [locationList, setLocationList] = useState(taskslist)
 
   const onNextSlide = () => {
     const index = ref_swiper?.current?.getCurrentIndex();
@@ -27,71 +29,41 @@ const JobAdd = ({ navigation }) => {
 
   const informationView = () => {
     return (
-      <View style={{ width, flex: 1 }}>
+      <View style={{ width, flex: 1, paddingHorizontal: 10 }}>
         <ScrollView showsVerticalScrollIndicator={false}>
           <MyInputs
             label="Customer Name"
             placeholder="John..."
           />
-
+          {/* 
           <PhoneInput
             label="Phone Number"
             placeholder="301XXXXXXX"
-          />
+          /> */}
 
-          <Row>
-            <Flex flex={1}>
-              <MyInputs
-                label="Date"
-                placeholder="DD-MM-YYYY"
-                rightIcon={() => icons.calendar(colors.primary)}
-              />
-            </Flex>
-            <Flex flex={1} ml={10}>
-              <MyInputs
-                label="Time"
-                placeholder="hh:mm"
-                rightIcon={() => icons.clock(colors.primary)}
-              />
-            </Flex>
-          </Row>
+
 
 
 
           <Flex mt={10}>
-            <Regular fontFamily='B' style={{ marginVertical: 5 }} >{"Job"}</Regular>
-
-            {taskslist.map((item, index) => {
-              return (
-                <Pressable
-                  onPress={() => navigation.navigate(routes?.addLocation)}
-                  style={__styles.taskView} >
-
-                  <Row>
-                    <Flex />
-                    <Flex>
-                      <Title style={{ textTransform: "capitalize" }} >{item?.type}
-                        <Regular> {item?.person} persons</Regular>
-                      </Title>
-                      {/* <Title><Regular>No. of persons: </Regular>{item?.person}</Title> */}
-                      <Regular>{item?.address}</Regular>
-                    </Flex>
-                  </Row>
-                </Pressable>
-              )
-            })}
-
-            <Pressable
-              onPretaskViewss={() => navigation.navigate(routes?.addLocation)}
-              style={__styles.addView}>
-              {icons.plus(colors.primary)}
-              <Title color={colors.primary} >{"Add Location"}</Title>
-            </Pressable>
-
-
+            <Title fontFamily='B' style={{ marginVertical: 5 }} >{"Job"}</Title>
           </Flex>
 
         </ScrollView>
+      </View>
+    )
+  }
+
+
+  const footerView = () => {
+    return (
+      <View style={{ paddingHorizontal: 10 }}>
+        <Pressable
+          onPress={() => navigation.navigate(routes?.addLocation)}
+          style={__styles.addView}>
+          {icons.plus(colors.primary)}
+          <Title color={colors.primary} >{"Add"}</Title>
+        </Pressable>
       </View>
     )
   }
@@ -115,18 +87,117 @@ const JobAdd = ({ navigation }) => {
       </View>
     )
   }
+
+  const __renderItem = ({ item, getIndex, isActive, drag }) => {
+    return (
+      <ScaleDecorator>
+        <Pressable
+          style={[__styles.taskView, { backgroundColor: isActive ? colors.lightBG : colors.white }]} >
+
+          <Row>
+            <Flex style={__styles.leftBox} flex={1}>
+              <Flex flex={1}>
+                <Regular fontFamily='B'>{item?.time}</Regular>
+                <Description >{item?.date}</Description>
+              </Flex>
+
+              <Pressable
+                onLongPress={drag}
+
+                style={{ height: 20, width: 20, backgroundColor: colors.primaryLight, borderRadius: 20 / 2, alignItems: "center", justifyContent: "center", }}>
+                {icons.drag(colors.primary, 18)}
+              </Pressable>
+
+
+            </Flex>
+            <Flex flex={3} style={__styles.rightBox} >
+              <Row alignItems="center">
+                <Flex flex={1}>
+                  <Title style={{ textTransform: "capitalize" }} >{item?.type}</Title>
+                </Flex>
+                <Row alignItems="center">
+                  {icons.person(colors.icon, 12)}
+                  <Flex ml={2}>
+                    <Regular fontFamily='M' >{item?.person}</Regular>
+                  </Flex>
+                </Row>
+              </Row>
+              {item?.phone &&
+                <Flex mt={2}>
+                  <Row alignItems="center">
+                    {icons.phoneFilled(colors.primary, 12)}
+                    <Flex ml={3}>
+                      <Regular fontFamily='B' color={colors.primary} >{item?.phone}</Regular>
+                    </Flex>
+                  </Row>
+                </Flex>}
+              <Flex mt={2}>
+                <Regular>{item?.address}</Regular>
+              </Flex>
+
+              <Row alignItems="center" marginTop={10}>
+                <Flex flex={1} >
+                  <TouchableOpacity onPress={() => navigation.navigate(routes?.addLocation)}>
+                    <Row alignItems="center">
+                      {icons.edit2(colors.primary, 15)}
+                      <Flex ml={2}>
+                        <Regular color={colors.primary}>{"Edit"}</Regular>
+                      </Flex>
+                    </Row>
+                  </TouchableOpacity>
+                </Flex>
+
+                <Flex ml={15} >
+                  <TouchableOpacity>
+                    <Row alignItems="center">
+                      {icons.trashFilled(colors.primary, 15)}
+                      {/* <Flex ml={2}>
+                                  <Regular color={colors.primary}>{"Remove"}</Regular>
+                                </Flex> */}
+                    </Row>
+                  </TouchableOpacity>
+                </Flex>
+              </Row>
+            </Flex>
+          </Row>
+        </Pressable>
+      </ScaleDecorator>
+    )
+  }
+
+  const seprator = (...extra) => {
+    console.log(extra, "extra")
+    return (
+      <View>
+        <Row marginTop={10} justifyContent="center">
+          {icons.down(colors.icon)}</Row>
+      </View>
+    )
+  }
+
+  const rightView = () => {
+    return (
+      <View style={{ backgroundColor: colors.primary, borderRadius: 5, paddingHorizontal: 15, paddingVertical: 5 }} >
+        <Regular fontFamily='B' color={colors.white}>SAVE</Regular>
+      </View>
+    )
+  }
   return (
-    <RootView>
-      <MyHeader title='Add Job' />
+    <RootView paddingHorizontal={0}  >
+      <View style={{ paddingHorizontal: 10 }}>
+        <MyHeader title='Add Job' rightView={rightView} />
+      </View>
       <Flex flex={1}>
-        {informationView()}
-        {/* <SwiperFlatList
-        index={1}
-          scrollEnabled={false}
-          ref={ref_swiper}>
-          {informationView()}
-          {LoctionView()}
-        </SwiperFlatList> */}
+        <DraggableFlatList
+          data={locationList}
+          // onDragEnd={({ data }) => setData(data)}
+          keyExtractor={(item) => item.address}
+          onDragEnd={({ data }) => setLocationList(data)}
+          ItemSeparatorComponent={seprator}
+          renderItem={__renderItem}
+          ListHeaderComponent={informationView()}
+          ListFooterComponent={footerView()}
+        />
 
       </Flex>
     </RootView>
@@ -140,15 +211,22 @@ const taskslist = [
     type: "pickup",
     person: 2,
     address: "Saeed Center 1st Floor office no 2, Sahiwal, 57000, Pakistan",
+    date: "May 29",
+    time: "09:30 PM",
+    phone: "+44 20 7123 4567"
   },
   {
     type: "pickup",
     person: 1,
     address: "Scheme 2 Farid Town, Sahiwal, Pakistan",
+    date: "May 29",
+    time: "10:00 PM"
   },
   {
     type: "drop",
     person: 2,
-    address: "M3MQ+PFR، Naiki Midhali Road, Sahiwal, Pakistan",
+    address: "M3MQ+PFR, Naiki Midhali Road, Sahiwal, Pakistan",
+    date: "May 30",
+    time: "12:00 PM"
   }
 ]

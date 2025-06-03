@@ -18,13 +18,37 @@ export const __styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     flexDirection: "row",
-    marginTop: 10
+    marginTop: 20
+  },
+  leftBox: {
+    // borderRightWidth: 2,
+    // borderColor: "#EEEEEE",
+    marginRight: 10,
+    // paddingTop: 15,
   },
 
+  rightBox: {
+    // paddingTop: 15,
+    marginLeft: 10
+  },
   taskView: {
-    backgroundColor: "#F3DD69",
+    // backgroundColor: "#F3DD69",
+    marginHorizontal: 10,
     padding: 10,
-    marginTop: 10,
-    borderRadius: 10
+
+    borderRadius: 10,
+    shadowColor: "#000",
+    backgroundColor: colors.white,
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.22,
+    shadowRadius: 2.22,
+    // marginHorizontal: 2,
+
+    elevation: 3,
+
+    marginTop: 10
   }
 })

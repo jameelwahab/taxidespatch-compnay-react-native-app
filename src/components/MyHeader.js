@@ -15,6 +15,9 @@ const MyHeader = ({
 	showLogo = false,
 	showEdit = false,
 	style,
+	rightIcon,
+	rightIconOnPress,
+	rightView,
 }) => {
 	const user = "";
 	const unreadCount = 2;
@@ -78,6 +81,18 @@ const MyHeader = ({
 
 			{/* <View style={__header.RightButtonsView}>
 				{!hideNotificaitonIcon &&
+			<View style={__header.RightButtonsView}>
+				{!!rightView && rightView()}
+				{!!rightIcon &&
+					<TouchableOpacity
+						onPress={rightIconOnPress}
+						style={__header.RightButtonView}>
+						<View>
+							{rightIcon()}
+						</View>
+					</TouchableOpacity>}
+
+				{/*		{!hideNotificaitonIcon &&
 					<TouchableOpacity
 						onPress={() => navigation.navigate(routes.notification)}
 						style={__header.RightButtonView}>
@@ -89,8 +104,7 @@ const MyHeader = ({
 							<View style={__header.badge}>
 								<Text style={__header.badgeText}> {unreadCount > 99 ? "+99" : unreadCount}</Text>
 							</View> : null}
-					</TouchableOpacity>}
-			</View> */}
+					</TouchableOpacity>}*/}
 		</View>
 	)
 }

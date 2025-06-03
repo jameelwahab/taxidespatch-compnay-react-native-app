@@ -117,10 +117,10 @@ const Dashboard = ({ navigation }) => {
 	}
 
 	return (
-		<RootView isInBottomTab statusColor={colors.primary} barStyle="light-content">
+		<RootView isInBottomTab >
 			{headerView()}
-			{dashView()}
-			{jobDetails()}
+			{/* {dashView()} */}
+			{/* {jobDetails()} */}
 		</RootView>
 	)
 }
