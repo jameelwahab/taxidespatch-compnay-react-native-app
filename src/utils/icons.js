@@ -51,6 +51,7 @@ export const icons = {
 	calendar: (color = colors.icons, size = 20) => <Ionicons name="calendar-number" color={color} size={size} />,
 	location: (color = colors.icons, size = 20) => <Entypo name="location" color={color} size={size} />,
 	home: (color = colors.icons, size = 20) => <FontAwesome6 name="house" color={color} size={size} />,
+	copy: (color = colors.icons, size = 20) => <Ionicons name="copy" color={color} size={size} />,
 
 
 }

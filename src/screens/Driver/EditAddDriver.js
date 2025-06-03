@@ -283,7 +283,7 @@ const EditAddDriver = ({ navigation, route }) => {
 				<View style={{ paddingBottom: 10, paddingTop: 5 }}>
 					<MyButton
 						handlePress={() => currSwiper != 3 ? setCurrSwiper(currSwiper + 1) : navigation.goBack()}
-						customView={() => currSwiper == 3 ? <Regular color={colors.white}>Submit</Regular> : icons.right2(colors.white)}
+						title={currSwiper == 3 ? "Submit" : "Next"}
 						color={colors.primary}
 					/>
 				</View>

@@ -30,7 +30,7 @@ const ImageUploader = ({
 						{!!img ?
 							<Image source={{ uri: img.uri }} style={{ height: 50, width: 50, borderRadius: 10 }} /> :
 							<View style={{ width: 50, height: 50, alignItems: "center", justifyContent: "center", backgroundColor: colors.primary + '22', borderRadius: 10 }}>
-								{icons.person(colors.black + "77")}
+								{icons.images(colors.black + "77")}
 							</View>
 						}
 						<Description fontFamily="s" style={{ marginLeft: 5, }}>{!!img ? img.name : "No image selected"}</Description>
