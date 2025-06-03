@@ -7,6 +7,7 @@ import JobList from '../../screens/Job/JobList';
 import Accounts from '../../screens/Accounts';
 import { colors, fonts, icons } from '../../utils';
 import routes from '../routes';
+import { Description } from '../../components/Typography';
 
 const MyBottomTabs = () => {
 
@@ -34,7 +35,9 @@ const MyBottomTabs = () => {
         name={routes.dashboard} component={Dashboard}
         options={{
           title: "Home",
-          tabBarIcon: ({ color }) => icons.home(color)
+          tabBarIcon: ({ color }) => icons.home(color),
+          tabBarLabel: ({ focused, color, children }) =>
+            <Description style={{ marginTop: 2 }} fontFamily={focused ? "B" : "M"} color={color} >{children}</Description>
         }}
       />
 
@@ -42,7 +45,9 @@ const MyBottomTabs = () => {
         name={routes.joblist} component={JobList}
         options={{
           title: "Jobs",
-          tabBarIcon: ({ color }) => icons.job(color)
+          tabBarIcon: ({ color }) => icons.job(color),
+          tabBarLabel: ({ focused, color, children }) =>
+            <Description style={{ marginTop: 2 }}  fontFamily={focused ? "B" : "M"} color={color} >{children}</Description>
         }}
       />
 
@@ -51,7 +56,9 @@ const MyBottomTabs = () => {
         name={routes.drawerDriver} component={Driver}
         options={{
           title: "Drivers",
-          tabBarIcon: ({ color }) => icons.person(color)
+          tabBarIcon: ({ color }) => icons.person(color),
+          tabBarLabel: ({ focused, color, children }) =>
+            <Description style={{ marginTop: 2 }} fontFamily={focused ? "B" : "M"} color={color} >{children}</Description>
         }}
       />
 
@@ -61,7 +68,7 @@ const MyBottomTabs = () => {
         options={{
           title: "Account",
           tabBarIcon: ({ focused }) => <View>
-            <View style={{ height: 30, width: 30, borderRadius: 15, overflow:"hidden"}}>
+            <View style={{ height: 30, width: 30, borderRadius: 15, overflow: "hidden" }}>
               {icons.profile(30)}
             </View>
             <View style={{
@@ -74,8 +81,12 @@ const MyBottomTabs = () => {
             }}>
               {icons.menu((focused ? colors.white : colors.icon), 10)}
             </View>
-          </View>
+          </View>,
+
+          tabBarLabel: ({ focused, color, children }) =>
+            <Description style={{ marginTop: 2 }}  fontFamily={focused ? "B" : "M"} color={color} >{children}</Description>
         }}
+
       />
 
     </Tab.Navigator>
