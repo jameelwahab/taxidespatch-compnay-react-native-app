@@ -26,6 +26,7 @@ const EditAddDriver = ({ navigation, route }) => {
 		return (
 			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: 20 }}>
 				<Title>Personal Info</Title>
+				<Description>Please fill the driver personal information in belows fields.</Description>
 				<Formik
 					initialValues={{ firstName: "", lastName: "", gender: "Male", date: "", number: "", address: "" }}
 				>
@@ -46,7 +47,13 @@ const EditAddDriver = ({ navigation, route }) => {
 
 							<ImageUploader style={{ marginTop: 10, marginBottom: 5 }} />
 
-							{formRatioBtn({ title: "Gender", list: ["Male", "Female"], selected: values.gender, handleSelect: (el) => setFieldValue("gender", el) })}
+							{formRatioBtn({
+								title: "Gender",
+								list: ["Male", "Female"],
+								selected: values.gender,
+								handleSelect: (el) => setFieldValue("gender", el),
+								style: { marginBottom: -10 }
+							})}
 
 							<MyInputs
 								label="Date of Birth"
@@ -81,14 +88,14 @@ const EditAddDriver = ({ navigation, route }) => {
 						<Pressable style={{ alignItems: 'center', justifyContent: 'center' }}>
 							<IconButton
 								handlePress={() => setCurrSwiper(index)}
-								icon={() => currSwiper > index ? icons.check(colors.white, 17) : el.icon((currSwiper > index || index == currSwiper) ? colors.white : undefined)}
+								icon={() => currSwiper > index ? icons.check(colors.white, 14) : el.icon((currSwiper > index || index == currSwiper) ? colors.white : undefined, 16)}
 								color={(currSwiper > index || index == currSwiper) ? colors.primary : colors.lightBG}
-								size={40}
+								size={35}
 							/>
-							<Regular>{el.title}</Regular>
+							<Regular fontSize={11} fontFamily="s">{el.title}</Regular>
 						</Pressable>
 						{index != 3 && <View
-							style={{ width: width / 7.6, backgroundColor: currSwiper > index ? colors.primary : colors.lightBG, height: 5, borderRadius: 50, marginTop: 17, marginHorizontal: 3 }}
+							style={{ width: width / 6.6, backgroundColor: currSwiper > index ? colors.primary : colors.lightBG, height: 5, borderRadius: 50, marginTop: 17, marginHorizontal: 3 }}
 						/>}
 					</Row>
 				)}
@@ -100,6 +107,7 @@ const EditAddDriver = ({ navigation, route }) => {
 		return (
 			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: 20 }}>
 				<Title>Account Credentials</Title>
+				<Description>Please Enter the email and password that driver would use to login into the app.</Description>
 				<Formik
 					initialValue={{ email: "", password: "" }}
 				>
@@ -132,6 +140,7 @@ const EditAddDriver = ({ navigation, route }) => {
 		return (
 			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: 20 }}>
 				<Title>Licence Credentials</Title>
+				<Description>{`Please fill the licences form that requir below. As it's import to know if the driver can drive`}</Description>
 				<Formik
 					initialValue={{ number: "", expiry: "" }}
 				>
@@ -153,8 +162,8 @@ const EditAddDriver = ({ navigation, route }) => {
 								style={{ width: "100%" }}
 							/>
 
-							<ImageUploader label="Licence's Front Image" style={{ marginVertical: 10 }} />
-							<ImageUploader label="Licence's Back Image" />
+							<ImageUploader label="Licence Front Image" style={{ marginVertical: 10 }} />
+							<ImageUploader label="Licence Back Image" />
 
 
 						</View>
@@ -174,6 +183,7 @@ const EditAddDriver = ({ navigation, route }) => {
 					{({ values, handleChange, handleSubmit, handleBlur }) => (
 						<View style={{ marginTop: 0 }}>
 							<Title>Car information</Title>
+							<Description>{`Please fill the car detail of the driver. It's would be nice to see if car is alright or not.`}</Description>
 
 							<MyInputs
 								label="Name"
@@ -189,11 +199,12 @@ const EditAddDriver = ({ navigation, route }) => {
 								style={{ width: "100%" }}
 							/>
 
-							<ImageUploader label="Car's Front Image" style={{ marginVertical: 10 }} />
-							<ImageUploader label="Car's Back Image" />
+							<ImageUploader label="Car Front Image" style={{ marginVertical: 10 }} />
+							<ImageUploader label="Car Back Image" />
 
 
-							<Title style={{ marginTop: 10, marginBottom: -5 }}>Insurance information</Title>
+							<Title style={{ marginTop: 20, }}>Insurance information</Title>
+							<Description>Car Insurance information is required to make sure the vechicle is not illegal</Description>
 							<MyInputs
 								label="Number"
 								value={values?.insurance}

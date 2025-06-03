@@ -92,9 +92,9 @@ export const IconsBtnWithTitle = (
 				justifyContent: "center",
 				paddingHorizontal: 20,
 				paddingVertical: 10,
-				position:"absolute",
-				bottom:10,
-				right:10,
+				position: "absolute",
+				bottom: 10,
+				right: 10,
 				...style,
 			}}
 		>
@@ -114,9 +114,10 @@ export const formRatioBtn = ({
 	list = ["1", "2", "3"],
 	selected = 0,
 	handleSelect = () => { },
+	style,
 }) => {
 	return (
-		<View style={{ paddingTop: 10 }}>
+		<View style={{ paddingTop: 10, ...style }}>
 			<Row alignItems="center" justifyContent="space-between">
 				<Regular fontFamily='B' style={{ marginVertical: 5 }}>{title}</Regular>
 				<View style={{ backgroundColor: colors.lightBG, paddingHorizontal: 5, paddingVertical: 5, borderRadius: 10 }}>
