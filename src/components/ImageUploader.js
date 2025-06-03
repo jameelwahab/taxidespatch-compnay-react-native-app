@@ -1,0 +1,46 @@
+import { Image, Pressable, TouchableOpacity, View } from "react-native"
+import { Description, Regular } from "./Typography"
+import { Row } from "../UIComponents/FlexViews"
+import { colors, icons } from "../utils"
+import Model from "react-native-modal"
+import ImagePicker from "react-native-image-crop-picker";
+import { useState } from "react"
+import { IconButton } from "./Buttons"
+import ImageSelector from "./ImageSelector"
+
+const ImageUploader = ({
+	style = undefined,
+	label = "Upload Image",
+}) => {
+	const [img, setImg] = useState(undefined)
+	const [showCameraModel, setShowCameraModel] = useState(false)
+
+	const closeModal = () => setShowCameraModel(false)
+
+
+	return (
+		<View style={style}>
+			<Regular fontFamily="B">{label}</Regular>
+			<TouchableOpacity
+				onPress={() => setShowCameraModel(true)}
+				style={{ backgroundColor: colors.lightBG, paddingHorizontal: 10, paddingVertical: 5, marginTop: 5, borderRadius: 10 }}
+			>
+				<Row alignItems="center" justifyContent="space-between">
+					<Row alignItems="center">
+						{!!img ?
+							<Image source={{ uri: img.uri }} style={{ height: 50, width: 50, borderRadius: 10 }} /> :
+							<View style={{ width: 50, height: 50, alignItems: "center", justifyContent: "center", backgroundColor: colors.primary + '22', borderRadius: 10 }}>
+								{icons.person(colors.black + "77")}
+							</View>
+						}
+						<Description fontFamily="s" style={{ marginLeft: 5, }}>{!!img ? img.name : "No image selected"}</Description>
+					</Row>
+					{icons.edit()}
+				</Row>
+			</TouchableOpacity>
+			<ImageSelector isVisible={showCameraModel} closeModal={closeModal} onImagePicked={(res) => setImg(res)} />
+		</View>
+	)
+}
+
+export default ImageUploader

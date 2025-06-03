@@ -7,7 +7,8 @@ const routes = {
 	addEditDriver: "ADD_EDIT_DRIVER_SCREEN",
 
 	joblist:"JOB_LIST_SCREEN",
-	addJob:"ADD_JOB_SCREEN"
+	addJob:"ADD_JOB_SCREEN",
+	addLocation:"ADD_LOCATION_SCREEN"
 }
 
 export default routes

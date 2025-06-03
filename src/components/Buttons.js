@@ -1,4 +1,4 @@
-import { Text, TouchableOpacity } from "react-native"
+import { Text, View, TouchableOpacity, Pressable } from "react-native"
 import { colors } from "../utils"
 import { Regular, Title } from "./Typography"
 import { Row } from "../UIComponents/FlexViews"
@@ -112,18 +112,27 @@ export const IconsBtnWithTitle = (
 export const formRatioBtn = ({
 	title = 'Form',
 	list = ["1", "2", "3"],
+	selected = 0,
+	handleSelect = () => { },
 }) => {
-
-	return <Row>
-		<Regular>{title}</Regular>
-		<View>
-			<Row>
-				{list.map((el, index) =>
-					<View>
-						<Regular>{el}</Regular>
-					</View>
-				)}
+	return (
+		<View style={{ paddingTop: 10 }}>
+			<Row alignItems="center" justifyContent="space-between">
+				<Regular fontFamily='B' style={{ marginVertical: 5 }}>{title}</Regular>
+				<View style={{ backgroundColor: colors.lightBG, paddingHorizontal: 5, paddingVertical: 5, borderRadius: 10 }}>
+					<Row justifyContent="space-between">
+						{list.map((el, index) =>
+							<Pressable
+								onPress={() => handleSelect(el, index)}
+								style={{ backgroundColor: (index == selected || el == selected) ? colors.primary : colors.lightBG, marginLeft: (index + 1) % 2 == 0 ? 5 : 0, paddingVertical: 5, paddingHorizontal: 10, borderRadius: 5 }}
+								key={index}
+							>
+								<Regular color={(index == selected || el == selected) ? colors.white : undefined}>{el}</Regular>
+							</Pressable>
+						)}
+					</Row>
+				</View>
 			</Row>
 		</View>
-	</Row>
+	)
 } 
