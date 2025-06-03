@@ -11,7 +11,7 @@ import routes from "../../navigations/routes"
 
 const Driver = ({ navigation }) => {
 	return (
-		<RootView>
+		<RootView isInBottomTab>
 			<MyHeader
 				title="Drivers"
 				subTitle="Driver 10 : 10"

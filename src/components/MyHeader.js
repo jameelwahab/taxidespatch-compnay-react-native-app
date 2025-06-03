@@ -13,8 +13,6 @@ const MyHeader = ({
 	customBackPress,
 	customTitleView,
 	showLogo = false,
-	profile = false,
-	showDrawer = false,
 	style,
 }) => {
 	const user = "";
@@ -36,15 +34,7 @@ const MyHeader = ({
 
 	return (
 		<View style={[__header.rootView, style]}>
-			{profile &&
-				<Image source={{ uri: icons.profile2 }} style={{ width: 40, height: 40, marginLeft: 10, borderRadius: 50, }} />
-			}
-			{showDrawer &&
-				<IconButton
-					icon={() => icons.menu(colors.icon,22)}
-					// color={colors.primary}
-					handlePress={() => navigation.openDrawer()} />
-			}
+
 			{!hideBackButton &&
 				<Pressable onPress={onBackButtonPress} style={__header.leftButtonView}>
 					{icons.back(colors.icon, 22)}
