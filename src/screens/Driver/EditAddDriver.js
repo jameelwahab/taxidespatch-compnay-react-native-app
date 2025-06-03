@@ -1,15 +1,16 @@
 import RootView from "../../components/RootView"
 import MyHeader from "../../components/MyHeader"
-import { Dimensions, KeyboardAvoidingView, Pressable, View, Platform } from "react-native"
+import { Dimensions, KeyboardAvoidingView, Pressable, View, Platform, BackHandler } from "react-native"
 import { Description, Regular, Title } from "../../components/Typography";
 import { Row } from "../../UIComponents/FlexViews";
 import { IconButton, MyButton, formRatioBtn } from "../../components/Buttons";
 import { colors, icons } from "../../utils";
 import { FlatList } from "react-native"
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Formik } from "formik";
 import MyInputs from "../../components/MyInputs";
 import ImageUploader from "../../components/ImageUploader";
+import { useFocusEffect } from "@react-navigation/native";
 
 const width = Dimensions.get("screen").width
 
@@ -23,7 +24,22 @@ const EditAddDriver = ({ navigation, route }) => {
 		console.log(currSwiper, "from effect")
 	}, [currSwiper])
 
+	useFocusEffect(
+		useCallback(() => {
+			BackHandler.addEventListener("hardwareBackPress", haneBackPress)
+		}, [currSwiper])
+	)
 
+	const haneBackPress = () => {
+		if (currSwiper == 0) {
+			navigation.goBack()
+			return true
+		}
+		else {
+			setCurrSwiper(currSwiper - 1)
+			return true
+		}
+	}
 
 
 	const infoForms = () => {
@@ -254,7 +270,7 @@ const EditAddDriver = ({ navigation, route }) => {
 	return (
 		<RootView>
 			<KeyboardAvoidingView style={{ flex: 1, }} enabled behavior="padding">
-				<MyHeader title={type} />
+				<MyHeader title={type} handleBackPress={haneBackPress} />
 				<FlatList
 					data={[0]}
 					ListHeaderComponent={headerViews()}
