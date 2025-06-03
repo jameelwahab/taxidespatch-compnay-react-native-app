@@ -10,7 +10,7 @@ import { colors } from 'react-native-swiper-flatlist/src/themes'
 
 const JobList = ({ navigation }) => {
   return (
-    <RootView>
+    <RootView isInBottomTab>
       <MyHeader showDrawer hideBackButton title='Jobs' />
       <Flex flex={1}>
         <Flex flex={1}>

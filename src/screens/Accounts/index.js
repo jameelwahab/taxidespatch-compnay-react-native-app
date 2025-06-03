@@ -4,7 +4,7 @@ import RootView from '../../components/RootView'
 
 const Accounts = () => {
   return (
-    <RootView>
+    <RootView isInBottomTab>
       <Text>Accounts</Text>
     </RootView>
   )
