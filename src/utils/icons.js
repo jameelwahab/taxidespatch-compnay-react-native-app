@@ -15,7 +15,7 @@ export const icons = {
 
 	johnSmith: (color = undefined, size = 20, radius = 30) => <Image source={require("../assets/temp/user.jpg")} style={{ height: size, width: size, tintColor: color, borderRadius: radius }} />,
 	logo: (color = undefined, size = 20) => <Image source={require("../assets/images/car.png")} style={{ height: size, width: size, tintColor: color }} />,
-	profile: (color = undefined, size = 20) => <Image source={require("../assets/temp/user.jpg")} style={{ height: size, width: size, tintColor: color }} />,
+	profile: (size = 20) => <Image source={require("../assets/temp/user.jpg")} style={{ height: size, width: size }} />,
 
 
 	lock: (color = colors.icon, size = 20) => <Feather name="lock" size={size} color={color} />,
@@ -50,6 +50,7 @@ export const icons = {
 	clock: (color = colors.icon, size = 20) => { return (<AntDesign name="clockcircle" color={color} size={size} />) },
 	calendar: (color = colors.icons, size = 20) => <Ionicons name="calendar-number" color={color} size={size} />,
 	location: (color = colors.icons, size = 20) => <Entypo name="location" color={color} size={size} />,
+	home: (color = colors.icons, size = 20) => <FontAwesome6 name="house" color={color} size={size} />,
 
 
 }
