@@ -12,6 +12,7 @@ const RootView = ({
 	barStyle = "dark-content",
 	isInBottomTab = false,
 	style,
+	paddingHorizontal=10
 }) => {
 
 	const { top, left, right, bottom } = useSafeAreaInsets();
@@ -33,7 +34,7 @@ const RootView = ({
 					paddingRight: right,
 					paddingBottom: isInBottomTab ? undefined : bottom,
 				}}>
-					<View style={{ flex: 1, paddingHorizontal: 10 }}>
+					<View style={{ flex: 1, paddingHorizontal: paddingHorizontal }}>
 						{children}
 					</View>
 				</View>}

@@ -11,7 +11,6 @@ const Dashboard = ({ navigation }) => {
 		return (
 			<View style={{ paddingVertical: 20 }}>
 				<Row alignItems="center">
-					<IconButton icon={() => icons.menu(colors.white)} color={colors.primary} handlePress={() => navigation.openDrawer()} />
 					<Heading style={{ marginLeft: 10 }}>John Smith</Heading>
 					<View style={{ flex: 1 }} />
 					<IconButton icon={() => icons.bell(colors.white, 18)} color={colors.primary} />
@@ -118,10 +117,10 @@ const Dashboard = ({ navigation }) => {
 	}
 
 	return (
-		<RootView isInBottomTab statusColor={colors.primary} barStyle="light-content">
+		<RootView isInBottomTab >
 			{headerView()}
-			{dashView()}
-			{jobDetails()}
+			{/* {dashView()} */}
+			{/* {jobDetails()} */}
 		</RootView>
 	)
 }

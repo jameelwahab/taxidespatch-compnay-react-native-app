@@ -1,4 +1,4 @@
-import { View, Text } from 'react-native'
+import { View, Text, TouchableOpacity, Pressable, TouchableNativeFeedback } from 'react-native'
 import React from 'react'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Dashboard from '../../screens/Dashboard';
@@ -16,18 +16,23 @@ const MyBottomTabs = () => {
 
   return (
     <Tab.Navigator
-      android_ripple={null}
+      // android_ripple={null}
+
       screenOptions={{
+        tabBarButton: (props) => <TouchableOpacity activeOpacity={1} {...props} />,
+
         headerShown: false,
         tabBarStyle: {
-          height: Platform.OS == "android" ? 55 : 75,
+          height: Platform.OS == "android" ? 65 : 75,
         },
         tabBarLabelStyle: {
           fontSize: 12,
           fontFamily: fonts.medium
         },
         tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.icon,
+        tabBarInactiveTintColor: colors.icons,
+        animation:"shift",
+
 
       }}>
 

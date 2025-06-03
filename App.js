@@ -1,11 +1,14 @@
 import { NavigationContainer } from '@react-navigation/native';
 import MainStack from './src/navigations';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 const App = () => {
 	return (
-		<NavigationContainer>
-			<MainStack />
-		</NavigationContainer>
+		<GestureHandlerRootView>
+			<NavigationContainer>
+				<MainStack />
+			</NavigationContainer>
+		</GestureHandlerRootView>
 	);
 }
 

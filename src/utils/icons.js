@@ -10,7 +10,7 @@ import Feather from 'react-native-vector-icons/Feather';
 import Entypo from 'react-native-vector-icons/Entypo';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-
+import Octicons  from 'react-native-vector-icons/Octicons';
 export const icons = {
 
 	johnSmith: (color = undefined, size = 20, radius = 30) => <Image source={require("../assets/temp/user.jpg")} style={{ height: size, width: size, tintColor: color, borderRadius: radius }} />,
@@ -45,12 +45,16 @@ export const icons = {
 	images: (color = colors.icon, size = 20) => <Ionicons name="images" size={size} color={color} />,
 	document: (color = colors.icon, size = 20) => <Ionicons name="document" size={size} color={color} />,
 	trashFilled: (color = colors.icon, size = 20) => <Ionicons name="trash" size={size} color={color} />,
+	down: (color = colors.icon, size = 20) => <Feather name="arrow-down" size={size} color={color} />,
 	down2: (color = colors.icon, size = 20) => <FontAwesome5 name="caret-down" size={size} color={color} />,
 	phone: (color = colors.icon, size = 20) => <Feather name="phone" size={size} color={color} />,
+	phoneFilled: (color = colors.icon, size = 20) => <FontAwesome name="phone" size={size} color={color} />,
 	clock: (color = colors.icon, size = 20) => { return (<AntDesign name="clockcircle" color={color} size={size} />) },
 	calendar: (color = colors.icons, size = 20) => <Ionicons name="calendar-number" color={color} size={size} />,
 	location: (color = colors.icons, size = 20) => <Entypo name="location" color={color} size={size} />,
 	home: (color = colors.icons, size = 20) => <FontAwesome6 name="house" color={color} size={size} />,
-
+edit2: (color = colors.icons, size = 20) => <Image source={require("../assets/icons/edit.png")} style={{ height: size, width: size, tintColor: color }} />,
+doubleArrow: (color = colors.icons, size = 20) => <Octicons name="arrow-both" color={color} size={size} />,
+drag: (color = colors.icons, size = 20) => <MaterialIcons name="drag-indicator" color={color} size={size} />,
 
 }
