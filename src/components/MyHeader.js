@@ -9,6 +9,7 @@ import { IconButton } from './Buttons';
 const MyHeader = ({
 	title = "",
 	subTitle = undefined,
+	handleBackPress = undefined,
 	hideBackButton = false,
 	customBackPress,
 	customTitleView,
@@ -40,7 +41,7 @@ const MyHeader = ({
 		<View style={[__header.rootView, style]}>
 
 			{!hideBackButton &&
-				<Pressable onPress={onBackButtonPress} style={__header.leftButtonView}>
+				<Pressable onPress={() => !!handleBackPress ? handleBackPress() : onBackButtonPress()} style={__header.leftButtonView}>
 					{icons.back(colors.icon, 22)}
 				</Pressable>}
 
