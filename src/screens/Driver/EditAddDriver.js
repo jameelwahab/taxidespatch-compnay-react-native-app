@@ -1,13 +1,13 @@
 import RootView from "../../components/RootView"
 import MyHeader from "../../components/MyHeader"
-import { Dimensions, KeyboardAvoidingView, Pressable, View, ScrollView } from "react-native"
+import { Dimensions, KeyboardAvoidingView, Pressable, View, Platform } from "react-native"
 import { Description, Regular, Title } from "../../components/Typography";
 import { Row } from "../../UIComponents/FlexViews";
 import { IconButton, MyButton, formRatioBtn } from "../../components/Buttons";
 import { colors, icons } from "../../utils";
 import { FlatList } from "react-native"
 import { useEffect, useRef, useState } from "react";
-import { Formik, isObject } from "formik";
+import { Formik } from "formik";
 import MyInputs from "../../components/MyInputs";
 import ImageUploader from "../../components/ImageUploader";
 
@@ -20,7 +20,11 @@ const EditAddDriver = ({ navigation, route }) => {
 
 	useEffect(() => {
 		swiperRef.current?.scrollToIndex({ index: currSwiper, animated: true })
+		console.log(currSwiper, "from effect")
 	}, [currSwiper])
+
+
+
 
 	const infoForms = () => {
 		return (
@@ -95,8 +99,23 @@ const EditAddDriver = ({ navigation, route }) => {
 							<Regular fontSize={11} fontFamily="s">{el.title}</Regular>
 						</Pressable>
 						{index != 3 && <View
-							style={{ width: width / 6.6, backgroundColor: currSwiper > index ? colors.primary : colors.lightBG, height: 5, borderRadius: 50, marginTop: 17, marginHorizontal: 3 }}
-						/>}
+							style={{
+								width: width / (Platform.OS == "android" ? 6.6 : 5.6),
+								backgroundColor: currSwiper - 1 == index ? undefined : (currSwiper > index ? colors.primary : colors.lightBG),
+								height: 5,
+								borderRadius: 50,
+								marginTop: 17,
+								marginHorizontal: 3,
+								overflow: 'hidden'
+							}}
+						>
+							{currSwiper - 1 == index &&
+								<Row>
+									{[...Array(15)].map((_, index) => <View key={index} style={{ backgroundColor: colors.primary, borderRadius: 50, width: 5, height: 5, marginRight: 5 }} />)}
+								</Row>
+							}
+						</View>
+						}
 					</Row>
 				)}
 			</Row>
@@ -263,7 +282,7 @@ const EditAddDriver = ({ navigation, route }) => {
 				/>
 				<View style={{ paddingBottom: 10, paddingTop: 5 }}>
 					<MyButton
-						handlePress={() => currSwiper != 3 && setCurrSwiper(currSwiper + 1)}
+						handlePress={() => currSwiper != 3 ? setCurrSwiper(currSwiper + 1) : navigation.goBack()}
 						customView={() => currSwiper == 3 ? <Regular color={colors.white}>Submit</Regular> : icons.right2(colors.white)}
 						color={colors.primary}
 					/>
