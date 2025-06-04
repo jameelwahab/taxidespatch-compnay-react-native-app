@@ -46,6 +46,7 @@ const Login = ({ navigation }) => {
 							/>
 							<Row justifyContent="flex-end">
 								<TouchableOpacity
+									onPress={() => navigation.navigate(routes.forgotPass)}
 									style={{ marginTop: 5 }}>
 									<Regular fontSize={12} fontFamily="s" color={colors.primary} >Forget Password?</Regular>
 								</TouchableOpacity>

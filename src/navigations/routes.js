@@ -1,6 +1,12 @@
 const routes = {
 	drawer: "DRAWER_TAB",
+
 	login: "LOGIN_SCREEN",
+	forgotPass: "FORGOT_PASSWORD_SCREEN",
+	OTP: "OTP_CODE_SCREEN",
+	changePass: "CHANGE_PASSWORD_SCREEN",
+
+
 	dashboard: "DASHBOARD_SCREEN",
 
 	drawerDriver: "DRAWER_DRIVER_SCREEN",
