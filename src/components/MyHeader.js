@@ -87,7 +87,11 @@ const MyHeader = ({
 							onPress={rightIconOnPress}
 							style={__header.RightButtonView}>
 							{rightIcon()}
-						</Pressable> : !!rightView ? rightView() : null}
+						</Pressable> : !!rightView ?
+							<View style={{ marginRight: 10 }}>
+								{rightView()}
+							</View>
+							: null}
 				</View>}
 
 			{/*		{!hideNotificaitonIcon &&
