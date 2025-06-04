@@ -11,10 +11,10 @@ import routes from "../../navigations/routes"
 
 const Driver = ({ navigation }) => {
 	return (
-		<RootView isInBottomTab>
+		<RootView isInBottomTab paddingHorizontal={0}>
 			<MyHeader
 				title="Drivers"
-				subTitle={`Driver ${list.length} : ${list.length}`}
+				// subTitle={`Driver ${list.length} : ${list.length}`}
 				hideBackButton
 				showDrawer
 			/>
@@ -22,7 +22,7 @@ const Driver = ({ navigation }) => {
 				data={list}
 				ItemSeparatorComponent={<View style={{ height: 10 }} />}
 				numColumns={2}
-				style={{ marginHorizontal: -5, }}
+				style={{ marginHorizontal: 5, }}
 				showsVerticalScrollIndicator={false}
 				contentContainerStyle={{ paddingBottom: 60 }}
 				KeyExtractor={(_, index) => index.toString()}
