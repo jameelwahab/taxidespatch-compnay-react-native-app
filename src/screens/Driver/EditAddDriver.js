@@ -213,7 +213,7 @@ const EditAddDriver = ({ navigation, route }) => {
 		return (
 			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: 10 }}>
 				<Formik
-					initialValues={{ model: "", year: "", plate: "", insurID: "", insurExp: "", motID: "", motExp: "" }}
+					initialValues={{ model: "", year: "", plate: "", seats: "", insurID: "", insurExp: "", motID: "", motExp: "" }}
 				>
 					{({ values, handleChange, handleSubmit, handleBlur }) => (
 						<View style={{ marginTop: 0 }}>
@@ -243,6 +243,15 @@ const EditAddDriver = ({ navigation, route }) => {
 								handleChange={handleChange('plate')}
 								style={{ width: "100%" }}
 							/>
+
+							<MyInputs
+								label="Number of Seats"
+								value={values?.seats}
+								placeholder="1"
+								handleChange={handleChange('seats')}
+								style={{ width: "100%" }}
+							/>
+
 
 
 							<ImageUploader label="Car Images" style={{ marginVertical: 10 }} mutliple={true} />
