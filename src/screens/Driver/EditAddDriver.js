@@ -254,7 +254,7 @@ const EditAddDriver = ({ navigation, route }) => {
 
 
 
-							<ImageUploader label="Car Images" style={{ marginVertical: 10 }} mutliple={true} />
+							<ImageUploader label="Car Images" style={{ marginVertical: 10 }} multiple={true} />
 
 							<View>
 								<Title style={{ marginTop: 20, }}>Insurance information</Title>
@@ -297,7 +297,7 @@ const EditAddDriver = ({ navigation, route }) => {
 									style={{ width: "100%" }}
 								/>
 
-								<ImageUploader label="Licence Image" style={{ marginVertical: 10 }} />
+								<ImageUploader label="MOT Image" style={{ marginVertical: 10 }} />
 							</View>
 
 
@@ -315,6 +315,7 @@ const EditAddDriver = ({ navigation, route }) => {
 				<MyHeader title={type} handleBackPress={haneBackPress} />
 				<FlatList
 					data={[0]}
+					showsVerticalScrollIndicator={false}
 					ListHeaderComponent={headerViews()}
 					contentContainerStyle={{ paddingBottom: 40 }}
 					renderItem={() =>
@@ -361,7 +362,7 @@ const headerList = [
 		icon: icons.lock,
 	},
 	{
-		title: "Licencies",
+		title: "Licences",
 		icon: icons.shield,
 	},
 	{

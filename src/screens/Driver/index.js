@@ -14,7 +14,6 @@ const Driver = ({ navigation }) => {
 		<RootView isInBottomTab>
 			<MyHeader
 				title="Drivers"
-				subTitle={`Driver ${list.length} : ${list.length}`}
 				hideBackButton
 				showDrawer
 			/>

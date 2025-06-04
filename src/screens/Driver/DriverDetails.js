@@ -6,6 +6,7 @@ import { IconButton } from "../../components/Buttons"
 import ImageView from "react-native-image-viewing";
 import { useState } from "react"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
+import RootView from "../../components/RootView"
 
 const DriverDetails = ({ navigation, route }) => {
 	const { item } = route.params
@@ -36,8 +37,8 @@ const DriverDetails = ({ navigation, route }) => {
 					</View>
 
 					<View style={{ alignItems: "center", marginTop: 10 }}>
-						<Heading fontFamily="B" color={colors.white}>{item.number}</Heading>
-						<Regular color={colors.white}>{`Uk, London`}</Regular>
+						<Heading fontFamily="B" color={colors.white}>{item.name}</Heading>
+						<Regular color={colors.white}>{item.number}</Regular>
 					</View>
 
 					<View style={{ marginTop: 15, marginBottom: 10 }}>
@@ -212,8 +213,7 @@ const DriverDetails = ({ navigation, route }) => {
 
 
 	return (
-		<>
-			<StatusBar barStyle="light-content" />
+		<RootView barStyle="light-content" noStatusBarHeight noSafeArea>
 
 			<FlatList
 				data={[0]}
@@ -232,7 +232,7 @@ const DriverDetails = ({ navigation, route }) => {
 				visible={selectedImg.isVisible}
 				onRequestClose={() => setSelectedImg({ isVisible: false, img: [{ uri: "" }] })}
 			/>
-		</>
+		</RootView>
 	)
 }
 
