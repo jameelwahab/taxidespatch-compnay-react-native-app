@@ -11,6 +11,7 @@ import JobDetail from '../screens/Job/JobDetail';
 import DriverDetails from '../screens/Driver/DriverDetails';
 import Notification from '../screens/Notifications';
 import Chats from '../screens/Chats';
+import DriversList from '../screens/Job/DriversList';
 
 const Stack = createNativeStackNavigator();
 
@@ -33,6 +34,11 @@ const MainStack = () => {
 			<Stack.Screen name={routes.chats} component={Chats} />
 
 			<Stack.Screen name={routes.jobDetail} component={JobDetail} />
+			<Stack.Screen name={routes.selectDriver} component={DriversList}
+				options={{
+					animation: "none",
+				}}
+			/>
 		</Stack.Navigator>
 	);
 }

@@ -11,6 +11,7 @@ const routes = {
 	addJob: "ADD_JOB_SCREEN",
 	addLocation: "ADD_LOCATION_SCREEN",
 	accounts: "ACCOUNTS_SCREEN",
+	selectDriver:"SELECT_DRIVER_SCREEN",
 
 	notification: "NOTIFICATIONS_SCREEN",
 	chats: "CHAT_DETAILS_SCREEN",

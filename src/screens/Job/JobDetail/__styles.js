@@ -2,7 +2,17 @@ import { StyleSheet } from "react-native";
 import { colors } from "../../../utils";
 
 export const __styles = StyleSheet.create({
-
+  addView: {
+    borderWidth: 1,
+    borderColor: colors.primary,
+    borderStyle: "dashed",
+    borderRadius: 10,
+    height: 40,
+    alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "row",
+    marginTop: 10
+  },
 
   taskView: {
     // backgroundColor: "#F3DD69",

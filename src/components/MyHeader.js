@@ -38,7 +38,7 @@ const MyHeader = ({
 
 
 	return (
-		<View style={[__header.rootView, style]}>
+		<View style={[__header.rootView, { marginHorizontal: hideBackButton ? 0 : -10 }, style]}>
 
 			{!hideBackButton &&
 				<Pressable onPress={() => !!handleBackPress ? handleBackPress() : onBackButtonPress()} style={__header.leftButtonView}>

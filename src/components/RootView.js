@@ -12,7 +12,7 @@ const RootView = ({
 	barStyle = "dark-content",
 	isInBottomTab = false,
 	style,
-	paddingHorizontal=10
+	paddingHorizontal = 10
 }) => {
 
 	const { top, left, right, bottom } = useSafeAreaInsets();
