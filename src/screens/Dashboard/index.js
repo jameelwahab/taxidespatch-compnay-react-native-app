@@ -4,6 +4,7 @@ import { colors, icons } from "../../utils"
 import { Row } from "../../UIComponents/FlexViews"
 import { IconButton } from "../../components/Buttons"
 import { Description, Heading, Regular, Title } from "../../components/Typography"
+import routes from "../../navigations/routes"
 
 const Dashboard = ({ navigation }) => {
 
@@ -13,8 +14,14 @@ const Dashboard = ({ navigation }) => {
 				<Row alignItems="center">
 					<Heading style={{ marginLeft: 10 }}>John Smith</Heading>
 					<View style={{ flex: 1 }} />
-					<IconButton icon={() => icons.bell(colors.white, 18)} color={colors.primary} />
-					<IconButton icon={() => icons.message(colors.white, 18)} color={colors.primary} style={{ marginLeft: 5 }} />
+					<IconButton
+						handlePress={() => navigation.navigate(routes.notification)}
+						icon={() => icons.bell(colors.white, 18)}
+						color={colors.primary} />
+					<IconButton
+						handlePress={() => navigation.navigate(routes.chats)}
+						icon={() => icons.message(colors.white, 18)}
+						color={colors.primary} style={{ marginLeft: 5 }} />
 				</Row>
 			</View>
 		)

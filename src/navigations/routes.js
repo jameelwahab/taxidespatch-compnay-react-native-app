@@ -10,7 +10,10 @@ const routes = {
 	joblist: "JOB_LIST_SCREEN",
 	addJob: "ADD_JOB_SCREEN",
 	addLocation: "ADD_LOCATION_SCREEN",
-	accounts: "ACCOUNTS_SCREEN"
+	accounts: "ACCOUNTS_SCREEN",
+
+	notification: "NOTIFICATIONS_SCREEN",
+	chats: "CHAT_DETAILS_SCREEN",
 }
 
 export default routes

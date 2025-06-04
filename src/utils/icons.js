@@ -10,7 +10,7 @@ import Feather from 'react-native-vector-icons/Feather';
 import Entypo from 'react-native-vector-icons/Entypo';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import Octicons  from 'react-native-vector-icons/Octicons';
+import Octicons from 'react-native-vector-icons/Octicons';
 export const icons = {
 
 	johnSmith: (color = undefined, size = 20, radius = 30) => <Image source={require("../assets/temp/user.jpg")} style={{ height: size, width: size, tintColor: color, borderRadius: radius }} />,
@@ -54,8 +54,9 @@ export const icons = {
 	location: (color = colors.icons, size = 20) => <Entypo name="location" color={color} size={size} />,
 	home: (color = colors.icons, size = 20) => <FontAwesome6 name="house" color={color} size={size} />,
 	copy: (color = colors.icons, size = 20) => <Ionicons name="copy" color={color} size={size} />,
-edit2: (color = colors.icons, size = 20) => <Image source={require("../assets/icons/edit.png")} style={{ height: size, width: size, tintColor: color }} />,
-doubleArrow: (color = colors.icons, size = 20) => <Octicons name="arrow-both" color={color} size={size} />,
-drag: (color = colors.icons, size = 20) => <MaterialIcons name="drag-indicator" color={color} size={size} />,
+	edit2: (color = colors.icons, size = 20) => <Image source={require("../assets/icons/edit.png")} style={{ height: size, width: size, tintColor: color }} />,
+	doubleArrow: (color = colors.icons, size = 20) => <Octicons name="arrow-both" color={color} size={size} />,
+	drag: (color = colors.icons, size = 20) => <MaterialIcons name="drag-indicator" color={color} size={size} />,
+	search: (color = colors.icons, size = 20) => <Feather name="search" color={color} size={size} />,
 
 }
