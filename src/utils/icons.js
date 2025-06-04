@@ -72,5 +72,6 @@ export const icons = {
 	checkMark: (color = colors.icons, size = 20) => <Ionicons name="checkmark-done" color={color} size={size} />,
 	message2: (color = colors.icons, size = 20) => <SimpleLineIcons name="envelope" color={color} size={size} />,
 	threeDots: (color = colors.icons, size = 20) => <Entypo name="dots-three-vertical" color={color} size={size} />,
+	upload: (color = colors.icons, size = 20) => <Feather name="upload" color={color} size={size} />,
 
 }
