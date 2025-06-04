@@ -178,8 +178,9 @@ const DriverDetails = ({ navigation, route }) => {
 											<Row alignItems="center">
 												<IconButton
 													disable
-													icon={() => item.icon(colors.primary, 12)}
-													size={25} color={colors.primary + '22'}
+													icon={() => item.icon(colors.primary, 15)}
+													size={25}
+													color={colors.primary + '22'}
 												/>
 												<Description style={{ marginLeft: 5 }}>{item.title}</Description>
 											</Row>

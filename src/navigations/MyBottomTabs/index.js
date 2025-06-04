@@ -8,6 +8,7 @@ import Accounts from '../../screens/Accounts';
 import { colors, fonts, icons } from '../../utils';
 import routes from '../routes';
 import { Description } from '../../components/Typography';
+import RootView from '../../components/RootView';
 
 const MyBottomTabs = () => {
 
@@ -20,18 +21,14 @@ const MyBottomTabs = () => {
 
       screenOptions={{
         tabBarButton: (props) => <TouchableOpacity activeOpacity={1} {...props} />,
-
         headerShown: false,
-        tabBarStyle: {
-          height: Platform.OS == "android" ? 65 : 75,
-        },
         tabBarLabelStyle: {
           fontSize: 12,
           fontFamily: fonts.medium
         },
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.icons,
-        animation:"shift",
+        // animation:"shift",
 
 
       }}>

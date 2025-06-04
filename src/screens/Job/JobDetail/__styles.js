@@ -24,7 +24,7 @@ export const __styles = StyleSheet.create({
 
     elevation: 3,
 
-    // marginTop: 15
+    // marginTop: 10,
     marginBottom:10,
     marginTop:5
   },

@@ -24,7 +24,7 @@ export const __styles = StyleSheet.create({
     // borderRightWidth: 2,
     // borderColor: "#EEEEEE",
     marginRight: 10,
-    // paddingTop: 15,
+    paddingTop: 1,
   },
 
   rightBox: {
