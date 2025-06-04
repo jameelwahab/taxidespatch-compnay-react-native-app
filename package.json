@@ -8,6 +8,7 @@
     "lint": "eslint .",
     "start": "react-native start",
     "test": "jest",
+    "apk": " cd android && ./gradlew assembleRelease && cd ..",
     "pod": "cd ios && pod install --repo-update && cd ..",
     "postinstall": "patch-package"
   },
