@@ -199,7 +199,7 @@ const DriverDetails = ({ navigation, route }) => {
 												/>
 												<Description style={{ marginLeft: 5 }}>{item.title}</Description>
 											</Row>
-											<Description style={{ width: "50%" }} fontFamily="B" align="right">{item.value}</Description>
+											<Regular style={{ width: "60%" }} fontFamily="B" align="right">{item.value}</Regular>
 										</Row>
 									</View>
 								}
