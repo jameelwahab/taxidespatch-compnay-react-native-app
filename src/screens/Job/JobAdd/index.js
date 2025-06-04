@@ -14,12 +14,13 @@ import routes from '../../../navigations/routes'
 import DraggableFlatList, {
   ScaleDecorator,
 } from "react-native-draggable-flatlist";
+import MyKeyboardAvoidingView from '../../../components/MyKeyboardAvoidingView'
 
 
 
 const JobAdd = ({ navigation }) => {
   const ref_swiper = useRef();
-  const width = useWindowDimensions().width - 20;
+  const width = useWindowDimensions().width;
   const [locationList, setLocationList] = useState(taskslist)
 
   const onNextSlide = () => {
@@ -32,8 +33,17 @@ const JobAdd = ({ navigation }) => {
       <View style={{ width, flex: 1, paddingHorizontal: 10 }}>
         <ScrollView showsVerticalScrollIndicator={false}>
           <MyInputs
-            label="Customer Name"
+            label="Refernce Name"
             placeholder="John..."
+          />
+
+
+          <MyInputs
+            label="Fare"
+            isNumber={true}
+            placeholder="200..."
+            rightIcon={() => icons?.pound(colors.primary,15)}
+
           />
           {/* 
           <PhoneInput
@@ -46,7 +56,7 @@ const JobAdd = ({ navigation }) => {
 
 
           <Flex mt={10}>
-            <Title fontFamily='B' style={{ marginVertical: 5 }} >{"Job"}</Title>
+            <Title fontFamily='B' style={{ marginVertical: 5 }} >{"Job Routes"}</Title>
           </Flex>
 
         </ScrollView>
@@ -62,7 +72,7 @@ const JobAdd = ({ navigation }) => {
           onPress={() => navigation.navigate(routes?.addLocation)}
           style={__styles.addView}>
           {icons.plus(colors.primary)}
-          <Title color={colors.primary} >{"Add"}</Title>
+          <Title color={colors.primary} >{"Add Route"}</Title>
         </Pressable>
       </View>
     )
@@ -92,7 +102,7 @@ const JobAdd = ({ navigation }) => {
     return (
       <ScaleDecorator>
         <Pressable
-          style={[__styles.taskView, { backgroundColor: isActive ? colors.lightBG : colors.white }]} >
+          style={[__styles.taskView, { backgroundColor: isActive ? colors.lightBG : colors.lightBG }]} >
 
           <Row>
             <Flex style={__styles.leftBox} flex={1}>
@@ -103,7 +113,6 @@ const JobAdd = ({ navigation }) => {
 
               <Pressable
                 onLongPress={drag}
-
                 style={{ height: 20, width: 20, backgroundColor: colors.primaryLight, borderRadius: 20 / 2, alignItems: "center", justifyContent: "center", }}>
                 {icons.drag(colors.primary, 18)}
               </Pressable>
@@ -136,7 +145,7 @@ const JobAdd = ({ navigation }) => {
               </Flex>
 
               <Row alignItems="center" marginTop={10}>
-                <Flex flex={1} >
+                <Flex>
                   <TouchableOpacity onPress={() => navigation.navigate(routes?.addLocation)}>
                     <Row alignItems="center">
                       {icons.edit2(colors.primary, 15)}
@@ -151,9 +160,9 @@ const JobAdd = ({ navigation }) => {
                   <TouchableOpacity>
                     <Row alignItems="center">
                       {icons.trashFilled(colors.primary, 15)}
-                      {/* <Flex ml={2}>
-                                  <Regular color={colors.primary}>{"Remove"}</Regular>
-                                </Flex> */}
+                      <Flex ml={2}>
+                        <Regular color={colors.primary}>{"Remove"}</Regular>
+                      </Flex>
                     </Row>
                   </TouchableOpacity>
                 </Flex>
@@ -177,28 +186,32 @@ const JobAdd = ({ navigation }) => {
 
   const rightView = () => {
     return (
-      <View style={{ backgroundColor: colors.primary, borderRadius: 5, paddingHorizontal: 15, paddingVertical: 5 }} >
+      <TouchableOpacity
+        onPress={() => navigation.goBack()}
+        style={{ backgroundColor: colors.primary, borderRadius: 5, paddingHorizontal: 15, paddingVertical: 5 }} >
         <Regular fontFamily='B' color={colors.white}>SAVE</Regular>
-      </View>
+      </TouchableOpacity>
     )
   }
   return (
     <RootView paddingHorizontal={0}  >
-      <View style={{ paddingHorizontal: 10 }}>
-        <MyHeader title='Add Job' rightView={rightView} />
-      </View>
-      <Flex flex={1}>
-        <DraggableFlatList
-          data={locationList}
-          // onDragEnd={({ data }) => setData(data)}
-          keyExtractor={(item) => item.address}
-          onDragEnd={({ data }) => setLocationList(data)}
-          ItemSeparatorComponent={seprator}
-          renderItem={__renderItem}
-          ListHeaderComponent={informationView()}
-          ListFooterComponent={footerView()}
-        />
+      <Flex flex={1} >
+        <View style={{ paddingHorizontal: 10 }}>
+          <MyHeader title='Add Job' rightView={rightView} />
+        </View>
+        <Flex flex={1} >
 
+          <DraggableFlatList
+            data={locationList}
+            keyExtractor={(item) => item.address}
+            onDragEnd={({ data }) => setLocationList(data)}
+            ItemSeparatorComponent={seprator}
+            renderItem={__renderItem}
+            ListHeaderComponent={informationView()}
+            ListFooterComponent={footerView()}
+          />
+
+        </Flex>
       </Flex>
     </RootView>
   )

@@ -1,4 +1,4 @@
-import { Text } from 'react-native'
+import { StyleSheet, Text } from 'react-native'
 import React from 'react'
 import { colors } from '../utils'
 import { fonts } from '../utils/fonts'
@@ -54,10 +54,11 @@ const Description = ({
 	color = colors.text,
 	style,
 	align = 'start',
+	underlined = false,
 	children,
 	...props }) => {
 	return (
-		<Text style={[{ fontSize, fontFamily: type[fontFamily], color, textAlign: align }, style]}
+		<Text style={[{ fontSize, fontFamily: type[fontFamily], color, textAlign: align }, underlined ? __styles.underline : underlined, style]}
 			{...props}
 		>{children}</Text>
 	)
@@ -85,3 +86,12 @@ export {
 }
 
 
+
+
+const __styles = StyleSheet.create({
+	underline: {
+		textDecorationLine: "underline",
+		fontFamily: fonts.italic
+		// fontStyle: "italic"
+	}
+})

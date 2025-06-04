@@ -7,6 +7,7 @@ import { hideSplash } from 'react-native-splash-view';
 import JobAdd from '../screens/Job/JobAdd';
 import LocationAdd from '../screens/Job/LocationAdd';
 import MyBottomTabs from './MyBottomTabs';
+import JobDetail from '../screens/Job/JobDetail';
 import DriverDetails from '../screens/Driver/DriverDetails';
 import Notification from '../screens/Notifications';
 import Chats from '../screens/Chats';
@@ -31,6 +32,7 @@ const MainStack = () => {
 			<Stack.Screen name={routes.notification} component={Notification} />
 			<Stack.Screen name={routes.chats} component={Chats} />
 
+			<Stack.Screen name={routes.jobDetail} component={JobDetail} />
 		</Stack.Navigator>
 	);
 }

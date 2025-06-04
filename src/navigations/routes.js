@@ -14,6 +14,8 @@ const routes = {
 
 	notification: "NOTIFICATIONS_SCREEN",
 	chats: "CHAT_DETAILS_SCREEN",
+	jobDetail: "JOB_DETAIL_SCREEN",
+
 }
 
 export default routes
