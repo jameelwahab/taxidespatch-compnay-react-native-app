@@ -47,6 +47,7 @@ export const MyButton = ({
 
 export const IconButton = ({
 	icon = undefined,
+	disable = false,
 	handlePress = () => { },
 	color = "white",
 	style,
@@ -56,6 +57,7 @@ export const IconButton = ({
 	if (icon == undefined) return null;
 	return (
 		<TouchableOpacity
+			disabled={disable}
 			onPress={handlePress}
 			style={{
 				borderRadius: radius,

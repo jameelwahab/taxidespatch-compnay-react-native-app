@@ -11,6 +11,9 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Octicons from 'react-native-vector-icons/Octicons';
+import SimpleLineIcons from "react-native-vector-icons/SimpleLineIcons"
+
+
 export const icons = {
 
 	johnSmith: (color = undefined, size = 20, radius = 30) => <Image source={require("../assets/temp/user.jpg")} style={{ height: size, width: size, tintColor: color, borderRadius: radius }} />,
@@ -35,6 +38,7 @@ export const icons = {
 	right2: (color = colors.icon, size = 20) => <MaterialCommunityIcons name="arrow-right" size={size} color={color} />,
 	check: (color = colors.icon, size = 20) => <FontAwesome6 name="check" size={size} color={color} />,
 	shield: (color = colors.icon, size = 20) => <FontAwesome name="shield" color={color} size={size} />,
+	whatsapp: (color = colors.icon, size = 20) => <FontAwesome name="whatsapp" color={color} size={size} />,
 	car: (color = colors.icon, size = 20) => <FontAwesome name="car" color={color} size={size} />,
 
 	job: (color = colors.icon, size = 20) => <FontAwesome6 name="route" size={size} color={color} />,
@@ -48,6 +52,7 @@ export const icons = {
 	down: (color = colors.icon, size = 20) => <Feather name="arrow-down" size={size} color={color} />,
 	down2: (color = colors.icon, size = 20) => <FontAwesome5 name="caret-down" size={size} color={color} />,
 	phone: (color = colors.icon, size = 20) => <Feather name="phone" size={size} color={color} />,
+	point: (color = colors.icon, size = 20) => <Feather name="map-pin" size={size} color={color} />,
 	phoneFilled: (color = colors.icon, size = 20) => <FontAwesome name="phone" size={size} color={color} />,
 	clock: (color = colors.icon, size = 20) => { return (<AntDesign name="clockcircle" color={color} size={size} />) },
 	calendar: (color = colors.icons, size = 20) => <Ionicons name="calendar-number" color={color} size={size} />,
@@ -62,5 +67,9 @@ export const icons = {
 	doubleArrow: (color = colors.icons, size = 20) => <Octicons name="arrow-both" color={color} size={size} />,
 	drag: (color = colors.icons, size = 20) => <MaterialIcons name="drag-indicator" color={color} size={size} />,
 	search: (color = colors.icons, size = 20) => <Feather name="search" color={color} size={size} />,
+	card: (color = colors.icons, size = 20) => <AntDesign name="creditcard" color={color} size={size} />,
+	done: (color = colors.icons, size = 20) => <MaterialIcons name="done" color={color} size={size} />,
+	checkMark: (color = colors.icons, size = 20) => <Ionicons name="checkmark-done" color={color} size={size} />,
+	message2: (color = colors.icons, size = 20) => <SimpleLineIcons name="envelope" color={color} size={size} />,
 
 }

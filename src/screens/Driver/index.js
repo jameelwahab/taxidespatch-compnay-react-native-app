@@ -2,8 +2,8 @@ import RootView from "../../components/RootView"
 import MyHeader from "../../components/MyHeader"
 import { colors, icons } from "../../utils"
 import { FlatList, StyleSheet, TouchableOpacity, View, Image } from "react-native"
-import { Regular } from "../../components/Typography"
-import { Row } from "../../UIComponents/FlexViews"
+import { Regular, Title } from "../../components/Typography"
+import { Flex, Row } from "../../UIComponents/FlexViews"
 import { IconsBtnWithTitle } from "../../components/Buttons"
 import { Description } from "../../components/Typography"
 import routes from "../../navigations/routes"
@@ -21,23 +21,31 @@ const Driver = ({ navigation }) => {
 			<FlatList
 				data={list}
 				ItemSeparatorComponent={<View style={{ height: 10 }} />}
+				style={{ marginHorizontal: -10, }}
 				contentContainerStyle={{ paddingTop: 10, paddingBottom: 50 }}
 				KeyExtractor={(_, index) => index.toString()}
 				renderItem={({ item }) =>
 					<TouchableOpacity
 						onPress={() => navigation.navigate(routes.driverDetail, { item })}
 						style={__styles.profile_container}>
-						<Row alignItems="center" justifyContent="space-between">
-							<Row>
-								<View style={{}}>
-									<Image source={{ uri: item.profile }} style={{ width: 40, height: 40, borderRadius: 40 }} />
+						<Row alignItems="center">
+							<View>
+								<Image source={{ uri: item.profile }} style={{ width: 35, height: 35, borderRadius: 30 }} />
+							</View>
+							<Row alignItems="center" justifyContent="space-between" style={{ flex: 1, marginLeft: 5 }}>
+								<Row>
+									<View style={{}}>
+										<Regular fontSize={16} fontFamily='S' color={colors.primary}>{item.name}</Regular>
+										<Description>{item?.number}</Description>
+									</View>
+								</Row>
+
+								<View style={{ alignItems: "flex-end" }}>
+									<Description fontFamily="b">{item.car}</Description>
+									<Description underlined color={colors.primary}>View Detail</Description>
 								</View>
-								<View style={{ marginLeft: 10 }}>
-									<Regular fontFamily="B">{item.name}</Regular>
-									<Description>{item.car}</Description>
-								</View>
+
 							</Row>
-							{icons.right()}
 						</Row>
 					</TouchableOpacity>
 				}
@@ -57,62 +65,128 @@ const Driver = ({ navigation }) => {
 
 const __styles = StyleSheet.create({
 	profile_container: {
+		// backgroundColor: "#F3DD69",
 		backgroundColor: colors.lightBG,
 		padding: 10,
-		borderRadius: 5
-	}
+		marginHorizontal: 10,
+
+		borderRadius: 10,
+		shadowColor: "#000",
+		// backgroundColor: colors.white,
+		shadowOffset: {
+			width: 0,
+			height: 1,
+		},
+		shadowOpacity: 0.22,
+		shadowRadius: 2.22,
+		// marginHorizontal: 2,
+
+		elevation: 3,
+
+		// marginTop: 15
+		marginTop: 5
+	},
+
 })
 
 const list = [
 	{
 		name: "John Smith",
 		profile: "https://img.freepik.com/free-photo/smart-looking-teacher_53876-23045.jpg?uid=R199324511&ga=GA1.1.1320713312.1746686271&semt=ais_items_boosted&w=740",
-		car: "Toyota Corolla"
+		car: "Toyota Corolla",
+		number: "+44 7400 123456",
+		earned: 80,
+		date: "May 29, 09:30PM",
+		jobs: 5,
 	},
 	{
 		name: "Jane Doe",
 		profile: "https://img.freepik.com/free-photo/close-up-portrait-young-bearded-man-white-shirt-jacket-posing-camera-with-broad-smile-isolated-gray_171337-629.jpg?uid=R199324511&ga=GA1.1.1320713312.1746686271&semt=ais_items_boosted&w=740",
-		car: "Honda Civic"
+		car: "Honda Civic",
+		number: "+44 7400 654321",
+		earned: 150,
+		date: "May 29, 09:30PM",
+		jobs: 2,
+
 	},
 	{
 		name: "Michael Johnson",
 		profile: "https://img.freepik.com/free-photo/front-view-business-male-with-laptop_23-2148479543.jpg?uid=R199324511&ga=GA1.1.1320713312.1746686271&semt=ais_items_boosted&w=740",
-		car: "Ford Mustang"
+		car: "Ford Mustang",
+		number: "+44 7500 112233",
+		earned: 20,
+		date: "May 29, 09:30PM",
+		jobs: 1,
+
 	},
 	{
 		name: "David Goggin",
 		profile: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGHWlh8ku0QRuIe5x3lhBknlQg4six1_9W_A&s",
-		car: "Chevrolet Silverado"
+		car: "Chevrolet Silverado",
+		number: "+44 7500 445566",
+		earned: 250,
+		date: "May 29, 09:30PM",
+		jobs: 10,
 	},
 	{
 		name: "David Brown",
 		profile: "https://img.freepik.com/free-photo/business-man-by-skyscraper_1303-13655.jpg?uid=R199324511&ga=GA1.1.1320713312.1746686271&semt=ais_items_boosted&w=740",
-		car: "BMW 3 Series"
+		car: "BMW 3 Series",
+		number: "+44 7600 778899",
+		earned: 300,
+		date: "May 29, 09:30PM",
+		jobs: 2,
+
 	},
 	{
 		name: "Sarah Wilson",
 		profile: "https://img.freepik.com/free-photo/young-asian-woman-sitting-office-chair-desk-with-laptop-posing-with-clasped-hands_1098-17571.jpg?uid=R199324511&ga=GA1.1.1320713312.1746686271&semt=ais_items_boosted&w=740",
-		car: "Mercedes-Benz C-Class"
+		car: "Mercedes-Benz C-Class",
+		number: "+44 7700 998877",
+		earned: 50,
+		date: "May 29, 09:30PM",
+		jobs: 6,
+
 	},
 	{
 		name: "Chris Lee",
 		profile: "https://img.freepik.com/free-photo/high-angle-business-man-with-glasses_23-2148446242.jpg?uid=R199324511&ga=GA1.1.1320713312.1746686271&semt=ais_items_boosted&w=740",
-		car: "Audi A4"
+		car: "Audi A4",
+		number: "+44 7700 556677",
+		earned: 120,
+		date: "May 29, 09:30PM",
+		jobs: 9,
+
 	},
 	{
 		name: "Ashley Martin",
 		profile: "https://img.freepik.com/free-photo/close-up-woman-wearing-glasses_23-2148815602.jpg?uid=R199324511&ga=GA1.1.1320713312.1746686271&semt=ais_items_boosted&w=740",
-		car: "Tesla Model 3"
+		car: "Tesla Model 3",
+		number: "+44 7800 334455",
+		earned: 50,
+		date: "May 29, 09:30PM",
+		jobs: 7,
+
 	},
 	{
 		name: "Daniel Anderson",
 		profile: "https://img.freepik.com/free-photo/handsome-happy-bearded-man_74855-2827.jpg?uid=R199324511&ga=GA1.1.1320713312.1746686271&semt=ais_items_boosted&w=740",
-		car: "Hyundai Elantra"
+		car: "Hyundai Elantra",
+		number: "+44 7800 667788",
+		earned: 80,
+		date: "May 29, 09:30PM",
+		jobs: 1,
+
 	},
 	{
 		name: "Olivia Thomas",
 		profile: "https://img.freepik.com/free-photo/brunette-businesswoman-showing-her-tablet_23-2148142790.jpg?uid=R199324511&ga=GA1.1.1320713312.1746686271&semt=ais_items_boosted&w=740",
-		car: "Subaru Outback"
+		car: "Subaru Outback",
+		number: "+44 7900 990011",
+		earned: 300,
+		date: "May 29, 09:30PM",
+		jobs: 6,
+
 	}
 ]
 

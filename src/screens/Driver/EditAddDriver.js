@@ -144,13 +144,13 @@ const EditAddDriver = ({ navigation, route }) => {
 				<Title>Account Credentials</Title>
 				<Description>Please Enter the email and password that driver would use to login into the app.</Description>
 				<Formik
-					initialValue={{ email: "", password: "" }}
+					initialValues={{ email: "", password: "" }}
 				>
-					{({ values, handleChange, handleSubmit, handleBlur }) => (
+					{({ handleChange, values, handleBlur }) => (
 						<View style={{ marginTop: 10 }}>
 							<MyInputs
 								label="Email"
-								value={values?.email}
+								value={values.email}
 								handleChange={handleChange('email')}
 								placeholder="Johnsmith@gmail.com"
 								style={{ width: "100%" }}
@@ -159,7 +159,7 @@ const EditAddDriver = ({ navigation, route }) => {
 							<MyInputs
 								label="Password"
 								placeholder="**********"
-								value={values?.password}
+								value={values.password}
 								handleChange={handleChange("password")}
 								onBlur={handleBlur("password")}
 								isPassword={true}
@@ -177,13 +177,13 @@ const EditAddDriver = ({ navigation, route }) => {
 				<Title>Licence Credentials</Title>
 				<Description>{`Please fill the licences form that requir below. As it's import to know if the driver can drive`}</Description>
 				<Formik
-					initialValue={{ number: "", expiry: "" }}
+					initialValues={{ number: "", expiry: "" }}
 				>
 					{({ values, handleChange, handleSubmit, handleBlur }) => (
 						<View style={{ marginTop: 0 }}>
 							<MyInputs
 								label="Licence"
-								value={values?.number}
+								value={values.number}
 								handleChange={handleChange('number')}
 								placeholder="**************"
 								style={{ width: "100%" }}
@@ -191,7 +191,7 @@ const EditAddDriver = ({ navigation, route }) => {
 
 							<MyInputs
 								label="Expiry Date"
-								value={values?.expiry}
+								value={values.expiry}
 								handleChange={handleChange('expiry')}
 								placeholder="01/01/01"
 								style={{ width: "100%" }}
@@ -213,7 +213,7 @@ const EditAddDriver = ({ navigation, route }) => {
 		return (
 			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: 10 }}>
 				<Formik
-					initialValue={{ name: "", model: "" }}
+					initialValues={{ model: "", year: "", plate: "", insurID: "", insurExp: "", motID: "", motExp: "" }}
 				>
 					{({ values, handleChange, handleSubmit, handleBlur }) => (
 						<View style={{ marginTop: 0 }}>
@@ -221,42 +221,75 @@ const EditAddDriver = ({ navigation, route }) => {
 							<Description>{`Please fill the car detail of the driver. It's would be nice to see if car is alright or not.`}</Description>
 
 							<MyInputs
-								label="Name"
-								value={values?.name}
-								handleChange={handleChange('name')}
-								style={{ width: "100%" }}
-							/>
-
-							<MyInputs
-								label="Model Number"
+								label="Model Name"
 								value={values?.model}
+								placeholder="Toyota Supra"
 								handleChange={handleChange('model')}
 								style={{ width: "100%" }}
 							/>
 
-							<ImageUploader label="Car Front Image" style={{ marginVertical: 10 }} />
-							<ImageUploader label="Car Back Image" />
-
-
-							<Title style={{ marginTop: 20, }}>Insurance information</Title>
-							<Description>Car Insurance information is required to make sure the vechicle is not illegal</Description>
 							<MyInputs
-								label="Number"
-								value={values?.insurance}
-								handleChange={handleChange('insurance')}
-								placeholder="000000000"
+								label="Model Year"
+								value={values?.year}
+								placeholder="2024"
+								handleChange={handleChange('year')}
 								style={{ width: "100%" }}
 							/>
 
 							<MyInputs
-								label="Expiry Date"
-								value={values?.insuranceExpiryDate}
-								handleChange={handleChange('insuranceExpiryDate')}
-								placeholder="01/01/01"
+								label="Car Number"
+								value={values?.plate}
+								placeholder="#####"
+								handleChange={handleChange('plate')}
 								style={{ width: "100%" }}
 							/>
 
-							<ImageUploader label="Licence Image" style={{ marginVertical: 10 }} />
+
+							<ImageUploader label="Car Images" style={{ marginVertical: 10 }} mutliple={true} />
+
+							<View>
+								<Title style={{ marginTop: 20, }}>Insurance information</Title>
+								<Description>Car Insurance information is required to make sure the vechicle is not illegal</Description>
+								<MyInputs
+									label="ID"
+									value={values.insurID}
+									handleChange={handleChange('insurID')}
+									placeholder="000000000"
+									style={{ width: "100%" }}
+								/>
+
+								<MyInputs
+									label="Expiry Date"
+									value={values.insurExp}
+									handleChange={handleChange('insurExp')}
+									placeholder="01/01/01"
+									style={{ width: "100%" }}
+								/>
+
+								<ImageUploader label="Licence Image" style={{ marginVertical: 10 }} />
+							</View>
+
+							<View>
+								<Title style={{ marginTop: 20, }}>MOT information</Title>
+								<Description>{"Car MOT is require to make sure your vehicle is alright and is ready for the customers"}</Description>
+								<MyInputs
+									label="ID"
+									value={values.motID}
+									handleChange={handleChange('motID')}
+									placeholder="000000000"
+									style={{ width: "100%" }}
+								/>
+
+								<MyInputs
+									label="Expiry Date"
+									value={values.motExp}
+									handleChange={handleChange('motExp')}
+									placeholder="01/01/01"
+									style={{ width: "100%" }}
+								/>
+
+								<ImageUploader label="Licence Image" style={{ marginVertical: 10 }} />
+							</View>
 
 
 

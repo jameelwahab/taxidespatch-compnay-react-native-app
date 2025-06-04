@@ -11,6 +11,7 @@ import ImageSelector from "./ImageSelector"
 const ImageUploader = ({
 	style = undefined,
 	label = "Upload Image",
+	multiple = false,
 }) => {
 	const [img, setImg] = useState(undefined)
 	const [showCameraModel, setShowCameraModel] = useState(false)
