@@ -1,5 +1,5 @@
 import { colors, icons } from "../../utils"
-import { StyleSheet, View, Image, TouchableOpacity, FlatList, StatusBar } from "react-native"
+import { StyleSheet, View, Image, TouchableOpacity, FlatList, StatusBar, Pressable, Share, Linking } from "react-native"
 import { Row } from "../../UIComponents/FlexViews"
 import { Description, Heading, Regular } from "../../components/Typography"
 import { IconButton } from "../../components/Buttons"
@@ -44,18 +44,25 @@ const DriverDetails = ({ navigation, route }) => {
 					<View style={{ marginTop: 15, marginBottom: 10 }}>
 						<Row>
 							<IconButton
+								handlePress={() => {
+									Linking.openURL(`sms:03013636007`)
+								}}
 								icon={() => icons.message2(colors.white)}
 								color={colors.white + '00'}
 								style={{ borderWidth: 1, borderColor: colors.white, marginRight: 15 }}
 								size={40}
 							/>
 							<IconButton
+							handlePress={() => {
+									Linking.openURL(`tel:03013636007`)
+								}}
 								icon={() => icons.phone(colors.white)}
 								color={colors.white + '00'}
 								style={{ borderWidth: 1, borderColor: colors.white, marginRight: 15 }}
 								size={40}
 							/>
 							<IconButton
+							handlePress={()=>Linking.openURL('whatsapp://send?text=&phone=03013636007')}
 								icon={() => icons.whatsapp(colors.white)}
 								color={colors.white + '00'}
 								style={{ borderWidth: 1, borderColor: colors.white, marginRight: 15 }}
@@ -228,7 +235,7 @@ const DriverDetails = ({ navigation, route }) => {
 				}
 			/>
 			<ImageView
-			
+
 				images={selectedImg.img}
 				imageIndex={0}
 				visible={selectedImg.isVisible}
