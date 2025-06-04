@@ -1,18 +1,15 @@
-import RootView from "../../components/RootView"
-import MyHeader from "../../components/MyHeader"
 import { colors, icons } from "../../utils"
-import { StyleSheet, View, Image, Dimensions, TouchableOpacity, Pressable, FlatList, StatusBar } from "react-native"
+import { StyleSheet, View, Image, TouchableOpacity, FlatList, StatusBar } from "react-native"
 import { Row } from "../../UIComponents/FlexViews"
 import { Description, Heading, Regular } from "../../components/Typography"
 import { IconButton } from "../../components/Buttons"
-import { SwiperFlatList } from 'react-native-swiper-flatlist';
 import ImageView from "react-native-image-viewing";
 import { useState } from "react"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 
 const DriverDetails = ({ navigation, route }) => {
 	const { item } = route.params
-	const [selectedImg, setSelectedImg] = useState({ isVisible: false, img: { uri: "" } })
+	const [selectedImg, setSelectedImg] = useState({ isVisible: false, img: [{ uri: "" }] })
 	const { top } = useSafeAreaInsets()
 
 	const profileView = () => {
@@ -123,6 +120,10 @@ const DriverDetails = ({ navigation, route }) => {
 			},
 			{
 				for: "Licences",
+				imgs: [
+					{ uri: "https://npr.brightspotcdn.com/dims4/default/4d8d296/2147483647/strip/true/crop/410x268+0+0/resize/880x575!/quality/90/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Flegacy%2Fsites%2Fkplu%2Ffiles%2F201304%2F032613AJ_ConfidentialLicense2_0.jpg" },
+					{ uri: "https://internationaldrivingpermit.org/wp-content/uploads/2024/03/fakeIDp3.png" }
+				],
 				values: [
 					{
 						title: "Number",
@@ -138,6 +139,12 @@ const DriverDetails = ({ navigation, route }) => {
 			},
 			{
 				for: "Car Info",
+				imgs: [
+					{ uri: "https://preview.redd.it/v4b1yhny2b091.jpg?width=640&crop=smart&auto=webp&s=80678ed62f539a7ee8bdf1b50a5879d839184ba2" },
+					{ uri: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQutxhG9WzLe6pCkGrUzRDcn8aHdT8-eI4IKvDxoAq0oG7CNDuOik_Gv6ss21j8hwjERDU&usqp=CAU" },
+					{ uri: "https://s1.cdn.autoevolution.com/images/news/toyota-supra-gt-r-looks-like-a-supercar-killer-146329_1.jpg" },
+					{ uri: "https://w0.peakpx.com/wallpaper/5/149/HD-wallpaper-nissan-gtr-vs-supra-nissan-gtr-toyota-supra-cars-deviantart.jpg" }
+				],
 				values: [
 					{
 						title: "Model Name",
@@ -164,12 +171,12 @@ const DriverDetails = ({ navigation, route }) => {
 					data={context}
 					KeyExtractor={(_, index) => index.toString()}
 					ItemSeparatorComponent={<View style={{ borderColor: colors.border, marginVertical: 10 }} />}
-					renderItem={({ item }) =>
+					renderItem={(val) =>
 						<View>
-							<Heading color={colors.black}>{item.for}</Heading>
+							<Heading color={colors.black}>{val.item.for}</Heading>
 							<FlatList
 								style={{ marginTop: 10 }}
-								data={item.values}
+								data={val.item.values}
 								ItemSeparatorComponent={<View style={{ height: 10 }} />}
 								KeyExtractor={(_, index) => index.toString()}
 								renderItem={({ item }) =>
@@ -189,6 +196,13 @@ const DriverDetails = ({ navigation, route }) => {
 									</View>
 								}
 							/>
+							<Row alignItems="flex-end" justifyContent="flex-end">
+								{!!val.item.imgs &&
+									<TouchableOpacity onPress={() => setSelectedImg({ isVisible: true, img: val.item.imgs })}>
+										<Description underlined color={colors.primary}>View Images</Description>
+									</TouchableOpacity>
+								}
+							</Row>
 						</View>
 					}
 				/>
@@ -214,9 +228,11 @@ const DriverDetails = ({ navigation, route }) => {
 				}
 			/>
 			<ImageView
-				images={[selectedImg.img]}
+			
+				images={selectedImg.img}
+				imageIndex={0}
 				visible={selectedImg.isVisible}
-				onRequestClose={() => setSelectedImg({ isVisible: false, img: { uri: "" } })}
+				onRequestClose={() => setSelectedImg({ isVisible: false, img: [{ uri: "" }] })}
 			/>
 		</>
 	)

@@ -21,33 +21,49 @@ const Driver = ({ navigation }) => {
 			<FlatList
 				data={list}
 				ItemSeparatorComponent={<View style={{ height: 10 }} />}
-				style={{ marginHorizontal: -10, }}
-				contentContainerStyle={{ paddingTop: 10, paddingBottom: 50 }}
+				numColumns={2}
+				style={{ marginHorizontal: -5, }}
+				showsVerticalScrollIndicator={false}
+				contentContainerStyle={{ paddingBottom: 60 }}
 				KeyExtractor={(_, index) => index.toString()}
-				renderItem={({ item }) =>
-					<TouchableOpacity
-						onPress={() => navigation.navigate(routes.driverDetail, { item })}
-						style={__styles.profile_container}>
-						<Row alignItems="center">
-							<View>
-								<Image source={{ uri: item.profile }} style={{ width: 35, height: 35, borderRadius: 30 }} />
+				renderItem={({ item, index }) =>
+					<View style={{
+						flex: 1 / 2,
+						marginLeft: index % 2 == 0 ? 5 : 5,
+						marginRight: index % 2 != 0 ? 5 : 5,
+					}} >
+						<TouchableOpacity
+							onPress={() => navigation.navigate(routes.driverDetail, { item })}
+							style={__styles.profile_container}>
+							<View style={{position:"absolute",right:10,top:10}}>
+								<Flex alignItems="flex-end" >
+									{icons.right(undefined, 12)}
+								</Flex>
 							</View>
-							<Row alignItems="center" justifyContent="space-between" style={{ flex: 1, marginLeft: 5 }}>
-								<Row>
-									<View style={{}}>
-										<Regular fontSize={16} fontFamily='S' color={colors.primary}>{item.name}</Regular>
-										<Description>{item?.number}</Description>
-									</View>
-								</Row>
-
-								<View style={{ alignItems: "flex-end" }}>
-									<Description fontFamily="b">{item.car}</Description>
-									<Description underlined color={colors.primary}>View Detail</Description>
+							<Flex alignItems="center">
+								<View>
+									<Image source={{ uri: item.profile }} style={{ width: 50, height: 50, borderRadius: 50 / 2 }} />
 								</View>
+								<Flex alignItems="center" mt={10}>
+									<Regular fontFamily="B" color={colors.primary}>{item.name}</Regular>
+									<Description>{item?.number}</Description>
+									<Description fontFamily="b">{item.car}</Description>
+								</Flex>
 
-							</Row>
-						</Row>
-					</TouchableOpacity>
+
+
+
+
+							</Flex>
+							{/* <Flex mt={10} alignItems="flex-end" >
+								<Row alignItems="center">
+									<Description  color={colors.text}>View Detail</Description>
+									{icons.right(colors.text,15)}
+								</Row>
+							</Flex> */}
+
+						</TouchableOpacity>
+					</View>
 				}
 			/>
 			<IconsBtnWithTitle
@@ -68,7 +84,7 @@ const __styles = StyleSheet.create({
 		// backgroundColor: "#F3DD69",
 		backgroundColor: colors.lightBG,
 		padding: 10,
-		marginHorizontal: 10,
+		// marginHorizontal: 10,
 
 		borderRadius: 10,
 		shadowColor: "#000",
@@ -84,7 +100,7 @@ const __styles = StyleSheet.create({
 		elevation: 3,
 
 		// marginTop: 15
-		marginTop: 5
+		// marginTop: 5
 	},
 
 })
