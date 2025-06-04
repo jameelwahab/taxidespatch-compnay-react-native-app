@@ -17,7 +17,7 @@ const MyInputs = ({
 	onPress,
 	style,
 	leftIcon,
-
+autoFocus=false,
 }) => {
 	const [showPassword, setShowPassword] = useState(false)
 
@@ -41,6 +41,7 @@ const MyInputs = ({
 							autoCorrect={false}
 							placeholderTextColor={colors.inputPlaceholder}
 							placeholder={placeholder}
+							autoFocus={autoFocus}
 							onChangeText={handleChange}
 							keyboardType={isNumber ? "decimal-pad" : isEmail ? "email-address" : "default"}
 							secureTextEntry={isPassword ? !showPassword : false}

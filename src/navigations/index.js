@@ -12,6 +12,9 @@ import DriverDetails from '../screens/Driver/DriverDetails';
 import Notification from '../screens/Notifications';
 import Chats from '../screens/Chats';
 import DriversList from '../screens/Job/DriversList';
+import ForgotPass from '../screens/Auth/ForgotPass';
+import ChangePass from '../screens/Auth/ChangePass';
+import OTP from '../screens/Auth/OTP';
 
 const Stack = createNativeStackNavigator();
 
@@ -24,6 +27,11 @@ const MainStack = () => {
 	return (
 		<Stack.Navigator screenOptions={{ headerShown: false }}>
 			<Stack.Screen name={routes.login} component={Login} />
+
+			<Stack.Screen name={routes.forgotPass} component={ForgotPass} />
+			<Stack.Screen name={routes.OTP} component={OTP} />
+			<Stack.Screen name={routes.changePass} component={ChangePass} />
+
 			<Stack.Screen name={routes.drawer} component={MyBottomTabs} />
 			<Stack.Screen name={routes.driverDetail} component={DriverDetails} />
 			<Stack.Screen name={routes.addEditDriver} component={EditAddDriver} />
@@ -35,10 +43,7 @@ const MainStack = () => {
 
 			<Stack.Screen name={routes.jobDetail} component={JobDetail} />
 			<Stack.Screen name={routes.selectDriver} component={DriversList}
-				options={{
-					animation: "none",
-				}}
-			/>
+				options={{ animation: "none", }}	/>
 		</Stack.Navigator>
 	);
 }
