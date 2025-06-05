@@ -17,7 +17,8 @@ const MyInputs = ({
 	onPress,
 	style,
 	leftIcon,
-autoFocus=false,
+	autoFocus = false,
+	enabled = true,
 }) => {
 	const [showPassword, setShowPassword] = useState(false)
 
@@ -33,6 +34,7 @@ autoFocus=false,
 						<TextInput
 							style={__styles.text_input}
 							onBlur={handleBlur}
+							editable={enabled}
 							value={value}
 							autoComplete="off"
 							cursorColor={colors.primary}

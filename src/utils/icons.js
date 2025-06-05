@@ -75,5 +75,8 @@ export const icons = {
 	upload: (color = colors.icons, size = 20) => <Feather name="upload" color={color} size={size} />,
 	circle: (color = colors.icons, size = 20) => <MaterialCommunityIcons name="radiobox-blank" color={color} size={size} />,
 	circleSelected: (color = colors.icons, size = 20) => <MaterialCommunityIcons name="radiobox-marked" color={color} size={size} />,
-
+	seat: (color = colors.icons, size = 20) => <MaterialCommunityIcons name="car-seat" color={color} size={size} />,
+	forwardArrow: (size = 20, color = colors.primary) => { return (<Ionicons name="chevron-forward" color={color} size={size} />) },
+	backwardArrow: (size = 20, color = colors.primary) => { return (<Ionicons name="chevron-back" color={color} size={size} />) },
+	cross: (color = colors.icon, size = 20) => { return (<Ionicons name="close" color={color} size={size} />) },
 }
