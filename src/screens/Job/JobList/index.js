@@ -13,7 +13,9 @@ const JobList = ({ navigation }) => {
 
   const __renderItem = ({ item, index }) => {
     return (
-      <View style={__styles.taskView}>
+      <Pressable
+        onPress={() => navigation.navigate(routes?.jobDetail)}
+        style={__styles.taskView}>
         <Row alignItems="center">
           <Flex flex={1}>
             <Regular color={colors.primary} fontSize={16} fontFamily='S'  >{item?.referene}</Regular>
@@ -70,15 +72,15 @@ const JobList = ({ navigation }) => {
 
 
           <Flex flex={1} alignItems="flex-end">
-            <Pressable onPress={() => navigation.navigate(routes?.jobDetail)} >
-              <Description underlined color={colors.primary}>View Detail</Description>
-            </Pressable>
+
+            <Description underlined color={colors.primary}>View Detail</Description>
+
           </Flex>
 
 
 
         </Row>
-      </View >
+      </Pressable >
     )
   }
 

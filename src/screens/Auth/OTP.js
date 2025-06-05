@@ -1,4 +1,4 @@
-import { View, StyleSheet, TouchableOpacity } from 'react-native'
+import { View, StyleSheet, TouchableOpacity, Platform } from 'react-native'
 import React, { useEffect, useRef, useState } from 'react'
 import RootView from '../../components/RootView'
 import MyHeader from '../../components/MyHeader'
@@ -34,7 +34,7 @@ const OTP = ({ navigation, route }) => {
 	const topView = () => {
 		return (
 			<View>
-				<View style={{ alignItems: 'center', }}>
+				<View style={{ alignItems: 'center',paddingTop: "25%"  }}>
 					<Heading fontSize={25} >
 						Reseting your password
 					</Heading>
@@ -81,7 +81,7 @@ const OTP = ({ navigation, route }) => {
 			>
 				{({ handleChange, values, handleBlur, handleSubmit, errors, touched, isValidating }) => {
 					return (
-						<View style={{ marginTop: 20 }}>
+						<View style={{marginTop: 20  }}>
 							<View style={{}}>
 								<OTPInputView
 									style={{
@@ -102,8 +102,8 @@ const OTP = ({ navigation, route }) => {
 										width: 50,
 										borderRadius: 7,
 										backgroundColor: colors.lightBG,
-										borderWidth: 0.1,
-										borderColor: colors.icon,
+										borderWidth: Platform.OS == "android" ? 0.2 : 0.2,
+										borderColor: colors.primary + "99",
 										// borderColor: Platform.OS == "ios" ? colors.white + "22" : colors.white + "44",
 										color: colors.icon,
 										fontSize: 18,
@@ -140,7 +140,7 @@ const OTP = ({ navigation, route }) => {
 		<RootView style={{ paddingTop: 100 }}>
 			<Flex flex={1} >
 				<MyKeyboardAvoidingView>
-					<Flex >
+					<Flex  >
 						{topView()}
 						{formsView()}
 						{counter()}

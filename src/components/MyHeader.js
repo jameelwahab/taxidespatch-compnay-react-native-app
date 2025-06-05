@@ -38,7 +38,7 @@ const MyHeader = ({
 
 
 	return (
-		<View style={[__header.rootView, style]}>
+		<View style={[__header.rootView, { marginHorizontal: hideBackButton ? 0 : -10 }, style]}>
 
 			{!hideBackButton &&
 				<Pressable onPress={() => !!handleBackPress ? handleBackPress() : onBackButtonPress()} style={__header.leftButtonView}>
@@ -80,20 +80,21 @@ const MyHeader = ({
 			}
 
 
-			{/* <View style={__header.RightButtonsView}>
-				{!hideNotificaitonIcon &&
-			<View style={__header.RightButtonsView}>
-				{!!rightView && rightView()}
-				{!!rightIcon &&
-					<TouchableOpacity
-						onPress={rightIconOnPress}
-						style={__header.RightButtonView}>
-						<View>
+			{(!!rightView || !!rightIcon) &&
+				<View style={__header.RightButtonsView}>
+					{!!rightIcon ?
+						<Pressable
+							onPress={rightIconOnPress}
+							style={__header.RightButtonView}>
 							{rightIcon()}
-						</View>
-					</TouchableOpacity>}
+						</Pressable> : !!rightView ?
+							<View style={{ marginRight: 10 }}>
+								{rightView()}
+							</View>
+							: null}
+				</View>}
 
-				{/*		{!hideNotificaitonIcon &&
+			{/*		{!hideNotificaitonIcon &&
 					<TouchableOpacity
 						onPress={() => navigation.navigate(routes.notification)}
 						style={__header.RightButtonView}>
@@ -146,7 +147,7 @@ const __header = StyleSheet.create({
 		flexDirection: "row",
 	},
 	RightButtonView: {
-		width: 30,
+		width: 40,
 		height: 50,
 		alignItems: "center",
 		justifyContent: "center",

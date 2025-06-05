@@ -11,6 +11,7 @@ import { Formik } from "formik";
 import MyInputs from "../../components/MyInputs";
 import ImageUploader from "../../components/ImageUploader";
 import { useFocusEffect } from "@react-navigation/native";
+import useBackHandler from "../../hooks/useBackHandler";
 
 const width = Dimensions.get("screen").width
 
@@ -24,23 +25,19 @@ const EditAddDriver = ({ navigation, route }) => {
 		console.log(currSwiper, "from effect")
 	}, [currSwiper])
 
-	useFocusEffect(
-		useCallback(() => {
-			BackHandler.addEventListener("hardwareBackPress", haneBackPress)
-		}, [currSwiper])
-	)
+
 
 	const haneBackPress = () => {
 		if (currSwiper == 0) {
 			navigation.goBack()
-			return true
 		}
 		else {
 			setCurrSwiper(currSwiper - 1)
-			return true
 		}
+		return true
 	}
 
+	useBackHandler(haneBackPress)
 
 	const infoForms = () => {
 		return (
@@ -311,42 +308,42 @@ const EditAddDriver = ({ navigation, route }) => {
 
 	return (
 		<RootView>
-			<KeyboardAvoidingView style={{ flex: 1, }} enabled behavior="padding">
-				<MyHeader title={type} handleBackPress={haneBackPress} />
-				<FlatList
-					data={[0]}
-					showsVerticalScrollIndicator={false}
-					ListHeaderComponent={headerViews()}
-					contentContainerStyle={{ paddingBottom: 40 }}
-					renderItem={() =>
-						<>
-							<View style={{ marginHorizontal: -10, height: "100%" }}>
-								<FlatList
-									horizontal
-									ref={swiperRef}
-									scrollEnabled={false}
-									data={[...Array(4)]}
-									renderItem={({ _, index }) =>
-										index == 0 ? infoForms() :
-											index == 1 ? authForms() :
-												index == 2 ? licenceView() :
-													index == 3 ? carForms() :
-														null
-									}
-								/>
-							</View>
+			{/* <KeyboardAvoidingView style={{ flex: 1, }} enabled behavior="padding"> */}
+			<MyHeader title={type} handleBackPress={haneBackPress} />
+			<FlatList
+				data={[0]}
+				showsVerticalScrollIndicator={false}
+				ListHeaderComponent={headerViews()}
+				contentContainerStyle={{ paddingBottom: 40 }}
+				renderItem={() =>
+					<>
+						<View style={{ marginHorizontal: -10, height: "100%" }}>
+							<FlatList
+								horizontal
+								ref={swiperRef}
+								scrollEnabled={false}
+								data={[...Array(4)]}
+								renderItem={({ _, index }) =>
+									index == 0 ? infoForms() :
+										index == 1 ? authForms() :
+											index == 2 ? licenceView() :
+												index == 3 ? carForms() :
+													null
+								}
+							/>
+						</View>
 
-						</>
-					}
+					</>
+				}
+			/>
+			<View style={{ paddingBottom: 10, paddingTop: 5 }}>
+				<MyButton
+					handlePress={() => currSwiper != 3 ? setCurrSwiper(currSwiper + 1) : navigation.goBack()}
+					title={currSwiper == 3 ? "Submit" : "Next"}
+					color={colors.primary}
 				/>
-				<View style={{ paddingBottom: 10, paddingTop: 5 }}>
-					<MyButton
-						handlePress={() => currSwiper != 3 ? setCurrSwiper(currSwiper + 1) : navigation.goBack()}
-						title={currSwiper == 3 ? "Submit" : "Next"}
-						color={colors.primary}
-					/>
-				</View>
-			</KeyboardAvoidingView>
+			</View>
+			{/* </KeyboardAvoidingView> */}
 		</RootView>
 
 	)

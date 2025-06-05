@@ -7,50 +7,52 @@ import { colors, icons } from "../../utils"
 import { MyButton } from "../../components/Buttons"
 import { Row } from "../../UIComponents/FlexViews"
 import routes from "../../navigations/routes"
+import MyKeyboardAvoidingView from "../../components/MyKeyboardAvoidingView"
 
 const ForgotPass = ({ navigation }) => {
 	return (
 		<RootView >
-			<View style={__styles.container}>
+			<MyKeyboardAvoidingView>
+				<View style={__styles.container}>
 
-				<View style={{ alignItems: 'center', }}>
-					<Heading fontSize={25} >
-						Reseting your password
-					</Heading>
-					<Regular color={colors.icon} fontFamily='m' >
-						Please enter your email. So we could verify it.
-					</Regular>
-				</View>
+					<View style={{ alignItems: 'center', paddingTop: "25%" }}>
+						<Heading fontSize={25} >
+							Reseting your password
+						</Heading>
+						<Regular color={colors.icon} fontFamily='m' >
+							Please enter your email. So we could verify it.
+						</Regular>
+					</View>
 
-				<Formik
-					initialValues={{ email: "", password: "" }}
-					onSubmit={() => navigation.navigate(routes.OTP)}
-				>
-					{({ values, handleChange, handleSubmit, handleBlur }) =>
-						<View style={{ marginTop: 10 }}>
-							<MyInputs
-								label="Email"
-								value={values.email}
-								handleChange={handleChange('email')}
-								placeholder="Johnsmith@gmail.com"
-								style={{ width: "100%" }}
-							/>
+					<Formik
+						initialValues={{ email: "", password: "" }}
+						onSubmit={() => navigation.navigate(routes.OTP)}
+					>
+						{({ values, handleChange, handleSubmit, handleBlur }) =>
+							<View style={{ marginTop: 10 }}>
+								<MyInputs
+									label="Email"
+									value={values.email}
+									handleChange={handleChange('email')}
+									placeholder="Johnsmith@gmail.com"
+									style={{ width: "100%" }}
+									autoFocus={true}
+								/>
 
-							<MyButton
-								handlePress={handleSubmit}
-								title="Verify" style={{ marginTop: 30, }} letterSpacing={3} />
-						</View>}
-				</Formik>
-			</View >
+								<MyButton
+									handlePress={handleSubmit}
+									title="Verify" style={{ marginTop: 30, }} letterSpacing={3} />
+							</View>}
+					</Formik>
+				</View >
+			</MyKeyboardAvoidingView>
 		</RootView >
 	)
 }
 
 const __styles = StyleSheet.create({
 	container: {
-		flex: 1,
-		marginTop: 100,
-		alignItems: 'center',
+
 	}
 })
 

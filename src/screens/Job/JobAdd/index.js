@@ -8,7 +8,7 @@ import { MyButton } from '../../../components/Buttons'
 import PhoneInput from '../../../components/PhoneInput'
 import { colors, icons } from '../../../utils'
 import { SwiperFlatList } from 'react-native-swiper-flatlist';
-import { Description, Regular, Title } from '../../../components/Typography'
+import { Description, Heading, Regular, Title } from '../../../components/Typography'
 import { __styles } from './__styles'
 import routes from '../../../navigations/routes'
 import DraggableFlatList, {
@@ -42,7 +42,7 @@ const JobAdd = ({ navigation }) => {
             label="Fare"
             isNumber={true}
             placeholder="200..."
-            rightIcon={() => icons?.pound(colors.primary,15)}
+            rightIcon={() => icons?.pound(colors.primary, 15)}
 
           />
           {/* 
@@ -98,78 +98,95 @@ const JobAdd = ({ navigation }) => {
     )
   }
 
+  const routeView = (index, isActive) => {
+    return (
+      <View style={{ width: 40, marginRight: 5, alignItems: "center" }} >
+        <View style={{ borderLeftWidth: 1,  borderLeftColor: (index == 0 && !isActive) ? colors.white : colors.icons, flex: 1 }} />
+        <View style={{ height: 10, width: 10, borderRadius: 10 / 2, backgroundColor: colors.icons, alignItems: "center", justifyContent: "center" }} >
+          <View style={{ height: 5, width: 5, borderRadius: 5 / 2, backgroundColor: colors.white }} />
+        </View>
+        <View style={{ borderLeftWidth: 1,  borderLeftColor: (index == (taskslist.length - 1) && !isActive) ? colors.white : colors.icons, flex: 1 }} />
+      </View>
+    )
+  }
+
   const __renderItem = ({ item, getIndex, isActive, drag }) => {
     return (
       <ScaleDecorator>
-        <Pressable
-          style={[__styles.taskView, { backgroundColor: isActive ? colors.lightBG : colors.lightBG }]} >
+        <Row>
+          {/* {routeView(getIndex(), isActive)} */}
+          <Flex flex={1}>
+            <Pressable
+              style={[__styles.taskView, { backgroundColor: isActive ? colors.lightBG : colors.lightBG }]} >
 
-          <Row>
-            <Flex style={__styles.leftBox} flex={1}>
-              <Flex flex={1}>
-                <Regular fontFamily='B'>{item?.time}</Regular>
-                <Description >{item?.date}</Description>
-              </Flex>
-
-              <Pressable
-                onLongPress={drag}
-                style={{ height: 20, width: 20, backgroundColor: colors.primaryLight, borderRadius: 20 / 2, alignItems: "center", justifyContent: "center", }}>
-                {icons.drag(colors.primary, 18)}
-              </Pressable>
-
-
-            </Flex>
-            <Flex flex={3} style={__styles.rightBox} >
-              <Row alignItems="center">
-                <Flex flex={1}>
-                  <Title style={{ textTransform: "capitalize" }} >{item?.type}</Title>
-                </Flex>
-                <Row alignItems="center">
-                  {icons.person(colors.icon, 12)}
-                  <Flex ml={2}>
-                    <Regular fontFamily='M' >{item?.person}</Regular>
+              <Row>
+                <Flex style={__styles.leftBox} flex={1}>
+                  <Flex flex={1}>
+                    <Regular fontFamily='B'>{item?.time}</Regular>
+                    <Description >{item?.date}</Description>
                   </Flex>
-                </Row>
-              </Row>
-              {item?.phone &&
-                <Flex mt={2}>
+
+                  <Pressable
+                    onLongPress={drag}
+                    style={{ height: 20, width: 20, backgroundColor: colors.primaryLight, borderRadius: 20 / 2, alignItems: "center", justifyContent: "center", }}>
+                    {icons.drag(colors.primary, 18)}
+                  </Pressable>
+
+
+                </Flex>
+                <Flex flex={3} style={__styles.rightBox} >
                   <Row alignItems="center">
-                    {icons.phoneFilled(colors.primary, 12)}
-                    <Flex ml={3}>
-                      <Regular fontFamily='B' color={colors.primary} >{item?.phone}</Regular>
+                    <Flex flex={1}>
+                      <Title fontFamily='B' style={{ textTransform: "capitalize" }} >{item?.type}</Title>
+                    </Flex>
+                    <Row alignItems="center">
+                      {icons.person(colors.icon, 12)}
+                      <Flex ml={2}>
+                        <Regular fontFamily='M' >{item?.person}</Regular>
+                      </Flex>
+                    </Row>
+                  </Row>
+                  {item?.phone &&
+                    <Flex mt={2}>
+                      <Row alignItems="center">
+                        {icons.phoneFilled(colors.primary, 12)}
+                        <Flex ml={3}>
+                          <Regular fontFamily='B' color={colors.primary} >{item?.phone}</Regular>
+                        </Flex>
+                      </Row>
+                    </Flex>}
+                  <Flex mt={2}>
+                    <Regular>{item?.address}</Regular>
+                  </Flex>
+
+                  <Row alignItems="center" marginTop={10}>
+                    <Flex>
+                      <TouchableOpacity onPress={() => navigation.navigate(routes?.addLocation)}>
+                        <Row alignItems="center">
+                          {icons.edit2(colors.primary, 15)}
+                          <Flex ml={2}>
+                            <Regular color={colors.primary}>{"Edit"}</Regular>
+                          </Flex>
+                        </Row>
+                      </TouchableOpacity>
+                    </Flex>
+
+                    <Flex ml={15} >
+                      <TouchableOpacity>
+                        <Row alignItems="center">
+                          {icons.trashFilled(colors.primary, 15)}
+                          <Flex ml={2}>
+                            <Regular color={colors.primary}>{"Remove"}</Regular>
+                          </Flex>
+                        </Row>
+                      </TouchableOpacity>
                     </Flex>
                   </Row>
-                </Flex>}
-              <Flex mt={2}>
-                <Regular>{item?.address}</Regular>
-              </Flex>
-
-              <Row alignItems="center" marginTop={10}>
-                <Flex>
-                  <TouchableOpacity onPress={() => navigation.navigate(routes?.addLocation)}>
-                    <Row alignItems="center">
-                      {icons.edit2(colors.primary, 15)}
-                      <Flex ml={2}>
-                        <Regular color={colors.primary}>{"Edit"}</Regular>
-                      </Flex>
-                    </Row>
-                  </TouchableOpacity>
-                </Flex>
-
-                <Flex ml={15} >
-                  <TouchableOpacity>
-                    <Row alignItems="center">
-                      {icons.trashFilled(colors.primary, 15)}
-                      <Flex ml={2}>
-                        <Regular color={colors.primary}>{"Remove"}</Regular>
-                      </Flex>
-                    </Row>
-                  </TouchableOpacity>
                 </Flex>
               </Row>
-            </Flex>
-          </Row>
-        </Pressable>
+            </Pressable>
+          </Flex>
+        </Row>
       </ScaleDecorator>
     )
   }
@@ -205,7 +222,7 @@ const JobAdd = ({ navigation }) => {
             data={locationList}
             keyExtractor={(item) => item.address}
             onDragEnd={({ data }) => setLocationList(data)}
-            ItemSeparatorComponent={seprator}
+            // ItemSeparatorComponent={seprator}
             renderItem={__renderItem}
             ListHeaderComponent={informationView()}
             ListFooterComponent={footerView()}

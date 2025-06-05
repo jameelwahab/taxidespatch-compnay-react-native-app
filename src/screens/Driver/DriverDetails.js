@@ -1,5 +1,5 @@
 import { colors, icons } from "../../utils"
-import { StyleSheet, View, Image, TouchableOpacity, FlatList, StatusBar } from "react-native"
+import { StyleSheet, View, Image, TouchableOpacity, FlatList, StatusBar, Pressable, Share, Linking } from "react-native"
 import { Row } from "../../UIComponents/FlexViews"
 import { Description, Heading, Regular } from "../../components/Typography"
 import { IconButton } from "../../components/Buttons"
@@ -44,18 +44,25 @@ const DriverDetails = ({ navigation, route }) => {
 					<View style={{ marginTop: 15, marginBottom: 10 }}>
 						<Row>
 							<IconButton
+								handlePress={() => {
+									Linking.openURL(`sms:03013636007`)
+								}}
 								icon={() => icons.message2(colors.white)}
 								color={colors.white + '00'}
 								style={{ borderWidth: 1, borderColor: colors.white, marginRight: 15 }}
 								size={40}
 							/>
 							<IconButton
+							handlePress={() => {
+									Linking.openURL(`tel:03013636007`)
+								}}
 								icon={() => icons.phone(colors.white)}
 								color={colors.white + '00'}
 								style={{ borderWidth: 1, borderColor: colors.white, marginRight: 15 }}
 								size={40}
 							/>
 							<IconButton
+							handlePress={()=>Linking.openURL('whatsapp://send?text=&phone=03013636007')}
 								icon={() => icons.whatsapp(colors.white)}
 								color={colors.white + '00'}
 								style={{ borderWidth: 1, borderColor: colors.white, marginRight: 15 }}
@@ -186,12 +193,13 @@ const DriverDetails = ({ navigation, route }) => {
 											<Row alignItems="center">
 												<IconButton
 													disable
-													icon={() => item.icon(colors.primary, 12)}
-													size={25} color={colors.primary + '22'}
+													icon={() => item.icon(colors.primary, 15)}
+													size={25}
+													color={colors.primary + '22'}
 												/>
 												<Description style={{ marginLeft: 5 }}>{item.title}</Description>
 											</Row>
-											<Description style={{ width: "50%" }} fontFamily="B" align="right">{item.value}</Description>
+											<Regular style={{ width: "60%" }} fontFamily="B" align="right">{item.value}</Regular>
 										</Row>
 									</View>
 								}
@@ -227,6 +235,7 @@ const DriverDetails = ({ navigation, route }) => {
 				}
 			/>
 			<ImageView
+
 				images={selectedImg.img}
 				imageIndex={0}
 				visible={selectedImg.isVisible}
