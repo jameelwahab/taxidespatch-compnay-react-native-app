@@ -15,6 +15,8 @@ import DriversList from '../screens/Job/DriversList';
 import ForgotPass from '../screens/Auth/ForgotPass';
 import ChangePass from '../screens/Auth/ChangePass';
 import OTP from '../screens/Auth/OTP';
+import EditProfile from '../screens/Accounts/EditProfile';
+import WebViewScreen from '../screens/Accounts/WebView';
 
 const Stack = createNativeStackNavigator();
 
@@ -43,7 +45,11 @@ const MainStack = () => {
 
 			<Stack.Screen name={routes.jobDetail} component={JobDetail} />
 			<Stack.Screen name={routes.selectDriver} component={DriversList}
-				options={{ animation: "none", }}	/>
+				options={{ animation: "none", }} />
+
+			<Stack.Screen name={routes.editProfile} component={EditProfile} />
+			<Stack.Screen name={routes.webView} component={WebViewScreen} />
+
 		</Stack.Navigator>
 	);
 }

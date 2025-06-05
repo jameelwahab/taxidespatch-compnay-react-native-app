@@ -17,11 +17,15 @@ const routes = {
 	addJob: "ADD_JOB_SCREEN",
 	addLocation: "ADD_LOCATION_SCREEN",
 	accounts: "ACCOUNTS_SCREEN",
-	selectDriver:"SELECT_DRIVER_SCREEN",
+	selectDriver: "SELECT_DRIVER_SCREEN",
 
 	notification: "NOTIFICATIONS_SCREEN",
 	chats: "CHAT_DETAILS_SCREEN",
 	jobDetail: "JOB_DETAIL_SCREEN",
+
+	editProfile: "EDIT_PROFILE_SCREEN",
+	webView: "WEB_VIEW_SCREEN",
+
 
 }
 
