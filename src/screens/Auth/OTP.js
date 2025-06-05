@@ -34,7 +34,7 @@ const OTP = ({ navigation, route }) => {
 	const topView = () => {
 		return (
 			<View>
-				<View style={{ alignItems: 'center',paddingTop: "25%"  }}>
+				<View style={{ alignItems: 'center', paddingTop: "25%" }}>
 					<Heading fontSize={25} >
 						Reseting your password
 					</Heading>
@@ -81,7 +81,7 @@ const OTP = ({ navigation, route }) => {
 			>
 				{({ handleChange, values, handleBlur, handleSubmit, errors, touched, isValidating }) => {
 					return (
-						<View style={{marginTop: 20  }}>
+						<View style={{ marginTop: 20 }}>
 							<View style={{}}>
 								<OTPInputView
 									style={{
