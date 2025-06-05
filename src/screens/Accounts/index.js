@@ -3,11 +3,11 @@ import React from 'react'
 import RootView from '../../components/RootView'
 
 const Accounts = () => {
-  return (
-    <RootView isInBottomTab>
-      <Text>Accounts</Text>
-    </RootView>
-  )
+	return (
+		<RootView isInBottomTab>
+			<Text>Watashi no hitora nai speedo</Text>
+		</RootView>
+	)
 }
 
 export default Accounts
