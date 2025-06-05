@@ -9,6 +9,8 @@ import { colors, icons } from '../../../utils'
 import { MyButton } from '../../../components/Buttons'
 import { Regular, Title } from '../../../components/Typography'
 import PhoneInput from '../../../components/PhoneInput'
+import MyCheckBox from '../../../components/MyCheckBox'
+import MyKeyboardAvoidingView from '../../../components/MyKeyboardAvoidingView'
 
 const LocationAdd = ({ navigation }) => {
   const [type, setType] = useState({ title: "Pickup", value: "pickup" });
@@ -17,7 +19,7 @@ const LocationAdd = ({ navigation }) => {
     <RootView>
       <MyHeader />
       <Flex flex={1}>
-        <ScrollView>
+        <MyKeyboardAvoidingView>
           <SelectionView
             label="Select Purpose"
             value={type}
@@ -25,39 +27,96 @@ const LocationAdd = ({ navigation }) => {
             list={[{ title: "Pickup", value: "pickup" }, { title: "Drop", value: "drop" },]}
           />
 
-          {/* {type?.value == "pickup" && */}
-          <Row>
-            <Flex flex={1}>
-              <MyInputs
-                label="Date"
-                placeholder="DD-MM-YYYY"
-                rightIcon={() => icons.calendar(colors.primary)}
-              />
-            </Flex>
-            <Flex flex={1} ml={10}>
-              <MyInputs
-                label="Time"
-                placeholder="hh:mm"
-                rightIcon={() => icons.clock(colors.primary)}
-              />
-            </Flex>
-          </Row>
-          {/* } */}
-
           <MyInputs
             label={"Location"}
             rightIcon={() => icons.location(colors.primary)}
           />
 
+
+          {type?.value == "pickup" ?
+            <Row>
+              <Flex flex={1}>
+                <MyInputs
+                  label="Date"
+                  placeholder="DD-MM-YYYY"
+                  rightIcon={() => icons.calendar(colors.primary)}
+                />
+              </Flex>
+              <Flex flex={1} ml={10}>
+                <MyInputs
+                  label="Time"
+                  placeholder="hh:mm"
+                  rightIcon={() => icons.clock(colors.primary)}
+                />
+              </Flex>
+            </Row> :
+            <Flex flex={1}>
+              <MyInputs
+                label="Estimated Time"
+                placeholder="120 mins"
+                rightIcon={() => icons.clock(colors.primary)}
+              />
+            </Flex>
+
+          }
+
+
           <MyInputs
             label={"No. of Pessengers"}
+            isNumber={true}
           />
+
+
+          {type?.value == "pickup" &&
+            <MyInputs
+              label={"No. of Luggages"}
+              isNumber={true}
+            />}
+
 
           {type?.value == "pickup" &&
             <PhoneInput
               label="Phone Number"
               placeholder="301XXXXXXX"
             />}
+
+          {type?.value == "pickup" &&
+            <>
+              <Flex mt={20}>
+                <Row alignItems="center" paddingHorizontal={1}>
+                  <Flex flex={1}>
+                    <Row alignItems="center">
+                      {icons.babyseat(colors.primary, 22)}
+                      <Flex ml={10}>
+                        <Title fontFamily='B'>Baby Chair</Title>
+                      </Flex>
+                    </Row>
+                  </Flex>
+                  <MyCheckBox pb={0} />
+                </Row>
+
+              </Flex>
+
+              <Flex mt={20}>
+                <Row alignItems="center" paddingHorizontal={1}>
+                  <Flex flex={1}>
+                    <Row alignItems="center">
+                      {icons.wheelChair(colors.primary, 22)}
+                      <Flex ml={10}>
+                        <Title fontFamily='B'>Wheel Chair</Title>
+                      </Flex>
+                    </Row>
+                  </Flex>
+                  <MyCheckBox pb={0} />
+                </Row>
+              </Flex>
+            </>
+          }
+          <MyInputs
+            label={"Notes"}
+            multiline={true}
+          />
+
 
 
 
@@ -68,10 +127,10 @@ const LocationAdd = ({ navigation }) => {
           </Flex>
 
 
-        </ScrollView>
+        </MyKeyboardAvoidingView >
 
-      </Flex>
-    </RootView>
+      </Flex >
+    </RootView >
   )
 }
 

@@ -37,6 +37,11 @@ const JobAdd = ({ navigation }) => {
             placeholder="John..."
           />
 
+          <MyInputs
+            label="Detail"
+            placeholder="Any instruction or detail about job"
+          />
+
 
           <MyInputs
             label="Fare"
@@ -101,11 +106,11 @@ const JobAdd = ({ navigation }) => {
   const routeView = (index, isActive) => {
     return (
       <View style={{ width: 40, marginRight: 5, alignItems: "center" }} >
-        <View style={{ borderLeftWidth: 1,  borderLeftColor: (index == 0 && !isActive) ? colors.white : colors.icons, flex: 1 }} />
+        <View style={{ borderLeftWidth: 1, borderLeftColor: (index == 0 && !isActive) ? colors.white : colors.icons, flex: 1 }} />
         <View style={{ height: 10, width: 10, borderRadius: 10 / 2, backgroundColor: colors.icons, alignItems: "center", justifyContent: "center" }} >
           <View style={{ height: 5, width: 5, borderRadius: 5 / 2, backgroundColor: colors.white }} />
         </View>
-        <View style={{ borderLeftWidth: 1,  borderLeftColor: (index == (taskslist.length - 1) && !isActive) ? colors.white : colors.icons, flex: 1 }} />
+        <View style={{ borderLeftWidth: 1, borderLeftColor: (index == (taskslist.length - 1) && !isActive) ? colors.white : colors.icons, flex: 1 }} />
       </View>
     )
   }
@@ -143,6 +148,13 @@ const JobAdd = ({ navigation }) => {
                       {icons.person(colors.icon, 12)}
                       <Flex ml={2}>
                         <Regular fontFamily='M' >{item?.person}</Regular>
+                      </Flex>
+                    </Row>
+
+                     <Row style={{marginLeft:10}} alignItems="center">
+                      {icons.luggage(colors.icon, 12)}
+                      <Flex ml={2}>
+                        <Regular fontFamily='M' >{item?.bags}</Regular>
                       </Flex>
                     </Row>
                   </Row>
@@ -240,6 +252,7 @@ const taskslist = [
   {
     type: "pickup",
     person: 2,
+    bags: 2,
     address: "Saeed Center 1st Floor office no 2, Sahiwal, 57000, Pakistan",
     date: "May 29",
     time: "09:30 PM",
@@ -248,6 +261,7 @@ const taskslist = [
   {
     type: "pickup",
     person: 1,
+    bags: 0,
     address: "Scheme 2 Farid Town, Sahiwal, Pakistan",
     date: "May 29",
     time: "10:00 PM"
@@ -255,8 +269,10 @@ const taskslist = [
   {
     type: "drop",
     person: 2,
+    bags: 2,
     address: "M3MQ+PFR, Naiki Midhali Road, Sahiwal, Pakistan",
     date: "May 30",
-    time: "12:00 PM"
+    time: "12:00 PM",
+    estimatedTime:120
   }
 ]

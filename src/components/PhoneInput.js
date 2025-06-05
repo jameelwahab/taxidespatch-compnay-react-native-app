@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, TextInput, TouchableOpacity } from 'react-native'
+import { View, Text, StyleSheet, TextInput, TouchableOpacity, Platform } from 'react-native'
 import React, { useState } from 'react'
 import { Flex } from '../UIComponents/FlexViews'
 import countriesList from '../assets/data/countryList.json'
@@ -79,10 +79,10 @@ export default PhoneInput
 const __styles = StyleSheet.create({
 
   text_input_view: {
-    borderWidth: 0.1,
-    borderColor: colors.border,
+    borderWidth: Platform.OS == "android" ? 0.2 : 0.2,
+    borderColor: colors.primary + "99",
     backgroundColor: colors.inputView,
-    height: 40,
+    height: 45,
     paddingHorizontal: 5,
     // paddingHorizontal: 10,
     // paddingVertical: 7,
