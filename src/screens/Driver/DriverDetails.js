@@ -7,10 +7,11 @@ import ImageView from "react-native-image-viewing";
 import { useState } from "react"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import RootView from "../../components/RootView"
+import routes from "../../navigations/routes"
 
 const DriverDetails = ({ navigation, route }) => {
 	const { item } = route.params
-	const [selectedImg, setSelectedImg] = useState({ isVisible: false, img: [{ uri: "" }] })
+	const [selectedImg, setSelectedImg] = useState({ isVisible: false, img: [{ uri: "" }], index: 0 })
 	const { top } = useSafeAreaInsets()
 
 	const profileView = () => {
@@ -53,7 +54,7 @@ const DriverDetails = ({ navigation, route }) => {
 								size={40}
 							/>
 							<IconButton
-							handlePress={() => {
+								handlePress={() => {
 									Linking.openURL(`tel:03013636007`)
 								}}
 								icon={() => icons.phone(colors.white)}
@@ -62,7 +63,7 @@ const DriverDetails = ({ navigation, route }) => {
 								size={40}
 							/>
 							<IconButton
-							handlePress={()=>Linking.openURL('whatsapp://send?text=&phone=03013636007')}
+								handlePress={() => Linking.openURL('whatsapp://send?text=&phone=03013636007')}
 								icon={() => icons.whatsapp(colors.white)}
 								color={colors.white + '00'}
 								style={{ borderWidth: 1, borderColor: colors.white, marginRight: 15 }}
@@ -82,11 +83,13 @@ const DriverDetails = ({ navigation, route }) => {
 		const context = [
 			{
 				for: "Info",
+				profile: item.profile,
 				values: [
 					{
 						title: "Name",
 						value: item.name,
 						icon: icons.phone,
+						disable: true
 					},
 					{
 						title: "Email",
@@ -98,6 +101,12 @@ const DriverDetails = ({ navigation, route }) => {
 						title: "Address",
 						value: "Saeeb Center, Street 8, near neon school",
 						icon: icons.point,
+					},
+					{
+						title: "Contact Number",
+						value: item.number,
+						icon: icons.phone,
+						disable: true
 					},
 					{
 						title: "Date of birth",
@@ -135,11 +144,13 @@ const DriverDetails = ({ navigation, route }) => {
 				values: [
 					{
 						title: "Number",
+						key: "licenceID",
 						value: "2323kj23h23v23p23j23k",
 						icon: icons.card
 					},
 					{
 						title: "Expiry Date",
+						key: "licenceExpiry",
 						value: "10/10/10",
 						icon: icons.calendar
 					},
@@ -151,24 +162,67 @@ const DriverDetails = ({ navigation, route }) => {
 					{ uri: "https://preview.redd.it/v4b1yhny2b091.jpg?width=640&crop=smart&auto=webp&s=80678ed62f539a7ee8bdf1b50a5879d839184ba2" },
 					{ uri: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQutxhG9WzLe6pCkGrUzRDcn8aHdT8-eI4IKvDxoAq0oG7CNDuOik_Gv6ss21j8hwjERDU&usqp=CAU" },
 					{ uri: "https://s1.cdn.autoevolution.com/images/news/toyota-supra-gt-r-looks-like-a-supercar-killer-146329_1.jpg" },
+					{ uri: "https://w0.peakpx.com/wallpaper/5/149/HD-wallpaper-nissan-gtr-vs-supra-nissan-gtr-toyota-supra-cars-deviantart.jpg" },
+					{ uri: "https://preview.redd.it/v4b1yhny2b091.jpg?width=640&crop=smart&auto=webp&s=80678ed62f539a7ee8bdf1b50a5879d839184ba2" },
+					{ uri: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQutxhG9WzLe6pCkGrUzRDcn8aHdT8-eI4IKvDxoAq0oG7CNDuOik_Gv6ss21j8hwjERDU&usqp=CAU" },
+					{ uri: "https://s1.cdn.autoevolution.com/images/news/toyota-supra-gt-r-looks-like-a-supercar-killer-146329_1.jpg" },
 					{ uri: "https://w0.peakpx.com/wallpaper/5/149/HD-wallpaper-nissan-gtr-vs-supra-nissan-gtr-toyota-supra-cars-deviantart.jpg" }
 				],
 				values: [
 					{
 						title: "Model Name",
+						key: "modelName",
 						value: item.car,
 						icon: icons.car,
 					},
 					{
-						title: "Insurance Number",
+						title: "Model Year",
+						key: "modelYear",
+						value: "2024",
+						icon: icons.calendar,
+					},
+					{
+						title: "Car Number",
+						key: "carNumber",
+						value: "66456",
+						icon: icons.car,
+					},
+					{
+						title: "Seats",
+						key: "seats",
+						value: "4",
+						icon: icons.seat,
+					},
+					{
+						title: "Car Type",
+						key: "carType",
+						value: "Executive",
+						icon: icons.car,
+					},
+					{
+						title: "Insurance ID",
+						key: "insuranceID",
 						value: "32j32kj23if0das0aj0dsfj0",
 						icon: icons.card,
 					},
 					{
 						title: "Expiry Date",
+						key: "insuranceExpiry",
 						value: "10/10/10",
 						icon: icons.calendar
-					}
+					},
+					{
+						title: "MOT ID",
+						key: "motID",
+						value: "32j32kj23if0das0aj0dsfj0",
+						icon: icons.card,
+					},
+					{
+						title: "Expiry Date",
+						key: "motExpiry",
+						value: "10/10/10",
+						icon: icons.calendar
+					},
 				]
 			}
 		]
@@ -181,13 +235,27 @@ const DriverDetails = ({ navigation, route }) => {
 					ItemSeparatorComponent={<View style={{ borderColor: colors.border, marginVertical: 10 }} />}
 					renderItem={(val) =>
 						<View>
-							<Heading color={colors.black}>{val.item.for}</Heading>
+							<Row alignItems="center" justifyContent="space-between">
+								<Heading color={colors.black}>{val.item.for}</Heading>
+								<TouchableOpacity
+									style={{ padding: 5 }}
+									onPress={() => navigation.navigate(routes.addEditDriver, {
+										item: val.item.values,
+										type: "Edit",
+										index: val.index,
+										imgs: val.item.imgs,
+										profile: item.profile,
+									})}
+								>
+									{icons.edit2(undefined, 13)}
+								</TouchableOpacity>
+							</Row>
 							<FlatList
 								style={{ marginTop: 10 }}
 								data={val.item.values}
 								ItemSeparatorComponent={<View style={{ height: 10 }} />}
 								KeyExtractor={(_, index) => index.toString()}
-								renderItem={({ item }) =>
+								renderItem={({ item }) => !item?.disable &&
 									<View>
 										<Row alignItems="center" justifyContent="space-between">
 											<Row alignItems="center">
@@ -204,13 +272,30 @@ const DriverDetails = ({ navigation, route }) => {
 									</View>
 								}
 							/>
-							<Row alignItems="flex-end" justifyContent="flex-end">
-								{!!val.item.imgs &&
-									<TouchableOpacity onPress={() => setSelectedImg({ isVisible: true, img: val.item.imgs })}>
-										<Description underlined color={colors.primary}>View Images</Description>
-									</TouchableOpacity>
-								}
-							</Row>
+
+							{!!val.item.imgs &&
+								<View style={{ marginTop: 10 }}>
+									<Row style={{}}>
+										{val.item.imgs.map((el, index) => index < 4 &&
+											<TouchableOpacity
+												style={{ marginRight: 10 }}
+												key={index}
+												onPress={() => setSelectedImg({ isVisible: true, img: val.item.imgs, index })}
+											>
+												<View style={{ borderRadius: 5, overflow: "hidden" }}>
+													{index == 3 &&
+														<View
+															style={{ zIndex: 1, backgroundColor: colors.black + '50', alignItems: 'center', justifyContent: "center", position: "absolute", width: "100%", height: "100%" }}>
+															<Description color={colors.white}>{val.item.imgs.length - 4 + "+"}</Description>
+														</View>}
+													<Image source={el} style={{ width: 78, height: 78, }} />
+												</View>
+											</TouchableOpacity>
+										)}
+									</Row>
+								</View>
+							}
+
 						</View>
 					}
 				/>
@@ -235,9 +320,8 @@ const DriverDetails = ({ navigation, route }) => {
 				}
 			/>
 			<ImageView
-
 				images={selectedImg.img}
-				imageIndex={0}
+				imageIndex={selectedImg.index}
 				visible={selectedImg.isVisible}
 				onRequestClose={() => setSelectedImg({ isVisible: false, img: [{ uri: "" }] })}
 			/>

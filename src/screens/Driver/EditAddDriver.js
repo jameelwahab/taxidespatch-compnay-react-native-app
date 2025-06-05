@@ -1,103 +1,143 @@
 import RootView from "../../components/RootView"
 import MyHeader from "../../components/MyHeader"
-import { Dimensions, KeyboardAvoidingView, Pressable, View, Platform, BackHandler } from "react-native"
+import { Dimensions, Pressable, View, Platform, } from "react-native"
 import { Description, Regular, Title } from "../../components/Typography";
 import { Row } from "../../UIComponents/FlexViews";
 import { IconButton, MyButton, formRatioBtn } from "../../components/Buttons";
 import { colors, icons } from "../../utils";
 import { FlatList } from "react-native"
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Formik } from "formik";
+import { useEffect, useRef, useState } from "react";
+import { Formik, useFormik } from "formik";
 import MyInputs from "../../components/MyInputs";
 import ImageUploader from "../../components/ImageUploader";
-import { useFocusEffect } from "@react-navigation/native";
 import useBackHandler from "../../hooks/useBackHandler";
+import { TouchableOpacity } from "react-native-gesture-handler";
+import MyCalender from "../../components/MyCalender";
+import dayjs from "dayjs";
+import MyModalList from "../../components/MyModalList";
 
 const width = Dimensions.get("screen").width
 
 const EditAddDriver = ({ navigation, route }) => {
-	const { type } = route.params;
+	const { type, item, index: headerIndex, profile, imgs } = route.params;
+	const isEdit = type == "Edit" || type == "edit"
 	const swiperRef = useRef(null)
-	const [currSwiper, setCurrSwiper] = useState(0)
+	const [currSwiper, setCurrSwiper] = useState(isEdit ? headerIndex : 0)
+	const ref_calender = useRef(null)
+	const ref_car_selection = useRef(null)
+
+	const { values, handleChange, handleBlur, setFieldValue } = useFormik({
+		initialValues: {
+			firstName: "", lastName: "", gender: "Male", dateofbirth: "", contactnumber: "", address: "",
+			email: "", password: "",
+			licenceID: "", licenceExpiry: "",
+			modelname: "", modelyear: "", carnumber: "", seats: "", carType: "", insuranceid: "", insuranceExpiry: "", motID: "", motExpiry: ""
+		},
+	})
 
 	useEffect(() => {
-		swiperRef.current?.scrollToIndex({ index: currSwiper, animated: true })
-		console.log(currSwiper, "from effect")
+		if (!isEdit) {
+			swiperRef.current?.scrollToIndex({ index: currSwiper, animated: true })
+		}
 	}, [currSwiper])
+
+	useEffect(() => {
+		if (!isEdit) return
+		item.map(el => {
+			if (el.title == "Name") {
+				setFieldValue("firstName", el.value.split(" ")[0])
+				setFieldValue("lastName", el.value.split(" ")[1])
+			}
+			else {
+				setFieldValue(el.title.toLowerCase().split(" ").join(""), el.value)
+				if (!!el.key)
+					setFieldValue(el.key, el.value)
+			}
+		})
+	}, [route])
 
 
 
 	const haneBackPress = () => {
-		if (currSwiper == 0) {
+		if (currSwiper == 0 || isEdit) {
 			navigation.goBack()
+			return true
 		}
 		else {
 			setCurrSwiper(currSwiper - 1)
+			return true
 		}
-		return true
 	}
 
 	useBackHandler(haneBackPress)
 
 	const infoForms = () => {
 		return (
-			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: 20 }}>
+			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: isEdit ? 0 : 20 }}>
 				<Title>Personal Info</Title>
 				<Description>Please fill the driver personal information in belows fields.</Description>
-				<Formik
-					initialValues={{ firstName: "", lastName: "", gender: "Male", date: "", number: "", address: "" }}
-				>
-					{({ handleChange, values, handleSubmit, setFieldValue }) => (
-						<View>
-							<MyInputs
-								label="First Name"
-								values={values.firstName}
-								placeholder="John"
-								handleChange={handleChange('firstName')}
-							/>
-							<MyInputs
-								label="Last Name"
-								placeholder="smith"
-								values={values.lastName}
-								handleChange={handleChange('lastName')}
-							/>
+				<View>
+					<MyInputs
+						label="First Name"
+						value={values.firstName}
+						placeholder="John"
+						handleChange={handleChange('firstName')}
+					/>
+					<MyInputs
+						label="Last Name"
+						placeholder="smith"
+						value={values.lastName}
+						handleChange={handleChange('lastName')}
+					/>
 
-							<ImageUploader style={{ marginTop: 10, marginBottom: 5 }} />
+					<ImageUploader style={{ marginTop: 10, marginBottom: 5 }} defaultImg={isEdit ? { uri: profile } : undefined} />
 
-							{formRatioBtn({
-								title: "Gender",
-								list: ["Male", "Female"],
-								selected: values.gender,
-								handleSelect: (el) => setFieldValue("gender", el),
-								style: { marginBottom: -10 }
-							})}
+					{formRatioBtn({
+						title: "Gender",
+						list: ["Male", "Female"],
+						selected: values.gender,
+						handleSelect: (el) => setFieldValue("gender", el),
+						style: { marginBottom: -10 }
+					})}
 
-							<MyInputs
-								label="Date of Birth"
-								placeholder="10/10/10"
-								values={values.data}
-								handleChange={handleChange('date')}
-							/>
-							<MyInputs
-								label="Contact Number"
-								placeholder="0101000661"
-								values={values.number}
-								handleChange={handleChange('number')}
-							/>
-							<MyInputs
-								label="Address"
-								placeholder="Some place only you know"
-								values={values.address}
-								handleChange={handleChange('address')}
-							/>
-						</View>
-					)}
-				</Formik>
+					<MyCalender
+						ref={ref_calender}
+						onDateSelected={(date, type) => setFieldValue("dateofbirth", dayjs(date).format("DD-MM-YYYY"))}
+					/>
+
+					<MyInputs
+						label="Date of Birth"
+						placeholder="10/10/10"
+						value={values.dateofbirth}
+						rightIcon={() =>
+							<TouchableOpacity
+								onPress={() => ref_calender.current.openModal(undefined, "birth")}
+							>
+								{icons.calendar()}
+							</TouchableOpacity>
+						}
+					/>
+					<MyInputs
+						label="Contact Number"
+						placeholder="0101000661"
+						isNumber={true}
+						value={values.contactnumber}
+						handleChange={handleChange('contactnumber')}
+					/>
+					<MyInputs
+						label="Address"
+						placeholder="Some place only you know"
+						value={values.address}
+						handleChange={handleChange('address')}
+					/>
+
+				</View>
 			</View>
 		)
 	}
 
 	const headerViews = () => {
+		if (isEdit) return false
 		return (
 			<Row>
 				{headerList.map((el, index) =>
@@ -137,33 +177,27 @@ const EditAddDriver = ({ navigation, route }) => {
 
 	const authForms = () => {
 		return (
-			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: 20 }}>
+			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginBottom: 25 }}>
 				<Title>Account Credentials</Title>
 				<Description>Please Enter the email and password that driver would use to login into the app.</Description>
-				<Formik
-					initialValues={{ email: "", password: "" }}
-				>
-					{({ handleChange, values, handleBlur }) => (
-						<View style={{ marginTop: 10 }}>
-							<MyInputs
-								label="Email"
-								value={values.email}
-								handleChange={handleChange('email')}
-								placeholder="Johnsmith@gmail.com"
-								style={{ width: "100%" }}
-							/>
+				<View style={{ marginTop: 10 }}>
+					<MyInputs
+						label="Email"
+						value={values.email}
+						handleChange={handleChange('email')}
+						placeholder="Johnsmith@gmail.com"
+						style={{ width: "100%" }}
+					/>
 
-							<MyInputs
-								label="Password"
-								placeholder="**********"
-								value={values.password}
-								handleChange={handleChange("password")}
-								onBlur={handleBlur("password")}
-								isPassword={true}
-							/>
-						</View>
-					)}
-				</Formik>
+					<MyInputs
+						label="Password"
+						placeholder="**********"
+						value={values.password}
+						handleChange={handleChange("password")}
+						onBlur={handleBlur("password")}
+						isPassword={true}
+					/>
+				</View>
 			</View>
 		)
 	}
@@ -173,34 +207,40 @@ const EditAddDriver = ({ navigation, route }) => {
 			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: 20 }}>
 				<Title>Licence Credentials</Title>
 				<Description>{`Please fill the licences form that requir below. As it's import to know if the driver can drive`}</Description>
-				<Formik
-					initialValues={{ number: "", expiry: "" }}
-				>
-					{({ values, handleChange, handleSubmit, handleBlur }) => (
-						<View style={{ marginTop: 0 }}>
-							<MyInputs
-								label="Licence"
-								value={values.number}
-								handleChange={handleChange('number')}
-								placeholder="**************"
-								style={{ width: "100%" }}
-							/>
+				<View style={{ marginTop: 0 }}>
 
-							<MyInputs
-								label="Expiry Date"
-								value={values.expiry}
-								handleChange={handleChange('expiry')}
-								placeholder="01/01/01"
-								style={{ width: "100%" }}
-							/>
+					<MyInputs
+						label="Licence"
+						value={values.licenceID}
+						handleChange={handleChange('licenceID')}
+						placeholder="**************"
+						style={{ width: "100%" }}
+					/>
 
-							<ImageUploader label="Licence Front Image" style={{ marginVertical: 10 }} />
-							<ImageUploader label="Licence Back Image" />
+					<MyInputs
+						label="Expiry Date"
+						value={values.licenceExpiry}
+						rightIcon={() =>
+							<TouchableOpacity
+								onPress={() => ref_calender.current.openModal(undefined, "birth")}
+							>
+								{icons.calendar()}
+							</TouchableOpacity>
+						}
+						handleChange={handleChange('expiry')}
+						placeholder="01/01/01"
+						style={{ width: "100%" }}
+					/>
+
+					<MyCalender
+						ref={ref_calender}
+						onDateSelected={(date) => setFieldValue("licenceExpiry", dayjs(date).format("DD-MM-YYYY"))}
+					/>
+
+					<ImageUploader label="Licence Images" style={{ marginVertical: 10 }} multiple defaultImg={isEdit ? imgs : undefined} />
 
 
-						</View>
-					)}
-				</Formik>
+				</View>
 
 			</View>
 		)
@@ -208,103 +248,142 @@ const EditAddDriver = ({ navigation, route }) => {
 
 	const carForms = () => {
 		return (
-			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: 10 }}>
-				<Formik
-					initialValues={{ model: "", year: "", plate: "", seats: "", insurID: "", insurExp: "", motID: "", motExp: "" }}
-				>
-					{({ values, handleChange, handleSubmit, handleBlur }) => (
-						<View style={{ marginTop: 0 }}>
-							<Title>Car information</Title>
-							<Description>{`Please fill the car detail of the driver. It's would be nice to see if car is alright or not.`}</Description>
+			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: isEdit ? 0 : 10, marginBottom: isEdit ? 50 : 10 }}>
+				<View style={{ marginTop: 0 }}>
+					<Title>Car information</Title>
+					<Description>{`Please fill the car detail of the driver. It's would be nice to see if car is alright or not.`}</Description>
 
-							<MyInputs
-								label="Model Name"
-								value={values?.model}
-								placeholder="Toyota Supra"
-								handleChange={handleChange('model')}
-								style={{ width: "100%" }}
-							/>
-
-							<MyInputs
-								label="Model Year"
-								value={values?.year}
-								placeholder="2024"
-								handleChange={handleChange('year')}
-								style={{ width: "100%" }}
-							/>
-
-							<MyInputs
-								label="Car Number"
-								value={values?.plate}
-								placeholder="#####"
-								handleChange={handleChange('plate')}
-								style={{ width: "100%" }}
-							/>
-
-							<MyInputs
-								label="Number of Seats"
-								value={values?.seats}
-								placeholder="1"
-								handleChange={handleChange('seats')}
-								style={{ width: "100%" }}
-							/>
+					<MyInputs
+						label="Model Name"
+						value={values.modelname}
+						placeholder="Toyota Supra"
+						handleChange={handleChange('modelname')}
+						style={{ width: "100%" }}
+					/>
 
 
+					<MyInputs
+						label="Model Year"
+						value={values.modelyear}
+						isNumber={true}
+						placeholder="2024"
+						handleChange={handleChange('modelyear')}
+						style={{ width: "100%" }}
+					/>
 
-							<ImageUploader label="Car Images" style={{ marginVertical: 10 }} multiple={true} />
+					<MyInputs
+						label="Car Number"
+						value={values.carnumber}
+						placeholder="#####"
+						handleChange={handleChange('carnumber')}
+						style={{ width: "100%" }}
+					/>
 
-							<View>
-								<Title style={{ marginTop: 20, }}>Insurance information</Title>
-								<Description>Car Insurance information is required to make sure the vechicle is not illegal</Description>
-								<MyInputs
-									label="ID"
-									value={values.insurID}
-									handleChange={handleChange('insurID')}
-									placeholder="000000000"
-									style={{ width: "100%" }}
-								/>
+					<MyInputs
+						label="Number of Seats"
+						isNumber={true}
+						value={values.seats}
+						placeholder="2"
+						handleChange={handleChange('seats')}
+						style={{ width: "100%" }}
+					/>
 
-								<MyInputs
-									label="Expiry Date"
-									value={values.insurExp}
-									handleChange={handleChange('insurExp')}
-									placeholder="01/01/01"
-									style={{ width: "100%" }}
-								/>
+					<MyModalList
+						list={["7-seater", "4-seater", "Saloon", "Executive"]}
+						title="Please select the car type"
+						ref={ref_car_selection}
+						onSelected={(data) => setFieldValue("carType", data)}
+					/>
 
-								<ImageUploader label="Licence Image" style={{ marginVertical: 10 }} />
-							</View>
 
-							<View>
-								<Title style={{ marginTop: 20, }}>MOT information</Title>
-								<Description>{"Car MOT is require to make sure your vehicle is alright and is ready for the customers"}</Description>
-								<MyInputs
-									label="ID"
-									value={values.motID}
-									handleChange={handleChange('motID')}
-									placeholder="000000000"
-									style={{ width: "100%" }}
-								/>
-
-								<MyInputs
-									label="Expiry Date"
-									value={values.motExp}
-									handleChange={handleChange('motExp')}
-									placeholder="01/01/01"
-									style={{ width: "100%" }}
-								/>
-
-								<ImageUploader label="MOT Image" style={{ marginVertical: 10 }} />
-							</View>
+					<Pressable
+						onPress={() => ref_car_selection.current.openModal()}
+					>
+						<MyInputs
+							label="Car type"
+							enabled={false}
+							rightIcon={icons.down}
+							value={values?.carType}
+							placeholder="7 seater"
+							style={{ width: "100%" }}
+						/>
+					</Pressable>
 
 
 
-						</View>
-					)}
-				</Formik>
+					<ImageUploader label="Car Images" style={{ marginVertical: 10 }}
+						multiple={true}
+						defaultImg={isEdit ? imgs : undefined}
+					/>
+
+					<View>
+						<Title style={{ marginTop: 20, }}>Insurance information</Title>
+						<Description>Car Insurance information is required to make sure the vechicle is not illegal</Description>
+						<MyInputs
+							label="ID"
+							value={values.insuranceid}
+							handleChange={handleChange('insuranceid')}
+							placeholder="000000000"
+							style={{ width: "100%" }}
+						/>
+
+						<MyInputs
+							label="Expiry Date"
+							value={values.insuranceExpiry}
+							handleChange={handleChange('insuranceExpiry')}
+							placeholder="01/01/01"
+							style={{ width: "100%" }}
+							rightIcon={() =>
+								<TouchableOpacity
+									onPress={() => ref_calender.current.openModal(undefined, 'insurExp')}
+								>
+									{icons.calendar()}
+								</TouchableOpacity>
+							}
+						/>
+
+						<ImageUploader label="Licence Image" style={{ marginVertical: 10 }} />
+					</View>
+
+					<View>
+						<Title style={{ marginTop: 20, }}>MOT information</Title>
+						<Description>{"Car MOT is require to make sure your vehicle is alright and is ready for the customers"}</Description>
+						<MyInputs
+							label="ID"
+							value={values.motID}
+							handleChange={handleChange('motID')}
+							placeholder="000000000"
+							style={{ width: "100%" }}
+						/>
+
+						<MyInputs
+							label="Expiry Date"
+							value={values.motExpiry}
+							handleChange={handleChange('motExpiry')}
+							placeholder="01/01/01"
+							style={{ width: "100%" }}
+							rightIcon={() =>
+								<TouchableOpacity
+									onPress={() => ref_calender.current.openModal(undefined, 'motExp')}
+								>
+									{icons.calendar()}
+								</TouchableOpacity>
+							}
+						/>
+
+						<ImageUploader label="MOT Image" style={{ marginVertical: 10 }} />
+					</View>
+
+					<MyCalender
+						ref={ref_calender}
+						onDateSelected={(date, type) => setFieldValue(type, dayjs(date).format("DD-MM-YYYY"))}
+					/>
+
+				</View>
 			</View>
 		)
 	}
+
 
 	return (
 		<RootView>
@@ -317,18 +396,17 @@ const EditAddDriver = ({ navigation, route }) => {
 				contentContainerStyle={{ paddingBottom: 40 }}
 				renderItem={() =>
 					<>
-						<View style={{ marginHorizontal: -10, height: "100%" }}>
+						<View style={{ marginHorizontal: -10, }}>
 							<FlatList
 								horizontal
 								ref={swiperRef}
 								scrollEnabled={false}
 								data={[...Array(4)]}
-								renderItem={({ _, index }) =>
-									index == 0 ? infoForms() :
-										index == 1 ? authForms() :
-											index == 2 ? licenceView() :
-												index == 3 ? carForms() :
-													null
+								renderItem={({ _ }) =>
+									currSwiper == 0 ? infoForms() :
+										currSwiper == 1 ? authForms() :
+											currSwiper == 2 ? licenceView() :
+												currSwiper == 3 ? carForms() : null
 								}
 							/>
 						</View>
@@ -338,8 +416,8 @@ const EditAddDriver = ({ navigation, route }) => {
 			/>
 			<View style={{ paddingBottom: 10, paddingTop: 5 }}>
 				<MyButton
-					handlePress={() => currSwiper != 3 ? setCurrSwiper(currSwiper + 1) : navigation.goBack()}
-					title={currSwiper == 3 ? "Submit" : "Next"}
+					handlePress={() => (currSwiper != 3 && !isEdit) ? setCurrSwiper(currSwiper + 1) : navigation.goBack()}
+					title={(currSwiper != 3 && !isEdit) ? "Next" : "Submit"}
 					color={colors.primary}
 				/>
 			</View>

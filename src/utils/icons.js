@@ -79,4 +79,8 @@ export const icons = {
 	wheelChair :  (color = colors.icons, size = 20) => <FontAwesome6 name="wheelchair" color={color} size={size} />,
 	luggage :  (color = colors.icons, size = 20) => <Image source={require("../assets/icons/luggage.png")} style={{ height: size, width: size, tintColor: color }} />,
 
+	seat: (color = colors.icons, size = 20) => <MaterialCommunityIcons name="car-seat" color={color} size={size} />,
+	forwardArrow: (size = 20, color = colors.primary) => { return (<Ionicons name="chevron-forward" color={color} size={size} />) },
+	backwardArrow: (size = 20, color = colors.primary) => { return (<Ionicons name="chevron-back" color={color} size={size} />) },
+	cross: (color = colors.icon, size = 20) => { return (<Ionicons name="close" color={color} size={size} />) },
 }

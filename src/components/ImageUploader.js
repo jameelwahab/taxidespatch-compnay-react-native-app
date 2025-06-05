@@ -13,8 +13,9 @@ const ImageUploader = ({
 	style = undefined,
 	label = "Upload Image",
 	multiple = false,
+	defaultImg = undefined
 }) => {
-	const [img, setImg] = useState(undefined)
+	const [img, setImg] = useState(defaultImg)
 	const [showCameraModel, setShowCameraModel] = useState(false)
 	const [selectImg, setSelectImg] = useState({ isVisible: false, img: [] })
 
