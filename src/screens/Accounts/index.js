@@ -1,37 +1,44 @@
-import { View, Text, TouchableHighlight, TouchableOpacity } from 'react-native'
+import { View, TouchableOpacity } from 'react-native'
 import React from 'react'
 import RootView from '../../components/RootView'
 import { colors, icons } from '../../utils'
 import { Heading, Regular } from '../../components/Typography'
 import { Row } from '../../UIComponents/FlexViews'
 import routes from '../../navigations/routes'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import MyHeader from '../../components/MyHeader'
 
 const Accounts = ({ navigation }) => {
 
 	const headerView = () => {
 		return (
-			<View style={{ alignItems: "center", justifyContent: "center", marginTop: 100 }}>
+			<View style={{ alignItems: "center", justifyContent: "center", marginTop: 15, zIndex: 1 }}>
 				{icons.johnSmith(undefined, 90, 100)}
 				<Heading>John Smith</Heading>
 				<Regular>johnsmith@gmail.com</Regular>
 			</View>
 		)
 	}
+
 	const options = [
 		{
 			title: "Edit Profile",
+			icon: icons.person,
 			action: () => navigation.navigate(routes.editProfile),
 		},
 		{
 			title: "Change Password",
+			icon: icons.lock2,
 			action: () => navigation.navigate(routes.changePass),
 		},
 		{
 			title: "Term of Use",
+			icon: icons.shield,
 			action: () => navigation.navigate(routes.webView, { data: terms, title: "Term of Use" }),
 		},
 		{
 			title: "Privacy Policy",
+			icon: icons.privacy,
 			html: privacy,
 			action: () => navigation.navigate(routes.webView, { data: privacy, title: "Privacy Policy" }),
 		},
@@ -45,15 +52,34 @@ const Accounts = ({ navigation }) => {
 
 	const optionsView = () => {
 		return (
-			<View style={{ marginTop: 30 }}>
+			<View style={{ marginTop: 30, marginHorizontal: -10, paddingHorizontal: 10 }}>
 				{options.map((el, index) =>
 					<TouchableOpacity
 						onPress={el.action}
-						style={{ padding: 15, backgroundColor: !el.isSepical ? colors.lightBG : colors.primary + '22', marginBottom: 10, borderRadius: 10 }}
+						style={[{
+							padding: 15, backgroundColor: !el.isSepical ? colors.lightBG : colors.primary + '22', marginBottom: 10, borderRadius: 10,
+						}, !el.isSepical && {
+							shadowColor: "#000",
+							// backgroundColor: colors.white,
+							shadowOffset: {
+								width: 0,
+								height: 1,
+							},
+							shadowOpacity: 0.22,
+							shadowRadius: 2.22,
+							// marginHorizontal: 2,
+
+							elevation: 3,
+
+						}]}
 						key={index}
 					>
 						<Row alignItems="center" justifyContent={!el.isSepical ? "space-between" : "center"}>
-							<Regular fontFamily={!el.isSepical ? undefined : "B"} color={!el.isSepical ? undefined : colors.primary}>{el.title}</Regular>
+							<Row alignItems="center">
+								{!!el.icon && el.icon(colors.primary)}
+								<Regular
+									fontFamily="B" color={!el.isSepical ? undefined : colors.primary} style={{ marginLeft: !el.isSepical ? 10 : 0 }}>{el.title}</Regular>
+							</Row>
 							{!el.isSepical && icons.right()}
 						</Row>
 					</TouchableOpacity>
@@ -63,7 +89,13 @@ const Accounts = ({ navigation }) => {
 	}
 
 	return (
-		<RootView isInBottomTab>
+		<RootView
+			isInBottomTab
+		>
+			<MyHeader
+				title="Accounts"
+				hideBackButton
+			/>
 			{headerView()}
 			{optionsView()}
 		</RootView>

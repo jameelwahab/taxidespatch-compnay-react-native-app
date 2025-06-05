@@ -22,6 +22,7 @@ export const icons = {
 
 
 	lock: (color = colors.icon, size = 20) => <Feather name="lock" size={size} color={color} />,
+	lock2: (color = colors.icon, size = 20) => <Entypo name="lock" size={size} color={color} />,
 	back: (color = colors.icon, size = 20) => <Ionicons name="arrow-back-outline" color={color} size={size} />,
 	eyeOpen: (color = colors.icon, size = 20) => <Feather name="eye" size={size} color={color} />,
 	eyeClose: (color = colors.icon, size = 20) => <Feather name="eye-off" size={size} color={color} />,
@@ -69,15 +70,16 @@ export const icons = {
 	search: (color = colors.icons, size = 20) => <Feather name="search" color={color} size={size} />,
 	card: (color = colors.icons, size = 20) => <AntDesign name="creditcard" color={color} size={size} />,
 	done: (color = colors.icons, size = 20) => <MaterialIcons name="done" color={color} size={size} />,
+	privacy: (color = colors.icons, size = 20) => <MaterialIcons name="privacy-tip" color={color} size={size} />,
 	checkMark: (color = colors.icons, size = 20) => <Ionicons name="checkmark-done" color={color} size={size} />,
 	message2: (color = colors.icons, size = 20) => <SimpleLineIcons name="envelope" color={color} size={size} />,
 	threeDots: (color = colors.icons, size = 20) => <Entypo name="dots-three-vertical" color={color} size={size} />,
 	upload: (color = colors.icons, size = 20) => <Feather name="upload" color={color} size={size} />,
 	circle: (color = colors.icons, size = 20) => <MaterialCommunityIcons name="radiobox-blank" color={color} size={size} />,
 	circleSelected: (color = colors.icons, size = 20) => <MaterialCommunityIcons name="radiobox-marked" color={color} size={size} />,
-	babyseat: (color = colors.icons, size = 20) =>  <Image source={require("../assets/icons/baby.png")} style={{ height: size, width: size, tintColor: color }} />,
-	wheelChair :  (color = colors.icons, size = 20) => <FontAwesome6 name="wheelchair" color={color} size={size} />,
-	luggage :  (color = colors.icons, size = 20) => <Image source={require("../assets/icons/luggage.png")} style={{ height: size, width: size, tintColor: color }} />,
+	babyseat: (color = colors.icons, size = 20) => <Image source={require("../assets/icons/baby.png")} style={{ height: size, width: size, tintColor: color }} />,
+	wheelChair: (color = colors.icons, size = 20) => <FontAwesome6 name="wheelchair" color={color} size={size} />,
+	luggage: (color = colors.icons, size = 20) => <Image source={require("../assets/icons/luggage.png")} style={{ height: size, width: size, tintColor: color }} />,
 
 	seat: (color = colors.icons, size = 20) => <MaterialCommunityIcons name="car-seat" color={color} size={size} />,
 	forwardArrow: (size = 20, color = colors.primary) => { return (<Ionicons name="chevron-forward" color={color} size={size} />) },
