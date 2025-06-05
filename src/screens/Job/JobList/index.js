@@ -120,6 +120,7 @@ const referene = [
     phone: "+44 12 2324 6723",
     person: 2,
     locations: 2,
+    bag: 1,
     price: 80
   },
   {
@@ -129,6 +130,7 @@ const referene = [
     phone: "+44 10 0294 2048",
     person: 1,
     locations: 5,
+    bag: 1,
     price: 150
   },
   {
@@ -138,6 +140,8 @@ const referene = [
     phone: "+44 23 2238 1039",
     person: 5,
     locations: 2,
-    price: 250
+    bag: 2,
+    price: 250,
+    estimated: 120
   }
 ]

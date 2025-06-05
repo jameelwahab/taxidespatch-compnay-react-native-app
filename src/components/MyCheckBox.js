@@ -1,11 +1,12 @@
 import { View, Text, Pressable, Platform } from 'react-native'
 import React from 'react'
 import CheckBox from '@react-native-community/checkbox'
-import MyText from './MyText'
-import colors from '../utilities/colors'
+import { Regular } from './Typography'
+import { colors } from '../utils'
 
 
-const MyCheckBox = ({ value, title = "", titleView=undefined, onPress, circle = false, size = 20, color = colors.primary, textColor = colors.white, row = true, pb = 10, isNormalText = false }) => {
+
+const MyCheckBox = ({ value, title = "", titleView=undefined, onPress, circle = false, size = 20, color = colors.primary, textColor = colors.text, row = true, pb = 10, isNormalText = false }) => {
   return (
     <Pressable
       onPress={onPress}
@@ -62,7 +63,7 @@ const MyCheckBox = ({ value, title = "", titleView=undefined, onPress, circle = 
                marginTop: row ? 0 : 5,
                
         }}>
-							{ !!title ? <MyText color={textColor} capitalize={!isNormalText}  >{title}</MyText>:
+							{ !!title ? <Regular color={textColor} capitalize={!isNormalText}  >{title}</Regular>:
 							titleView()}
           
         </View>}

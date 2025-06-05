@@ -75,5 +75,8 @@ export const icons = {
 	upload: (color = colors.icons, size = 20) => <Feather name="upload" color={color} size={size} />,
 	circle: (color = colors.icons, size = 20) => <MaterialCommunityIcons name="radiobox-blank" color={color} size={size} />,
 	circleSelected: (color = colors.icons, size = 20) => <MaterialCommunityIcons name="radiobox-marked" color={color} size={size} />,
+	babyseat: (color = colors.icons, size = 20) =>  <Image source={require("../assets/icons/baby.png")} style={{ height: size, width: size, tintColor: color }} />,
+	wheelChair :  (color = colors.icons, size = 20) => <FontAwesome6 name="wheelchair" color={color} size={size} />,
+	luggage :  (color = colors.icons, size = 20) => <Image source={require("../assets/icons/luggage.png")} style={{ height: size, width: size, tintColor: color }} />,
 
 }
