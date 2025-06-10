@@ -44,7 +44,7 @@ const Accounts = ({ navigation }) => {
 		},
 		{
 			title: "Logout",
-			isSepical: true,
+			icon: icons.logout,
 			action: () => navigation.navigate(routes.login),
 		}
 	]
@@ -52,35 +52,24 @@ const Accounts = ({ navigation }) => {
 
 	const optionsView = () => {
 		return (
-			<View style={{ marginTop: 30, marginHorizontal: -10, paddingHorizontal: 10 }}>
+			<View style={{ marginTop: 40, marginHorizontal: 5, paddingHorizontal: 10, backgroundColor: colors.lightBG, borderRadius: 10, paddingVertical: 5 }}>
 				{options.map((el, index) =>
 					<TouchableOpacity
 						onPress={el.action}
 						style={[{
-							padding: 15, backgroundColor: !el.isSepical ? colors.lightBG : colors.primary, marginBottom: 10, borderRadius: 10,
-						}, !el.isSepical && {
-							shadowColor: "#000",
-							// backgroundColor: colors.white,
-							shadowOffset: {
-								width: 0,
-								height: 1,
-							},
-							shadowOpacity: 0.22,
-							shadowRadius: 2.22,
-							// marginHorizontal: 2,
-
-							elevation: 3,
-
+							paddingVertical: 10, paddingHorizontal: 10, borderRadius: 10,
 						}]}
 						key={index}
 					>
-						<Row alignItems="center" justifyContent={!el.isSepical ? "space-between" : "center"}>
+						<Row alignItems="center" justifyContent={"space-between"}>
 							<Row alignItems="center">
-								{!!el.icon && el.icon(colors.primary)}
+								{el.icon(index != options.length - 1 ? colors.primary : colors.danger)}
 								<Regular
-									fontFamily="B" color={!el.isSepical ? undefined : colors.white} style={{ marginLeft: !el.isSepical ? 10 : 0 }}>{el.title}</Regular>
+									fontFamily="B"
+									color={index != options.length - 1 ? undefined : colors.danger}
+									style={{ marginLeft: !el.isSepical ? 10 : 0 }}>{el.title}</Regular>
 							</Row>
-							{!el.isSepical && icons.right()}
+							{icons.right(index != options.length - 1 ? colors.icon : colors.danger)}
 						</Row>
 					</TouchableOpacity>
 				)}

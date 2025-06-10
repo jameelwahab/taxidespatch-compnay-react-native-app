@@ -20,6 +20,8 @@ export const icons = {
 	logo: (color = undefined, size = 20) => <Image source={require("../assets/images/car.png")} style={{ height: size, width: size, tintColor: color }} />,
 	profile: (size = 20) => <Image source={require("../assets/temp/user.jpg")} style={{ height: size, width: size }} />,
 
+	logout: (color = undefined, size = 20) => <Image source={require("../assets/icons/logout.png")} style={{ height: size, width: size, tintColor: color }} />,
+
 
 	lock: (color = colors.icon, size = 20) => <Feather name="lock" size={size} color={color} />,
 	lock2: (color = colors.icon, size = 20) => <Entypo name="lock" size={size} color={color} />,
