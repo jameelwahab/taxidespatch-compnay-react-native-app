@@ -88,7 +88,7 @@ const JobAdd = ({ navigation }) => {
 
 
 					<Flex mt={10}>
-						<Title fontFamily='B' style={{ marginVertical: 5 }} >{"Job Routes"}</Title>
+						<Regular fontFamily='B' style={{ marginVertical: 5 }} >{"Job Routes"}</Regular>
 					</Flex>
 
 				</ScrollView>
@@ -101,6 +101,7 @@ const JobAdd = ({ navigation }) => {
 		return (
 			<View style={{ paddingHorizontal: 10 }}>
 				<MyButton
+					style={{ marginTop: 0 }}
 					handlePress={() => navigation.navigate(routes?.addLocation)}
 					title='Add Route'
 				/>
