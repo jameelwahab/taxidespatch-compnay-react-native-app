@@ -1,6 +1,7 @@
 import { colors } from ".";
 import { Image } from "react-native"
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
+import EvilIcons from "react-native-vector-icons/EvilIcons"
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Ionicons from 'react-native-vector-icons/Ionicons';
@@ -62,6 +63,7 @@ export const icons = {
 	clock: (color = colors.icon, size = 20) => { return (<AntDesign name="clockcircle" color={color} size={size} />) },
 	calendar: (color = colors.icons, size = 20) => <Ionicons name="calendar-number" color={color} size={size} />,
 	location: (color = colors.icons, size = 20) => <Ionicons name="location" color={color} size={size} />,
+	locationOutlined: (color = colors.icons, size = 20) => <EvilIcons name="location" color={color} size={size} />,
 	home: (color = colors.icons, size = 20) => <FontAwesome6 name="house" color={color} size={size} />,
 	edit2: (color = colors.icons, size = 20) => <Image source={require("../assets/icons/edit.png")} style={{ height: size, width: size, tintColor: color }} />,
 	doubleArrow: (color = colors.icons, size = 20) => <Octicons name="arrow-both" color={color} size={size} />,
