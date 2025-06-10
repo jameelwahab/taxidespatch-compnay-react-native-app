@@ -179,8 +179,38 @@ const JobAdd = ({ navigation }) => {
 										</Row>
 									</Flex>
 
-									{item?.type == "pickup" &&
-										<>
+									<Row justifyContent="flex-end">
+										<Flex ml={15} >
+											<TouchableOpacity>
+												<Row alignItems="center">
+													{icons.trashFilled(colors.tomato, 15)}
+												</Row>
+											</TouchableOpacity>
+										</Flex>
+									</Row>
+
+								</Row>
+								{item?.phone &&
+									<Flex mt={2}>
+										<Row alignItems="center">
+											{icons.phoneFilled(colors.primary, 12)}
+											<Flex ml={3}>
+												<Regular fontFamily='B' color={colors.primary} >{item?.phone}</Regular>
+											</Flex>
+										</Row>
+									</Flex>}
+								<Flex mt={2}>
+									<Row>
+										<View style={{ marginTop: 3 }}>
+											{icons.location(colors.primary, 12)}
+										</View>
+										<Regular style={{ marginLeft: 2 }}>{item?.address}</Regular>
+									</Row>
+								</Flex>
+
+								{item?.type == "pickup" &&
+									<View style={{ marginTop: 3 }}>
+										<Row>
 											<Row alignItems="center">
 												{icons.person(colors.icon, 12)}
 												<Flex ml={2}>
@@ -194,30 +224,10 @@ const JobAdd = ({ navigation }) => {
 													<Regular fontFamily='M' >{item?.bags}</Regular>
 												</Flex>
 											</Row>
-										</>}
-								</Row>
-								{item?.phone &&
-									<Flex mt={2}>
-										<Row alignItems="center">
-											{icons.phoneFilled(colors.primary, 12)}
-											<Flex ml={3}>
-												<Regular fontFamily='B' color={colors.primary} >{item?.phone}</Regular>
-											</Flex>
 										</Row>
-									</Flex>}
-								<Flex mt={2}>
-									<Regular>{item?.address}</Regular>
-								</Flex>
+									</View>
+								}
 
-								<Row justifyContent="flex-end" marginTop={10}>
-									<Flex ml={15} >
-										<TouchableOpacity>
-											<Row alignItems="center">
-												{icons.trashFilled(colors.tomato, 15)}
-											</Row>
-										</TouchableOpacity>
-									</Flex>
-								</Row>
 							</Flex>
 						</Row>
 					</Pressable>
