@@ -20,6 +20,7 @@ const ImageSelector = ({
 }) => {
 
 	const openCamera = async () => {
+		console.log('openCamera')
 		// closeModal()
 		let granted;
 		if (Platform.OS == 'android') {
@@ -36,7 +37,7 @@ const ImageSelector = ({
 		} else {
 			granted = true;
 		}
-
+console.log("granted")
 		if (granted) {
 			setTimeout(() => {
 				ImageCropPicker.openCamera({
@@ -54,6 +55,7 @@ const ImageSelector = ({
 							closeModal(), 500)
 					})
 					.catch(e => {
+						console.log(e)
 						closeModal()
 						if (e?.code == 'E_NO_CAMERA_PERMISSION') {
 							showToast({ body: e.message, title: 'Permission not granted' });

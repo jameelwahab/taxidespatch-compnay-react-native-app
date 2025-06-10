@@ -14,6 +14,8 @@ import MyKeyboardAvoidingView from '../../../components/MyKeyboardAvoidingView'
 
 const LocationAdd = ({ navigation }) => {
   const [type, setType] = useState({ title: "Pickup", value: "pickup" });
+  const [babyChair, setBabyChair] = useState(false)
+  const [wheelChair, setWheelChair] = useState(false)
 
   return (
     <RootView>
@@ -31,6 +33,7 @@ const LocationAdd = ({ navigation }) => {
             label={"Location"}
             rightIcon={() => icons.location(colors.primary)}
           />
+
 
 
           {type?.value == "pickup" ?
@@ -82,7 +85,7 @@ const LocationAdd = ({ navigation }) => {
 
           {type?.value == "pickup" &&
             <>
-              <Flex mt={20}>
+              <Flex mt={20}  >
                 <Row alignItems="center" paddingHorizontal={1}>
                   <Flex flex={1}>
                     <Row alignItems="center">
@@ -92,7 +95,12 @@ const LocationAdd = ({ navigation }) => {
                       </Flex>
                     </Row>
                   </Flex>
-                  <MyCheckBox pb={0} />
+                  <View style={{ paddingRight: 10 }}>
+                    <MyCheckBox
+                      value={babyChair}
+                      onPress={() => setBabyChair(val => !val)}
+                      pb={0} />
+                  </View>
                 </Row>
 
               </Flex>
@@ -107,7 +115,12 @@ const LocationAdd = ({ navigation }) => {
                       </Flex>
                     </Row>
                   </Flex>
-                  <MyCheckBox pb={0} />
+                  <View style={{ paddingRight: 10 }}>
+                    <MyCheckBox pb={0}
+                    value={wheelChair}
+                      onPress={() => setWheelChair(val => !val)}
+                     />
+                  </View>
                 </Row>
               </Flex>
             </>
