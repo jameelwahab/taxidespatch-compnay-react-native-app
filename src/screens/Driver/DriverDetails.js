@@ -82,223 +82,234 @@ const DriverDetails = ({ navigation, route }) => {
 
 		const context = [
 			{
-				for: "Info",
-				profile: item.profile,
-				values: [
-					{
-						title: "Name",
-						value: item.name,
-						icon: icons.phone,
-						disable: true
-					},
-					{
-						title: "Email",
-						value: item.name.toLowerCase().split(" ").join("") + "@gmail.com",
-						icon: icons.message2
-					},
-
-					{
-						title: "Address",
-						value: "Saeeb Center, Street 8, near neon school",
-						icon: icons.point,
-					},
-					{
-						title: "Contact Number",
-						value: item.number,
-						icon: icons.phone,
-						disable: true
-					},
-					{
-						title: "Date of birth",
-						value: "10/10/10",
-						icon: icons.calendar
-					},
-					{
-						title: "Gender",
-						value: "Male",
-						icon: icons.person,
-					}
-				]
-			},
-			{
-				for: "Credentials",
-				values: [
-					{
-						title: "Email",
-						value: item.name.toLowerCase().split(" ").join("") + "@gmail.com",
-						icon: icons.message2
-					},
-					{
-						title: "Password",
-						value: "***********",
-						icon: icons.lock,
-					}
-				]
-			},
-			{
-				for: "Licences",
-				imgs: [
-					{ uri: "https://npr.brightspotcdn.com/dims4/default/4d8d296/2147483647/strip/true/crop/410x268+0+0/resize/880x575!/quality/90/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Flegacy%2Fsites%2Fkplu%2Ffiles%2F201304%2F032613AJ_ConfidentialLicense2_0.jpg" },
-					{ uri: "https://internationaldrivingpermit.org/wp-content/uploads/2024/03/fakeIDp3.png" }
-				],
-				values: [
-					{
-						title: "Number",
-						key: "licenceID",
-						value: "2323kj23h23v23p23j23k",
-						icon: icons.card
-					},
-					{
-						title: "Expiry Date",
-						key: "licenceExpiry",
-						value: "10/10/10",
-						icon: icons.calendar
-					},
-				]
-			},
-			{
 				for: "Car Info",
-				imgs: [
-					{ uri: "https://preview.redd.it/v4b1yhny2b091.jpg?width=640&crop=smart&auto=webp&s=80678ed62f539a7ee8bdf1b50a5879d839184ba2" },
-					{ uri: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQutxhG9WzLe6pCkGrUzRDcn8aHdT8-eI4IKvDxoAq0oG7CNDuOik_Gv6ss21j8hwjERDU&usqp=CAU" },
-					{ uri: "https://s1.cdn.autoevolution.com/images/news/toyota-supra-gt-r-looks-like-a-supercar-killer-146329_1.jpg" },
-					{ uri: "https://w0.peakpx.com/wallpaper/5/149/HD-wallpaper-nissan-gtr-vs-supra-nissan-gtr-toyota-supra-cars-deviantart.jpg" },
-					{ uri: "https://preview.redd.it/v4b1yhny2b091.jpg?width=640&crop=smart&auto=webp&s=80678ed62f539a7ee8bdf1b50a5879d839184ba2" },
-					{ uri: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQutxhG9WzLe6pCkGrUzRDcn8aHdT8-eI4IKvDxoAq0oG7CNDuOik_Gv6ss21j8hwjERDU&usqp=CAU" },
-					{ uri: "https://s1.cdn.autoevolution.com/images/news/toyota-supra-gt-r-looks-like-a-supercar-killer-146329_1.jpg" },
-					{ uri: "https://w0.peakpx.com/wallpaper/5/149/HD-wallpaper-nissan-gtr-vs-supra-nissan-gtr-toyota-supra-cars-deviantart.jpg" }
-				],
 				values: [
-					{
-						title: "Model Name",
-						key: "modelName",
-						value: item.car,
-						icon: icons.car,
-					},
-					{
-						title: "Model Year",
-						key: "modelYear",
-						value: "2024",
-						icon: icons.calendar,
-					},
-					{
-						title: "Car Number",
-						key: "carNumber",
-						value: "66456",
-						icon: icons.car,
-					},
-					{
-						title: "Seats",
-						key: "seats",
-						value: "4",
-						icon: icons.seat,
-					},
-					{
-						title: "Car Type",
-						key: "carType",
-						value: "Executive",
-						icon: icons.car,
-					},
-					{
-						title: "Insurance ID",
-						key: "insuranceID",
-						value: "32j32kj23if0das0aj0dsfj0",
-						icon: icons.card,
-					},
-					{
-						title: "Expiry Date",
-						key: "insuranceExpiry",
-						value: "10/10/10",
-						icon: icons.calendar
-					},
-					{
-						title: "MOT ID",
-						key: "motID",
-						value: "32j32kj23if0das0aj0dsfj0",
-						icon: icons.card,
-					},
-					{
-						title: "Expiry Date",
-						key: "motExpiry",
-						value: "10/10/10",
-						icon: icons.calendar
-					},
 				]
 			}
 		]
 
+		const __renderItem = ({ item, index }) => {
+			if (item.type == "imgs")
+				return (
+					<View style={{ marginTop: 10 }}>
+						<Row style={{}}>
+							{item.imgs.map((el, index) => index < 4 &&
+								<TouchableOpacity
+									style={{ marginRight: 10 }}
+									key={index}
+									onPress={() => setSelectedImg({ isVisible: true, img: item.imgs, index })}
+								>
+									<View style={{ borderRadius: 5, overflow: "hidden" }}>
+										{index == 3 &&
+											<View
+												style={{ zIndex: 1, backgroundColor: colors.black + '50', alignItems: 'center', justifyContent: "center", position: "absolute", width: "100%", height: "100%" }}>
+												<Description color={colors.white}>{item.imgs.length - 4 + "+"}</Description>
+											</View>}
+										<Image source={el} style={{ width: 78, height: 78, }} />
+									</View>
+								</TouchableOpacity>
+							)}
+						</Row>
+					</View>
+
+				)
+			return (
+				<View>
+					<Row alignItems="center" justifyContent="space-between">
+						<Row alignItems="center">
+							<IconButton
+								disable
+								icon={() => item.icon(colors.primary, 15)}
+								size={25}
+								color={colors.primary + '22'}
+							/>
+							<Description style={{ marginLeft: 5 }}>{item.title}</Description>
+						</Row>
+						<Regular style={{ width: "60%" }} fontFamily="B" align="right">{item.value}</Regular>
+					</Row>
+				</View>
+			)
+		}
+
 		return (
 			<View style={{ marginHorizontal: 10, marginTop: 20 }}>
+
 				<FlatList
-					data={context}
-					KeyExtractor={(_, index) => index.toString()}
-					ItemSeparatorComponent={<View style={{ borderColor: colors.border, marginVertical: 10 }} />}
-					renderItem={(val) =>
-						<View>
-							<Row alignItems="center" justifyContent="space-between">
-								<Heading color={colors.black}>{val.item.for}</Heading>
-								<TouchableOpacity
-									style={{ padding: 5 }}
-									onPress={() => navigation.navigate(routes.addEditDriver, {
-										item: val.item.values,
-										type: "Edit",
-										index: val.index,
-										imgs: val.item.imgs,
-										profile: item.profile,
-									})}
-								>
-									{icons.edit2(undefined, 13)}
-								</TouchableOpacity>
-							</Row>
-							<FlatList
-								style={{ marginTop: 10 }}
-								data={val.item.values}
-								ItemSeparatorComponent={<View style={{ height: 10 }} />}
-								KeyExtractor={(_, index) => index.toString()}
-								renderItem={({ item }) => !item?.disable &&
-									<View>
-										<Row alignItems="center" justifyContent="space-between">
-											<Row alignItems="center">
-												<IconButton
-													disable
-													icon={() => item.icon(colors.primary, 15)}
-													size={25}
-													color={colors.primary + '22'}
-												/>
-												<Description style={{ marginLeft: 5 }}>{item.title}</Description>
-											</Row>
-											<Regular style={{ width: "60%" }} fontFamily="B" align="right">{item.value}</Regular>
-										</Row>
-									</View>
-								}
-							/>
-
-							{!!val.item.imgs &&
-								<View style={{ marginTop: 10 }}>
-									<Row style={{}}>
-										{val.item.imgs.map((el, index) => index < 4 &&
-											<TouchableOpacity
-												style={{ marginRight: 10 }}
-												key={index}
-												onPress={() => setSelectedImg({ isVisible: true, img: val.item.imgs, index })}
-											>
-												<View style={{ borderRadius: 5, overflow: "hidden" }}>
-													{index == 3 &&
-														<View
-															style={{ zIndex: 1, backgroundColor: colors.black + '50', alignItems: 'center', justifyContent: "center", position: "absolute", width: "100%", height: "100%" }}>
-															<Description color={colors.white}>{val.item.imgs.length - 4 + "+"}</Description>
-														</View>}
-													<Image source={el} style={{ width: 78, height: 78, }} />
-												</View>
-											</TouchableOpacity>
-										)}
-									</Row>
-								</View>
-							}
-
-						</View>
+					data={personalInfo}
+					style={{ marginBottom: 15 }}
+					ListHeaderComponent={
+						<Row alignItems="center" justifyContent="space-between">
+							<Heading color={colors.black}>{"Personal Info"}</Heading>
+							<TouchableOpacity
+								style={{ padding: 5, marginBottom: 10 }}
+								onPress={() => navigation.navigate(routes.addEditDriver, {
+									item: personalInfo,
+									type: "Edit",
+									index: 0,
+									profile: item.profile,
+								})}
+							>
+								{icons.edit2(undefined, 13)}
+							</TouchableOpacity>
+						</Row>
 					}
+					ItemSeparatorComponent={<View style={{ height: 10 }} />}
+					KeyExtractor={(_, index) => index.toString()}
+					renderItem={__renderItem}
 				/>
+
+
+				<FlatList
+					data={credentials}
+					style={{ marginBottom: 15 }}
+					ListHeaderComponent={
+						<Row alignItems="center" justifyContent="space-between">
+							<Heading color={colors.black}>{"Credentials Info"}</Heading>
+							<TouchableOpacity
+								style={{ padding: 5, marginBottom: 10 }}
+								onPress={() => navigation.navigate(routes.addEditDriver, {
+									item: credentials,
+									type: "Edit",
+									index: 1,
+									profile: item.profile,
+								})}
+							>
+								{icons.edit2(undefined, 13)}
+							</TouchableOpacity>
+						</Row>
+					}
+					ItemSeparatorComponent={<View style={{ height: 10 }} />}
+					KeyExtractor={(_, index) => index.toString()}
+					renderItem={__renderItem}
+				/>
+
+
+				<FlatList
+					data={licence}
+					style={{ marginBottom: 15 }}
+					ListHeaderComponent={
+						<Row alignItems="center" justifyContent="space-between">
+							<Heading color={colors.black}>{"Licences Info"}</Heading>
+							<TouchableOpacity
+								style={{ padding: 5, marginBottom: 10 }}
+								onPress={() => navigation.navigate(routes.addEditDriver, {
+									item: licence,
+									type: "Edit",
+									index: 2,
+									profile: item.profile,
+								})}
+							>
+								{icons.edit2(undefined, 13)}
+							</TouchableOpacity>
+						</Row>
+					}
+					ItemSeparatorComponent={<View style={{ height: 10 }} />}
+					KeyExtractor={(_, index) => index.toString()}
+					renderItem={__renderItem}
+				/>
+
+
+				<FlatList
+					data={carInfo}
+					style={{ marginBottom: 15 }}
+					ListHeaderComponent={
+						<Row alignItems="center" justifyContent="space-between">
+							<Heading color={colors.black}>{"Car Info"}</Heading>
+							<TouchableOpacity
+								style={{ padding: 5, marginBottom: 10 }}
+								onPress={() => navigation.navigate(routes.addEditDriver, {
+									item: [...carInfo, ...insuranceInfo, ...motInfo, ...taxiLicence],
+									type: "Edit",
+									index: 3,
+									profile: item.profile,
+								})}
+							>
+								{icons.edit2(undefined, 13)}
+							</TouchableOpacity>
+						</Row>
+					}
+					ItemSeparatorComponent={<View style={{ height: 10 }} />}
+					KeyExtractor={(_, index) => index.toString()}
+					renderItem={__renderItem}
+				/>
+
+
+
+				<FlatList
+					data={insuranceInfo}
+					style={{ marginBottom: 15 }}
+					ListHeaderComponent={
+						<Row alignItems="center" justifyContent="space-between">
+							<Heading color={colors.black}>{"Car Insurance Info"}</Heading>
+							<TouchableOpacity
+								style={{ padding: 5, marginBottom: 10 }}
+								onPress={() => navigation.navigate(routes.addEditDriver, {
+									item: [...carInfo, ...insuranceInfo, ...motInfo, ...taxiLicence],
+									type: "Edit",
+									index: 3,
+									profile: item.profile,
+								})}
+							>
+								{icons.edit2(undefined, 13)}
+							</TouchableOpacity>
+						</Row>
+					}
+					ItemSeparatorComponent={<View style={{ height: 10 }} />}
+					KeyExtractor={(_, index) => index.toString()}
+					renderItem={__renderItem}
+				/>
+
+
+				<FlatList
+					data={motInfo}
+					style={{ marginBottom: 15 }}
+					ListHeaderComponent={
+						<Row alignItems="center" justifyContent="space-between">
+							<Heading color={colors.black}>{"Car MOT Info"}</Heading>
+							<TouchableOpacity
+								style={{ padding: 5, marginBottom: 10 }}
+								onPress={() => navigation.navigate(routes.addEditDriver, {
+									item: [...carInfo, ...insuranceInfo, ...motInfo, ...taxiLicence],
+									type: "Edit",
+									index: 3,
+									profile: item.profile,
+								})}
+							>
+								{icons.edit2(undefined, 13)}
+							</TouchableOpacity>
+						</Row>
+					}
+					ItemSeparatorComponent={<View style={{ height: 10 }} />}
+					KeyExtractor={(_, index) => index.toString()}
+					renderItem={__renderItem}
+				/>
+
+
+
+				<FlatList
+					data={taxiLicence}
+					style={{ marginBottom: 15 }}
+					ListHeaderComponent={
+						<Row alignItems="center" justifyContent="space-between">
+							<Heading color={colors.black}>{"Taxi licence Info"}</Heading>
+							<TouchableOpacity
+								style={{ padding: 5, marginBottom: 10 }}
+								onPress={() => navigation.navigate(routes.addEditDriver, {
+									item: null,
+									type: "Edit",
+									index: 3,
+									profile: item.profile,
+								})}
+							>
+								{icons.edit2(undefined, 13)}
+							</TouchableOpacity>
+						</Row>
+					}
+					ItemSeparatorComponent={<View style={{ height: 10 }} />}
+					KeyExtractor={(_, index) => index.toString()}
+					renderItem={__renderItem}
+				/>
+
 			</View>
 		)
 	}
@@ -328,6 +339,165 @@ const DriverDetails = ({ navigation, route }) => {
 		</RootView>
 	)
 }
+
+const personalInfo = [
+	{
+		title: "Email",
+		value: "johnsmith@gmail.com",
+		icon: icons.message2
+	},
+	{
+		title: "Address",
+		value: "Saeeb Center, Street 8, near neon school",
+		icon: icons.point,
+	},
+	{
+		title: "Date of birth",
+		value: "10/10/10",
+		icon: icons.calendar
+	},
+	{
+		title: "Gender",
+		value: "Male",
+		icon: icons.person,
+	}
+]
+
+const credentials = [
+	{
+		title: "Email",
+		value: "johnsmith@gmail.com",
+		icon: icons.message2
+	},
+	{
+		title: "Password",
+		value: "***********",
+		icon: icons.lock,
+	}
+]
+
+const licence = [
+	{
+		title: "Number",
+		key: "licenceID",
+		value: "2323kj23h23v23p23j23k",
+		icon: icons.card
+	},
+	{
+		title: "Expiry Date",
+		key: "licenceExpiry",
+		value: "10/10/10",
+		icon: icons.calendar
+	},
+	{
+		type: "imgs",
+		imgs: [
+			{ uri: "https://npr.brightspotcdn.com/dims4/default/4d8d296/2147483647/strip/true/crop/410x268+0+0/resize/880x575!/quality/90/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Flegacy%2Fsites%2Fkplu%2Ffiles%2F201304%2F032613AJ_ConfidentialLicense2_0.jpg" },
+			{ uri: "https://internationaldrivingpermit.org/wp-content/uploads/2024/03/fakeIDp3.png" }
+		],
+	}
+]
+
+const carInfo = [
+	{
+		title: "Model Name",
+		key: "modelName",
+		value: "Toyota F1 F2",
+		icon: icons.car,
+	},
+	{
+		title: "Model Year",
+		key: "modelYear",
+		value: "2024",
+		icon: icons.calendar,
+	},
+	{
+		title: "Car Number",
+		key: "carNumber",
+		value: "66456",
+		icon: icons.car,
+	},
+	{
+		title: "Seats",
+		key: "seats",
+		value: "4",
+		icon: icons.seat,
+	},
+	{
+		type: "imgs",
+		imgs: [
+			{ uri: "https://preview.redd.it/v4b1yhny2b091.jpg?width=640&crop=smart&auto=webp&s=80678ed62f539a7ee8bdf1b50a5879d839184ba2" },
+			{ uri: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQutxhG9WzLe6pCkGrUzRDcn8aHdT8-eI4IKvDxoAq0oG7CNDuOik_Gv6ss21j8hwjERDU&usqp=CAU" },
+			{ uri: "https://s1.cdn.autoevolution.com/images/news/toyota-supra-gt-r-looks-like-a-supercar-killer-146329_1.jpg" },
+			{ uri: "https://w0.peakpx.com/wallpaper/5/149/HD-wallpaper-nissan-gtr-vs-supra-nissan-gtr-toyota-supra-cars-deviantart.jpg" },
+			{ uri: "https://preview.redd.it/v4b1yhny2b091.jpg?width=640&crop=smart&auto=webp&s=80678ed62f539a7ee8bdf1b50a5879d839184ba2" },
+			{ uri: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQutxhG9WzLe6pCkGrUzRDcn8aHdT8-eI4IKvDxoAq0oG7CNDuOik_Gv6ss21j8hwjERDU&usqp=CAU" },
+			{ uri: "https://s1.cdn.autoevolution.com/images/news/toyota-supra-gt-r-looks-like-a-supercar-killer-146329_1.jpg" },
+			{ uri: "https://w0.peakpx.com/wallpaper/5/149/HD-wallpaper-nissan-gtr-vs-supra-nissan-gtr-toyota-supra-cars-deviantart.jpg" }
+		],
+	}
+]
+
+const insuranceInfo = [
+	{
+		title: "Insurance ID",
+		key: "insuranceID",
+		value: "32j32kj23if0das0aj0dsfj0",
+		icon: icons.card,
+	},
+	{
+		title: "Expiry Date",
+		key: "insuranceExpiry",
+		value: "10/10/10",
+		icon: icons.calendar
+	},
+]
+
+const motInfo = [
+	{
+		title: "MOT ID",
+		key: "motID",
+		value: "32j32kj23if0das0aj0dsfj0",
+		icon: icons.card,
+	},
+	{
+		title: "Expiry Date",
+		key: "motExpiry",
+		value: "10/10/10",
+		icon: icons.calendar
+	},
+	{
+		type: "imgs",
+		imgs: [
+			{ uri: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxLPrPtp7VDexHVNnJ8PoldUcRLhrycE3DFw&s" },
+			{ uri: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVK0roJUh64fS4M1oeZUlCIY82N5-_xdB4gg&s" },
+			{ uri: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1z9uSwjABayjZh1ERwmD5BQm_OoUNuWazMQ&s" }
+		]
+	}
+
+]
+
+const taxiLicence = [
+	{
+		title: "Licence ID",
+		key: "motID",
+		value: "32j32kj23if0das0aj0dsfj0",
+		icon: icons.card,
+	},
+	{
+		title: "Expiry Date",
+		key: "motExpiry",
+		value: "10/10/10",
+		icon: icons.calendar
+	},
+	{
+		type: "imgs",
+		imgs: [
+			{ uri: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLQE-sBAIry1bfy88w1On6e8WvBA2aVbruYg&s" },
+			{ uri: "https://thumbs.dreamstime.com/b/new-jersey-driver-s-license-isolated-white-background-person-352499021.jpg" }
+		]
+	}
+]
 
 const __styles = StyleSheet.create({
 	profile_container: {

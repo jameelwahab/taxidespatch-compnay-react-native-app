@@ -26,7 +26,7 @@ const ImageUploader = ({
 		<View style={style}>
 			<Regular fontFamily="B">{label}</Regular>
 			<View
-				style={{ backgroundColor: colors.lightBG, paddingHorizontal: 10, paddingVertical: 5, marginTop: 5, borderRadius: 10 }}
+				style={{ backgroundColor: colors.lightBG, paddingHorizontal: 7, paddingVertical: 7, marginTop: 5, borderRadius: 10 }}
 			>
 				<Row alignItems="center" justifyContent="space-between">
 					<Row alignItems="center">
