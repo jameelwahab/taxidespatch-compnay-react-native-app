@@ -13,8 +13,8 @@ const MyKeyboardAvoidingView = ({ noScrollView = false, children }) => {
       keyboardVerticalOffset={Platform.OS == "ios" ? (40 + insets.top) : 0}>
       {noScrollView ? children :
         <View style={{ flex: 1 }}>
-          <ScrollView 
-          showsVerticalScrollIndicator={false}
+          <ScrollView
+            showsVerticalScrollIndicator={false}
             contentContainerStyle={{ paddingBottom: 30 }}
             nestedScrollEnabled={true}
             keyboardShouldPersistTaps="always"

@@ -109,13 +109,8 @@ const EditAddDriver = ({ navigation, route }) => {
 						label="Date of Birth"
 						placeholder="10/10/10"
 						value={values.dateofbirth}
-						rightIcon={() =>
-							<TouchableOpacity
-								onPress={() => ref_calender.current.openModal(undefined, "birth")}
-							>
-								{icons.calendar()}
-							</TouchableOpacity>
-						}
+						onPress={() => ref_calender.current.openModal(undefined, "birth")}
+						rightIcon={() => icons.calendar()}
 					/>
 					<MyInputs
 						label="Contact Number"

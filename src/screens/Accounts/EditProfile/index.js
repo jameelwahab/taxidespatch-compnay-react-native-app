@@ -79,15 +79,10 @@ const EditProfile = ({ navigation }) => {
 
 				<MyInputs
 					label="Date of Birth"
-					placeholder="10/10/10"
+					placeholder="10/10/2025"
 					value={values.dateofbirth}
-					rightIcon={() =>
-						<TouchableOpacity
-							onPress={() => ref_calender.current.openModal(undefined, "birth")}
-						>
-							{icons.calendar()}
-						</TouchableOpacity>
-					}
+					onPress={() => ref_calender.current.openModal(undefined, "birth")}
+					rightIcon={() => icons.calendar() }
 				/>
 
 				<MyInputs
