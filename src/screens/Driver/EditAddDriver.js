@@ -85,7 +85,7 @@ const EditAddDriver = ({ navigation, route }) => {
 					/>
 					<MyInputs
 						label="Last Name"
-						placeholder="smith"
+						placeholder="Smith"
 						value={values.lastName}
 						handleChange={handleChange('lastName')}
 					/>
@@ -97,7 +97,7 @@ const EditAddDriver = ({ navigation, route }) => {
 						list: ["Male", "Female"],
 						selected: values.gender,
 						handleSelect: (el) => setFieldValue("gender", el),
-						style: { marginBottom: -10 }
+						style: { marginBottom: -5, }
 					})}
 
 					<MyCalender
@@ -126,7 +126,7 @@ const EditAddDriver = ({ navigation, route }) => {
 					/>
 					<MyInputs
 						label="Address"
-						placeholder="Some place only you know"
+						placeholder="Uk, London, Street 145"
 						value={values.address}
 						handleChange={handleChange('address')}
 					/>
@@ -177,7 +177,7 @@ const EditAddDriver = ({ navigation, route }) => {
 
 	const authForms = () => {
 		return (
-			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginBottom: 25 }}>
+			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginBottom: 25, marginTop: isEdit ? 0 : 20 }}>
 				<Title>Account Credentials</Title>
 				<Description>Please Enter the email and password that driver would use to login into the app.</Description>
 				<View style={{ marginTop: 10 }}>
@@ -204,7 +204,7 @@ const EditAddDriver = ({ navigation, route }) => {
 
 	const licenceView = () => {
 		return (
-			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: 20 }}>
+			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: isEdit ? 0 : 20, marginBottom: 25 }}>
 				<Title>Licence Credentials</Title>
 				<Description>{`Please fill the licences form that requir below. As it's import to know if the driver can drive`}</Description>
 				<View style={{ marginTop: 0 }}>
@@ -248,7 +248,7 @@ const EditAddDriver = ({ navigation, route }) => {
 
 	const carForms = () => {
 		return (
-			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: isEdit ? 0 : 10, marginBottom: isEdit ? 50 : 10 }}>
+			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: isEdit ? 0 : 20, marginBottom: 50 }}>
 				<View style={{ marginTop: 0 }}>
 					<Title>Car information</Title>
 					<Description>{`Please fill the car detail of the driver. It's would be nice to see if car is alright or not.`}</Description>
