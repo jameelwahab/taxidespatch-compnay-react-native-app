@@ -18,6 +18,11 @@ const Dashboard = ({ navigation }) => {
 
 		const jobs = [
 			{
+				title: "Today Jobs",
+				icon: icons.money,
+				val: 5,
+			},
+			{
 				title: "Completed Jobs",
 				icon: icons.checkfill,
 				val: 20,
@@ -30,27 +35,27 @@ const Dashboard = ({ navigation }) => {
 		]
 
 		return (
-			<View style={{ marginTop: 0 }}>
+			<View style={{ paddingBottom: 10 }}>
 
 				<View style={{ marginTop: 10, marginHorizontal: 10 }}>
 					<Row alignItems="center" justifyContent="space-between">
 						{jobs.map((el, index) =>
 							<View key={index} style={[
 								{
-									backgroundColor: index == 0 ? colors.tomato : colors.primary,
+									backgroundColor: index == 0 ? "#A3D3CD" : index == 1 ? "#DCEFAF" : "#E4B4B5",
 									flex: 1,
-									paddingVertical: 20,
-									paddingHorizontal: 15,
+									paddingVertical: 10,
+									paddingHorizontal: 10,
 									borderRadius: 10,
-									marginRight: index == 0 ? 10 : 0,
+									marginLeft: index != 0 ? 10 : 0,
 								}, __styles.some_shadow
 							]}>
-								<Row justifyContent="space-between" style={{ flex: 1 }}>
-									<Heading align="right" fontSize={35} color={colors.white}>{index == 1 ? "£" : ""}{el.val}</Heading>
-									{el.icon(colors.white + '90')}
+								<Row justifyContent="flex-end" alignItems='flex-end' style={{ flex: 1 }}>
+									{el.icon(index == 2 ? "#b8474f" : index == 1 ? "#b6db57" : index == 0 ? "#65b3ab" : undefined)}
 								</Row>
-								<View style={{ marginTop: 10 }}>
-									<Regular fontSize={14} fontFamily="b" color={colors.white} >{el.title}</Regular>
+								<View style={{ marginTop: 5 }}>
+									<Heading align="right" fontSize={28} color={colors.black}>{index == 2 ? "£" : ""}{el.val}</Heading>
+									<Regular fontFamily="b" fontSize={11} >{el.title}</Regular>
 								</View>
 							</View>
 						)}
@@ -65,14 +70,14 @@ const Dashboard = ({ navigation }) => {
 	const tabView = (list, selected, setSelected) => {
 		if (list.length == 0) return null
 		return (
-			<View style={{ backgroundColor: colors.lightBG, padding: 7, borderRadius: 50 }}>
+			<View style={{ backgroundColor: colors.lightBG, padding: 2, borderRadius: 10, borderWidth: 1, borderColor: colors.primary + '22' }}>
 				<Row alignItems="center" justifyContent="center">
 					{
 						list.map((el, index) =>
 							<TouchableOpacity
 								onPress={() => setSelected(index)}
 								key={index}
-								style={{ flex: 1, alignItems: "center", backgroundColor: index == selected ? colors.primary : undefined, paddingVertical: 10, borderRadius: 50 }}
+								style={{ flex: 1, alignItems: "center", backgroundColor: index == selected ? colors.primary : undefined, paddingVertical: 7, borderRadius: 10 }}
 							>
 								<Regular fontSize={14} fontFamily="b" color={index == selected ? colors.white : undefined} >{el}</Regular>
 							</TouchableOpacity>
@@ -85,7 +90,7 @@ const Dashboard = ({ navigation }) => {
 
 	const jobsListing = () => {
 		return (
-			<View style={{ marginHorizontal: 10, marginTop: 15 }}>
+			<View style={{ marginHorizontal: 10, marginTop: 5 }}>
 				<FlatList
 					scrollEnabled={false}
 					ListHeaderComponent={<>
@@ -234,9 +239,9 @@ const Dashboard = ({ navigation }) => {
 
 	return (
 		<RootView isInBottomTab paddingHorizontal={0}>
+			<MyHeader title="Dashboard" hideBackButton />
 			<FlatList
 				data={[0]}
-				ListHeaderComponent={<MyHeader title="Dashboard" hideBackButton />}
 				contentContainerStyle={{ paddingBottom: 50 }}
 				renderItem={() => <>
 					{statsView()}
@@ -255,14 +260,6 @@ const __styles = StyleSheet.create({
 		backgroundColor: colors.lightBG,
 		padding: 10,
 		borderRadius: 10,
-		shadowColor: "#000",
-		shadowOffset: {
-			width: 0,
-			height: 1,
-		},
-		shadowOpacity: 0.22,
-		shadowRadius: 2.22,
-		elevation: 3,
 	},
 
 	taskView: {
@@ -271,15 +268,6 @@ const __styles = StyleSheet.create({
 		marginBottom: 10,
 
 		borderRadius: 10,
-		shadowColor: "#000",
-		shadowOffset: {
-			width: 0,
-			height: 1,
-		},
-		shadowOpacity: 0.22,
-		shadowRadius: 2.22,
-
-		elevation: 3,
 
 		marginTop: 5
 	},

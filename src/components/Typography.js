@@ -66,10 +66,12 @@ const Description = ({
 
 const Label1q  = ({
 	style,
+	underlined,
 	children,
+	align = "start",
 	...props }) => {
 	return (
-		<Text style={[{ fontSize: 13, fontFamily: fonts.bold, color, textAlign: align }, { marginVertical: 5 }, underlined ? __styles.underline : underlined, style]}
+		<Text style={[{ fontSize: 14, fontFamily: fonts.bold, textAlign: align }, { marginVertical: 5 }, underlined ? __styles.underline : underlined, style]}
 			{...props}
 		>{children}</Text>
 	)

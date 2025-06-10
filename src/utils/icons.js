@@ -20,6 +20,8 @@ export const icons = {
 	logo: (color = undefined, size = 20) => <Image source={require("../assets/images/car.png")} style={{ height: size, width: size, tintColor: color }} />,
 	profile: (size = 20) => <Image source={require("../assets/temp/user.jpg")} style={{ height: size, width: size }} />,
 
+	logout: (color = undefined, size = 20) => <Image source={require("../assets/icons/logout.png")} style={{ height: size, width: size, tintColor: color }} />,
+
 
 	lock: (color = colors.icon, size = 20) => <Feather name="lock" size={size} color={color} />,
 	lock2: (color = colors.icon, size = 20) => <Entypo name="lock" size={size} color={color} />,
@@ -34,6 +36,8 @@ export const icons = {
 	message: (color = colors.icon, size = 20) => <Entypo name="message" size={size} color={color} />,
 	plus: (color = colors.icon, size = 20) => <MaterialIcons name="add" size={size} color={color} />,
 	addUser: (color = colors.icon, size = 20) => <AntDesign name="adduser" size={size} color={color} />,
+	plusFill: (color = colors.icon, size = 20) => <AntDesign name="pluscircle" size={size} color={color} />,
+	minuFill: (color = colors.icon, size = 20) => <AntDesign name="minuscircle" size={size} color={color} />,
 	barGraph: (color = colors.icon, size = 20) => <Entypo name="bar-graph" size={size} color={color} />,
 	right: (color = colors.icon, size = 20) => <Feather name="chevron-right" size={size} color={color} />,
 	right2: (color = colors.icon, size = 20) => <MaterialCommunityIcons name="arrow-right" size={size} color={color} />,
