@@ -37,17 +37,19 @@ export const __styles = StyleSheet.create({
     padding: 10,
 
     borderRadius: 10,
-    shadowColor: "#000",
-    backgroundColor: colors.white,
-    shadowOffset: {
-      width: 0,
-      height: 1,
-    },
-    shadowOpacity: 0.22,
-    shadowRadius: 2.22,
-    // marginHorizontal: 2,
+    borderWidth: 0.2,
+    borderColor: colors.primary + "99",
+    // shadowColor: "#000",
+    // backgroundColor: colors.white,
+    // shadowOffset: {
+    //   width: 0,
+    //   height: 1,
+    // },
+    // shadowOpacity: 0.22,
+    // shadowRadius: 2.22,
+    // // marginHorizontal: 2,
 
-    elevation: 3,
+    // elevation: 3,
 
     marginTop: 10
   }
