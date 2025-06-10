@@ -19,10 +19,12 @@ const Dashboard = ({ navigation }) => {
 		const jobs = [
 			{
 				title: "Completed Jobs",
+				icon: icons.checkfill,
 				val: 20,
 			},
 			{
 				title: "Total Earning",
+				icon: icons.money,
 				val: 350,
 			},
 		]
@@ -35,17 +37,19 @@ const Dashboard = ({ navigation }) => {
 						{jobs.map((el, index) =>
 							<View key={index} style={[
 								{
-									backgroundColor: colors.primary,
+									backgroundColor: index == 0 ? colors.tomato : colors.primary,
 									flex: 1,
-									paddingVertical: 10,
-									paddingHorizontal: 10,
+									paddingVertical: 20,
+									paddingHorizontal: 15,
 									borderRadius: 10,
 									marginRight: index == 0 ? 10 : 0,
-									alignItems: 'center'
 								}, __styles.some_shadow
 							]}>
-								<Heading align="right" fontSize={24} color={colors.white}>{index == 1 ? "£ " : ""}{el.val}</Heading>
-								<View style={{ marginTop: 5 }}>
+								<Row justifyContent="space-between" style={{ flex: 1 }}>
+									<Heading align="right" fontSize={35} color={colors.white}>{index == 1 ? "£" : ""}{el.val}</Heading>
+									{el.icon(colors.white + '90')}
+								</Row>
+								<View style={{ marginTop: 10 }}>
 									<Regular fontSize={14} fontFamily="b" color={colors.white} >{el.title}</Regular>
 								</View>
 							</View>
@@ -61,19 +65,21 @@ const Dashboard = ({ navigation }) => {
 	const tabView = (list, selected, setSelected) => {
 		if (list.length == 0) return null
 		return (
-			<Row alignItems="center" justifyContent="center">
-				{
-					list.map((el, index) =>
-						<TouchableOpacity
-							onPress={() => setSelected(index)}
-							key={index} style={{ flex: 1, alignItems: "center" }}>
-							<Regular fontSize={14} fontFamily="b" >{el}</Regular>
-							<View style={{ width: "80%", height: 3, borderRadius: 50, backgroundColor: colors.primary, marginTop: 5, opacity: index == selected ? 1 : 0 }} />
-
-						</TouchableOpacity>
-					)
-				}
-			</Row>
+			<View style={{ backgroundColor: colors.lightBG, padding: 7, borderRadius: 50 }}>
+				<Row alignItems="center" justifyContent="center">
+					{
+						list.map((el, index) =>
+							<TouchableOpacity
+								onPress={() => setSelected(index)}
+								key={index}
+								style={{ flex: 1, alignItems: "center", backgroundColor: index == selected ? colors.primary : undefined, paddingVertical: 10, borderRadius: 50 }}
+							>
+								<Regular fontSize={14} fontFamily="b" color={index == selected ? colors.white : undefined} >{el}</Regular>
+							</TouchableOpacity>
+						)
+					}
+				</Row>
+			</View>
 		)
 	}
 

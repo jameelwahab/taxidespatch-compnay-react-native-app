@@ -240,7 +240,7 @@ const DriverDetails = ({ navigation, route }) => {
 					style={{ marginBottom: 15 }}
 					ListHeaderComponent={
 						<Row alignItems="center" justifyContent="space-between">
-							<Heading color={colors.black}>{"Car Insurance Info"}</Heading>
+							<Heading color={colors.black} fontSize={15}>{"Car Insurance Info"}</Heading>
 							<TouchableOpacity
 								style={{ padding: 5, marginBottom: 10 }}
 								onPress={() => navigation.navigate(routes.addEditDriver, {
@@ -265,7 +265,7 @@ const DriverDetails = ({ navigation, route }) => {
 					style={{ marginBottom: 15 }}
 					ListHeaderComponent={
 						<Row alignItems="center" justifyContent="space-between">
-							<Heading color={colors.black}>{"Car MOT Info"}</Heading>
+							<Heading color={colors.black} fontSize={15}>{"Car MOT Info"}</Heading>
 							<TouchableOpacity
 								style={{ padding: 5, marginBottom: 10 }}
 								onPress={() => navigation.navigate(routes.addEditDriver, {
@@ -291,11 +291,11 @@ const DriverDetails = ({ navigation, route }) => {
 					style={{ marginBottom: 15 }}
 					ListHeaderComponent={
 						<Row alignItems="center" justifyContent="space-between">
-							<Heading color={colors.black}>{"Taxi licence Info"}</Heading>
+							<Heading color={colors.black} fontSize={15}>{"Taxi licence Info"}</Heading>
 							<TouchableOpacity
 								style={{ padding: 5, marginBottom: 10 }}
 								onPress={() => navigation.navigate(routes.addEditDriver, {
-									item: null,
+									item: [...carInfo, ...insuranceInfo, ...motInfo, ...taxiLicence],
 									type: "Edit",
 									index: 3,
 									profile: item.profile,
@@ -480,13 +480,13 @@ const motInfo = [
 const taxiLicence = [
 	{
 		title: "Licence ID",
-		key: "motID",
+		key: "taxiID",
 		value: "32j32kj23if0das0aj0dsfj0",
 		icon: icons.card,
 	},
 	{
 		title: "Expiry Date",
-		key: "motExpiry",
+		key: "taxiExpiry",
 		value: "10/10/10",
 		icon: icons.calendar
 	},

@@ -1,17 +1,16 @@
 import RootView from "../../components/RootView"
 import MyHeader from "../../components/MyHeader"
-import { Dimensions, Pressable, View, Platform, } from "react-native"
+import { Dimensions, Pressable, View, Platform, TouchableOpacity } from "react-native"
 import { Description, Regular, Title } from "../../components/Typography";
 import { Row } from "../../UIComponents/FlexViews";
 import { IconButton, MyButton, formRatioBtn } from "../../components/Buttons";
 import { colors, icons } from "../../utils";
 import { FlatList } from "react-native"
 import { useEffect, useRef, useState } from "react";
-import { Formik, useFormik } from "formik";
+import { useFormik } from "formik";
 import MyInputs from "../../components/MyInputs";
 import ImageUploader from "../../components/ImageUploader";
 import useBackHandler from "../../hooks/useBackHandler";
-import { TouchableOpacity } from "react-native-gesture-handler";
 import MyCalender from "../../components/MyCalender";
 import dayjs from "dayjs";
 import MyModalList from "../../components/MyModalList";

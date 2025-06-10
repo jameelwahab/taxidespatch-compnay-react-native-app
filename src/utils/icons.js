@@ -69,6 +69,7 @@ export const icons = {
 	drag: (color = colors.icons, size = 20) => <MaterialIcons name="drag-indicator" color={color} size={size} />,
 	search: (color = colors.icons, size = 20) => <Feather name="search" color={color} size={size} />,
 	card: (color = colors.icons, size = 20) => <AntDesign name="creditcard" color={color} size={size} />,
+	checkfill: (color = colors.icons, size = 20) => <AntDesign name="checkcircle" color={color} size={size} />,
 	done: (color = colors.icons, size = 20) => <MaterialIcons name="done" color={color} size={size} />,
 	privacy: (color = colors.icons, size = 20) => <MaterialIcons name="privacy-tip" color={color} size={size} />,
 	checkMark: (color = colors.icons, size = 20) => <Ionicons name="checkmark-done" color={color} size={size} />,
@@ -79,6 +80,7 @@ export const icons = {
 	circleSelected: (color = colors.icons, size = 20) => <MaterialCommunityIcons name="radiobox-marked" color={color} size={size} />,
 	babyseat: (color = colors.icons, size = 20) => <Image source={require("../assets/icons/baby.png")} style={{ height: size, width: size, tintColor: color }} />,
 	wheelChair: (color = colors.icons, size = 20) => <FontAwesome6 name="wheelchair" color={color} size={size} />,
+	money: (color = colors.icons, size = 20) => <FontAwesome6 name="money-check" color={color} size={size} />,
 	luggage: (color = colors.icons, size = 20) => <Image source={require("../assets/icons/luggage.png")} style={{ height: size, width: size, tintColor: color }} />,
 
 	seat: (color = colors.icons, size = 20) => <MaterialCommunityIcons name="car-seat" color={color} size={size} />,
