@@ -64,6 +64,19 @@ const Description = ({
 	)
 }
 
+const Label = ({
+	style,
+	children,
+	...props }) => {
+	return (
+		<Text style={[{ fontSize: 13, fontFamily: fonts.bold, color, textAlign: align }, { marginVertical: 5 }, underlined ? __styles.underline : underlined, style]}
+			{...props}
+		>{children}</Text>
+	)
+}
+
+
+
 const type = {
 	"m": fonts.medium,
 	"l": fonts.light,
@@ -82,7 +95,8 @@ export {
 	Heading,
 	Title,
 	Regular,
-	Description
+	Description,
+	Label
 }
 
 
