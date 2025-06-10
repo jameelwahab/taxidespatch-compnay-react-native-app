@@ -36,6 +36,8 @@ export const icons = {
 	message: (color = colors.icon, size = 20) => <Entypo name="message" size={size} color={color} />,
 	plus: (color = colors.icon, size = 20) => <MaterialIcons name="add" size={size} color={color} />,
 	addUser: (color = colors.icon, size = 20) => <AntDesign name="adduser" size={size} color={color} />,
+	plusFill: (color = colors.icon, size = 20) => <AntDesign name="pluscircle" size={size} color={color} />,
+	minuFill: (color = colors.icon, size = 20) => <AntDesign name="minuscircle" size={size} color={color} />,
 	barGraph: (color = colors.icon, size = 20) => <Entypo name="bar-graph" size={size} color={color} />,
 	right: (color = colors.icon, size = 20) => <Feather name="chevron-right" size={size} color={color} />,
 	right2: (color = colors.icon, size = 20) => <MaterialCommunityIcons name="arrow-right" size={size} color={color} />,
