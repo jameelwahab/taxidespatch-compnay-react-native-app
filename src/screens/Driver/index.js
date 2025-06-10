@@ -21,7 +21,7 @@ const Driver = ({ navigation }) => {
 				data={list}
 				ItemSeparatorComponent={<View style={{ height: 10 }} />}
 				numColumns={2}
-				style={{ marginHorizontal: 5,paddingTop:2 }}
+				style={{ marginHorizontal: 5, paddingTop: 2 }}
 				showsVerticalScrollIndicator={false}
 				contentContainerStyle={{ paddingBottom: 60 }}
 				KeyExtractor={(_, index) => index.toString()}
@@ -34,7 +34,7 @@ const Driver = ({ navigation }) => {
 						<TouchableOpacity
 							onPress={() => navigation.navigate(routes.driverDetail, { item })}
 							style={__styles.profile_container}>
-							<View style={{position:"absolute",right:10,top:10}}>
+							<View style={{ position: "absolute", right: 10, top: 10 }}>
 								<Flex alignItems="flex-end" >
 									{icons.right(undefined, 12)}
 								</Flex>

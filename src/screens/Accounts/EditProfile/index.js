@@ -11,6 +11,7 @@ import { formRatioBtn } from "../../../components/Buttons"
 import MyCalender from "../../../components/MyCalender"
 import MyInputs from "../../../components/MyInputs"
 import MyKeyboardAvoidingView from "../../../components/MyKeyboardAvoidingView"
+import dayjs from "dayjs"
 
 const EditProfile = ({ navigation }) => {
 	const [img, setImg] = useState(undefined)

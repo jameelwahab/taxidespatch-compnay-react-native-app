@@ -132,7 +132,7 @@ export const formRatioBtn = ({
 	return (
 		<View style={{ paddingTop: 10, ...style }}>
 			<Row alignItems="center" justifyContent="space-between">
-				<Regular fontFamily='B' style={{ marginVertical: 5 }}>{title}</Regular>
+				<Regular fontFamily='B' style={{ marginVertical: 5 }} fontSize={14} >{title}</Regular>
 				<View style={{ backgroundColor: colors.lightBG, paddingHorizontal: 5, paddingVertical: 5, borderRadius: 10 }}>
 					<Row justifyContent="space-between">
 						{list.map((el, index) =>

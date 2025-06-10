@@ -57,7 +57,7 @@ const Accounts = ({ navigation }) => {
 					<TouchableOpacity
 						onPress={el.action}
 						style={[{
-							padding: 15, backgroundColor: !el.isSepical ? colors.lightBG : colors.primary + '22', marginBottom: 10, borderRadius: 10,
+							padding: 15, backgroundColor: !el.isSepical ? colors.lightBG : colors.primary, marginBottom: 10, borderRadius: 10,
 						}, !el.isSepical && {
 							shadowColor: "#000",
 							// backgroundColor: colors.white,
@@ -78,7 +78,7 @@ const Accounts = ({ navigation }) => {
 							<Row alignItems="center">
 								{!!el.icon && el.icon(colors.primary)}
 								<Regular
-									fontFamily="B" color={!el.isSepical ? undefined : colors.primary} style={{ marginLeft: !el.isSepical ? 10 : 0 }}>{el.title}</Regular>
+									fontFamily="B" color={!el.isSepical ? undefined : colors.white} style={{ marginLeft: !el.isSepical ? 10 : 0 }}>{el.title}</Regular>
 							</Row>
 							{!el.isSepical && icons.right()}
 						</Row>
@@ -104,14 +104,14 @@ const Accounts = ({ navigation }) => {
 
 let privacy = `<body style="font-family: Arial, sans-serif; line-height: 1.6; padding: 10px;">
 
-  <h1 style="color: #EA333D;">Privacy Policy</h1>
+  <h1 style="color: #7163BB;">Privacy Policy</h1>
   <p style="font-size: 14px;">Effective Date: May 23, 2025</p>
 
   <p style="font-size: 14px;">
     Thank you for using <strong>B2B</strong>. We are committed to protecting your personal information and your right to privacy. This Privacy Policy describes how we collect, use, disclose, and safeguard your information when you use our e-commerce mobile application or website.
   </p>
 
-  <h2 style="color: #EA333D;">1. Information We Collect</h2>
+  <h2 style="color: #7163BB;">1. Information We Collect</h2>
   <ul style="font-size: 14px;">
     <li><strong>Personal Information:</strong> Full name, email address, phone number, shipping/billing address, and payment details.</li>
     <li><strong>Account Credentials:</strong> Username and password (encrypted).</li>
@@ -120,7 +120,7 @@ let privacy = `<body style="font-family: Arial, sans-serif; line-height: 1.6; pa
     <li><strong>Location Data:</strong> With your consent, we may collect precise location data to offer localized services.</li>
   </ul>
 
-  <h2 style="color: #EA333D;">2. How We Use Your Information</h2>
+  <h2 style="color: #7163BB;">2. How We Use Your Information</h2>
   <ul style="font-size: 14px;">
     <li>To register your account and manage user authentication</li>
     <li>To process purchases and deliver your orders</li>
@@ -131,7 +131,7 @@ let privacy = `<body style="font-family: Arial, sans-serif; line-height: 1.6; pa
     <li>To detect fraud and prevent unauthorized access</li>
   </ul>
 
-  <h2 style="color: #EA333D;">3. Legal Basis for Processing (GDPR Users)</h2>
+  <h2 style="color: #7163BB;">3. Legal Basis for Processing (GDPR Users)</h2>
   <p style="font-size: 14px;">
     If you are a resident of the European Economic Area (EEA), we process your personal information based on the following legal bases:
   </p>
@@ -142,7 +142,7 @@ let privacy = `<body style="font-family: Arial, sans-serif; line-height: 1.6; pa
     <li>Legitimate interests (e.g., improving our services, preventing fraud)</li>
   </ul>
 
-  <h2 style="color: #EA333D;">4. Sharing Your Information</h2>
+  <h2 style="color: #7163BB;">4. Sharing Your Information</h2>
   <p style="font-size: 14px;">
     We may share your information with the following:
   </p>
@@ -152,22 +152,22 @@ let privacy = `<body style="font-family: Arial, sans-serif; line-height: 1.6; pa
     <li>In connection with a merger, sale, or acquisition of our business</li>
   </ul>
 
-  <h2 style="color: #EA333D;">5. Third-Party Services</h2>
+  <h2 style="color: #7163BB;">5. Third-Party Services</h2>
   <p style="font-size: 14px;">
     We may use third-party tools and SDKs, such as Google Analytics, Firebase, or payment gateways. These providers may collect information as described in their own privacy policies.
   </p>
 
-  <h2 style="color: #EA333D;">6. Data Retention</h2>
+  <h2 style="color: #7163BB;">6. Data Retention</h2>
   <p style="font-size: 14px;">
     We retain your personal data only for as long as necessary to fulfill the purposes outlined in this policy, unless a longer retention period is required or permitted by law.
   </p>
 
-  <h2 style="color: #EA333D;">7. Data Security</h2>
+  <h2 style="color: #7163BB;">7. Data Security</h2>
   <p style="font-size: 14px;">
     We use encryption, firewalls, and access controls to protect your data. However, no method of transmission over the internet or electronic storage is 100% secure.
   </p>
 
-  <h2 style="color: #EA333D;">8. Your Privacy Rights</h2>
+  <h2 style="color: #7163BB;">8. Your Privacy Rights</h2>
   <p style="font-size: 14px;">
     Depending on your location, you may have the right to:
   </p>
@@ -178,22 +178,22 @@ let privacy = `<body style="font-family: Arial, sans-serif; line-height: 1.6; pa
     <li>Withdraw consent at any time</li>
   </ul>
 
-  <h2 style="color: #EA333D;">9. International Data Transfers</h2>
+  <h2 style="color: #7163BB;">9. International Data Transfers</h2>
   <p style="font-size: 14px;">
     Your information may be transferred to and maintained on servers outside of your country. We take appropriate measures to ensure your data is protected in line with this policy.
   </p>
 
-  <h2 style="color: #EA333D;">10. Children’s Privacy</h2>
+  <h2 style="color: #7163BB;">10. Children’s Privacy</h2>
   <p style="font-size: 14px;">
     Our services are not intended for children under the age of 13, and we do not knowingly collect personal data from them.
   </p>
 
-  <h2 style="color: #EA333D;">11. Changes to This Privacy Policy</h2>
+  <h2 style="color: #7163BB;">11. Changes to This Privacy Policy</h2>
   <p style="font-size: 14px;">
     We may update this Privacy Policy periodically. We encourage you to review this page regularly to stay informed about how we are protecting your data.
   </p>
 
-  <h2 style="color: #EA333D;">12. Contact Us</h2>
+  <h2 style="color: #7163BB;">12. Contact Us</h2>
   <p style="font-size: 14px;">
     If you have any questions, concerns, or complaints about this Privacy Policy or our data practices, please contact us at:
   </p>
@@ -201,48 +201,49 @@ let privacy = `<body style="font-family: Arial, sans-serif; line-height: 1.6; pa
     Email: <a href="mailto:support@b2b.com">support@b2b.com</a><br />
   </p>
 
-</body>`
+</body>`;
+
 
 let terms = `<body style="font-family: Arial, sans-serif; line-height: 1.6; padding: 10px;">
 
-  <h1 style="color: #EA333D;">Terms of Use</h1>
+  <h1 style="color: #7163BB;">Terms of Use</h1>
   <p style="font-size: 14px;">Effective Date: May 23, 2025</p>
 
   <p style="font-size: 14px;">
     These Terms of Use ("Terms") constitute a legally binding agreement made between you, whether personally or on behalf of an entity (“you”) and <strong>B2B Pvt Ltd</strong>, concerning your access to and use of the <strong>B2B</strong> mobile application and/or website (collectively, the "Service").
   </p>
 
-  <h2 style="color: #EA333D;">1. Acceptance of Terms</h2>
+  <h2 style="color: #7163BB;">1. Acceptance of Terms</h2>
   <p style="font-size: 14px;">
     By accessing or using the Service, you confirm that you have read, understood, and agree to be bound by these Terms. If you do not agree, you must not access or use the Service.
   </p>
 
-  <h2 style="color: #EA333D;">2. Eligibility</h2>
+  <h2 style="color: #7163BB;">2. Eligibility</h2>
   <p style="font-size: 14px;">
     You must be at least 18 years old (or the legal age of majority in your jurisdiction) to use our Service. By using the Service, you represent and warrant that you meet these requirements.
   </p>
 
-  <h2 style="color: #EA333D;">3. Account Registration</h2>
+  <h2 style="color: #7163BB;">3. Account Registration</h2>
   <p style="font-size: 14px;">
     You may be required to create an account to access certain features. You agree to provide true, current, and complete information and to update it as needed. You are solely responsible for maintaining the confidentiality of your login credentials and for all activity that occurs under your account.
   </p>
 
-  <h2 style="color: #EA333D;">4. Products and Orders</h2>
+  <h2 style="color: #7163BB;">4. Products and Orders</h2>
   <p style="font-size: 14px;">
     All products and services listed on the Service are subject to availability. Prices and descriptions are subject to change at any time without notice. We reserve the right to limit quantities, reject orders, and correct errors or inaccuracies in product listings.
   </p>
 
-  <h2 style="color: #EA333D;">5. Payment Terms</h2>
+  <h2 style="color: #7163BB;">5. Payment Terms</h2>
   <p style="font-size: 14px;">
     All payments must be made using approved payment methods. You authorize us to charge your payment method for any purchases. Prices displayed do not always include shipping or taxes unless explicitly stated.
   </p>
 
-  <h2 style="color: #EA333D;">6. Shipping, Returns, and Refunds</h2>
+  <h2 style="color: #7163BB;">6. Shipping, Returns, and Refunds</h2>
   <p style="font-size: 14px;">
     Our shipping and return policies are available on the Service. Items may be subject to availability and delivery delays. Refunds are issued based on our return policy. We are not responsible for delays or losses due to third-party carriers.
   </p>
 
-  <h2 style="color: #EA333D;">7. User Conduct</h2>
+  <h2 style="color: #7163BB;">7. User Conduct</h2>
   <p style="font-size: 14px;">
     You agree not to:
   </p>
@@ -254,54 +255,56 @@ let terms = `<body style="font-family: Arial, sans-serif; line-height: 1.6; padd
     <li>Impersonate another user or misrepresent your affiliation</li>
   </ul>
 
-  <h2 style="color: #EA333D;">8. Intellectual Property</h2>
+  <h2 style="color: #7163BB;">8. Intellectual Property</h2>
   <p style="font-size: 14px;">
     All content on the Service—including text, images, logos, software, and code—is owned or licensed by us and protected by intellectual property laws. You may not reproduce, distribute, or use any content without express written permission.
   </p>
 
-  <h2 style="color: #EA333D;">9. Third-Party Services</h2>
+  <h2 style="color: #7163BB;">9. Third-Party Services</h2>
   <p style="font-size: 14px;">
     The Service may contain links to third-party websites or services. We are not responsible for the content, policies, or practices of those third parties. Your use of third-party services is at your own risk.
   </p>
 
-  <h2 style="color: #EA333D;">10. Termination</h2>
+  <h2 style="color: #7163BB;">10. Termination</h2>
   <p style="font-size: 14px;">
     We reserve the right to suspend or terminate your account or access to the Service at any time, without notice or liability, for any reason, including violation of these Terms.
   </p>
 
-  <h2 style="color: #EA333D;">11. Disclaimer of Warranties</h2>
+  <h2 style="color: #7163BB;">11. Disclaimer of Warranties</h2>
   <p style="font-size: 14px;">
     The Service is provided “as is” and “as available.” We disclaim all warranties, express or implied, including warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not guarantee uninterrupted, secure, or error-free access to the Service.
   </p>
 
-  <h2 style="color: #EA333D;">12. Limitation of Liability</h2>
+  <h2 style="color: #7163BB;">12. Limitation of Liability</h2>
   <p style="font-size: 14px;">
     To the fullest extent permitted by law, we are not liable for any indirect, incidental, special, or consequential damages resulting from your use of the Service. Our total liability to you for all claims arising out of or relating to the Service shall not exceed the amount you paid us in the past 12 months.
   </p>
 
-  <h2 style="color: #EA333D;">13. Indemnification</h2>
+  <h2 style="color: #7163BB;">13. Indemnification</h2>
   <p style="font-size: 14px;">
     You agree to indemnify, defend, and hold us harmless from any claims, liabilities, damages, losses, and expenses (including legal fees) arising out of or in any way connected to your use of the Service or breach of these Terms.
   </p>
 
-  <h2 style="color: #EA333D;">14. Governing Law</h2>
+  <h2 style="color: #7163BB;">14. Governing Law</h2>
   <p style="font-size: 14px;">
     These Terms shall be governed by and construed in accordance with the laws of [Your Jurisdiction], without regard to conflict of law principles. Any legal action must be brought in the courts of [Jurisdiction], and you consent to their exclusive jurisdiction.
   </p>
 
-  <h2 style="color: #EA333D;">15. Changes to Terms</h2>
+  <h2 style="color: #7163BB;">15. Changes to Terms</h2>
   <p style="font-size: 14px;">
     We may update these Terms at any time. Changes will be effective upon posting on the Service. Your continued use of the Service constitutes your acceptance of the revised Terms.
   </p>
 
-  <h2 style="color: #EA333D;">16. Contact Information</h2>
+  <h2 style="color: #7163BB;">16. Contact Information</h2>
   <p style="font-size: 14px;">
     If you have any questions about these Terms, please contact us at:<br>
     <strong>Email:</strong> <a href="mailto:support@yourapp.com">support@yourapp.com</a><br>
     <strong>Address:</strong> [Insert Company Address]
   </p>
 
-</body>`
+</body>`;
+
+
 
 
 

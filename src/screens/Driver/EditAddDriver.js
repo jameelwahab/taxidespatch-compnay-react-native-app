@@ -1,17 +1,16 @@
 import RootView from "../../components/RootView"
 import MyHeader from "../../components/MyHeader"
-import { Dimensions, Pressable, View, Platform, } from "react-native"
+import { Dimensions, Pressable, View, Platform, TouchableOpacity } from "react-native"
 import { Description, Regular, Title } from "../../components/Typography";
 import { Row } from "../../UIComponents/FlexViews";
 import { IconButton, MyButton, formRatioBtn } from "../../components/Buttons";
 import { colors, icons } from "../../utils";
 import { FlatList } from "react-native"
 import { useEffect, useRef, useState } from "react";
-import { Formik, useFormik } from "formik";
+import { useFormik } from "formik";
 import MyInputs from "../../components/MyInputs";
 import ImageUploader from "../../components/ImageUploader";
 import useBackHandler from "../../hooks/useBackHandler";
-import { TouchableOpacity } from "react-native-gesture-handler";
 import MyCalender from "../../components/MyCalender";
 import dayjs from "dayjs";
 import MyModalList from "../../components/MyModalList";
@@ -31,7 +30,7 @@ const EditAddDriver = ({ navigation, route }) => {
 			firstName: "", lastName: "", gender: "Male", dateofbirth: "", contactnumber: "", address: "",
 			email: "", password: "",
 			licenceID: "", licenceExpiry: "",
-			modelname: "", modelyear: "", carnumber: "", seats: "", carType: "", insuranceid: "", insuranceExpiry: "", motID: "", motExpiry: ""
+			modelname: "", modelyear: "", carnumber: "", seats: "", carType: "", insuranceid: "", insuranceExpiry: "", taxiID: "", taxiExpiry: "", motID: "", motExpiry: ""
 		},
 	})
 
@@ -49,7 +48,7 @@ const EditAddDriver = ({ navigation, route }) => {
 				setFieldValue("lastName", el.value.split(" ")[1])
 			}
 			else {
-				setFieldValue(el.title.toLowerCase().split(" ").join(""), el.value)
+				setFieldValue(el?.title?.toLowerCase().split(" ").join(""), el.value)
 				if (!!el.key)
 					setFieldValue(el.key, el.value)
 			}
@@ -85,7 +84,7 @@ const EditAddDriver = ({ navigation, route }) => {
 					/>
 					<MyInputs
 						label="Last Name"
-						placeholder="smith"
+						placeholder="Smith"
 						value={values.lastName}
 						handleChange={handleChange('lastName')}
 					/>
@@ -97,7 +96,7 @@ const EditAddDriver = ({ navigation, route }) => {
 						list: ["Male", "Female"],
 						selected: values.gender,
 						handleSelect: (el) => setFieldValue("gender", el),
-						style: { marginBottom: -10 }
+						style: { marginBottom: -5, }
 					})}
 
 					<MyCalender
@@ -121,7 +120,7 @@ const EditAddDriver = ({ navigation, route }) => {
 					/>
 					<MyInputs
 						label="Address"
-						placeholder="Some place only you know"
+						placeholder="Uk, London, Street 145"
 						value={values.address}
 						handleChange={handleChange('address')}
 					/>
@@ -172,7 +171,7 @@ const EditAddDriver = ({ navigation, route }) => {
 
 	const authForms = () => {
 		return (
-			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginBottom: 25 }}>
+			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginBottom: 25, marginTop: isEdit ? 0 : 20 }}>
 				<Title>Account Credentials</Title>
 				<Description>Please Enter the email and password that driver would use to login into the app.</Description>
 				<View style={{ marginTop: 10 }}>
@@ -199,7 +198,7 @@ const EditAddDriver = ({ navigation, route }) => {
 
 	const licenceView = () => {
 		return (
-			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: 20 }}>
+			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: isEdit ? 0 : 20, marginBottom: 25 }}>
 				<Title>Licence Credentials</Title>
 				<Description>{`Please fill the licences form that requir below. As it's import to know if the driver can drive`}</Description>
 				<View style={{ marginTop: 0 }}>
@@ -243,7 +242,7 @@ const EditAddDriver = ({ navigation, route }) => {
 
 	const carForms = () => {
 		return (
-			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: isEdit ? 0 : 10, marginBottom: isEdit ? 50 : 10 }}>
+			<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: isEdit ? 0 : 20, marginBottom: 50 }}>
 				<View style={{ marginTop: 0 }}>
 					<Title>Car information</Title>
 					<Description>{`Please fill the car detail of the driver. It's would be nice to see if car is alright or not.`}</Description>
@@ -339,6 +338,36 @@ const EditAddDriver = ({ navigation, route }) => {
 
 						<ImageUploader label="Licence Image" style={{ marginVertical: 10 }} />
 					</View>
+
+					<View>
+						<Title style={{ marginTop: 20, }}>Taxi Licence</Title>
+						<Description>{"Please provide the driver's taxi licence, so we can be sure that the driver can drive a taxi."}</Description>
+						<MyInputs
+							label="ID"
+							value={values.licenceID}
+							handleChange={handleChange('licenceID')}
+							placeholder="000000000"
+							style={{ width: "100%" }}
+						/>
+
+						<MyInputs
+							label="Expiry Date"
+							value={values.licenceExpiry}
+							handleChange={handleChange('licenceExpiry')}
+							placeholder="01/01/01"
+							style={{ width: "100%" }}
+							rightIcon={() =>
+								<TouchableOpacity
+									onPress={() => ref_calender.current.openModal(undefined, 'licenceExpiry')}
+								>
+									{icons.calendar()}
+								</TouchableOpacity>
+							}
+						/>
+
+						<ImageUploader label="Taxi Licence Image" style={{ marginVertical: 10 }} />
+					</View>
+
 
 					<View>
 						<Title style={{ marginTop: 20, }}>MOT information</Title>
