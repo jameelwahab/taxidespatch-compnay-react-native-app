@@ -64,7 +64,7 @@ const Description = ({
 	)
 }
 
-const Label = ({
+const Label1q  = ({
 	style,
 	children,
 	...props }) => {
