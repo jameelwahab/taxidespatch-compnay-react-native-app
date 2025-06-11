@@ -283,7 +283,7 @@ const EditAddDriver = ({ navigation, route }) => {
 					/>
 
 					<MyModalList
-						list={["7-seater", "4-seater", "Saloon", "Executive"]}
+						list={["7-seater", "Saloon", "Executive"]}
 						title="Please select the car type"
 						ref={ref_car_selection}
 						onSelected={(data) => setFieldValue("carType", data)}

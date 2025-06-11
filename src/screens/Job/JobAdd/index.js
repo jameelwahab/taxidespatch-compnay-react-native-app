@@ -9,6 +9,7 @@ import { colors, icons } from '../../../utils'
 import { Description, Regular, Title } from '../../../components/Typography'
 import { __styles } from './__styles'
 import routes from '../../../navigations/routes'
+import MyModalList from '../../../components/MyModalList'
 
 
 
@@ -17,6 +18,8 @@ const JobAdd = ({ navigation }) => {
 	const width = useWindowDimensions().width;
 	const [locationList, setLocationList] = useState(taskslist)
 	const [payMeth, setPayMeth] = useState("")
+	const ref_car_selection = useRef(null)
+	const [carType, setCarType] = useState("")
 
 	const informationView = () => {
 		return (
@@ -30,6 +33,14 @@ const JobAdd = ({ navigation }) => {
 					<MyInputs
 						label="Detail"
 						placeholder="Any instruction or detail about job"
+					/>
+
+					<MyInputs
+						label="Car Type"
+						value={carType}
+						placeholder="Add your car type"
+						rightIcon={() => icons.down2(colors.primary, 17)}
+						onPress={() => ref_car_selection.current.openModal()}
 					/>
 
 					<Row>
@@ -199,7 +210,8 @@ const JobAdd = ({ navigation }) => {
 												<Regular fontFamily='B' color={colors.primary} >{item?.phone}</Regular>
 											</Flex>
 										</Row>
-									</Flex>}
+									</Flex>
+								}
 								<Flex mt={2}>
 									<Row>
 										<View style={{ marginTop: 3 }}>
@@ -274,6 +286,15 @@ const JobAdd = ({ navigation }) => {
 
 				</Flex>
 			</Flex>
+
+
+			<MyModalList
+				list={["7-seater", "Saloon", "Executive"]}
+				title="Please select the car type"
+				ref={ref_car_selection}
+				onSelected={(data) => setCarType(data)}
+			/>
+
 		</RootView>
 	)
 }
