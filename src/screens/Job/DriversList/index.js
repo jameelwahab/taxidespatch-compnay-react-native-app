@@ -26,7 +26,7 @@ const Driver = ({ navigation, route }) => {
 				data={list}
 				ItemSeparatorComponent={<View style={{ height: 10 }} />}
 				numColumns={2}
-				style={{ paddingTop: 2 }}
+				style={{ paddingTop: 10 }}
 				showsVerticalScrollIndicator={false}
 				contentContainerStyle={{ paddingBottom: 60 }}
 				KeyExtractor={(_, index) => index.toString()}

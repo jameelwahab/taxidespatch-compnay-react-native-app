@@ -274,7 +274,7 @@ const JobAdd = ({ navigation }) => {
 				<View style={{ paddingHorizontal: 10 }}>
 					<MyHeader title='Add Job' rightView={rightView} />
 				</View>
-				<Flex flex={1} >
+				<Flex flex={1}>
 
 					<FlatList
 						data={locationList}

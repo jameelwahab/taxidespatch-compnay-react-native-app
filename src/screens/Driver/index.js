@@ -21,7 +21,7 @@ const Driver = ({ navigation }) => {
 				data={list}
 				ItemSeparatorComponent={<View style={{ height: 10 }} />}
 				numColumns={2}
-				style={{ marginHorizontal: 5, paddingTop: 2 }}
+				style={{ marginHorizontal: 5, paddingTop: 10 }}
 				showsVerticalScrollIndicator={false}
 				contentContainerStyle={{ paddingBottom: 60 }}
 				KeyExtractor={(_, index) => index.toString()}
@@ -70,7 +70,7 @@ const Driver = ({ navigation }) => {
 					navigation.navigate(routes.addEditDriver, { type: "add" })
 				}
 				icon={() => icons.plus(colors.white)}
-				color={colors.primary}
+				color={colors.secondary}
 				// style={{ position: "absolute", bottom: 20, right: 20 }}
 				title="Add Driver"
 			/>

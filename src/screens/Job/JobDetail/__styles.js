@@ -3,7 +3,7 @@ import { colors } from "../../../utils";
 
 export const __styles = StyleSheet.create({
 	addView: {
-		backgroundColor: colors.primary,
+		backgroundColor: colors.secondary,
 		borderRadius: 10,
 		height: 40,
 		alignItems: "center",

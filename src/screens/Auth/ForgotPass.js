@@ -11,7 +11,7 @@ import MyKeyboardAvoidingView from "../../components/MyKeyboardAvoidingView"
 
 const ForgotPass = ({ navigation }) => {
 	return (
-		<RootView >
+		<RootView  backgroundColor={colors.white}  barStyle="dark-content">
 			<MyKeyboardAvoidingView>
 				<View style={__styles.container}>
 

@@ -81,7 +81,7 @@ export const IconsBtnWithTitle = (
 		color = colors.secondary,
 		style,
 		title = undefined,
-		radius = 12,
+		radius = 40,
 	}
 ) => {
 	return (
