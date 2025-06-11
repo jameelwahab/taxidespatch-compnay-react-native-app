@@ -14,6 +14,13 @@ const MyBottomTabs = () => {
 
 	const Tab = createBottomTabNavigator();
 
+	const myTabbarButton= (...props)=>{
+return(
+	<View>
+		
+	</View>
+)
+	}
 
 	return (
 		<Tab.Navigator
@@ -26,8 +33,8 @@ const MyBottomTabs = () => {
 					fontSize: 12,
 					fontFamily: fonts.medium
 				},
-				tabBarStyle:{
-backgroundColor:colors.primary
+				tabBarStyle: {
+					backgroundColor: colors.primary
 				},
 				tabBarActiveTintColor: colors.white,
 				tabBarInactiveTintColor: "#7E818F",
@@ -40,9 +47,10 @@ backgroundColor:colors.primary
 				name={routes.dashboard} component={Dashboard}
 				options={{
 					title: "Home",
+					tabBarButton:myTabbarButton,
 					tabBarIcon: ({ color }) => icons.home(color),
-					tabBarLabel: ({ focused, color, children }) =>
-						<Description style={{ marginTop: 2 }} fontFamily={"B"} color={color} >{children}</Description>
+					// tabBarLabel: ({ focused, color, children }) =>
+					// 	<Description style={{ marginTop: 2 }} fontFamily={"B"} color={color} >{children}</Description>
 				}}
 			/>
 

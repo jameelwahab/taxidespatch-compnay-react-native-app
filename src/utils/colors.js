@@ -5,7 +5,7 @@ export const colors = {
 	text: "#2D2D2D",
 	icons: "#616467",
 	border: "#888A91",
-	inputView: "#F1F3FA",
+	inputView: "#e7ecfd55",
 
 	rootBg: "#ffffff",
 	lightBG: "#F4F6F8",

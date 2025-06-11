@@ -263,7 +263,7 @@ const JobAdd = ({ navigation }) => {
 		return (
 			<TouchableOpacity
 				onPress={() => navigation.goBack()}
-				style={{ backgroundColor: colors.primary, borderRadius: 5, paddingHorizontal: 15, paddingVertical: 5 }} >
+				style={{ backgroundColor: colors.secondary, borderRadius: 5, paddingHorizontal: 15, paddingVertical: 5 }} >
 				<Regular fontFamily='B' color={colors.white}>SAVE</Regular>
 			</TouchableOpacity>
 		)
