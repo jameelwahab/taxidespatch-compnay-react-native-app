@@ -7,9 +7,9 @@ const RootView = ({
 	children,
 	noSafeArea = false,
 	noStatusBarHeight = false,
-	statusColor = "#FFFFFF00",
-	backgroundColor = colors.rootBg,
-	barStyle = "dark-content",
+	statusColor = colors.primary,
+	backgroundColor = colors.primary,
+	barStyle = "light-content",
 	isInBottomTab = false,
 	style,
 	paddingHorizontal = 10
@@ -33,6 +33,7 @@ const RootView = ({
 					paddingLeft: left,
 					paddingRight: right,
 					paddingBottom: isInBottomTab ? undefined : bottom,
+					backgroundColor: colors.white
 				}}>
 					<View style={{ flex: 1, paddingHorizontal: paddingHorizontal }}>
 						{children}

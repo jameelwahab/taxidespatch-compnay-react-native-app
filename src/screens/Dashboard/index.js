@@ -19,19 +19,14 @@ const Dashboard = ({ navigation }) => {
 
 		const jobs = [
 			{
-				title: "Today Jobs",
-				icon: icons.money,
+				title: "Live Jobs",
+				icon: icons.job,
 				val: 5,
 			},
 			{
 				title: "Completed Jobs",
 				icon: icons.checkfill,
 				val: 20,
-			},
-			{
-				title: "Total Earning",
-				icon: icons.money,
-				val: 350,
 			},
 		]
 
@@ -54,8 +49,8 @@ const Dashboard = ({ navigation }) => {
 								<Row justifyContent="flex-end" alignItems='flex-end' style={{ flex: 1 }}>
 									{el.icon(index == 2 ? "#b8474f" : index == 1 ? "#b6db57" : index == 0 ? "#65b3ab" : undefined)}
 								</Row>
-								<View style={{ marginTop: 5 }}>
-									<Heading align="right" fontSize={28} color={colors.black}>{index == 2 ? "£" : ""}{el.val}</Heading>
+								<View style={{ marginTop: 0 }}>
+									<Heading align="right" fontSize={35} color={colors.black}>{index == 2 ? "£" : ""}{el.val}</Heading>
 									<Regular fontFamily="b" fontSize={11} >{el.title}</Regular>
 								</View>
 							</View>
@@ -96,7 +91,7 @@ const Dashboard = ({ navigation }) => {
 					scrollEnabled={false}
 					ListHeaderComponent={<>
 						<Heading color={colors.black} style={{ marginBottom: 5 }}>{"Jobs"}</Heading>
-						{tabView(["In progress", "Pending"], jobtab, (val) => setJobTab(val))}
+						{tabView(["Live Jobs", "Pending"], jobtab, (val) => setJobTab(val))}
 						<View style={{ marginBottom: 5 }} />
 					</>}
 					data={referene}
@@ -108,132 +103,75 @@ const Dashboard = ({ navigation }) => {
 	}
 
 
-	const driverListing = () => {
+
+	const __renderItem = ({ item, index }) => {
 		return (
-			<View style={{ marginTop: 15, }}>
-
-				<FlatList
-					scrollEnabled={false}
-					data={drivertab == 0 ? list.filter(el => el.onJob == true && el) : list.filter(el => el.onJob == false && el)}
-					ListHeaderComponent={
-						<View style={{ marginHorizontal: 0 }}>
-							<Heading color={colors.black} style={{ marginBottom: 5 }}>{"Drivers"}</Heading>
-							{tabView(["On job", "Vacant"], drivertab, (val) => setDriverTab(val))}
-							<View style={{ marginBottom: 15 }} />
-						</View>
-					}
-					numColumns={2}
-					style={{ paddingTop: 2, paddingHorizontal: 10, }}
-					showsVerticalScrollIndicator={false}
-					KeyExtractor={(_, index) => index.toString()}
-					renderItem={({ item, index }) =>
-						<View style={{
-							flex: 1 / 2,
-							marginLeft: (index + 1) % 2 == 0 ? 5 : 0,
-							marginRight: index % 2 != 0 ? 5 : 5,
-							marginBottom: 10
-						}} >
-							<TouchableOpacity
-								onPress={() => navigation.navigate(routes.driverDetail, { item })}
-								style={__styles.profile_container}>
-								<View style={{ position: "absolute", right: 10, top: 10 }}>
-									<Flex alignItems="flex-end" >
-										{icons.right(undefined, 12)}
-									</Flex>
-								</View>
-								<Flex alignItems="center">
-									<View>
-										<Image source={{ uri: item.profile }} style={{ width: 50, height: 50, borderRadius: 50 / 2 }} />
-									</View>
-									<Flex alignItems="center" mt={10}>
-										<Regular fontFamily="B" color={colors.primary}>{item.name}</Regular>
-										<Description>{item?.number}</Description>
-										<Description fontFamily="b">{item.car}</Description>
-									</Flex>
+			<Pressable
+				onPress={() => navigation.navigate(routes?.jobDetail)}
+				style={__styles.taskView}>
+				<Row alignItems="center">
+					<Flex flex={1}>
+						<Regular color={colors.primary} fontSize={16} fontFamily='S'  >{item?.referene}</Regular>
+						<Description>{item?.phone}</Description>
+					</Flex>
+					<Flex>
+						<Title color={colors.primary} >£{item?.price}</Title>
+					</Flex>
+				</Row>
 
 
+
+
+
+				<Row marginTop={5}>
+
+
+
+
+					<Flex flex={1}>
+						<View style={[__styles.chip, { marginLeft: 0 }]} >
+
+							<Row alignItems="center">
+								{icons.calendar(colors.primary, 15)}
+								<Flex ml={2}>
+									<Regular color={colors.primary} fontFamily='B'   >{item?.date}, {item?.time}</Regular>
 								</Flex>
-
-							</TouchableOpacity>
+							</Row>
 						</View>
-					}
-				/>
 
+					</Flex>
 
-
-			</View>
-		)
-	}
-
-
- const __renderItem = ({ item, index }) => {
-    return (
-      <Pressable
-        onPress={() => navigation.navigate(routes?.jobDetail)}
-        style={__styles.taskView}>
-        <Row alignItems="center">
-          <Flex flex={1}>
-            <Regular color={colors.primary} fontSize={16} fontFamily='S'  >{item?.referene}</Regular>
-            <Description>{item?.phone}</Description>
-          </Flex>
-          <Flex>
-            <Title color={colors.primary} >£{item?.price}</Title>
-          </Flex>
-        </Row>
-
-
-
-
-
-        <Row marginTop={5}>
-
-
-
-
-          <Flex flex={1}>
-            <View style={[__styles.chip, { marginLeft: 0 }]} >
-
-              <Row alignItems="center">
-                {icons.calendar(colors.primary, 15)}
-                <Flex ml={2}>
-                  <Regular color={colors.primary} fontFamily='B'   >{item?.date}, {item?.time}</Regular>
-                </Flex>
-              </Row>
-            </View>
-
-          </Flex>
-
-          {/* <Flex alignItems="center" justifyContent="center">
+					{/* <Flex alignItems="center" justifyContent="center">
             <View style={{ width: 3, height: 3, borderRadius: 3 / 2, backgroundColor: colors.icons }} />
           </Flex> */}
 
 
 
-          <View style={__styles.chip} >
-            <Row alignItems="center">
-              {icons.person(colors.icons, 15)}
-              <Flex ml={2}>
-                <Regular color={colors.icons}   >{item?.person}</Regular>
-              </Flex>
-            </Row>
-          </View>
+					<View style={__styles.chip} >
+						<Row alignItems="center">
+							{icons.person(colors.icons, 15)}
+							<Flex ml={2}>
+								<Regular color={colors.icons}   >{item?.person}</Regular>
+							</Flex>
+						</Row>
+					</View>
 
-          {/* <Flex alignItems="center" justifyContent="center">
+					{/* <Flex alignItems="center" justifyContent="center">
             <View style={{ width: 3, height: 3, borderRadius: 3 / 2, backgroundColor: colors.icons }} />
           </Flex> */}
 
 
-          <View style={__styles.chip} >
-            <Row alignItems="center">
-              {icons.location(colors.icons, 15)}
-              <Flex ml={2}>
-                <Regular color={colors.icons}   >{item?.locations}</Regular>
-              </Flex>
-            </Row>
-          </View>
+					<View style={__styles.chip} >
+						<Row alignItems="center">
+							{icons.luggage(colors.icons, 15)}
+							<Flex ml={2}>
+								<Regular color={colors.icons}   >{item?.locations}</Regular>
+							</Flex>
+						</Row>
+					</View>
 
 
-          {/* <Flex flex={1} alignItems="flex-end">
+					{/* <Flex flex={1} alignItems="flex-end">
 
             <Description underlined color={colors.primary}>View Detail</Description>
 
@@ -241,23 +179,26 @@ const Dashboard = ({ navigation }) => {
 
 
 
-        </Row>
+				</Row>
 
-        <View style={{ marginHorizontal: 20 }}>
-          <Divider bgColor={colors.primary+"22"} style={{ marginHorizontal: 20 }} height={1} mt={10} />
-        </View>
-        {item.locationsArr.map((x, i) => (
-          <Row alignItems="center" marginTop={5} >
-            {icons.location(x?.type == "pickup" ? "#428D4D" : "#D73131", 15)}
-            <Flex ml={5}>
-              <Regular  >{x?.address}</Regular>
-            </Flex>
-          </Row>
-        ))}
+				<View style={{ marginHorizontal: 20 }}>
+					<Divider bgColor={colors.primary + "22"} style={{ marginHorizontal: 20 }} height={1} mt={10} />
+				</View>
+				{item.locationsArr.map((x, i) => (
+					<Row alignItems="center" marginTop={5} >
+						{icons.location(x?.type == "pickup" ?
+							colors.pickerPointer :
+							colors.dropPointer,
+							15)}
+						<Flex ml={5}>
+							<Regular  >{x?.address}</Regular>
+						</Flex>
+					</Row>
+				))}
 
-      </Pressable >
-    )
-  }
+			</Pressable >
+		)
+	}
 
 
 	return (
@@ -269,7 +210,6 @@ const Dashboard = ({ navigation }) => {
 				renderItem={() => <>
 					{statsView()}
 					{jobsListing()}
-					{driverListing()}
 				</>}
 			/>
 		</RootView>
@@ -285,26 +225,26 @@ const __styles = StyleSheet.create({
 		borderRadius: 10,
 	},
 
-  taskView: {
-    backgroundColor:colors.lightBG,
-    padding: 10,
-    borderWidth:1,
-    borderColor:colors.primary+"22",
-    borderRadius: 10,
-    marginBottom:10,
-    marginTop:5
-  },
-  chip: {
-    // borderWidth: 1,
-    // borderColor: colors.primary,
-    alignSelf: "flex-start",
-    borderRadius: 30,
-    marginLeft:15
-    // paddingHorizontal: 10,
-    // paddingVertical: 2,
-    // backgroundColor: colors.primary
+	taskView: {
+		backgroundColor: colors.lightBG,
+		padding: 10,
+		borderWidth: 1,
+		borderColor: colors.primary + "22",
+		borderRadius: 10,
+		marginBottom: 10,
+		marginTop: 5
+	},
+	chip: {
+		// borderWidth: 1,
+		// borderColor: colors.primary,
+		alignSelf: "flex-start",
+		borderRadius: 30,
+		marginLeft: 15
+		// paddingHorizontal: 10,
+		// paddingVertical: 2,
+		// backgroundColor: colors.primary
 
-  },
+	},
 	some_shadow: {
 		shadowColor: "#000",
 		shadowOffset: {
@@ -321,50 +261,50 @@ const __styles = StyleSheet.create({
 
 
 const referene = [
-  {
-    referene: "Liam Carter",
-    date: "May 29",
-    time: "09:30 PM",
-    phone: "+44 12 2324 6723",
-    locationsArr: [
-      { type: "pickup", address: "Saeed Center 1st Floor office no 2, Sahiwal, 57000, Pakistan", },
-      { type: "pickup", address: "Scheme 2 Farid Town, Sahiwal, Pakistan" },
-      { type: "drop", address: "M3MQ+PFR, Naiki Midhali Road, Sahiwal, Pakistan" }
-    ],
-    person: 2,
-    locations: 2,
-    bag: 1,
-    price: 80
-  },
-  {
-    referene: "Ava Thompson",
-    date: "Feb 05",
-    time: "01:30 PM",
-    phone: "+44 10 0294 2048",
-    locationsArr: [
-      { type: "pickup", address: "Saeed Center 1st Floor office no 2, Sahiwal, 57000, Pakistan", },
-      { type: "drop", address: "M3MQ+PFR, Naiki Midhali Road, Sahiwal, Pakistan" }
-    ],
-    person: 1,
-    locations: 5,
-    bag: 1,
-    price: 150
-  },
-  {
-    referene: "Samir Taylor",
-    date: "May 30",
-    time: "11:30 AM",
-    phone: "+44 23 2238 1039",
-    locationsArr: [
-      { type: "pickup", address: "Saeed Center 1st Floor office no 2, Sahiwal, 57000, Pakistan", },
-      { type: "drop", address: "M3MQ+PFR, Naiki Midhali Road, Sahiwal, Pakistan" }
-    ],
-    person: 5,
-    locations: 2,
-    bag: 2,
-    price: 250,
-    estimated: 120
-  }
+	{
+		referene: "Liam Carter",
+		date: "May 29",
+		time: "09:30 PM",
+		phone: "+44 12 2324 6723",
+		locationsArr: [
+			{ type: "pickup", address: "Saeed Center 1st Floor office no 2, Sahiwal, 57000, Pakistan", },
+			{ type: "pickup", address: "Scheme 2 Farid Town, Sahiwal, Pakistan" },
+			{ type: "drop", address: "M3MQ+PFR, Naiki Midhali Road, Sahiwal, Pakistan" }
+		],
+		person: 2,
+		locations: 2,
+		bag: 1,
+		price: 80
+	},
+	{
+		referene: "Ava Thompson",
+		date: "Feb 05",
+		time: "01:30 PM",
+		phone: "+44 10 0294 2048",
+		locationsArr: [
+			{ type: "pickup", address: "Saeed Center 1st Floor office no 2, Sahiwal, 57000, Pakistan", },
+			{ type: "drop", address: "M3MQ+PFR, Naiki Midhali Road, Sahiwal, Pakistan" }
+		],
+		person: 1,
+		locations: 5,
+		bag: 1,
+		price: 150
+	},
+	{
+		referene: "Samir Taylor",
+		date: "May 30",
+		time: "11:30 AM",
+		phone: "+44 23 2238 1039",
+		locationsArr: [
+			{ type: "pickup", address: "Saeed Center 1st Floor office no 2, Sahiwal, 57000, Pakistan", },
+			{ type: "drop", address: "M3MQ+PFR, Naiki Midhali Road, Sahiwal, Pakistan" }
+		],
+		person: 5,
+		locations: 2,
+		bag: 2,
+		price: 250,
+		estimated: 120
+	}
 ]
 
 
