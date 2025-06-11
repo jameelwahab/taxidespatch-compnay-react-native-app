@@ -42,11 +42,11 @@ const MyHeader = ({
 
 			{!hideBackButton &&
 				<Pressable onPress={() => !!handleBackPress ? handleBackPress() : onBackButtonPress()} style={__header.leftButtonView}>
-					{icons.back(colors.icon, 22)}
+					{icons.back(colors.white, 22)}
 				</Pressable>}
 
 
-			<View style={__header.titleView}>
+			<View style={[__header.titleView, hideBackButton && { paddingHorizontal: 10 }]}>
 				{showLogo ?
 					<Image
 						source={icons.logo1}
@@ -59,7 +59,7 @@ const MyHeader = ({
 						<View>
 							<Heading
 								style={{ textTransform: 'capitalize' }}
-								color={colors.text}
+								color={colors.white}
 								numberOfLines={1}>
 								{title}
 							</Heading>
@@ -74,7 +74,7 @@ const MyHeader = ({
 			{showEdit &&
 				<View style={__header.RightButtonsView}>
 					<TouchableOpacity>
-						{icons.edit(undefined, 17)}
+						{icons.edit(colors.white, 17)}
 					</TouchableOpacity>
 				</View>
 			}
@@ -121,6 +121,7 @@ const __header = StyleSheet.create({
 		alignItems: "center",
 		// borderBottomWidth: 1,
 		// borderColor: colors.icons,
+		backgroundColor: colors.primary
 	},
 	subTitle: {
 		fontSize: 11,
@@ -131,12 +132,13 @@ const __header = StyleSheet.create({
 
 	titleView: {
 		flex: 1,
-		paddingHorizontal: 10
 	},
 
 	leftButtonView: {
 		width: 30,
 		height: 50,
+		paddingRight: 10,
+		marginLeft: 5,
 		alignItems: "center",
 		justifyContent: "center",
 	},

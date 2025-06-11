@@ -1,5 +1,5 @@
-import { View, Text, TouchableOpacity, Pressable, Alert, ScrollView } from 'react-native'
-import React, { useRef } from 'react'
+import { View, Text, TouchableOpacity, Image, Pressable, Alert, ScrollView, StyleSheet } from 'react-native'
+import React, { useEffect, useRef, useState } from 'react'
 import RootView from '../../../components/RootView'
 import { Description, Heading, Regular, Title } from '../../../components/Typography'
 import MyHeader from '../../../components/MyHeader'
@@ -11,9 +11,10 @@ import { IconButton } from '../../../components/Buttons'
 import OptionModal from '../../../components/OptionModal'
 import routes from '../../../navigations/routes'
 
-const JobDetail = ({ navigation }) => {
+const JobDetail = ({ navigation, route }) => {
 
 	const ref_options = useRef()
+	const [driver, setDriver] = useState(undefined)
 
 	const onSelect = (item) => {
 		const { value } = item;
@@ -32,6 +33,12 @@ const JobDetail = ({ navigation }) => {
 		}, 400);
 
 	}
+
+	useEffect(() => {
+		if (!!route?.params?.driver) setDriver(route?.params?.driver)
+	}, [route])
+
+
 	const detailView = (icon, title, value) => {
 		return (
 
@@ -58,49 +65,74 @@ const JobDetail = ({ navigation }) => {
 		return (
 			<View style={{ width: 20, marginLeft: 5, alignItems: "center" }} >
 				<View style={{ borderLeftWidth: 1, borderLeftColor: (index == 0 && !isActive) ? colors.white : colors.icons, flex: 1 }} />
-				<View style={{ height: 10, width: 10, borderRadius: 10 / 2, backgroundColor: colors.icons, alignItems: "center", justifyContent: "center" }} >
-					<View style={{ height: 5, width: 5, borderRadius: 5 / 2, backgroundColor: colors.white }} />
-				</View>
+
+				{icons.location(index != 2 ? "#428D4D" : "#D73131", 15)}
+
 				<View style={{ borderLeftWidth: 1, borderLeftColor: (index == (taskslist.length - 1) && !isActive) ? colors.white : colors.icons, flex: 1 }} />
 			</View>
+		)
+	}
+
+	const driverView = () => {
+		return (
+			<View
+				style={__styles.profile_container}>
+
+				<Flex alignItems="center">
+					<View>
+						<Image source={{ uri: driver.profile }} style={{ width: 50, height: 50, borderRadius: 50 / 2 }} />
+					</View>
+					<Flex alignItems="center" mt={10}>
+						<Regular fontFamily="B" color={colors.primary}>{driver.name}</Regular>
+					</Flex>
+
+				</Flex>
+
+			</View>
+
 		)
 	}
 
 	return (
 		<RootView paddingHorizontal={0}>
 			<Flex ph={10}>
-				<MyHeader title='Job Overview' rightIcon={() => icons.threeDots()}
+				<MyHeader title='Job Overview' rightIcon={() => icons.threeDots(colors.white)}
 					rightIconOnPress={() => ref_options?.current?.openModal(optionList)}
 				/>
 			</Flex>
 			<Flex flex={1}>
 				<ScrollView showsVerticalScrollIndicator={false}>
 					<View style={__styles.taskView}>
-
 						{detailView(icons.person, "Reference", "Ava Thompson")}
 						{detailView(icons.pound, "Fare", "£250")}
-
-
 						{detailView(icons.calendar, "Date", "May 25, 2025")}
 						{detailView(icons.clock, "Time", "06:30 PM")}
-
-						{/* <StatView title={"Reference"} value={"Ava Thompson"} />
-          <StatView title={"Fare"} value={"£250"} />
-          <StatView title={"Date"} value={"May 25, 2025"} />
-          <StatView borderWidth={0} uppercase title={"Time"} value={"06:30 PM"} /> */}
 					</View>
 					<Flex mt={10} ph={10}>
-						<Title>{"Assign Driver"}</Title>
-						<Flex>
-							<View style={{ paddingHorizontal: 10 }}>
-								<Pressable
-									onPress={() => navigation.navigate(routes?.selectDriver)}
-									style={__styles.addView}>
-									{icons.plus(colors.primary)}
-									<Title color={colors.primary} >{"Select Driver"}</Title>
-								</Pressable>
-							</View>
-						</Flex>
+
+						<Row alignItems="center" justifyContent="space-between">
+							<Title style={{ marginBottom: !!driver ? 10 : 0 }}>{!!driver ? "Assigned Driver" : "Assign Driver"}</Title>
+							{!!driver &&
+								<TouchableOpacity
+									onPress={() => navigation.navigate(routes?.selectDriver, { driver })}
+								>
+									{icons.edit2(colors.primary, 17)}
+								</TouchableOpacity>
+							}
+						</Row>
+
+						{!!driver ? driverView() :
+							<Flex>
+								<View style={{ paddingHorizontal: 10 }}>
+									<Pressable
+										onPress={() => navigation.navigate(routes?.selectDriver)}
+										style={__styles.addView}>
+										{icons.plus(colors.white)}
+										<Title color={colors.white} >{"Select Driver"}</Title>
+									</Pressable>
+								</View>
+							</Flex>
+						}
 					</Flex>
 
 					<Row marginTop={10} paddingHorizontal={10}>
@@ -119,7 +151,9 @@ const JobDetail = ({ navigation }) => {
 												<Flex style={__styles.leftBox} flex={1}>
 													<Flex flex={1}>
 														<Regular fontFamily='B'>{item?.time}</Regular>
-														<Description >{item?.date}</Description>
+														{item.type != "drop" &&
+															<Description >{item?.date}</Description>
+														}
 													</Flex>
 
 													{/* <Pressable
@@ -136,7 +170,7 @@ const JobDetail = ({ navigation }) => {
 													{item?.phone &&
 														<Flex mt={2}>
 															<Row alignItems="center">
-																{icons.phoneFilled(colors.primary, 12)}
+																{icons.phoneFilled(undefined, 12)}
 																<Flex ml={3}>
 																	<Regular fontFamily='B' color={colors.primary} >{item?.phone}</Regular>
 																</Flex>
@@ -147,7 +181,7 @@ const JobDetail = ({ navigation }) => {
 													<Flex mt={2}>
 														<Row>
 															<View style={{ marginTop: 3 }}>
-																{icons.location(colors.primary, 12)}
+																{icons.location(item.type != "drop" ? colors.pickerPointer : colors.dropPointer, 12)}
 															</View>
 															<Regular style={{ marginLeft: 2 }}>{item?.address}</Regular>
 														</Row>

@@ -73,7 +73,7 @@ const JobList = ({ navigation }) => {
 
 					<View style={__styles.chip} >
 						<Row alignItems="center">
-							{icons.location(colors.icons, 15)}
+							{icons.luggage(colors.icons, 15)}
 							<Flex ml={2}>
 								<Regular color={colors.icons}   >{item?.locations}</Regular>
 							</Flex>
@@ -108,20 +108,25 @@ const JobList = ({ navigation }) => {
 	}
 
 	const tabsViews = () => {
-		const tabs = ["All", "Pending", "Accepted", "Processing", "Cancelled"];
+		const tabs = ["All", "Pending", "Assigned", "Live", "Completed", "Cancelled"];
 		return (
 			<FlatList
 				data={tabs}
 				style={{
-					maxHeight: 33,
-					overflow: 'visible',
-					marginBottom: 10,
-					borderBottomWidth: 1,
-					borderColor: colors.primary + '22',
+					maxHeight: 45,
+					overflow: 'hidden',
+					marginVertical: 10,
+					backgroundColor: colors.lightBG,
+					marginHorizontal: 10,
+					borderRadius: 5,
+					paddingVertical: 5,
+					borderWidth: 1,
+					borderColor: colors.primary + "22",
 				}}
 				ref={tab_ref}
 				KeyExtractor={(_, index) => index.toString()}
 				horizontal
+				contentContainerStyle={{ paddingHorizontal: 5 }}
 				showsHorizontalScrollIndicator={false}
 				renderItem={({ item, index }) =>
 					<Pressable
@@ -135,25 +140,18 @@ const JobList = ({ navigation }) => {
 						}}
 						style={{
 							borderRadius: 7,
-							width: 100,
+							paddingHorizontal: 20,
 							paddingTop: 6,
 							alignItems: "center",
+							backgroundColor: index == selectedTab ? colors.primary : undefined,
 						}}>
 						<Regular
 							fontFamily="b"
+							color={index == selectedTab ? colors.white : undefined}
 						>
 							{item}
 						</Regular>
-						<View style={{
-							opacity: selectedTab == index ? 1 : 0,
-							position: "absolute",
-							width: "80%",
-							bottom: -2,
-							alignSelf: 'center',
-							height: 5,
-							backgroundColor: colors.primary,
-							borderRadius: 10,
-						}} />
+
 					</Pressable>
 				}
 			/>

@@ -21,7 +21,7 @@ export const MyButton = ({
 		<TouchableOpacity
 			onPress={handlePress}
 			style={[{
-				backgroundColor: !outline ? (!!color ? color : colors.primary) : "white",
+				backgroundColor: !outline ? (!!color ? color : colors.secondary) : "white",
 				paddingHorizontal: 10,
 				// paddingVertical: 5,
 				height: 45,
@@ -78,7 +78,7 @@ export const IconsBtnWithTitle = (
 	{
 		icon = undefined,
 		handlePress = () => { },
-		color = colors.primary,
+		color = colors.secondary,
 		style,
 		title = undefined,
 		radius = 12,

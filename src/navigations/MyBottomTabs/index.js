@@ -12,87 +12,90 @@ import RootView from '../../components/RootView';
 
 const MyBottomTabs = () => {
 
-  const Tab = createBottomTabNavigator();
+	const Tab = createBottomTabNavigator();
 
 
-  return (
-    <Tab.Navigator
-      // android_ripple={null}
+	return (
+		<Tab.Navigator
+			// android_ripple={null}
 
-      screenOptions={{
-        tabBarButton: (props) => <TouchableOpacity activeOpacity={1} {...props} />,
-        headerShown: false,
-        tabBarLabelStyle: {
-          fontSize: 12,
-          fontFamily: fonts.medium
-        },
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.icons,
-        // animation:"shift",
-
-
-      }}>
-
-      <Tab.Screen
-        name={routes.dashboard} component={Dashboard}
-        options={{
-          title: "Home",
-          tabBarIcon: ({ color }) => icons.home(color),
-          tabBarLabel: ({ focused, color, children }) =>
-            <Description style={{ marginTop: 2 }} fontFamily={focused ? "B" : "M"} color={color} >{children}</Description>
-        }}
-      />
-
-      <Tab.Screen
-        name={routes.joblist} component={JobList}
-        options={{
-          title: "Jobs",
-          tabBarIcon: ({ color }) => icons.job(color),
-          tabBarLabel: ({ focused, color, children }) =>
-            <Description style={{ marginTop: 2 }}  fontFamily={focused ? "B" : "M"} color={color} >{children}</Description>
-        }}
-      />
+			screenOptions={{
+				tabBarButton: (props) => <TouchableOpacity activeOpacity={1} {...props} />,
+				headerShown: false,
+				tabBarLabelStyle: {
+					fontSize: 12,
+					fontFamily: fonts.medium
+				},
+				tabBarStyle:{
+backgroundColor:colors.primary
+				},
+				tabBarActiveTintColor: colors.white,
+				tabBarInactiveTintColor: "#7E818F",
+				// animation:"shift",
 
 
-      <Tab.Screen
-        name={routes.drawerDriver} component={Driver}
-        options={{
-          title: "Drivers",
-          tabBarIcon: ({ color }) => icons.person(color),
-          tabBarLabel: ({ focused, color, children }) =>
-            <Description style={{ marginTop: 2 }} fontFamily={focused ? "B" : "M"} color={color} >{children}</Description>
-        }}
-      />
+			}}>
+
+			<Tab.Screen
+				name={routes.dashboard} component={Dashboard}
+				options={{
+					title: "Home",
+					tabBarIcon: ({ color }) => icons.home(color),
+					tabBarLabel: ({ focused, color, children }) =>
+						<Description style={{ marginTop: 2 }} fontFamily={"B"} color={color} >{children}</Description>
+				}}
+			/>
+
+			<Tab.Screen
+				name={routes.joblist} component={JobList}
+				options={{
+					title: "Jobs",
+					tabBarIcon: ({ color }) => icons.job(color),
+					tabBarLabel: ({ focused, color, children }) =>
+						<Description style={{ marginTop: 2 }} fontFamily={"B"} color={color} >{children}</Description>
+				}}
+			/>
 
 
-      <Tab.Screen
-        name={routes.accounts} component={Accounts}
-        options={{
-          title: "Account",
-          tabBarIcon: ({ focused }) => <View>
-            <View style={{ height: 30, width: 30, borderRadius: 15, overflow: "hidden" }}>
-              {icons.profile(30)}
-            </View>
-            <View style={{
-              position: "absolute",
-              bottom: 0,
-              right: -5,
-              backgroundColor: focused ? colors.primary : "white",
-              padding: 2,
-              borderRadius: 50,
-            }}>
-              {icons.menu((focused ? colors.white : colors.icon), 10)}
-            </View>
-          </View>,
+			<Tab.Screen
+				name={routes.drawerDriver} component={Driver}
+				options={{
+					title: "Drivers",
+					tabBarIcon: ({ color }) => icons.person(color),
+					tabBarLabel: ({ focused, color, children }) =>
+						<Description style={{ marginTop: 2 }} fontFamily={"B"} color={color} >{children}</Description>
+				}}
+			/>
 
-          tabBarLabel: ({ focused, color, children }) =>
-            <Description style={{ marginTop: 2 }}  fontFamily={focused ? "B" : "M"} color={color} >{children}</Description>
-        }}
 
-      />
+			<Tab.Screen
+				name={routes.accounts} component={Accounts}
+				options={{
+					title: "Account",
+					tabBarIcon: ({ focused }) => <View>
+						<View style={{ height: 30, width: 30, borderRadius: 15, overflow: "hidden" }}>
+							{icons.profile(30)}
+						</View>
+						<View style={{
+							position: "absolute",
+							bottom: 0,
+							right: -5,
+							backgroundColor: focused ? colors.white : "#7E818F",
+							padding: 2,
+							borderRadius: 50,
+						}}>
+							{icons.menu((focused ? colors.black : colors.white), 10)}
+						</View>
+					</View>,
 
-    </Tab.Navigator>
-  )
+					tabBarLabel: ({ focused, color, children }) =>
+						<Description style={{ marginTop: 2 }} fontFamily={focused ? "B" : "B"} color={color} >{children}</Description>
+				}}
+
+			/>
+
+		</Tab.Navigator>
+	)
 }
 
 export default MyBottomTabs

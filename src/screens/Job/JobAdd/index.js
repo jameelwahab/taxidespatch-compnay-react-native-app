@@ -73,7 +73,7 @@ const JobAdd = ({ navigation }) => {
 							<Flex flex={1}>
 								<Pressable
 									onPress={() => setPayMeth("cash")}
-									style={{ marginTop: 10, marginRight: 15 }}
+									style={{ marginTop: 10, flex: 1, }}
 								>
 									<Row>
 										<View style={{ width: 5, height: 5, padding: 4, backgroundColor: colors.white, borderWidth: 5, borderColor: payMeth == "cash" ? colors.primary : colors.border + '70', borderRadius: 50 }} />
@@ -85,7 +85,7 @@ const JobAdd = ({ navigation }) => {
 							<Flex flex={1}>
 								<Pressable
 									onPress={() => setPayMeth("bank")}
-									style={{ marginTop: 10 }}
+									style={{ marginTop: 10, flex: 1, }}
 								>
 									<Row>
 										<View style={{ width: 5, height: 5, padding: 4, backgroundColor: colors.white, borderWidth: 5, borderColor: payMeth == "bank" ? colors.primary : colors.border + '70', borderRadius: 50 }} />
@@ -205,7 +205,7 @@ const JobAdd = ({ navigation }) => {
 								{item?.phone &&
 									<Flex mt={2}>
 										<Row alignItems="center">
-											{icons.phoneFilled(colors.primary, 12)}
+											{icons.phoneFilled(undefined, 12)}
 											<Flex ml={3}>
 												<Regular fontFamily='B' color={colors.primary} >{item?.phone}</Regular>
 											</Flex>
@@ -215,7 +215,7 @@ const JobAdd = ({ navigation }) => {
 								<Flex mt={2}>
 									<Row>
 										<View style={{ marginTop: 3 }}>
-											{icons.location(colors.primary, 12)}
+											{icons.location(item?.type == "pickup" ? colors.pickerPointer : colors.dropPointer, 12)}
 										</View>
 										<Regular style={{ marginLeft: 2 }}>{item?.address}</Regular>
 									</Row>
