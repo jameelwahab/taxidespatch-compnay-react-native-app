@@ -81,10 +81,12 @@ const Accounts = ({ navigation }) => {
 		<RootView
 			isInBottomTab
 		>
-			<MyHeader
-				title="Accounts"
-				hideBackButton
-			/>
+			<View style={{ marginHorizontal: -10 }}>
+				<MyHeader
+					title="Accounts"
+					hideBackButton
+				/>
+			</View>
 			{headerView()}
 			{optionsView()}
 		</RootView>

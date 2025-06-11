@@ -317,7 +317,7 @@ const DriverDetails = ({ navigation, route }) => {
 
 
 	return (
-		<RootView barStyle="light-content" noStatusBarHeight noSafeArea>
+		<RootView barStyle="light-content" backgroundColor={colors.white} noStatusBarHeight noSafeArea>
 
 			<FlatList
 				data={[0]}

@@ -100,7 +100,7 @@ const JobDetail = ({ navigation, route }) => {
 					rightIconOnPress={() => ref_options?.current?.openModal(optionList)}
 				/>
 			</Flex>
-			<Flex flex={1}>
+			<Flex flex={1} mt={7}>
 				<ScrollView showsVerticalScrollIndicator={false}>
 					<View style={__styles.taskView}>
 						{detailView(icons.person, "Reference", "Ava Thompson")}

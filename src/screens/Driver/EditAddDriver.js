@@ -133,7 +133,7 @@ const EditAddDriver = ({ navigation, route }) => {
 	const headerViews = () => {
 		if (isEdit) return false
 		return (
-			<Row>
+			<Row style={{ paddingTop: 10 }}>
 				{headerList.map((el, index) =>
 					<Row key={index} >
 						<Pressable style={{ alignItems: 'center', justifyContent: 'center' }}>
@@ -417,7 +417,7 @@ const EditAddDriver = ({ navigation, route }) => {
 				data={[0]}
 				showsVerticalScrollIndicator={false}
 				ListHeaderComponent={headerViews()}
-				contentContainerStyle={{ paddingBottom: 40 }}
+				contentContainerStyle={{ paddingBottom: 40, }}
 				renderItem={() =>
 					<>
 						<View style={{ marginHorizontal: -10, }}>
@@ -442,7 +442,6 @@ const EditAddDriver = ({ navigation, route }) => {
 				<MyButton
 					handlePress={() => (currSwiper != 3 && !isEdit) ? setCurrSwiper(currSwiper + 1) : navigation.goBack()}
 					title={(currSwiper != 3 && !isEdit) ? "Next" : "Submit"}
-					color={colors.primary}
 				/>
 			</View>
 			{/* </KeyboardAvoidingView> */}
