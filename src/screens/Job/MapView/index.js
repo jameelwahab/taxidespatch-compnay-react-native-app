@@ -7,16 +7,21 @@ import { Flex, Row } from '../../../UIComponents/FlexViews'
 import { colors, fonts, icons } from '../../../utils'
 import MyInputs from '../../../components/MyInputs'
 import MyKeyboardAvoidingView from '../../../components/MyKeyboardAvoidingView'
+import RootView from '../../../components/RootView'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 const MapView = ({ navigation }) => {
+  const { top, left, right, bottom } = useSafeAreaInsets();
   return (
+
     <View style={{ flex: 1 }}>
       <StatusBar barStyle={"dark-content"} />
       <ImageBackground
         source={require("../../../assets/temp/map.png")}
         style={{ flex: 1, }}
       >
-        <SafeAreaView style={{ flex: 1, }}>
-          <Flex flex={1} ph={10} >
+
+        <View style={{ flex: 1, paddingTop: top, paddingBottom: bottom, paddingLeft: left, paddingRight: right }}>
+          <Flex flex={1} mt={10} ph={10} >
             <MyKeyboardAvoidingView noScrollView>
               <Flex flex={1} >
                 <Row>
@@ -60,9 +65,10 @@ const MapView = ({ navigation }) => {
               <MyButton title='Confirm Location' />
             </MyKeyboardAvoidingView>
           </Flex>
-        </SafeAreaView>
+        </View>
       </ImageBackground>
     </View>
+
   )
 }
 
