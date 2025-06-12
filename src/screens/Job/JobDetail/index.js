@@ -7,7 +7,7 @@ import { Flex, Row } from '../../../UIComponents/FlexViews'
 import StatView from '../../../components/StatView'
 import { __styles } from './__styles'
 import { colors, icons } from '../../../utils'
-import { IconButton } from '../../../components/Buttons'
+import { IconButton, IconsBtnWithTitle, MyButton } from '../../../components/Buttons'
 import OptionModal from '../../../components/OptionModal'
 import routes from '../../../navigations/routes'
 
@@ -78,7 +78,7 @@ const JobDetail = ({ navigation, route }) => {
 		return (
 			<View
 				style={__styles.profile_container}>
-				<Row>
+				<Row alignItems="center">
 					<Image source={{ uri: driver.profile }} style={{ width: 50, height: 50, borderRadius: 50 / 2 }} />
 
 					<Flex flex={1} ml={10}>
@@ -87,6 +87,23 @@ const JobDetail = ({ navigation, route }) => {
 						<Description fontFamily="B" color={colors.primary}>{driver.number}</Description>
 					</Flex>
 
+					{/* <TouchableOpacity style={{alignSelf:"flex-end" }}> */}
+					<View style={{ justifyContent: "center" }}>
+
+						<IconsBtnWithTitle
+							style={{ marginTop: 0, paddingVertical: 8, paddingHorizontal: 10 }}
+							noShadow
+							nofloating
+							icon={() => icons.change(colors.white, 15)}
+							handlePress={() => navigation.navigate(routes?.selectDriver, { driver })}
+							title={"Change"}
+						/>
+					</View>
+					{/* <Row>
+							{icons.change()}
+							<Title>Change</Title>
+						</Row>
+					</TouchableOpacity> */}
 				</Row>
 
 
@@ -114,13 +131,6 @@ const JobDetail = ({ navigation, route }) => {
 
 						<Row alignItems="center" justifyContent="space-between">
 							<Title style={{ marginBottom: !!driver ? 10 : 0 }}>{!!driver ? "Assigned Driver" : "Assign Driver"}</Title>
-							{!!driver &&
-								<TouchableOpacity
-									onPress={() => navigation.navigate(routes?.selectDriver, { driver })}
-								>
-									{icons.edit2(colors.primary, 17)}
-								</TouchableOpacity>
-							}
 						</Row>
 
 						{!!driver ? driverView() :
