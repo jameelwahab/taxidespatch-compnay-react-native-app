@@ -37,7 +37,7 @@ const Driver = ({ navigation, route }) => {
 						marginRight: index % 2 != 0 ? 10 : 5,
 					}} >
 						<TouchableOpacity
-						onPress={() => setSelectedDriver(item)}
+							onPress={() => setSelectedDriver(item)}
 							// onPress={() => navigation.navigate(routes.driverDetail, { item })}
 							style={__styles.profile_container}>
 
@@ -53,19 +53,27 @@ const Driver = ({ navigation, route }) => {
 								</Flex>
 							</View>
 
-							<View style={{ position: "absolute", right: 10, top: 10 }}>
-								<Flex alignItems="flex-end" >
-									<TouchableOpacity onPress={() => setSelectedDriver()}>
-
-									</TouchableOpacity>
-								</Flex>
-							</View>
+							{/* <View style={{ position: "absolute", right: 10, bottom: 10 }}>
+							
+							</View> */}
 							<Flex alignItems="center">
 								<View>
 									<Image source={{ uri: item.profile }} style={{ width: 50, height: 50, borderRadius: 50 / 2 }} />
 								</View>
 								<Flex alignItems="center" mt={10}>
-									<Regular fontFamily="B" color={colors.primary}>{item.name}</Regular>
+									<Row alignItems="center">
+										<Regular fontFamily="B" color={colors.primary}>{item.name}</Regular>
+										<TouchableOpacity
+											hitSlop={{ top: 20, left: 20, right: 20, bottom: 20 }}
+											style={{ marginLeft: 5 }}
+											onPress={() => navigation.navigate(routes?.driverDetail, {item:item, edit: false })}
+											>
+											{icons.info(colors.secondary, 12)}
+										</TouchableOpacity>
+									</Row>
+
+									<Regular fontFamily="S" >{item.car}</Regular>
+									<Description >({item.carType})</Description>
 								</Flex>
 
 							</Flex>
@@ -91,6 +99,8 @@ const __styles = StyleSheet.create({
 		// backgroundColor: "#F3DD69",
 		backgroundColor: colors.lightBG,
 		paddingVertical: 10,
+		borderWidth:1,
+    borderColor:colors.primary+"22",
 		// marginHorizontal: 10,
 
 		borderRadius: 10,
@@ -107,6 +117,7 @@ const list = [
 		name: "John Smith",
 		profile: "https://img.freepik.com/free-photo/smart-looking-teacher_53876-23045.jpg?uid=R199324511&ga=GA1.1.1320713312.1746686271&semt=ais_items_boosted&w=740",
 		car: "Toyota Corolla",
+		carType: "Executive",
 		number: "+44 7400 123456",
 		earned: 80,
 		date: "May 29, 09:30PM",
@@ -117,6 +128,7 @@ const list = [
 		name: "Jane Doe",
 		profile: "https://img.freepik.com/free-photo/close-up-portrait-young-bearded-man-white-shirt-jacket-posing-camera-with-broad-smile-isolated-gray_171337-629.jpg?uid=R199324511&ga=GA1.1.1320713312.1746686271&semt=ais_items_boosted&w=740",
 		car: "Honda Civic",
+		carType: "Saloon",
 		number: "+44 7400 654321",
 		earned: 150,
 		date: "May 29, 09:30PM",
@@ -128,6 +140,7 @@ const list = [
 		name: "Michael Johnson",
 		profile: "https://img.freepik.com/free-photo/front-view-business-male-with-laptop_23-2148479543.jpg?uid=R199324511&ga=GA1.1.1320713312.1746686271&semt=ais_items_boosted&w=740",
 		car: "Ford Mustang",
+		carType: "7 Seater",
 		number: "+44 7500 112233",
 		earned: 20,
 		date: "May 29, 09:30PM",
@@ -140,6 +153,7 @@ const list = [
 		profile: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGHWlh8ku0QRuIe5x3lhBknlQg4six1_9W_A&s",
 		car: "Chevrolet Silverado",
 		number: "+44 7500 445566",
+		carType: "7 Seater",
 		earned: 250,
 		date: "May 29, 09:30PM",
 		jobs: 10,
@@ -150,6 +164,7 @@ const list = [
 		profile: "https://img.freepik.com/free-photo/business-man-by-skyscraper_1303-13655.jpg?uid=R199324511&ga=GA1.1.1320713312.1746686271&semt=ais_items_boosted&w=740",
 		car: "BMW 3 Series",
 		number: "+44 7600 778899",
+		carType: "Saloon",
 		earned: 300,
 		date: "May 29, 09:30PM",
 		jobs: 2,
@@ -161,6 +176,7 @@ const list = [
 		profile: "https://img.freepik.com/free-photo/young-asian-woman-sitting-office-chair-desk-with-laptop-posing-with-clasped-hands_1098-17571.jpg?uid=R199324511&ga=GA1.1.1320713312.1746686271&semt=ais_items_boosted&w=740",
 		car: "Mercedes-Benz C-Class",
 		number: "+44 7700 998877",
+		carType: "Saloon",
 		earned: 50,
 		date: "May 29, 09:30PM",
 		jobs: 6,
@@ -174,6 +190,7 @@ const list = [
 		number: "+44 7700 556677",
 		earned: 120,
 		date: "May 29, 09:30PM",
+		carType: "Saloon",
 		jobs: 9,
 
 	},
@@ -183,6 +200,7 @@ const list = [
 		profile: "https://img.freepik.com/free-photo/close-up-woman-wearing-glasses_23-2148815602.jpg?uid=R199324511&ga=GA1.1.1320713312.1746686271&semt=ais_items_boosted&w=740",
 		car: "Tesla Model 3",
 		number: "+44 7800 334455",
+		carType: "Executive",
 		earned: 50,
 		date: "May 29, 09:30PM",
 		jobs: 7,
@@ -194,6 +212,7 @@ const list = [
 		profile: "https://img.freepik.com/free-photo/handsome-happy-bearded-man_74855-2827.jpg?uid=R199324511&ga=GA1.1.1320713312.1746686271&semt=ais_items_boosted&w=740",
 		car: "Hyundai Elantra",
 		number: "+44 7800 667788",
+		carType: "Executive",
 		earned: 80,
 		date: "May 29, 09:30PM",
 		jobs: 1,
@@ -205,6 +224,7 @@ const list = [
 		profile: "https://img.freepik.com/free-photo/brunette-businesswoman-showing-her-tablet_23-2148142790.jpg?uid=R199324511&ga=GA1.1.1320713312.1746686271&semt=ais_items_boosted&w=740",
 		car: "Subaru Outback",
 		number: "+44 7900 990011",
+		carType: "Executive",
 		earned: 300,
 		date: "May 29, 09:30PM",
 		jobs: 6,

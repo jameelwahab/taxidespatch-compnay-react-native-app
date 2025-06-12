@@ -12,9 +12,15 @@ import OptionModal from '../../../components/OptionModal'
 import routes from '../../../navigations/routes'
 
 const JobDetail = ({ navigation, route }) => {
-
 	const ref_options = useRef()
 	const [driver, setDriver] = useState(undefined)
+
+	const alphabets = [
+		'A', 'B', 'C', 'D', 'E', 'F', 'G',
+		'H', 'I', 'J', 'K', 'L', 'M', 'N',
+		'O', 'P', 'Q', 'R', 'S', 'T', 'U',
+		'V', 'W', 'X', 'Y', 'Z'
+	]
 
 	const onSelect = (item) => {
 		const { value } = item;
@@ -41,7 +47,6 @@ const JobDetail = ({ navigation, route }) => {
 
 	const detailView = (icon, title, value) => {
 		return (
-
 			<Row marginTop={10} marginBottom={10} alignItems="center" justifyContent="space-between">
 				<Row alignItems="center">
 					{/* {!!icon &&
@@ -61,30 +66,47 @@ const JobDetail = ({ navigation, route }) => {
 		)
 	}
 
-	const routeView = (index, isActive = false) => {
+	const routeView = (item, index,) => {
 		return (
 			<View style={{ width: 20, marginLeft: 5, alignItems: "center" }} >
-				<View style={{ borderLeftWidth: 1, borderLeftColor: (index == 0 && !isActive) ? colors.white : colors.icons, flex: 1 }} />
+				<View style={{ borderLeftWidth: 1, borderLeftColor: (index == 0) ? colors.white : colors.icons, flex: 1 }} />
+				<View style={{ width: 20, height: 20, backgroundColor: item?.type == "pickup" ? "#428D4D" : "#D73131", borderRadius: 20 / 2, alignItems: "center", justifyContent: "center", }}>
+					<Regular fontSize={13}
+						// color={item?.type == "pickup" ? "#428D4D" : "#D73131"}
+						color={colors.white}
 
-				{icons.location(index != 2 ? "#428D4D" : "#D73131", 15)}
+						fontFamily='B' >
+						{alphabets[index]}
+					</Regular>
+				</View>
+				{/* {icons.location(index != 2 ? "#428D4D" : "#D73131", 15)} */}
 
-				<View style={{ borderLeftWidth: 1, borderLeftColor: (index == (taskslist.length - 1) && !isActive) ? colors.white : colors.icons, flex: 1 }} />
+				<View style={{ borderLeftWidth: 1, borderLeftColor: (index == (taskslist.length - 1)) ? colors.white : colors.icons, flex: 1 }} />
 			</View>
 		)
 	}
 
 	const driverView = () => {
-		console.log(driver, "driver")
+
 		return (
 			<View
 				style={__styles.profile_container}>
 				<Row alignItems="center">
 					<Image source={{ uri: driver.profile }} style={{ width: 50, height: 50, borderRadius: 50 / 2 }} />
 
+
 					<Flex flex={1} ml={10}>
-						<Title color={colors.primary}>{driver.name}</Title>
-						<Regular fontFamily="S">{driver.car}</Regular>
-						<Description fontFamily="B" color={colors.primary}>{driver.number}</Description>
+						<TouchableOpacity
+
+						onPress={()=>navigation.navigate(routes?.driverDetail,{item:driver,edit:false})}
+						>
+							<Title color={colors.primary}>{driver.name}</Title>
+							<Row alignItems="center">
+								<Regular fontFamily="S" >{driver.car + " "}
+								</Regular>
+								<Description >({driver.carType})</Description>
+							</Row>
+						</TouchableOpacity>
 					</Flex>
 
 					{/* <TouchableOpacity style={{alignSelf:"flex-end" }}> */}
@@ -154,7 +176,7 @@ const JobDetail = ({ navigation, route }) => {
 						{taskslist.map((item, index) => {
 							return (
 								<Row>
-									{routeView(index)}
+									{routeView(item, index)}
 									<Flex flex={1}>
 										<Pressable
 											style={[__styles.taskView, { padding: 10, backgroundColor: colors.lightBG }]} >

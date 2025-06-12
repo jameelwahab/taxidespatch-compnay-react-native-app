@@ -27,7 +27,11 @@ const ImageUploader = ({
 
 
 	const removeImage = (index) => {
-		img.splice(index, 1);
+		if (img.length == 0) {
+			setImg(null)
+		} else {
+			img.splice(index, 1);
+		}
 		setImg([...img])
 	}
 	return (

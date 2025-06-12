@@ -18,6 +18,8 @@ import OTP from '../screens/Auth/OTP';
 import EditProfile from '../screens/Accounts/EditProfile';
 import WebViewScreen from '../screens/Accounts/WebView';
 import ChangePassword from '../screens/Accounts/ChangePassword';
+import AddAdress from '../screens/Job/AddAdress';
+import MapView from '../screens/Job/MapView';
 
 const Stack = createNativeStackNavigator();
 
@@ -52,6 +54,8 @@ const MainStack = () => {
 			<Stack.Screen name={routes.webView} component={WebViewScreen} />
 
 			<Stack.Screen name={routes.changePassword} component={ChangePassword} />
+			<Stack.Screen name={routes.addAddress} component={AddAdress} />
+			<Stack.Screen name={routes.mapScreen} component={MapView} />
 
 		</Stack.Navigator>
 	);

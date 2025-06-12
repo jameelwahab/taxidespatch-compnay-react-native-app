@@ -16,6 +16,7 @@ import { useFormik } from 'formik'
 import MyCalender from '../../../components/MyCalender'
 import dayjs from 'dayjs'
 import MyDateTimePicker from '../../../components/MyDateTimePicker'
+import routes from '../../../navigations/routes'
 
 const LocationAdd = ({ navigation }) => {
 	const [type, setType] = useState({ title: "Pickup", value: "pickup" });
@@ -49,7 +50,8 @@ const LocationAdd = ({ navigation }) => {
 					<MyInputs
 						label={type?.value == "pickup" ? "Pickup Address" : "Drop off Address"}
 						value={values.address}
-						handleChange={handleChange("address")}
+						// handleChange={handleChange("address")}
+						onPress={()=>navigation.navigate(routes?.mapScreen)}
 						rightIcon={() => icons.location(colors.primary)}
 					/>
 

@@ -2,7 +2,7 @@ import RootView from "../../components/RootView"
 import MyHeader from "../../components/MyHeader"
 import { Dimensions, Pressable, View, Platform, TouchableOpacity } from "react-native"
 import { Description, Regular, Title } from "../../components/Typography";
-import { Row } from "../../UIComponents/FlexViews";
+import { Flex, Row } from "../../UIComponents/FlexViews";
 import { IconButton, MyButton, formRatioBtn } from "../../components/Buttons";
 import { colors, icons } from "../../utils";
 import { FlatList } from "react-native"
@@ -14,6 +14,7 @@ import useBackHandler from "../../hooks/useBackHandler";
 import MyCalender from "../../components/MyCalender";
 import dayjs from "dayjs";
 import MyModalList from "../../components/MyModalList";
+import MyKeyboardAvoidingView from "../../components/MyKeyboardAvoidingView";
 
 const width = Dimensions.get("screen").width
 
@@ -106,7 +107,7 @@ const EditAddDriver = ({ navigation, route }) => {
 
 					<MyInputs
 						label="Date of Birth"
-						placeholder="10/10/10"
+						placeholder="DD-MM-YYYY"
 						value={values.dateofbirth}
 						onPress={() => ref_calender.current.openModal(undefined, "birth")}
 						rightIcon={() => icons.calendar()}
@@ -185,7 +186,7 @@ const EditAddDriver = ({ navigation, route }) => {
 
 					<MyInputs
 						label="Password"
-						placeholder="**********"
+						placeholder=""
 						value={values.password}
 						handleChange={handleChange("password")}
 						onBlur={handleBlur("password")}
@@ -207,7 +208,7 @@ const EditAddDriver = ({ navigation, route }) => {
 						label="Licence"
 						value={values.licenceID}
 						handleChange={handleChange('licenceID')}
-						placeholder="**************"
+						placeholder=""
 						style={{ width: "100%" }}
 					/>
 
@@ -222,7 +223,7 @@ const EditAddDriver = ({ navigation, route }) => {
 							</TouchableOpacity>
 						}
 						handleChange={handleChange('expiry')}
-						placeholder="01/01/01"
+						placeholder="DD-MM-YYYY"
 						style={{ width: "100%" }}
 					/>
 
@@ -249,7 +250,7 @@ const EditAddDriver = ({ navigation, route }) => {
 					<Description>{`Please fill the car detail of the driver. It's would be nice to see if car is alright or not.`}</Description>
 
 					<MyInputs
-						label="Model Name"
+						label="Modal Name"
 						value={values.modelname}
 						placeholder="Toyota Supra"
 						handleChange={handleChange('modelname')}
@@ -258,7 +259,7 @@ const EditAddDriver = ({ navigation, route }) => {
 
 
 					<MyInputs
-						label="Model Year"
+						label="Year"
 						value={values.modelyear}
 						isNumber={true}
 						placeholder="2024"
@@ -267,9 +268,8 @@ const EditAddDriver = ({ navigation, route }) => {
 					/>
 
 					<MyInputs
-						label="Car Number"
+						label="Registration Number"
 						value={values.carnumber}
-						placeholder="#####"
 						handleChange={handleChange('carnumber')}
 						style={{ width: "100%" }}
 					/>
@@ -291,18 +291,15 @@ const EditAddDriver = ({ navigation, route }) => {
 					/>
 
 
-					<Pressable
+					<MyInputs
 						onPress={() => ref_car_selection.current.openModal()}
-					>
-						<MyInputs
-							label="Car type"
-							enabled={false}
-							rightIcon={icons.down}
-							value={values?.carType}
-							placeholder="7 seater"
-							style={{ width: "100%" }}
-						/>
-					</Pressable>
+						label="Car type"
+						enabled={false}
+						rightIcon={icons.down2}
+						value={values?.carType}
+						placeholder="7 seater"
+						style={{ width: "100%" }}
+					/>
 
 
 
@@ -318,7 +315,6 @@ const EditAddDriver = ({ navigation, route }) => {
 							label="ID"
 							value={values.insuranceid}
 							handleChange={handleChange('insuranceid')}
-							placeholder="000000000"
 							style={{ width: "100%" }}
 						/>
 
@@ -326,7 +322,7 @@ const EditAddDriver = ({ navigation, route }) => {
 							label="Expiry Date"
 							value={values.insuranceExpiry}
 							handleChange={handleChange('insuranceExpiry')}
-							placeholder="01/01/01"
+							placeholder="DD-MM-YYYY"
 							style={{ width: "100%" }}
 							rightIcon={() =>
 								<TouchableOpacity
@@ -347,7 +343,6 @@ const EditAddDriver = ({ navigation, route }) => {
 							label="ID"
 							value={values.licenceID}
 							handleChange={handleChange('licenceID')}
-							placeholder="000000000"
 							style={{ width: "100%" }}
 						/>
 
@@ -355,7 +350,7 @@ const EditAddDriver = ({ navigation, route }) => {
 							label="Expiry Date"
 							value={values.licenceExpiry}
 							handleChange={handleChange('licenceExpiry')}
-							placeholder="01/01/01"
+							placeholder="DD-MM-YYYY"
 							style={{ width: "100%" }}
 							rightIcon={() =>
 								<TouchableOpacity
@@ -377,7 +372,6 @@ const EditAddDriver = ({ navigation, route }) => {
 							label="ID"
 							value={values.motID}
 							handleChange={handleChange('motID')}
-							placeholder="000000000"
 							style={{ width: "100%" }}
 						/>
 
@@ -385,7 +379,7 @@ const EditAddDriver = ({ navigation, route }) => {
 							label="Expiry Date"
 							value={values.motExpiry}
 							handleChange={handleChange('motExpiry')}
-							placeholder="01/01/01"
+							placeholder="DD-MM-YYYY"
 							style={{ width: "100%" }}
 							rightIcon={() =>
 								<TouchableOpacity
@@ -414,37 +408,43 @@ const EditAddDriver = ({ navigation, route }) => {
 		<RootView>
 			{/* <KeyboardAvoidingView style={{ flex: 1, }} enabled behavior="padding"> */}
 			<MyHeader title={type} handleBackPress={haneBackPress} />
-			<FlatList
-				data={[0]}
-				showsVerticalScrollIndicator={false}
-				ListHeaderComponent={headerViews()}
-				contentContainerStyle={{ paddingBottom: 40, }}
-				renderItem={() =>
-					<>
-						<View style={{ marginHorizontal: -10, }}>
-							<FlatList
-								horizontal
-								ref={swiperRef}
-								scrollEnabled={false}
-								data={[...Array(4)]}
-								renderItem={({ _ }) =>
-									currSwiper == 0 ? infoForms() :
-										currSwiper == 1 ? authForms() :
-											currSwiper == 2 ? licenceView() :
-												currSwiper == 3 ? carForms() : null
-								}
-							/>
-						</View>
+			<Flex flex={1}>
+				<MyKeyboardAvoidingView noScrollView>
+					<FlatList
+						data={[0]}
+						showsVerticalScrollIndicator={false}
+						ListHeaderComponent={headerViews()}
+						contentContainerStyle={{ paddingBottom: 40, }}
+						renderItem={() =>
+							<>
+								<View style={{ marginHorizontal: -10, }}>
+									<FlatList
+										horizontal
+										ref={swiperRef}
+										scrollEnabled={false}
+										showsHorizontalScrollIndicator={false}
+										data={[...Array(4)]}
+										renderItem={({ _ }) =>
+											currSwiper == 0 ? infoForms() :
+												currSwiper == 1 ? authForms() :
+													currSwiper == 2 ? licenceView() :
+														currSwiper == 3 ? carForms() : null
+										}
+									/>
+								</View>
 
-					</>
-				}
-			/>
-			<View style={{ paddingBottom: 10, paddingTop: 5 }}>
-				<MyButton
-					handlePress={() => (currSwiper != 3 && !isEdit) ? setCurrSwiper(currSwiper + 1) : navigation.goBack()}
-					title={(currSwiper != 3 && !isEdit) ? "Next" : "Submit"}
-				/>
-			</View>
+							</>
+						}
+					/>
+					<View style={{ paddingBottom: 5, }}>
+						<MyButton
+							style={{ marginTop: 5 }}
+							handlePress={() => (currSwiper != 3 && !isEdit) ? setCurrSwiper(currSwiper + 1) : navigation.goBack()}
+							title={(currSwiper != 3 && !isEdit) ? "Next" : "Submit"}
+						/>
+					</View>
+				</MyKeyboardAvoidingView>
+			</Flex>
 			{/* </KeyboardAvoidingView> */}
 		</RootView>
 

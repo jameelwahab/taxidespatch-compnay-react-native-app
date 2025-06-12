@@ -95,5 +95,6 @@ export const icons = {
 	cross: (color = colors.icon, size = 20) => { return (<Ionicons name="close" color={color} size={size} />) },
 	download: (color = colors.icon, size = 20) => { return (<Feather name="download" color={color} size={size} />) },
 	change: (color = colors.icon, size = 20) => { return (<FontAwesome name="refresh" color={color} size={size} />) },
+	info: (color = colors.icon, size = 20) => { return (<Entypo name="info-with-circle" color={color} size={size} />) },
 
 }

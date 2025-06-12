@@ -23,7 +23,7 @@ const EditProfile = ({ navigation }) => {
 			firstName: "John", lastName: "Smith",
 			email: "johnsmith@gmail.com",
 			contactnumber: "+44 238923411",
-			dateofbirth: "10/10/10", address: "Saeed center near jail road"
+			dateofbirth: "DD-MM-YYYY", address: "Saeed center near jail road"
 		}
 	})
 

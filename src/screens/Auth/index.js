@@ -40,7 +40,7 @@ const Login = ({ navigation }) => {
 
 								<MyInputs
 									label="Password"
-									placeholder="**********"
+									placeholder=""
 									value={values?.password}
 									handleChange={handleChange("password")}
 									onBlur={handleBlur("password")}

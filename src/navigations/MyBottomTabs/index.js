@@ -97,10 +97,10 @@ const MyBottomTabs = () => {
 				name={routes.dashboard} component={Dashboard}
 				options={{
 					title: "Home",
-					tabBarButton: ({ onPress }) => myTabbarButton("Home", icons.home, routes.dashboard, onPress),
+					// tabBarButton: ({ onPress }) => myTabbarButton("Home", icons.home, routes.dashboard, onPress),
 					tabBarIcon: ({ color }) => icons.home(color),
-					// tabBarLabel: ({ focused, color, children }) =>
-					// 	<Description style={{ marginTop: 2 }} fontFamily={"B"} color={color} >{children}</Description>
+					tabBarLabel: ({ focused, color, children }) =>
+						<Description style={{ marginTop: 2 }} fontFamily={"B"} color={color} >{children}</Description>
 				}}
 			/>
 
@@ -108,8 +108,8 @@ const MyBottomTabs = () => {
 				name={routes.joblist} component={JobList}
 				options={{
 					title: "Jobs",
-					tabBarButton: ({ onPress }) => myTabbarButton("Jobs", icons.job, routes.joblist, onPress),
-					// tabBarIcon: ({ color }) => icons.job(color),
+					// tabBarButton: ({ onPress }) => myTabbarButton("Jobs", icons.job, routes.joblist, onPress),
+					tabBarIcon: ({ color }) => icons.job(color),
 					tabBarLabel: ({ focused, color, children }) =>
 						<Description style={{ marginTop: 2 }} fontFamily={"B"} color={color} >{children}</Description>
 				}}
@@ -120,8 +120,8 @@ const MyBottomTabs = () => {
 				name={routes.drawerDriver} component={Driver}
 				options={{
 					title: "Drivers",
-					tabBarButton: ({ onPress }) => myTabbarButton("Drivers", icons.person, routes.drawerDriver, onPress),
-					// tabBarIcon: ({ color }) => icons.person(color),
+					// tabBarButton: ({ onPress }) => myTabbarButton("Drivers", icons.person, routes.drawerDriver, onPress),
+					tabBarIcon: ({ color }) => icons.person(color),
 					tabBarLabel: ({ focused, color, children }) =>
 						<Description style={{ marginTop: 2 }} fontFamily={"B"} color={color} >{children}</Description>
 				}}
@@ -132,7 +132,7 @@ const MyBottomTabs = () => {
 				name={routes.accounts} component={Accounts}
 				options={{
 					title: "Account",
-					tabBarButton: ({ onPress }) => profileTabbarButton("Account", icons.menu, routes.accounts, onPress),
+					// tabBarButton: ({ onPress }) => profileTabbarButton("Account", icons.menu, routes.accounts, onPress),
 					tabBarIcon: ({ focused }) => <View>
 						<View style={{ height: 30, width: 30, borderRadius: 15, overflow: "hidden" }}>
 							{icons.profile(30)}

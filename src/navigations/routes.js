@@ -28,6 +28,9 @@ const routes = {
 	editProfile: "EDIT_PROFILE_SCREEN",
 	webView: "WEB_VIEW_SCREEN",
 
+	addAddress: "ADD_ADDRESS_SCREEN",
+	mapScreen: "MAP_SCREEN"
+
 
 }
 

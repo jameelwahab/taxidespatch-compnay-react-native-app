@@ -24,7 +24,9 @@ export const __styles = StyleSheet.create({
 
 		// marginTop: 10,
 		marginBottom: 10,
-		marginTop: 5
+		marginTop: 5,
+		borderWidth:1,
+    borderColor:colors.primary+"22",
 	},
 	chip: {
 		// borderWidth: 1,
@@ -47,6 +49,8 @@ export const __styles = StyleSheet.create({
 		// marginHorizontal: 10,
 
 		borderRadius: 10,
+		borderWidth:1,
+    borderColor:colors.primary+"22",
 
 		// marginTop: 15
 		// marginTop: 5
