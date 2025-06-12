@@ -42,6 +42,7 @@ interface FlexProps {
 	ph?: number;
 	mt?: number;
 	ml?: number;
+	pb?: number;
 }
 
 export const Row: React.FC<RowProps> = ({
@@ -86,6 +87,7 @@ export const Flex: React.FC<FlexProps> = ({
 	ph,
 	mt,
 	ml,
+	pb,
 }) => {
 	return (
 		<View
@@ -99,6 +101,7 @@ export const Flex: React.FC<FlexProps> = ({
 					marginTop: mt,
 					paddingHorizontal: ph,
 					marginLeft: ml,
+					paddingBottom:pb,
 				},
 			]}>
 			{children}

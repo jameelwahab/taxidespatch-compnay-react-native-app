@@ -93,4 +93,6 @@ export const icons = {
 	forwardArrow: (size = 20, color = colors.primary) => { return (<Ionicons name="chevron-forward" color={color} size={size} />) },
 	backwardArrow: (size = 20, color = colors.primary) => { return (<Ionicons name="chevron-back" color={color} size={size} />) },
 	cross: (color = colors.icon, size = 20) => { return (<Ionicons name="close" color={color} size={size} />) },
+	download: (color = colors.icon, size = 20) => { return (<Feather name="download" color={color} size={size} />) },
+
 }

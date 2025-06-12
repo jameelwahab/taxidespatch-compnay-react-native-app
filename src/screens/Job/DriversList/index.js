@@ -37,7 +37,8 @@ const Driver = ({ navigation, route }) => {
 						marginRight: index % 2 != 0 ? 10 : 5,
 					}} >
 						<TouchableOpacity
-							onPress={() => navigation.navigate(routes.driverDetail, { item })}
+						onPress={() => setSelectedDriver(item)}
+							// onPress={() => navigation.navigate(routes.driverDetail, { item })}
 							style={__styles.profile_container}>
 
 							<View style={{ position: "absolute", left: 10, top: 10 }}>
@@ -75,7 +76,7 @@ const Driver = ({ navigation, route }) => {
 			/>
 
 			{!!selectedDriver &&
-				<Flex ph={10}>
+				<Flex ph={10} pb={5} >
 					<MyButton
 						title="Select"
 						handlePress={() => navigation.popTo(routes?.jobDetail, { driver: selectedDriver })}

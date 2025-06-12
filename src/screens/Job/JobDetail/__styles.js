@@ -40,9 +40,10 @@ export const __styles = StyleSheet.create({
 
 	profile_container: {
 		// backgroundColor: "#F3DD69",
-		width: "50%",
+		// marginHorizontal: 10,
+
 		backgroundColor: colors.lightBG,
-		paddingVertical: 10,
+		padding: 10,
 		// marginHorizontal: 10,
 
 		borderRadius: 10,

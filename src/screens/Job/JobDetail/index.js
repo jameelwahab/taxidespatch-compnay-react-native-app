@@ -74,19 +74,21 @@ const JobDetail = ({ navigation, route }) => {
 	}
 
 	const driverView = () => {
+		console.log(driver, "driver")
 		return (
 			<View
 				style={__styles.profile_container}>
+				<Row>
+					<Image source={{ uri: driver.profile }} style={{ width: 50, height: 50, borderRadius: 50 / 2 }} />
 
-				<Flex alignItems="center">
-					<View>
-						<Image source={{ uri: driver.profile }} style={{ width: 50, height: 50, borderRadius: 50 / 2 }} />
-					</View>
-					<Flex alignItems="center" mt={10}>
-						<Regular fontFamily="B" color={colors.primary}>{driver.name}</Regular>
+					<Flex flex={1} ml={10}>
+						<Title color={colors.primary}>{driver.name}</Title>
+						<Regular fontFamily="S">{driver.car}</Regular>
+						<Description fontFamily="B" color={colors.primary}>{driver.number}</Description>
 					</Flex>
 
-				</Flex>
+				</Row>
+
 
 			</View>
 

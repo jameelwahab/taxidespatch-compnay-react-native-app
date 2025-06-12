@@ -47,7 +47,7 @@ const OTP = ({ navigation, route }) => {
 	}
 
 	const onSubmit = () => {
-		navigation.navigate(routes.changePass)
+		navigation.navigate(routes.resetPass)
 	}
 
 	const counter = () => {

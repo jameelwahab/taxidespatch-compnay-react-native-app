@@ -140,7 +140,7 @@ const EditAddDriver = ({ navigation, route }) => {
 							<IconButton
 								handlePress={() => setCurrSwiper(index)}
 								icon={() => currSwiper > index ? icons.check(colors.white, 14) : el.icon((currSwiper > index || index == currSwiper) ? colors.white : undefined, 16)}
-								color={(currSwiper > index || index == currSwiper) ? colors.primary : colors.lightBG}
+								color={(currSwiper > index || index == currSwiper) ? colors.secondary : colors.lightBG}
 								size={35}
 							/>
 							<Regular fontSize={11} fontFamily="s">{el.title}</Regular>
@@ -148,7 +148,7 @@ const EditAddDriver = ({ navigation, route }) => {
 						{index != 3 && <View
 							style={{
 								width: width / (Platform.OS == "android" ? 6.6 : 5.6),
-								backgroundColor: currSwiper - 1 == index ? undefined : (currSwiper > index ? colors.primary : colors.lightBG),
+								backgroundColor: currSwiper - 1 == index ? undefined : (currSwiper > index ? colors.secondary : colors.lightBG),
 								height: 5,
 								borderRadius: 50,
 								marginTop: 17,
@@ -158,7 +158,7 @@ const EditAddDriver = ({ navigation, route }) => {
 						>
 							{currSwiper - 1 == index &&
 								<Row>
-									{[...Array(15)].map((_, index) => <View key={index} style={{ backgroundColor: colors.primary, borderRadius: 50, width: 5, height: 5, marginRight: 5 }} />)}
+									{[...Array(15)].map((_, index) => <View key={index} style={{ backgroundColor: colors.secondary, borderRadius: 50, width: 5, height: 5, marginRight: 5 }} />)}
 								</Row>
 							}
 						</View>
@@ -231,7 +231,8 @@ const EditAddDriver = ({ navigation, route }) => {
 						onDateSelected={(date) => setFieldValue("licenceExpiry", dayjs(date).format("DD-MM-YYYY"))}
 					/>
 
-					<ImageUploader label="Licence Images" style={{ marginVertical: 10 }} multiple defaultImg={isEdit ? imgs : undefined} />
+					<ImageUploader label="Licence Front Image" style={{ marginVertical: 10 }} />
+					<ImageUploader label="Licence Back Image" style={{ marginVertical: 10 }} />
 
 
 				</View>
@@ -336,7 +337,7 @@ const EditAddDriver = ({ navigation, route }) => {
 							}
 						/>
 
-						<ImageUploader label="Licence Image" style={{ marginVertical: 10 }} />
+						<ImageUploader label="Insurance Images" multiple={true} style={{ marginVertical: 10 }} />
 					</View>
 
 					<View>
@@ -365,7 +366,7 @@ const EditAddDriver = ({ navigation, route }) => {
 							}
 						/>
 
-						<ImageUploader label="Taxi Licence Image" style={{ marginVertical: 10 }} />
+						<ImageUploader label="Taxi Licence Image" multiple style={{ marginVertical: 10 }} />
 					</View>
 
 
@@ -395,7 +396,7 @@ const EditAddDriver = ({ navigation, route }) => {
 							}
 						/>
 
-						<ImageUploader label="MOT Image" style={{ marginVertical: 10 }} />
+						<ImageUploader label="MOT Image" multiple style={{ marginVertical: 10 }} />
 					</View>
 
 					<MyCalender

@@ -4,7 +4,9 @@ const routes = {
 	login: "LOGIN_SCREEN",
 	forgotPass: "FORGOT_PASSWORD_SCREEN",
 	OTP: "OTP_CODE_SCREEN",
-	changePass: "CHANGE_PASSWORD_SCREEN",
+	resetPass: "RESET_PASSWORD_SCREEN",
+
+	changePassword: "CHANGE_PASSWORD_SCREEN",
 
 
 	dashboard: "DASHBOARD_SCREEN",
