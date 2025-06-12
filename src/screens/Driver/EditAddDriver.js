@@ -215,13 +215,8 @@ const EditAddDriver = ({ navigation, route }) => {
 					<MyInputs
 						label="Expiry Date"
 						value={values.licenceExpiry}
-						rightIcon={() =>
-							<TouchableOpacity
-								onPress={() => ref_calender.current.openModal(undefined, "birth")}
-							>
-								{icons.calendar()}
-							</TouchableOpacity>
-						}
+						onPress={() => ref_calender.current.openModal(undefined, "birth")}
+						rightIcon={() => icons.calendar()}
 						handleChange={handleChange('expiry')}
 						placeholder="DD-MM-YYYY"
 						style={{ width: "100%" }}
@@ -324,13 +319,8 @@ const EditAddDriver = ({ navigation, route }) => {
 							handleChange={handleChange('insuranceExpiry')}
 							placeholder="DD-MM-YYYY"
 							style={{ width: "100%" }}
-							rightIcon={() =>
-								<TouchableOpacity
-									onPress={() => ref_calender.current.openModal(undefined, 'insurExp')}
-								>
-									{icons.calendar()}
-								</TouchableOpacity>
-							}
+							onPress={() => ref_calender.current.openModal(undefined, 'insurExp')}
+							rightIcon={() => icons.calendar()}
 						/>
 
 						<ImageUploader label="Insurance Images" multiple={true} style={{ marginVertical: 10 }} />
@@ -352,13 +342,8 @@ const EditAddDriver = ({ navigation, route }) => {
 							handleChange={handleChange('licenceExpiry')}
 							placeholder="DD-MM-YYYY"
 							style={{ width: "100%" }}
-							rightIcon={() =>
-								<TouchableOpacity
-									onPress={() => ref_calender.current.openModal(undefined, 'licenceExpiry')}
-								>
-									{icons.calendar()}
-								</TouchableOpacity>
-							}
+							onPress={() => ref_calender.current.openModal(undefined, 'licenceExpiry')}
+							rightIcon={() => icons.calendar()}
 						/>
 
 						<ImageUploader label="Taxi Licence Image" multiple style={{ marginVertical: 10 }} />
@@ -381,12 +366,8 @@ const EditAddDriver = ({ navigation, route }) => {
 							handleChange={handleChange('motExpiry')}
 							placeholder="DD-MM-YYYY"
 							style={{ width: "100%" }}
-							rightIcon={() =>
-								<TouchableOpacity
-									onPress={() => ref_calender.current.openModal(undefined, 'motExp')}
-								>
-									{icons.calendar()}
-								</TouchableOpacity>
+							onPress={() => ref_calender.current.openModal(undefined, 'motExp')}
+							rightIcon={() => icons.calendar()
 							}
 						/>
 
