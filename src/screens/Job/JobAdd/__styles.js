@@ -34,7 +34,8 @@ export const __styles = StyleSheet.create({
   taskView: {
     // backgroundColor: "#F3DD69",
     marginHorizontal: 10,
-    padding: 10,
+
+marginTop:10,
 
     borderRadius: 10,
     borderWidth: 0.2,
@@ -51,6 +52,6 @@ export const __styles = StyleSheet.create({
 
     // elevation: 3,
 
-    marginBottom: 10
+
   }
 })

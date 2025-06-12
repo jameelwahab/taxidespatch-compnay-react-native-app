@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity, Image, Pressable, Alert, ScrollView, StyleSheet } from 'react-native'
+import { View, Text, TouchableOpacity, Image, Pressable, Alert, ScrollView, StyleSheet, ImageBackground, Linking } from 'react-native'
 import React, { useEffect, useRef, useState } from 'react'
 import RootView from '../../../components/RootView'
 import { Description, Heading, Regular, Title } from '../../../components/Typography'
@@ -37,7 +37,6 @@ const JobDetail = ({ navigation, route }) => {
 			}
 
 		}, 400);
-
 	}
 
 	useEffect(() => {
@@ -47,21 +46,18 @@ const JobDetail = ({ navigation, route }) => {
 
 	const detailView = (icon, title, value) => {
 		return (
-			<Row marginTop={10} marginBottom={10} alignItems="center" justifyContent="space-between">
-				<Row alignItems="center">
-					{/* {!!icon &&
-            <IconButton
-              disable
-              icon={() => icon(colors.primary, 15)}
-              size={30}
-              color={colors.primaryLight}
-            />} */}
-					<Flex style={{}} flex={1} >
-						<Description fontSize={12} >{title}</Description>
-					</Flex>
-					<Regular fontSize={13} fontFamily="B" >{value}</Regular>
-				</Row>
+
+			<Row marginTop={10} alignItems="center">
+				{/* <View style={{height:20,width:20,backgroundColor:colors.secondary,alignItems:"center",justifyContent:"center",borderRadius:20/2}} >
+				{icon(colors.white,12)}
+				</View> */}
+				<Flex mt={0} ml={0}  >
+					<Regular fontSize={12} fontFamily="B" >{title}</Regular>
+					<Description fontSize={12} >{value}</Description>
+				</Flex>
 			</Row>
+
+
 
 		)
 	}
@@ -98,7 +94,7 @@ const JobDetail = ({ navigation, route }) => {
 					<Flex flex={1} ml={10}>
 						<TouchableOpacity
 
-						onPress={()=>navigation.navigate(routes?.driverDetail,{item:driver,edit:false})}
+							onPress={() => navigation.navigate(routes?.driverDetail, { item: driver, edit: false })}
 						>
 							<Title color={colors.primary}>{driver.name}</Title>
 							<Row alignItems="center">
@@ -134,25 +130,124 @@ const JobDetail = ({ navigation, route }) => {
 		)
 	}
 
+	const jobStatus = () => {
+		return (
+			<Flex mt={10}>
+				<Regular fontSize={12} fontFamily="B" >{"Status"}</Regular>
+				<View style={{ alignSelf: "flex-start", paddingHorizontal: 8, paddingVertical: 1, backgroundColor: statusColors["live"]?.bg, borderRadius: 10 }}>
+					<Description style={{ textTransform: "capitalize" }} fontFamily='B' color={statusColors["live"]?.text} >{"Live"}</Description>
+				</View>
+			</Flex>
+		)
+	}
+
+	const openMap = () => {
+		let lat = 30.663292;
+		let lng = 73.0959501;
+		let label = "en";
+		const scheme = Platform.select({
+			ios: `maps://?q=${label}&ll=${lat},${lng}`,
+			android: `geo:${lat},${lng}?q=${lat},${lng}(${label})`,
+		});
+
+		if (scheme) {
+			Linking.openURL(scheme).catch(err =>
+				console.error('Error opening map: ', err),
+			);
+		}
+
+	}
+
+	const trackView = () => {
+		return (
+			<Flex mt={10} ph={10}>
+				<Row alignItems="center" justifyContent="space-between">
+					<Title>{"Track Driver"}</Title>
+				</Row>
+
+				<Pressable
+					onPress={() => openMap()}
+					style={{ marginTop: 5, height: 120, borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: colors.primary + "22" }}>
+					<ImageBackground
+						source={require("../../../assets/temp/map.png")}
+						style={{ height: "100%", width: "100%" }}
+					>
+						<View style={{ alignItems: "center", justifyContent: "center", position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}>
+							{icons.location(colors.tomato, 32)}
+						</View>
+						<View style={{ position: "absolute", left: 5, bottom: 5 }}>
+							<Image
+								source={require("../../../assets/temp/google.png")}
+								style={{ height: 20, width: 60 }}
+							/>
+						</View>
+
+					</ImageBackground>
+				</Pressable>
+
+
+			</Flex>
+
+		)
+	}
 	return (
 		<RootView paddingHorizontal={0}>
 			<Flex ph={10}>
-				<MyHeader title='Job Overview' rightIcon={() => icons.threeDots(colors.white)}
+				<MyHeader title='Job Overview' rightIcon={() => icons.threeDots(colors.white, 13)}
 					rightIconOnPress={() => ref_options?.current?.openModal(optionList)}
 				/>
 			</Flex>
 			<Flex flex={1} mt={7}>
 				<ScrollView showsVerticalScrollIndicator={false}>
+					{/* <Title>{"Ava Thompson"}</Title> */}
 					<View style={__styles.taskView}>
-						{detailView(icons.person, "Reference", "Ava Thompson")}
-						{detailView(icons.pound, "Fare", "£250")}
-						{detailView(icons.calendar, "Date", "May 25, 2025")}
-						{detailView(icons.clock, "Time", "06:30 PM")}
+						<Title fontSize={20} >{"Ava Thompson"}</Title>
+						<Row marginTop={5} alignItems="center">
+							<Row>
+								{icons.calendar(colors.primary, 15)}
+								<Flex ml={3}>
+									<Regular>{"May 25, 2025"}</Regular>
+								</Flex>
+							</Row>
+
+							<Row style={{ marginLeft: 20 }} >
+								{icons.clock(colors.primary, 15)}
+								<Flex ml={3}>
+									<Regular>{"06:30 PM"}</Regular>
+								</Flex>
+							</Row>
+						</Row>
+
+						<Row marginTop={5}>
+							<Flex flex={1}>
+								{detailView(icons.pound, "Job Fare (£)", "250")}
+							</Flex>
+							<Flex flex={1}>
+								{detailView(icons.pound, "Car Type", "Executive")}
+							</Flex>
+						</Row>
+						<Row marginTop={5}>
+							<Flex flex={1}>
+								{detailView(icons.pound, "Driver's Fare (£)", "150")}
+							</Flex>
+							<Flex flex={1}>
+								{jobStatus()}
+							</Flex>
+						</Row>
+
+						{detailView(icons.pound, "Payment Type", "Cash")}
+						{detailView(icons.pound, "Detail", "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.")}
+
+
+
 					</View>
-					<Flex mt={10} ph={10}>
+
+					{!!driver && trackView()}
+
+					<Flex mt={15} ph={10}>
 
 						<Row alignItems="center" justifyContent="space-between">
-							<Title style={{ marginBottom: !!driver ? 10 : 0 }}>{!!driver ? "Assigned Driver" : "Assign Driver"}</Title>
+							<Title style={{ marginBottom: !!driver ? 5 : 0 }}>{!!driver ? "Assigned Driver" : "Assign Driver"}</Title>
 						</Row>
 
 						{!!driver ? driverView() :
@@ -169,7 +264,7 @@ const JobDetail = ({ navigation, route }) => {
 						}
 					</Flex>
 
-					<Row marginTop={10} paddingHorizontal={10}>
+					<Row marginTop={15} paddingHorizontal={10}>
 						<Title>{"Routes"}</Title>
 					</Row>
 					<Flex mt={5}>
@@ -182,7 +277,7 @@ const JobDetail = ({ navigation, route }) => {
 											style={[__styles.taskView, { padding: 10, backgroundColor: colors.lightBG }]} >
 
 											<Row>
-												<Flex style={__styles.leftBox} flex={1}>
+												{/* <Flex style={__styles.leftBox} flex={1}>
 													<Flex flex={1}>
 														<Regular fontFamily='B'>{item?.time}</Regular>
 														{item.type != "drop" &&
@@ -190,58 +285,95 @@ const JobDetail = ({ navigation, route }) => {
 														}
 													</Flex>
 
-													{/* <Pressable
-                      style={{ height: 20, width: 20, backgroundColor: colors.primaryLight, borderRadius: 20 / 2, alignItems: "center", justifyContent: "center", }}>
-                      {icons.drag(colors.primary, 18)}
-                    </Pressable> */}
-
-
-												</Flex>
+												</Flex> */}
 												<Flex flex={3} style={__styles.rightBox} >
-
-													<Title fontFamily='B' style={{ textTransform: "capitalize" }} >{item?.type}</Title>
-
-													{item?.phone &&
-														<Flex mt={2}>
-															<Row alignItems="center">
-																{icons.phoneFilled(undefined, 12)}
-																<Flex ml={3}>
-																	<Regular fontFamily='B' color={colors.primary} >{item?.phone}</Regular>
-																</Flex>
-															</Row>
+													<Row>
+														<Flex flex={1}>
+															<Title fontFamily='B' style={{ textTransform: "capitalize" }} >{item?.type}</Title>
 														</Flex>
-													}
+
+														{item.type != "drop" &&
+															<Regular color={colors.secondary} fontFamily='B'>{item?.date + ","}</Regular>
+														}
+														<Flex ml={5}>
+															<Regular color={colors.secondary} fontFamily='B'>{item?.time}</Regular>
+														</Flex>
+
+													</Row>
 
 													<Flex mt={2}>
 														<Row>
-															<View style={{ marginTop: 3 }}>
-																{icons.location(item.type != "drop" ? colors.pickerPointer : colors.dropPointer, 12)}
+															<View style={{ marginTop: 2 }}>
+																{icons.location(item.type != "drop" ? colors.pickerPointer : colors.dropPointer, 14)}
 															</View>
-															<Regular style={{ marginLeft: 2 }}>{item?.address}</Regular>
+															<Regular fontSize={14} style={{ marginLeft: 2 }}>{item?.address}</Regular>
 														</Row>
 													</Flex>
 
 
-													<View style={{ marginTop: 3 }}>
-														<Row>
-															<Row alignItems="center">
-																{icons.person(colors.primary, 12)}
-																<Flex ml={2}>
-																	<Regular fontFamily='M' color={colors.primary}>{item?.person}</Regular>
-																</Flex>
-															</Row>
 
-															{item?.bags &&
-																<Row style={{ marginLeft: 10 }} alignItems="center">
-																	{icons.luggage(colors.primary, 12)}
-																	<Flex ml={2}>
-																		<Regular fontFamily='M' color={colors.primary}>{item?.bags}</Regular>
+
+													<View style={{ marginTop: 3 }}>
+
+
+														<Row>
+
+
+															<Flex flex={1}>
+																{item?.phone &&
+																	<Flex mt={2}>
+																		<Row style={{ marginRight: 10 }} alignItems="center">
+																			{icons.phoneFilled(colors.primary, 12)}
+																			<Flex ml={3}>
+																				<Regular fontFamily='M' color={colors.primary}>{item?.phone}</Regular>
+																			</Flex>
+																		</Row>
 																	</Flex>
-																</Row>
-															}
+																}
+															</Flex>
+
+															{item.type != "drop" && <>
+
+																{item?.person &&
+																	<Row alignItems="center">
+																		{icons.person(colors.primary, 12)}
+																		<Flex ml={2}>
+																			<Regular fontFamily='M' color={colors.primary}>{item?.person}</Regular>
+																		</Flex>
+																	</Row>}
+
+																{item?.child &&
+																	<Row style={{ marginLeft: 10 }} alignItems="center">
+																		{icons.child(colors.primary, 12)}
+																		<Flex ml={2}>
+																			<Regular fontFamily='M' color={colors.primary}>{1}</Regular>
+																		</Flex>
+																	</Row>}
+
+																{item?.bags &&
+																	<Row style={{ marginLeft: 10 }} alignItems="center">
+																		{icons.luggage(colors.primary, 12)}
+																		<Flex ml={2}>
+																			<Regular fontFamily='M' color={colors.primary}>{item?.bags}</Regular>
+																		</Flex>
+																	</Row>
+																}
+
+																{item?.handBag &&
+																	<Row style={{ marginLeft: 10 }} alignItems="center">
+																		{icons.handBag(colors.primary, 12)}
+																		<Flex ml={2}>
+																			<Regular fontFamily='M' color={colors.primary}>{1}</Regular>
+																		</Flex>
+																	</Row>}
+															</>}
 														</Row>
 													</View>
 
+													{item?.note &&
+														<View style={{ marginTop: 3 }}>
+															<Regular><Regular fontFamily='B' color={colors.primary}>Note: </Regular>{item?.note}</Regular>
+														</View>}
 												</Flex>
 											</Row>
 										</Pressable>
@@ -282,19 +414,24 @@ const taskslist = [
 	{
 		type: "pickup",
 		person: 2,
+		child: 1,
 		address: "Saeed Center 1st Floor office no 2, Sahiwal, 57000, Pakistan",
 		date: "May 29",
 		time: "09:30 PM",
 		phone: "+44 20 7123 4567",
 		bags: 1,
+		handBag: 1,
 	},
 	{
 		type: "pickup",
 		person: 1,
+		child: 0,
 		address: "Scheme 2 Farid Town, Sahiwal, Pakistan",
 		date: "May 29",
 		time: "10:00 PM",
 		bags: 3,
+		handBag: 0,
+		note: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua",
 	},
 	{
 		type: "drop",
@@ -304,3 +441,28 @@ const taskslist = [
 		time: "12:00 PM",
 	}
 ]
+
+
+let statusColors = {
+	"cancelled": {
+		bg: "#DE4841",
+		text: "#FFFFFF"
+	},
+	"pending": {
+		bg: "#EBBD46",
+		text: "#000000"
+	},
+	"live": {
+		// bg: "#EBBD46",
+		bg: "#A8D14B",
+		text: "#000000"
+	},
+	"completed": {
+		bg: "#3B864B",
+		text: "#FFFFFF"
+	},
+	"assigned": {
+		bg: "#428EDA",
+		text: "#FFFFFF"
+	}
+}

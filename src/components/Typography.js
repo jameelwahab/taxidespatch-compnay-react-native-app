@@ -10,9 +10,10 @@ const Heading = ({
 	color = colors.primary,
 	style,
 	children,
+	underlined = false,
 	...props }) => {
 	return (
-		<Text style={[{ fontSize, fontFamily: type[fontFamily], color }, style]}
+		<Text style={[{ letterSpacing:0.3,fontSize, fontFamily: type[fontFamily], color }, style]}
 			{...props}
 		>{children}</Text>
 	)
@@ -24,9 +25,10 @@ const Title = ({
 	color = colors.text,
 	style,
 	children,
+	underlined = false,
 	...props }) => {
 	return (
-		<Text style={[{ fontSize, fontFamily: type[fontFamily], color, includeFontPadding: false }, style]}
+		<Text style={[{letterSpacing:0.3, fontSize, fontFamily: type[fontFamily], color, includeFontPadding: false }, style]}
 			{...props}
 		>{children}</Text>
 	)
@@ -41,7 +43,7 @@ const Regular = ({
 	children,
 	...props }) => {
 	return (
-		<Text style={[{ fontSize, fontFamily: type[fontFamily], color }, style]}
+		<Text style={[{ letterSpacing:0.3,fontSize, fontFamily: type[fontFamily], color }, style]}
 			{...props}
 		>{children}</Text>
 	)
@@ -58,7 +60,7 @@ const Description = ({
 	children,
 	...props }) => {
 	return (
-		<Text style={[{ fontSize, fontFamily: type[fontFamily], color, textAlign: align }, underlined ? __styles.underline : underlined, style]}
+		<Text style={[{ letterSpacing:0.3,fontSize, fontFamily: type[fontFamily], color, textAlign: align }, underlined ? __styles.underline : underlined, style]}
 			{...props}
 		>{children}</Text>
 	)
@@ -71,7 +73,7 @@ const Label = ({
 	align = "start",
 	...props }) => {
 	return (
-		<Text style={[{ fontSize: 14, fontFamily: fonts.bold, textAlign: align }, { marginVertical: 5 }, underlined ? __styles.underline : underlined, style]}
+		<Text style={[{letterSpacing:0.3, fontSize: 14, fontFamily: fonts.bold, textAlign: align }, { marginVertical: 5 }, underlined ? __styles.underline : underlined, style]}
 			{...props}
 		>{children}</Text>
 	)
