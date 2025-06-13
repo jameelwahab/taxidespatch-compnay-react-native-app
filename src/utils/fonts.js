@@ -6,5 +6,10 @@ export const fonts = {
 	semibold: 'Nunito-SemiBold',
 	bold: 'Nunito-Bold',
 	italic: 'Nunito-Italic',
+
+	lightItalic: 'Nunito-LightItalic',
+	mediumItalic: 'Nunito-MediumItalic',
+	semiboldItalic: 'Nunito-SemiBoldItalic',
+	boldItalic: 'Nunito-BoldItalic',
 }
 
