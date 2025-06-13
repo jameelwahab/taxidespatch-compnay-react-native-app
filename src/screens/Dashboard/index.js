@@ -267,9 +267,12 @@ const Dashboard = ({ navigation }) => {
 
 const __styles = StyleSheet.create({
 	profile_container: {
-		backgroundColor: colors.lightBG,
+		backgroundColor: colors.primaryLight,
 		padding: 10,
 		borderRadius: 10,
+		borderWidth: 1,
+		borderColor: colors.primary + "22",
+		marginTop: 10,
 	},
 
 	taskView: {

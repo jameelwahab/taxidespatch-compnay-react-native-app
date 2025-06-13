@@ -67,16 +67,8 @@ const JobDetail = ({ navigation, route }) => {
 			<View style={{ width: 20, marginLeft: 5, alignItems: "center" }} >
 				<View style={{ borderLeftWidth: 1, borderLeftColor: (index == 0) ? colors.white : colors.icons, flex: 1 }} />
 				<View style={{ width: 20, height: 20, backgroundColor: item?.type == "pickup" ? "#428D4D" : "#D73131", borderRadius: 20 / 2, alignItems: "center", justifyContent: "center", }}>
-					<Regular fontSize={13}
-						// color={item?.type == "pickup" ? "#428D4D" : "#D73131"}
-						color={colors.white}
-
-						fontFamily='B' >
-						{alphabets[index]}
-					</Regular>
+					<Regular fontSize={13} color={colors.white} fontFamily='B' >{alphabets[index]}</Regular>
 				</View>
-				{/* {icons.location(index != 2 ? "#428D4D" : "#D73131", 15)} */}
-
 				<View style={{ borderLeftWidth: 1, borderLeftColor: (index == (taskslist.length - 1)) ? colors.white : colors.icons, flex: 1 }} />
 			</View>
 		)
@@ -162,7 +154,43 @@ const JobDetail = ({ navigation, route }) => {
 		return (
 			<Flex mt={10} ph={10}>
 				<Row alignItems="center" justifyContent="space-between">
-					<Title>{"Track Driver"}</Title>
+					<Title>{"Driver Status"}</Title>
+				</Row>
+
+				<View style={[__styles.profile_container, { marginTop: 5 }]}>
+					<Row >
+						<Flex flex={0.3}>
+							<Regular fontFamily='B' >May 29</Regular>
+							<Regular>12:00 PM</Regular>
+						</Flex>
+						<Flex flex={0.7}>
+							<Row>
+								<View style={{ marginTop: 2 }}>
+									{icons.location(colors.dropPointer, 16)}
+								</View>
+								<Flex flex={1}>
+									<Regular fontFamily='B'>Heading to Drop</Regular>
+									<Regular>Saeed Center 1st Floor office no 2, Sahiwal, 57000, Pakistan</Regular>
+								</Flex>
+							</Row>
+						</Flex>
+					</Row>
+				</View>
+
+				<Flex alignItems="flex-end">
+					<TouchableOpacity
+						onPress={() => navigation.navigate(routes?.tracking)}
+						style={{ padding: 5 }}>
+						<Regular
+							color={colors.primary}
+							fontFamily='B'
+							underlined
+						>View all history</Regular>
+					</TouchableOpacity>
+				</Flex>
+
+				<Row marginTop={15} alignItems="center" justifyContent="space-between">
+					<Title>{"Driver's Location"}</Title>
 				</Row>
 
 				<Pressable
@@ -197,9 +225,37 @@ const JobDetail = ({ navigation, route }) => {
 					rightIconOnPress={() => ref_options?.current?.openModal(optionList)}
 				/>
 			</Flex>
-			<Flex flex={1} mt={7}>
+			<Flex flex={1} >
 				<ScrollView showsVerticalScrollIndicator={false}>
+
+					{!!driver && trackView()}
+
+					<Flex mt={15} ph={10}>
+
+						<Row alignItems="center" justifyContent="space-between">
+							<Title style={{ marginBottom: !!driver ? 5 : 0 }}>{!!driver ? "Assigned Driver" : "Assign Driver"}</Title>
+						</Row>
+
+						{!!driver ? driverView() :
+							<Flex>
+								<View style={{ paddingHorizontal: 10 }}>
+									<Pressable
+										onPress={() => navigation.navigate(routes?.selectDriver)}
+										style={__styles.addView}>
+										{icons.plus(colors.white)}
+										<Title color={colors.white} >{"Select Driver"}</Title>
+									</Pressable>
+								</View>
+							</Flex>
+						}
+					</Flex>
+
 					{/* <Title>{"Ava Thompson"}</Title> */}
+
+					<Flex ml={10} mt={15}>
+						<Title>{"Job Information"}</Title>
+					</Flex>
+
 					<View style={__styles.taskView}>
 						<Title fontSize={20} >{"Ava Thompson"}</Title>
 						<Row marginTop={5} alignItems="center">
@@ -242,27 +298,7 @@ const JobDetail = ({ navigation, route }) => {
 
 					</View>
 
-					{!!driver && trackView()}
 
-					<Flex mt={15} ph={10}>
-
-						<Row alignItems="center" justifyContent="space-between">
-							<Title style={{ marginBottom: !!driver ? 5 : 0 }}>{!!driver ? "Assigned Driver" : "Assign Driver"}</Title>
-						</Row>
-
-						{!!driver ? driverView() :
-							<Flex>
-								<View style={{ paddingHorizontal: 10 }}>
-									<Pressable
-										onPress={() => navigation.navigate(routes?.selectDriver)}
-										style={__styles.addView}>
-										{icons.plus(colors.white)}
-										<Title color={colors.white} >{"Select Driver"}</Title>
-									</Pressable>
-								</View>
-							</Flex>
-						}
-					</Flex>
 
 					<Row marginTop={15} paddingHorizontal={10}>
 						<Title>{"Routes"}</Title>

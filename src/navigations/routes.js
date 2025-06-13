@@ -29,7 +29,8 @@ const routes = {
 	webView: "WEB_VIEW_SCREEN",
 
 	addAddress: "ADD_ADDRESS_SCREEN",
-	mapScreen: "MAP_SCREEN"
+	mapScreen: "MAP_SCREEN",
+	tracking:"TRACKIN_SCREEN"
 
 
 }
