@@ -1,4 +1,4 @@
-import { View, ScrollView, useWindowDimensions, FlatList, Pressable, TouchableOpacity } from 'react-native'
+import { View, ScrollView, useWindowDimensions, FlatList, Pressable, TouchableOpacity, Alert } from 'react-native'
 import React, { useRef, useState } from 'react'
 import RootView from '../../../components/RootView'
 import MyHeader from '../../../components/MyHeader'
@@ -10,99 +10,127 @@ import { Description, Regular, Title } from '../../../components/Typography'
 import { __styles } from './__styles'
 import routes from '../../../navigations/routes'
 import MyModalList from '../../../components/MyModalList'
+import OptionModal from '../../../components/OptionModal'
 
 
 
 const JobAdd = ({ navigation }) => {
 	const ref_swiper = useRef();
+	const ref_options = useRef()
 	const width = useWindowDimensions().width;
 	const [locationList, setLocationList] = useState(taskslist)
 	const [payMeth, setPayMeth] = useState("")
 	const ref_car_selection = useRef(null)
 	const [carType, setCarType] = useState("")
 
+	const alphabets = [
+		'A', 'B', 'C', 'D', 'E', 'F', 'G',
+		'H', 'I', 'J', 'K', 'L', 'M', 'N',
+		'O', 'P', 'Q', 'R', 'S', 'T', 'U',
+		'V', 'W', 'X', 'Y', 'Z'
+	]
+
+
+	const onSelect = (item) => {
+		const { value } = item;
+		ref_options?.current?.closeModal();
+		setTimeout(() => {
+			if (value == 'edit') {
+				navigation.navigate(routes?.addLocation)
+			} else if (value == 'delete') {
+				Alert.alert("Delete", "Are you sure you want to delet this job", [
+					{ text: "Yes", },
+					{ text: "No" },
+				])
+
+			}
+
+		}, 400);
+	}
+
 	const informationView = () => {
 		return (
-			<View style={{ width, flex: 1, paddingHorizontal: 10 }}>
-				<ScrollView showsVerticalScrollIndicator={false}>
-					<MyInputs
-						label="Refernce Name"
-						placeholder="John..."
-					/>
+			<View style={{ width, paddingHorizontal: 10 }}>
+				<MyInputs
+					label="Refernce Name"
+					placeholder="John..."
+				/>
 
-					<MyInputs
-						label="Detail"
-						placeholder="Any instruction or detail about job"
-					/>
+				<MyInputs
+					label="Detail"
+					placeholder="Any instruction or detail about job"
+				/>
 
-					<MyInputs
-						label="Car Type"
-						value={carType}
-						placeholder="Add your car type"
-						rightIcon={() => icons.down2(colors.primary, 17)}
-						onPress={() => ref_car_selection.current.openModal()}
-					/>
+				<MyInputs
+					label="Car Type"
+					value={carType}
+					placeholder="Add your car type"
+					rightIcon={() => icons.down2(colors.primary, 17)}
+					onPress={() => ref_car_selection.current.openModal()}
+				/>
 
-					<Row>
-						<Flex flex={1} >
+				<Row>
+					<Flex flex={1} >
 
-							<MyInputs
-								label="Job's Fare"
-								isNumber={true}
-								placeholder="200..."
-								rightIcon={() => icons?.pound(colors.primary, 15)}
+						<MyInputs
+							label="Job's Fare"
+							isNumber={true}
+							placeholder="200..."
+							rightIcon={() => icons?.pound(colors.primary, 15)}
 
-							/>
-						</Flex>
-						<Flex flex={1} ml={10} >
-							<MyInputs
-								label="Driver's Fare"
-								isNumber={true}
-								placeholder="200..."
-								rightIcon={() => icons?.pound(colors.primary, 15)}
+						/>
+					</Flex>
+					<Flex flex={1} ml={10} >
+						<MyInputs
+							label="Driver's Fare"
+							isNumber={true}
+							placeholder="200..."
+							rightIcon={() => icons?.pound(colors.primary, 15)}
 
-							/>
-						</Flex>
-
-					</Row>
-
-					<View style={{ marginTop: 10 }}>
-						<Regular fontFamily='B'>Payment option</Regular>
-
-						<Row alignItems="center">
-							<Flex flex={1}>
-								<Pressable
-									onPress={() => setPayMeth("cash")}
-									style={{ marginTop: 10, flex: 1, }}
-								>
-									<Row>
-										<View style={{ width: 5, height: 5, padding: 4, backgroundColor: colors.white, borderWidth: 5, borderColor: payMeth == "cash" ? colors.primary : colors.border + '70', borderRadius: 50 }} />
-										<Regular style={{ marginLeft: 5 }}>Cash</Regular>
-									</Row>
-								</Pressable>
-							</Flex>
-
-							<Flex flex={1}>
-								<Pressable
-									onPress={() => setPayMeth("bank")}
-									style={{ marginTop: 10, flex: 1, }}
-								>
-									<Row>
-										<View style={{ width: 5, height: 5, padding: 4, backgroundColor: colors.white, borderWidth: 5, borderColor: payMeth == "bank" ? colors.primary : colors.border + '70', borderRadius: 50 }} />
-										<Regular style={{ marginLeft: 5 }}>Bank</Regular>
-									</Row>
-								</Pressable>
-							</Flex>
-						</Row>
-
-					</View>
-
-
-					<Flex mt={10}>
-						<Regular fontFamily='B' style={{ marginVertical: 5 }} >{"Job Routes"}</Regular>
+						/>
 					</Flex>
 
-				</ScrollView>
+				</Row>
+
+				<View style={{ marginTop: 10 }}>
+					<Regular fontFamily='B'>Payment option</Regular>
+
+					<Row alignItems="center">
+						<Flex flex={1}>
+							<Pressable
+								hitSlop={{ left: 10, right: 10, top: 10, bottom: 10 }}
+								onPress={() => setPayMeth("cash")}
+								style={{ marginTop: 10, alignSelf: "flex-start", }}
+							>
+								<Row alignItems="center">
+									<View style={{ width: 5, height: 5, padding: 4, backgroundColor: colors.white, borderWidth: 5, borderColor: payMeth == "cash" ? colors.primary : colors.border + '70', borderRadius: 50 }} />
+									<Regular fontSize={15} style={{ marginLeft: 5 }}>Cash</Regular>
+								</Row>
+							</Pressable>
+						</Flex>
+
+						<Flex flex={1}>
+							<Pressable
+								hitSlop={{ left: 10, right: 10, top: 10, bottom: 10 }}
+								onPress={() => setPayMeth("bank")}
+								style={{ marginTop: 10, alignSelf: "flex-start", }}
+							>
+								<Row alignItems="center">
+									<View style={{ width: 5, height: 5, padding: 4, backgroundColor: colors.white, borderWidth: 5, borderColor: payMeth == "bank" ? colors.primary : colors.border + '70', borderRadius: 50 }} />
+									<Regular fontSize={15} style={{ marginLeft: 5 }}>Bank</Regular>
+								</Row>
+							</Pressable>
+						</Flex>
+					</Row>
+
+				</View>
+
+
+				<Flex mt={10}>
+					<Regular fontFamily='B' style={{ marginTop: 5 }} >{"Job Routes"}</Regular>
+				</Flex>
+
+
 			</View>
 		)
 	}
@@ -112,7 +140,6 @@ const JobAdd = ({ navigation }) => {
 		return (
 			<View style={{ paddingHorizontal: 10 }}>
 				<MyButton
-					style={{ marginTop: 0 }}
 					handlePress={() => navigation.navigate(routes?.addLocation)}
 					title='Add Route'
 				/>
@@ -146,19 +173,135 @@ const JobAdd = ({ navigation }) => {
 		)
 	}
 
-	const routeView = (index, isActive) => {
+	const routeView = (item, index,) => {
 		return (
-			<View style={{ width: 40, marginRight: 5, alignItems: "center" }} >
-				<View style={{ borderLeftWidth: 1, borderLeftColor: (index == 0 && !isActive) ? colors.white : colors.icons, flex: 1 }} />
-				<View style={{ height: 10, width: 10, borderRadius: 10 / 2, backgroundColor: colors.icons, alignItems: "center", justifyContent: "center" }} >
-					<View style={{ height: 5, width: 5, borderRadius: 5 / 2, backgroundColor: colors.white }} />
+			<View style={{ width: 20, marginLeft: 5, alignItems: "center" }} >
+				<View style={{ borderLeftWidth: 1, borderLeftColor: (index == 0) ? colors.white : colors.icons, flex: 1 }} />
+				<View style={{ width: 20, height: 20, backgroundColor: item?.type == "pickup" ? "#428D4D" : "#D73131", borderRadius: 20 / 2, alignItems: "center", justifyContent: "center", }}>
+					<Regular fontSize={13}
+						// color={item?.type == "pickup" ? "#428D4D" : "#D73131"}
+						color={colors.white}
+
+						fontFamily='B' >
+						{alphabets[index]}
+					</Regular>
 				</View>
-				<View style={{ borderLeftWidth: 1, borderLeftColor: (index == (taskslist.length - 1) && !isActive) ? colors.white : colors.icons, flex: 1 }} />
+				{/* {icons.location(index != 2 ? "#428D4D" : "#D73131", 15)} */}
+
+				<View style={{ borderLeftWidth: 1, borderLeftColor: (index == (taskslist.length - 1)) ? colors.white : colors.icons, flex: 1 }} />
 			</View>
 		)
 	}
 
 	const __renderItem = ({ item, index, }) => {
+		return (
+			<Row>
+				{routeView(item, index)}
+				<Flex flex={1}>
+					<Pressable
+						style={[__styles.taskView, { padding: 10, backgroundColor: colors.lightBG }]} >
+
+						<Row>
+							<Flex flex={3} style={__styles.rightBox} >
+								<Row alignItems="center">
+									<Flex flex={1}>
+										<Title fontFamily='B' style={{ textTransform: "capitalize" }} >{item?.type}</Title>
+									</Flex>
+
+									{item.type != "drop" &&
+										<Regular color={colors.secondary} fontFamily='B'>{item?.date + ","}</Regular>
+									}
+									<Flex ml={5}>
+										<Regular color={colors.secondary} fontFamily='B'>{item?.time}</Regular>
+									</Flex>
+
+									<TouchableOpacity
+										onPress={() => ref_options?.current?.openModal(optionList)}
+										hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+										style={{ height: 20, width: 20, borderRadius: 220 / 2, backgroundColor: colors.placeholder, alignItems: "center", justifyContent: "center", marginLeft: 5 }} >
+										{icons.threeDots(colors.black, 12)}
+									</TouchableOpacity>
+								</Row>
+
+								<Flex mt={5}>
+									<Row>
+										<View style={{ marginTop: 3 }}>
+											{icons.location(item.type != "drop" ? colors.pickerPointer : colors.dropPointer, 14)}
+										</View>
+										<Regular fontSize={15} fontFamily='S' style={{ marginLeft: 2 }}>{item?.address}</Regular>
+									</Row>
+								</Flex>
+
+
+
+
+								<View style={{ marginTop: 5 }}>
+
+
+									<Row>
+
+
+										<Flex flex={1}>
+											{item?.phone &&
+												<Flex mt={2}>
+													<Row style={{ marginRight: 10 }} alignItems="center">
+														{icons.phoneFilled(colors.primary, 12)}
+														<Flex ml={3}>
+															<Regular fontFamily='M' color={colors.primary}>{item?.phone}</Regular>
+														</Flex>
+													</Row>
+												</Flex>
+											}
+										</Flex>
+
+										{item.type != "drop" && <>
+
+											{item?.person &&
+												<Row alignItems="center">
+													{icons.person(colors.primary, 12)}
+													<Flex ml={2}>
+														<Regular fontFamily='M' color={colors.primary}>{item?.person}</Regular>
+													</Flex>
+												</Row>}
+
+											{item?.child &&
+												<Row style={{ marginLeft: 10 }} alignItems="center">
+													{icons.child(colors.primary, 12)}
+													<Flex ml={2}>
+														<Regular fontFamily='M' color={colors.primary}>{1}</Regular>
+													</Flex>
+												</Row>}
+
+											{item?.bags &&
+												<Row style={{ marginLeft: 10 }} alignItems="center">
+													{icons.luggage(colors.primary, 12)}
+													<Flex ml={2}>
+														<Regular fontFamily='M' color={colors.primary}>{item?.bags}</Regular>
+													</Flex>
+												</Row>
+											}
+
+											{item?.handBag &&
+												<Row style={{ marginLeft: 10 }} alignItems="center">
+													{icons.handBag(colors.primary, 12)}
+													<Flex ml={2}>
+														<Regular fontFamily='M' color={colors.primary}>{1}</Regular>
+													</Flex>
+												</Row>}
+										</>}
+									</Row>
+								</View>
+
+								{item?.note &&
+									<View style={{ marginTop: 3 }}>
+										<Regular><Regular fontFamily='B' color={colors.primary}>Note: </Regular>{item?.note}</Regular>
+									</View>}
+							</Flex>
+						</Row>
+					</Pressable>
+				</Flex>
+			</Row>
+		)
 		return (
 			<Row>
 				<Flex flex={1}>
@@ -263,7 +406,7 @@ const JobAdd = ({ navigation }) => {
 		return (
 			<TouchableOpacity
 				onPress={() => navigation.goBack()}
-				style={{ backgroundColor: colors.primary, borderRadius: 5, paddingHorizontal: 15, paddingVertical: 5 }} >
+				style={{ backgroundColor: colors.secondary, borderRadius: 5, paddingHorizontal: 15, paddingVertical: 5 }} >
 				<Regular fontFamily='B' color={colors.white}>SAVE</Regular>
 			</TouchableOpacity>
 		)
@@ -277,6 +420,8 @@ const JobAdd = ({ navigation }) => {
 				<Flex flex={1}>
 
 					<FlatList
+					showsVerticalScrollIndicator={false}
+						contentContainerStyle={{ paddingBottom: 30 }}
 						data={locationList}
 						keyExtractor={(item) => item.address}
 						renderItem={__renderItem}
@@ -295,37 +440,60 @@ const JobAdd = ({ navigation }) => {
 				onSelected={(data) => setCarType(data)}
 			/>
 
+			<OptionModal
+				onSelect={onSelect}
+				ref={ref_options}
+
+			/>
+
 		</RootView>
 	)
 }
 
 export default JobAdd
 
+const optionList = () => [
+	{
+		title: "Edit",
+		icon: () => icons.edit2(colors.icon),
+		value: 'edit'
+	},
+	{
+		title: "Delete",
+		icon: () => icons.trashFilled(colors.icon),
+		value: 'delete'
+	}
+]
+
+
 const taskslist = [
 	{
 		type: "pickup",
 		person: 2,
-		bags: 2,
+		child: 1,
 		address: "Saeed Center 1st Floor office no 2, Sahiwal, 57000, Pakistan",
 		date: "May 29",
 		time: "09:30 PM",
-		phone: "+44 20 7123 4567"
+		phone: "+44 20 7123 4567",
+		bags: 1,
+		handBag: 1,
 	},
 	{
 		type: "pickup",
 		person: 1,
-		bags: 0,
+		child: 0,
 		address: "Scheme 2 Farid Town, Sahiwal, Pakistan",
 		date: "May 29",
-		time: "10:00 PM"
+		time: "10:00 PM",
+		bags: 3,
+		handBag: 0,
+		note: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua",
 	},
 	{
 		type: "drop",
 		person: 2,
-		bags: 2,
 		address: "M3MQ+PFR, Naiki Midhali Road, Sahiwal, Pakistan",
 		date: "May 30",
 		time: "12:00 PM",
-		estimatedTime: 120
 	}
 ]

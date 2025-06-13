@@ -2,7 +2,7 @@ import RootView from "../../components/RootView"
 import MyHeader from "../../components/MyHeader"
 import { Dimensions, Pressable, View, Platform, TouchableOpacity } from "react-native"
 import { Description, Regular, Title } from "../../components/Typography";
-import { Row } from "../../UIComponents/FlexViews";
+import { Flex, Row } from "../../UIComponents/FlexViews";
 import { IconButton, MyButton, formRatioBtn } from "../../components/Buttons";
 import { colors, icons } from "../../utils";
 import { FlatList } from "react-native"
@@ -14,6 +14,7 @@ import useBackHandler from "../../hooks/useBackHandler";
 import MyCalender from "../../components/MyCalender";
 import dayjs from "dayjs";
 import MyModalList from "../../components/MyModalList";
+import MyKeyboardAvoidingView from "../../components/MyKeyboardAvoidingView";
 
 const width = Dimensions.get("screen").width
 
@@ -106,7 +107,7 @@ const EditAddDriver = ({ navigation, route }) => {
 
 					<MyInputs
 						label="Date of Birth"
-						placeholder="10/10/10"
+						placeholder="DD-MM-YYYY"
 						value={values.dateofbirth}
 						onPress={() => ref_calender.current.openModal(undefined, "birth")}
 						rightIcon={() => icons.calendar()}
@@ -140,7 +141,7 @@ const EditAddDriver = ({ navigation, route }) => {
 							<IconButton
 								handlePress={() => setCurrSwiper(index)}
 								icon={() => currSwiper > index ? icons.check(colors.white, 14) : el.icon((currSwiper > index || index == currSwiper) ? colors.white : undefined, 16)}
-								color={(currSwiper > index || index == currSwiper) ? colors.primary : colors.lightBG}
+								color={(currSwiper > index || index == currSwiper) ? colors.secondary : colors.lightBG}
 								size={35}
 							/>
 							<Regular fontSize={11} fontFamily="s">{el.title}</Regular>
@@ -148,7 +149,7 @@ const EditAddDriver = ({ navigation, route }) => {
 						{index != 3 && <View
 							style={{
 								width: width / (Platform.OS == "android" ? 6.6 : 5.6),
-								backgroundColor: currSwiper - 1 == index ? undefined : (currSwiper > index ? colors.primary : colors.lightBG),
+								backgroundColor: currSwiper - 1 == index ? undefined : (currSwiper > index ? colors.secondary : colors.lightBG),
 								height: 5,
 								borderRadius: 50,
 								marginTop: 17,
@@ -158,7 +159,7 @@ const EditAddDriver = ({ navigation, route }) => {
 						>
 							{currSwiper - 1 == index &&
 								<Row>
-									{[...Array(15)].map((_, index) => <View key={index} style={{ backgroundColor: colors.primary, borderRadius: 50, width: 5, height: 5, marginRight: 5 }} />)}
+									{[...Array(15)].map((_, index) => <View key={index} style={{ backgroundColor: colors.secondary, borderRadius: 50, width: 5, height: 5, marginRight: 5 }} />)}
 								</Row>
 							}
 						</View>
@@ -185,7 +186,7 @@ const EditAddDriver = ({ navigation, route }) => {
 
 					<MyInputs
 						label="Password"
-						placeholder="**********"
+						placeholder=""
 						value={values.password}
 						handleChange={handleChange("password")}
 						onBlur={handleBlur("password")}
@@ -207,22 +208,17 @@ const EditAddDriver = ({ navigation, route }) => {
 						label="Licence"
 						value={values.licenceID}
 						handleChange={handleChange('licenceID')}
-						placeholder="**************"
+						placeholder=""
 						style={{ width: "100%" }}
 					/>
 
 					<MyInputs
 						label="Expiry Date"
 						value={values.licenceExpiry}
-						rightIcon={() =>
-							<TouchableOpacity
-								onPress={() => ref_calender.current.openModal(undefined, "birth")}
-							>
-								{icons.calendar()}
-							</TouchableOpacity>
-						}
+						onPress={() => ref_calender.current.openModal(undefined, "birth")}
+						rightIcon={() => icons.calendar()}
 						handleChange={handleChange('expiry')}
-						placeholder="01/01/01"
+						placeholder="DD-MM-YYYY"
 						style={{ width: "100%" }}
 					/>
 
@@ -231,7 +227,8 @@ const EditAddDriver = ({ navigation, route }) => {
 						onDateSelected={(date) => setFieldValue("licenceExpiry", dayjs(date).format("DD-MM-YYYY"))}
 					/>
 
-					<ImageUploader label="Licence Images" style={{ marginVertical: 10 }} multiple defaultImg={isEdit ? imgs : undefined} />
+					<ImageUploader label="Licence Front Image" style={{ marginVertical: 10 }} />
+					<ImageUploader label="Licence Back Image" style={{ marginVertical: 10 }} />
 
 
 				</View>
@@ -248,7 +245,7 @@ const EditAddDriver = ({ navigation, route }) => {
 					<Description>{`Please fill the car detail of the driver. It's would be nice to see if car is alright or not.`}</Description>
 
 					<MyInputs
-						label="Model Name"
+						label="Modal Name"
 						value={values.modelname}
 						placeholder="Toyota Supra"
 						handleChange={handleChange('modelname')}
@@ -257,7 +254,7 @@ const EditAddDriver = ({ navigation, route }) => {
 
 
 					<MyInputs
-						label="Model Year"
+						label="Year"
 						value={values.modelyear}
 						isNumber={true}
 						placeholder="2024"
@@ -266,9 +263,8 @@ const EditAddDriver = ({ navigation, route }) => {
 					/>
 
 					<MyInputs
-						label="Car Number"
+						label="Registration Number"
 						value={values.carnumber}
-						placeholder="#####"
 						handleChange={handleChange('carnumber')}
 						style={{ width: "100%" }}
 					/>
@@ -290,18 +286,15 @@ const EditAddDriver = ({ navigation, route }) => {
 					/>
 
 
-					<Pressable
+					<MyInputs
 						onPress={() => ref_car_selection.current.openModal()}
-					>
-						<MyInputs
-							label="Car type"
-							enabled={false}
-							rightIcon={icons.down}
-							value={values?.carType}
-							placeholder="7 seater"
-							style={{ width: "100%" }}
-						/>
-					</Pressable>
+						label="Car type"
+						enabled={false}
+						rightIcon={icons.down2}
+						value={values?.carType}
+						placeholder="7 seater"
+						style={{ width: "100%" }}
+					/>
 
 
 
@@ -317,7 +310,6 @@ const EditAddDriver = ({ navigation, route }) => {
 							label="ID"
 							value={values.insuranceid}
 							handleChange={handleChange('insuranceid')}
-							placeholder="000000000"
 							style={{ width: "100%" }}
 						/>
 
@@ -325,18 +317,13 @@ const EditAddDriver = ({ navigation, route }) => {
 							label="Expiry Date"
 							value={values.insuranceExpiry}
 							handleChange={handleChange('insuranceExpiry')}
-							placeholder="01/01/01"
+							placeholder="DD-MM-YYYY"
 							style={{ width: "100%" }}
-							rightIcon={() =>
-								<TouchableOpacity
-									onPress={() => ref_calender.current.openModal(undefined, 'insurExp')}
-								>
-									{icons.calendar()}
-								</TouchableOpacity>
-							}
+							onPress={() => ref_calender.current.openModal(undefined, 'insurExp')}
+							rightIcon={() => icons.calendar()}
 						/>
 
-						<ImageUploader label="Licence Image" style={{ marginVertical: 10 }} />
+						<ImageUploader label="Insurance Images" multiple={true} style={{ marginVertical: 10 }} />
 					</View>
 
 					<View>
@@ -346,7 +333,6 @@ const EditAddDriver = ({ navigation, route }) => {
 							label="ID"
 							value={values.licenceID}
 							handleChange={handleChange('licenceID')}
-							placeholder="000000000"
 							style={{ width: "100%" }}
 						/>
 
@@ -354,18 +340,13 @@ const EditAddDriver = ({ navigation, route }) => {
 							label="Expiry Date"
 							value={values.licenceExpiry}
 							handleChange={handleChange('licenceExpiry')}
-							placeholder="01/01/01"
+							placeholder="DD-MM-YYYY"
 							style={{ width: "100%" }}
-							rightIcon={() =>
-								<TouchableOpacity
-									onPress={() => ref_calender.current.openModal(undefined, 'licenceExpiry')}
-								>
-									{icons.calendar()}
-								</TouchableOpacity>
-							}
+							onPress={() => ref_calender.current.openModal(undefined, 'licenceExpiry')}
+							rightIcon={() => icons.calendar()}
 						/>
 
-						<ImageUploader label="Taxi Licence Image" style={{ marginVertical: 10 }} />
+						<ImageUploader label="Taxi Licence Image" multiple style={{ marginVertical: 10 }} />
 					</View>
 
 
@@ -376,7 +357,6 @@ const EditAddDriver = ({ navigation, route }) => {
 							label="ID"
 							value={values.motID}
 							handleChange={handleChange('motID')}
-							placeholder="000000000"
 							style={{ width: "100%" }}
 						/>
 
@@ -384,18 +364,14 @@ const EditAddDriver = ({ navigation, route }) => {
 							label="Expiry Date"
 							value={values.motExpiry}
 							handleChange={handleChange('motExpiry')}
-							placeholder="01/01/01"
+							placeholder="DD-MM-YYYY"
 							style={{ width: "100%" }}
-							rightIcon={() =>
-								<TouchableOpacity
-									onPress={() => ref_calender.current.openModal(undefined, 'motExp')}
-								>
-									{icons.calendar()}
-								</TouchableOpacity>
+							onPress={() => ref_calender.current.openModal(undefined, 'motExp')}
+							rightIcon={() => icons.calendar()
 							}
 						/>
 
-						<ImageUploader label="MOT Image" style={{ marginVertical: 10 }} />
+						<ImageUploader label="MOT Image" multiple style={{ marginVertical: 10 }} />
 					</View>
 
 					<MyCalender
@@ -413,37 +389,43 @@ const EditAddDriver = ({ navigation, route }) => {
 		<RootView>
 			{/* <KeyboardAvoidingView style={{ flex: 1, }} enabled behavior="padding"> */}
 			<MyHeader title={type} handleBackPress={haneBackPress} />
-			<FlatList
-				data={[0]}
-				showsVerticalScrollIndicator={false}
-				ListHeaderComponent={headerViews()}
-				contentContainerStyle={{ paddingBottom: 40, }}
-				renderItem={() =>
-					<>
-						<View style={{ marginHorizontal: -10, }}>
-							<FlatList
-								horizontal
-								ref={swiperRef}
-								scrollEnabled={false}
-								data={[...Array(4)]}
-								renderItem={({ _ }) =>
-									currSwiper == 0 ? infoForms() :
-										currSwiper == 1 ? authForms() :
-											currSwiper == 2 ? licenceView() :
-												currSwiper == 3 ? carForms() : null
-								}
-							/>
-						</View>
+			<Flex flex={1}>
+				<MyKeyboardAvoidingView noScrollView>
+					<FlatList
+						data={[0]}
+						showsVerticalScrollIndicator={false}
+						ListHeaderComponent={headerViews()}
+						contentContainerStyle={{ paddingBottom: 40, }}
+						renderItem={() =>
+							<>
+								<View style={{ marginHorizontal: -10, }}>
+									<FlatList
+										horizontal
+										ref={swiperRef}
+										scrollEnabled={false}
+										showsHorizontalScrollIndicator={false}
+										data={[...Array(4)]}
+										renderItem={({ _ }) =>
+											currSwiper == 0 ? infoForms() :
+												currSwiper == 1 ? authForms() :
+													currSwiper == 2 ? licenceView() :
+														currSwiper == 3 ? carForms() : null
+										}
+									/>
+								</View>
 
-					</>
-				}
-			/>
-			<View style={{ paddingBottom: 10, paddingTop: 5 }}>
-				<MyButton
-					handlePress={() => (currSwiper != 3 && !isEdit) ? setCurrSwiper(currSwiper + 1) : navigation.goBack()}
-					title={(currSwiper != 3 && !isEdit) ? "Next" : "Submit"}
-				/>
-			</View>
+							</>
+						}
+					/>
+					<View style={{ paddingBottom: 5, }}>
+						<MyButton
+							style={{ marginTop: 5 }}
+							handlePress={() => (currSwiper != 3 && !isEdit) ? setCurrSwiper(currSwiper + 1) : navigation.goBack()}
+							title={(currSwiper != 3 && !isEdit) ? "Next" : "Submit"}
+						/>
+					</View>
+				</MyKeyboardAvoidingView>
+			</Flex>
 			{/* </KeyboardAvoidingView> */}
 		</RootView>
 

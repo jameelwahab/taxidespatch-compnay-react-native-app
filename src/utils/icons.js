@@ -6,6 +6,7 @@ import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Fontisto from 'react-native-vector-icons/Fontisto';
+import Foundation from 'react-native-vector-icons/Foundation';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Feather from 'react-native-vector-icons/Feather';
 import Entypo from 'react-native-vector-icons/Entypo';
@@ -33,6 +34,8 @@ export const icons = {
 	more: (color = colors.icon, size = 20) => <Feather name="more-horizontal" size={size} color={color} />,
 	edit: (color = colors.icon, size = 20) => <Feather name="edit" size={size} color={color} />,
 	person: (color = colors.icon, size = 20) => <Ionicons name="person" size={size} color={color} />,
+	handBag: (color = colors.icon, size = 20) => <Ionicons name="bag" size={size} color={color} />,
+	child: (color = colors.icon, size = 20) => <MaterialCommunityIcons name="human-male-child" size={size} color={color} />,
 	menu: (color = colors.icon, size = 20) => <Entypo name="menu" size={size} color={color} />,
 	message: (color = colors.icon, size = 20) => <Entypo name="message" size={size} color={color} />,
 	plus: (color = colors.icon, size = 20) => <MaterialIcons name="add" size={size} color={color} />,
@@ -68,7 +71,7 @@ export const icons = {
 	edit2: (color = colors.icons, size = 20) => <Image source={require("../assets/icons/edit.png")} style={{ height: size, width: size, tintColor: color }} />,
 	doubleArrow: (color = colors.icons, size = 20) => <Octicons name="arrow-both" color={color} size={size} />,
 	drag: (color = colors.icons, size = 20) => <MaterialIcons name="drag-indicator" color={color} size={size} />,
-	pound: (color = colors.icons, size = 20) => <MaterialIcons name="currency-pound" color={color} size={size} />,
+	pound: (color = colors.icons, size = 20) => <FontAwesome5 name="pound-sign" color={color} size={size} />,
 	copy: (color = colors.icons, size = 20) => <Ionicons name="copy" color={color} size={size} />,
 	edit2: (color = colors.icons, size = 20) => <Image source={require("../assets/icons/edit.png")} style={{ height: size, width: size, tintColor: color }} />,
 	doubleArrow: (color = colors.icons, size = 20) => <Octicons name="arrow-both" color={color} size={size} />,
@@ -93,4 +96,11 @@ export const icons = {
 	forwardArrow: (size = 20, color = colors.primary) => { return (<Ionicons name="chevron-forward" color={color} size={size} />) },
 	backwardArrow: (size = 20, color = colors.primary) => { return (<Ionicons name="chevron-back" color={color} size={size} />) },
 	cross: (color = colors.icon, size = 20) => { return (<Ionicons name="close" color={color} size={size} />) },
+	download: (color = colors.icon, size = 20) => { return (<Feather name="download" color={color} size={size} />) },
+	change: (color = colors.icon, size = 20) => { return (<FontAwesome name="refresh" color={color} size={size} />) },
+	info: (color = colors.icon, size = 20) => { return (<Entypo name="info-with-circle" color={color} size={size} />) },
+
+	personWithChild: (color = undefined, size = 20) => <Image source={require("../assets/icons/withChild.png")} style={{ height: size, width: size, tintColor: color }} />,
+	totalbags: (color = undefined, size = 20) => <Image source={require("../assets/icons/suitcase.png")} style={{ height: size, width: size, tintColor: color }} />,
+
 }

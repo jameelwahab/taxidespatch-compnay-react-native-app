@@ -11,7 +11,7 @@ import MyKeyboardAvoidingView from "../../components/MyKeyboardAvoidingView"
 
 const ChangePass = ({ navigation }) => {
 	return (
-		<RootView >
+		<RootView backgroundColor={colors.white}  barStyle="dark-content" >
 			<MyKeyboardAvoidingView>
 				<View style={__styles.container}>
 
@@ -33,7 +33,7 @@ const ChangePass = ({ navigation }) => {
 
 								<MyInputs
 									label="Password"
-									placeholder="**********"
+									placeholder=""
 									value={values?.password}
 									handleChange={handleChange("password")}
 									onBlur={handleBlur("password")}
@@ -43,7 +43,7 @@ const ChangePass = ({ navigation }) => {
 
 								<MyInputs
 									label="Confirm Password"
-									placeholder="**********"
+									placeholder=""
 									value={values?.password}
 									handleChange={handleChange("password")}
 									onBlur={handleBlur("password")}

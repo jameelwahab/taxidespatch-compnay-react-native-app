@@ -12,7 +12,7 @@ export const MyButton = ({
 	textColor = "white",
 	color = undefined,
 	subText = undefined,
-	radius = 10,
+	radius = 50,
 	letterSpacing = 0,
 	customView = undefined,
 	handlePress = () => { },
@@ -81,23 +81,28 @@ export const IconsBtnWithTitle = (
 		color = colors.secondary,
 		style,
 		title = undefined,
-		radius = 12,
+		radius = 40,
+		nofloating = false,
+		noShadow = false,
 	}
 ) => {
 	return (
 		<TouchableOpacity
 			onPress={handlePress}
-			style={{
+			style={[{
 				borderRadius: radius,
 				backgroundColor: color,
 				alignItems: "center",
 				justifyContent: "center",
 				paddingHorizontal: 20,
 				paddingVertical: 10,
+			},
+			!nofloating && {
 				position: "absolute",
 				bottom: 10,
 				right: 10,
-				shadowColor: "#000",
+			},
+			!noShadow && {
 				shadowColor: "#000",
 				shadowOffset: {
 					width: 0,
@@ -106,10 +111,7 @@ export const IconsBtnWithTitle = (
 				shadowOpacity: 0.22,
 				shadowRadius: 2.22,
 				elevation: 2,
-
-
-				...style,
-			}}
+			}, style]}
 		>
 			<Row alignItems="center">
 				{icon()}

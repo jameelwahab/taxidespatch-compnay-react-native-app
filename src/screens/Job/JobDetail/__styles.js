@@ -4,19 +4,19 @@ import { colors } from "../../../utils";
 export const __styles = StyleSheet.create({
 	addView: {
 		backgroundColor: colors.secondary,
-		borderRadius: 10,
+		borderRadius: 20,
 		height: 40,
 		alignItems: "center",
 		justifyContent: "center",
 		flexDirection: "row",
-		marginTop: 10
+		marginTop: 5
 	},
 
 	taskView: {
 		// backgroundColor: "#F3DD69",
 		backgroundColor: colors.lightBG,
 		marginHorizontal: 10,
-		paddingHorizontal: 10,
+		padding: 10,
 		// paddingBottom:5,
 
 		borderRadius: 10,
@@ -24,7 +24,9 @@ export const __styles = StyleSheet.create({
 
 		// marginTop: 10,
 		marginBottom: 10,
-		marginTop: 5
+		marginTop: 5,
+		borderWidth:1,
+    borderColor:colors.primary+"22",
 	},
 	chip: {
 		// borderWidth: 1,
@@ -40,12 +42,15 @@ export const __styles = StyleSheet.create({
 
 	profile_container: {
 		// backgroundColor: "#F3DD69",
-		width: "50%",
+		// marginHorizontal: 10,
+
 		backgroundColor: colors.lightBG,
-		paddingVertical: 10,
+		padding: 10,
 		// marginHorizontal: 10,
 
 		borderRadius: 10,
+		borderWidth:1,
+    borderColor:colors.primary+"22",
 
 		// marginTop: 15
 		// marginTop: 5

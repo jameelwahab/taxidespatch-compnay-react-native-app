@@ -29,7 +29,7 @@ const Accounts = ({ navigation }) => {
 		{
 			title: "Change Password",
 			icon: icons.lock2,
-			action: () => navigation.navigate(routes.changePass),
+			action: () => navigation.navigate(routes.changePassword),
 		},
 		{
 			title: "Term of Use",
@@ -93,7 +93,7 @@ const Accounts = ({ navigation }) => {
 	)
 }
 
-let privacy = `<body style="font-family: Arial, sans-serif; line-height: 1.6; padding: 10px;">
+let privacy = `<body style="font-family: Arial, sans-serif; line-height: 1.6;background:#FFF">
 
   <h1 style="color: #7163BB;">Privacy Policy</h1>
   <p style="font-size: 14px;">Effective Date: May 23, 2025</p>
@@ -195,7 +195,7 @@ let privacy = `<body style="font-family: Arial, sans-serif; line-height: 1.6; pa
 </body>`;
 
 
-let terms = `<body style="font-family: Arial, sans-serif; line-height: 1.6; padding: 10px;">
+let terms = `<body style="font-family: Arial, sans-serif; line-height: 1.6; background:#FFF"">
 
   <h1 style="color: #7163BB;">Terms of Use</h1>
   <p style="font-size: 14px;">Effective Date: May 23, 2025</p>

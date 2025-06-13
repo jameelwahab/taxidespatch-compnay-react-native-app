@@ -1,6 +1,6 @@
 import { colors, icons } from "../../utils"
 import { StyleSheet, View, Image, TouchableOpacity, FlatList, StatusBar, Pressable, Share, Linking } from "react-native"
-import { Row } from "../../UIComponents/FlexViews"
+import { Flex, Row } from "../../UIComponents/FlexViews"
 import { Description, Heading, Regular } from "../../components/Typography"
 import { IconButton } from "../../components/Buttons"
 import ImageView from "react-native-image-viewing";
@@ -8,27 +8,20 @@ import { useState } from "react"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import RootView from "../../components/RootView"
 import routes from "../../navigations/routes"
+import MyHeader from "../../components/MyHeader"
 
 const DriverDetails = ({ navigation, route }) => {
-	const { item } = route.params
+	const { item, edit } = route.params
 	const [selectedImg, setSelectedImg] = useState({ isVisible: false, img: [{ uri: "" }], index: 0 })
-	const { top } = useSafeAreaInsets()
+	// const { top } = useSafeAreaInsets()
 
 	const profileView = () => {
 
 		return (
 			<View
-				style={[__styles.profile_container, { paddingTop: top }]}>
+				style={[__styles.profile_container, {}]}>
 
-				<View style={{ paddingHorizontal: 10, paddingVertical: 10 }}>
-					<Row alignItems="center" justifyContent="space-between">
-						<TouchableOpacity onPress={() => navigation.goBack()}>
-							{icons.back(colors.white)}
-						</TouchableOpacity>
-						<Heading style={{ marginLeft: -15 }} color={colors.white}>Details</Heading>
-						<View />
-					</Row>
-				</View>
+
 
 				<View style={{ alignItems: "center", justifyContent: "center", marginVertical: 20 }}>
 					<View style={{}}>
@@ -138,10 +131,11 @@ const DriverDetails = ({ navigation, route }) => {
 					data={personalInfo}
 					style={{ marginBottom: 15 }}
 					ListHeaderComponent={
-						<Row alignItems="center" justifyContent="space-between">
+						<Row  marginBottom={10} alignItems="center" justifyContent="space-between">
 							<Heading color={colors.black}>{"Personal Info"}</Heading>
+							{edit != false &&
 							<TouchableOpacity
-								style={{ padding: 5, marginBottom: 10 }}
+								style={{ padding: 5,}}
 								onPress={() => navigation.navigate(routes.addEditDriver, {
 									item: personalInfo,
 									type: "Edit",
@@ -150,7 +144,7 @@ const DriverDetails = ({ navigation, route }) => {
 								})}
 							>
 								{icons.edit2(undefined, 13)}
-							</TouchableOpacity>
+							</TouchableOpacity>}
 						</Row>
 					}
 					ItemSeparatorComponent={<View style={{ height: 10 }} />}
@@ -163,10 +157,11 @@ const DriverDetails = ({ navigation, route }) => {
 					data={credentials}
 					style={{ marginBottom: 15 }}
 					ListHeaderComponent={
-						<Row alignItems="center" justifyContent="space-between">
+						<Row marginBottom={10} alignItems="center" justifyContent="space-between">
 							<Heading color={colors.black}>{"Credentials Info"}</Heading>
+							{edit != false &&
 							<TouchableOpacity
-								style={{ padding: 5, marginBottom: 10 }}
+								style={{ padding: 5, }}
 								onPress={() => navigation.navigate(routes.addEditDriver, {
 									item: credentials,
 									type: "Edit",
@@ -175,7 +170,7 @@ const DriverDetails = ({ navigation, route }) => {
 								})}
 							>
 								{icons.edit2(undefined, 13)}
-							</TouchableOpacity>
+							</TouchableOpacity>}
 						</Row>
 					}
 					ItemSeparatorComponent={<View style={{ height: 10 }} />}
@@ -188,10 +183,11 @@ const DriverDetails = ({ navigation, route }) => {
 					data={licence}
 					style={{ marginBottom: 15 }}
 					ListHeaderComponent={
-						<Row alignItems="center" justifyContent="space-between">
+						<Row marginBottom={10} alignItems="center" justifyContent="space-between">
 							<Heading color={colors.black}>{"Licences Info"}</Heading>
+							{edit != false &&
 							<TouchableOpacity
-								style={{ padding: 5, marginBottom: 10 }}
+								style={{ padding: 5, }}
 								onPress={() => navigation.navigate(routes.addEditDriver, {
 									item: licence,
 									type: "Edit",
@@ -200,7 +196,7 @@ const DriverDetails = ({ navigation, route }) => {
 								})}
 							>
 								{icons.edit2(undefined, 13)}
-							</TouchableOpacity>
+							</TouchableOpacity>}
 						</Row>
 					}
 					ItemSeparatorComponent={<View style={{ height: 10 }} />}
@@ -213,19 +209,20 @@ const DriverDetails = ({ navigation, route }) => {
 					data={carInfo}
 					style={{ marginBottom: 15 }}
 					ListHeaderComponent={
-						<Row alignItems="center" justifyContent="space-between">
+						<Row marginBottom={10} alignItems="center" justifyContent="space-between">
 							<Heading color={colors.black}>{"Car Info"}</Heading>
-							<TouchableOpacity
-								style={{ padding: 5, marginBottom: 10 }}
-								onPress={() => navigation.navigate(routes.addEditDriver, {
-									item: [...carInfo, ...insuranceInfo, ...motInfo, ...taxiLicence],
-									type: "Edit",
-									index: 3,
-									profile: item.profile,
-								})}
-							>
-								{icons.edit2(undefined, 13)}
-							</TouchableOpacity>
+							{edit != false &&
+								<TouchableOpacity
+									style={{ padding: 5, }}
+									onPress={() => navigation.navigate(routes.addEditDriver, {
+										item: [...carInfo, ...insuranceInfo, ...motInfo, ...taxiLicence],
+										type: "Edit",
+										index: 3,
+										profile: item.profile,
+									})}
+								>
+									{icons.edit2(undefined, 13)}
+								</TouchableOpacity>}
 						</Row>
 					}
 					ItemSeparatorComponent={<View style={{ height: 10 }} />}
@@ -239,10 +236,11 @@ const DriverDetails = ({ navigation, route }) => {
 					data={insuranceInfo}
 					style={{ marginBottom: 15 }}
 					ListHeaderComponent={
-						<Row alignItems="center" justifyContent="space-between">
+						<Row marginBottom={10} alignItems="center" justifyContent="space-between">
 							<Heading color={colors.black} fontSize={15}>{"Car Insurance Info"}</Heading>
+							{edit != false &&
 							<TouchableOpacity
-								style={{ padding: 5, marginBottom: 10 }}
+								style={{ padding: 5,  }}
 								onPress={() => navigation.navigate(routes.addEditDriver, {
 									item: [...carInfo, ...insuranceInfo, ...motInfo, ...taxiLicence],
 									type: "Edit",
@@ -251,7 +249,7 @@ const DriverDetails = ({ navigation, route }) => {
 								})}
 							>
 								{icons.edit2(undefined, 13)}
-							</TouchableOpacity>
+							</TouchableOpacity>}
 						</Row>
 					}
 					ItemSeparatorComponent={<View style={{ height: 10 }} />}
@@ -264,10 +262,11 @@ const DriverDetails = ({ navigation, route }) => {
 					data={motInfo}
 					style={{ marginBottom: 15 }}
 					ListHeaderComponent={
-						<Row alignItems="center" justifyContent="space-between">
+						<Row marginBottom={10} alignItems="center" justifyContent="space-between">
 							<Heading color={colors.black} fontSize={15}>{"Car MOT Info"}</Heading>
+							{edit != false &&
 							<TouchableOpacity
-								style={{ padding: 5, marginBottom: 10 }}
+								style={{ padding: 5}}
 								onPress={() => navigation.navigate(routes.addEditDriver, {
 									item: [...carInfo, ...insuranceInfo, ...motInfo, ...taxiLicence],
 									type: "Edit",
@@ -276,7 +275,7 @@ const DriverDetails = ({ navigation, route }) => {
 								})}
 							>
 								{icons.edit2(undefined, 13)}
-							</TouchableOpacity>
+							</TouchableOpacity>}
 						</Row>
 					}
 					ItemSeparatorComponent={<View style={{ height: 10 }} />}
@@ -290,10 +289,11 @@ const DriverDetails = ({ navigation, route }) => {
 					data={taxiLicence}
 					style={{ marginBottom: 15 }}
 					ListHeaderComponent={
-						<Row alignItems="center" justifyContent="space-between">
+						<Row marginBottom={10} alignItems="center" justifyContent="space-between">
 							<Heading color={colors.black} fontSize={15}>{"Taxi licence Info"}</Heading>
+							{edit != false &&
 							<TouchableOpacity
-								style={{ padding: 5, marginBottom: 10 }}
+								style={{ padding: 5,  }}
 								onPress={() => navigation.navigate(routes.addEditDriver, {
 									item: [...carInfo, ...insuranceInfo, ...motInfo, ...taxiLicence],
 									type: "Edit",
@@ -302,7 +302,7 @@ const DriverDetails = ({ navigation, route }) => {
 								})}
 							>
 								{icons.edit2(undefined, 13)}
-							</TouchableOpacity>
+							</TouchableOpacity>}
 						</Row>
 					}
 					ItemSeparatorComponent={<View style={{ height: 10 }} />}
@@ -317,12 +317,15 @@ const DriverDetails = ({ navigation, route }) => {
 
 
 	return (
-		<RootView barStyle="light-content" backgroundColor={colors.white} noStatusBarHeight noSafeArea>
-
+		<RootView paddingHorizontal={0}>
+			<Flex ph={10}>
+				<MyHeader />
+			</Flex>
 			<FlatList
 				data={[0]}
 				contentContainerStyle={{ paddingBottom: 50 }}
 				showsVerticalScrollIndicator={false}
+				bounces={false}
 				renderItem={() =>
 					<>
 						{profileView()}
@@ -353,7 +356,7 @@ const personalInfo = [
 	},
 	{
 		title: "Date of birth",
-		value: "10/10/10",
+		value: "DD-MM-YYYY",
 		icon: icons.calendar
 	},
 	{
@@ -386,7 +389,7 @@ const licence = [
 	{
 		title: "Expiry Date",
 		key: "licenceExpiry",
-		value: "10/10/10",
+		value: "DD-MM-YYYY",
 		icon: icons.calendar
 	},
 	{
@@ -448,7 +451,7 @@ const insuranceInfo = [
 	{
 		title: "Expiry Date",
 		key: "insuranceExpiry",
-		value: "10/10/10",
+		value: "DD-MM-YYYY",
 		icon: icons.calendar
 	},
 ]
@@ -463,7 +466,7 @@ const motInfo = [
 	{
 		title: "Expiry Date",
 		key: "motExpiry",
-		value: "10/10/10",
+		value: "DD-MM-YYYY",
 		icon: icons.calendar
 	},
 	{
@@ -487,7 +490,7 @@ const taxiLicence = [
 	{
 		title: "Expiry Date",
 		key: "taxiExpiry",
-		value: "10/10/10",
+		value: "DD-MM-YYYY",
 		icon: icons.calendar
 	},
 	{

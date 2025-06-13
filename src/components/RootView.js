@@ -20,8 +20,9 @@ const RootView = ({
 	return (
 		<View
 			style={{
-				backgroundColor: backgroundColor, flex: 1,
-				paddingTop: (!noStatusBarHeight && noSafeArea) ? StatusBar.currentHeight : undefined, ...style
+				backgroundColor: backgroundColor,
+				flex: 1,
+				// paddingTop: (!noStatusBarHeight && noSafeArea) ? StatusBar.currentHeight : undefined, ...style
 			}}
 		>
 			<StatusBar translucent backgroundColor={statusColor} barStyle={barStyle} />
@@ -33,9 +34,9 @@ const RootView = ({
 					paddingLeft: left,
 					paddingRight: right,
 					paddingBottom: isInBottomTab ? undefined : bottom,
-					backgroundColor: colors.white
+					backgroundColor: backgroundColor,
 				}}>
-					<View style={{ flex: 1, paddingHorizontal: paddingHorizontal }}>
+					<View style={{ flex: 1, backgroundColor: colors.white, paddingHorizontal: paddingHorizontal }}>
 						{children}
 					</View>
 				</View>}

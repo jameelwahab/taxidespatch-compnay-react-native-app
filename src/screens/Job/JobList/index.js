@@ -1,4 +1,4 @@
-import { View, Text, FlatList, Pressable } from 'react-native'
+import { View, Text, FlatList, Pressable, Image } from 'react-native'
 import React, { useEffect, useRef, useState } from 'react'
 import RootView from '../../../components/RootView'
 import MyHeader from '../../../components/MyHeader'
@@ -7,12 +7,48 @@ import { IconsBtnWithTitle } from '../../../components/Buttons'
 import routes from '../../../navigations/routes'
 import { colors, icons } from '../../../utils'
 import { __styles } from './__styles'
-import { Description, Regular, Title } from '../../../components/Typography'
+import { Description, Heading, Regular, Title } from '../../../components/Typography'
 import Divider from '../../../UIComponents/Divider'
 
 const JobList = ({ navigation }) => {
 	const [selectedTab, setSelectedTab] = useState(0)
 	const tab_ref = useRef(null)
+
+
+	const driverView = (driver) => {
+
+		return (
+			<View
+				style={__styles.profile_container}>
+				<Row alignItems="center">
+					<Image source={{ uri: driver.profile }} style={{ width: 30, height: 30, borderRadius: 30 / 2 }} />
+
+
+					<Flex flex={1} ml={10}>
+						<View>
+							<Regular color={colors.primary}>{driver.name}</Regular>
+							<Row alignItems="center">
+								<Regular fontFamily="S" >{driver.car + " "}
+								</Regular>
+								<Description >({driver.carType})</Description>
+							</Row>
+						</View>
+					</Flex>
+
+					<Row alignItems="center">
+						<View style={{marginRight:5, height: 10, width: 10, borderRadius: 10 / 2, backgroundColor: driver?.stutusColor }} />
+						<Regular color={colors.text} fontFamily='B' >{driver?.stutus}</Regular>
+					</Row>
+
+
+				</Row>
+
+
+			</View>
+
+		)
+	}
+
 
 	const __renderItem = ({ item, index }) => {
 		return (
@@ -22,14 +58,18 @@ const JobList = ({ navigation }) => {
 				<Row alignItems="center">
 					<Flex flex={1}>
 						<Regular color={colors.primary} fontSize={16} fontFamily='S'  >{item?.referene}</Regular>
-						<Description>{item?.phone}</Description>
+						<Row alignItems="center">
+							<Description fontFamily='M' >{item?.phone}</Description>
+							{selectedTab == 0 &&
+								<View style={{ marginLeft: 5, paddingHorizontal: 8, paddingVertical: 1, backgroundColor: statusColors[item?.status]?.bg, borderRadius: 10 }}>
+									<Description style={{ textTransform: "capitalize" }} fontFamily='B' color={statusColors[item?.status]?.text} >{item?.status}</Description>
+								</View>}
+						</Row>
 					</Flex>
 					<Flex>
 						<Title color={colors.primary} >£{item?.price}</Title>
 					</Flex>
 				</Row>
-
-
 
 
 
@@ -59,7 +99,7 @@ const JobList = ({ navigation }) => {
 
 					<View style={__styles.chip} >
 						<Row alignItems="center">
-							{icons.person(colors.icons, 15)}
+							{icons.personWithChild(colors.icons, 15)}
 							<Flex ml={2}>
 								<Regular color={colors.icons}   >{item?.person}</Regular>
 							</Flex>
@@ -73,7 +113,7 @@ const JobList = ({ navigation }) => {
 
 					<View style={__styles.chip} >
 						<Row alignItems="center">
-							{icons.luggage(colors.icons, 15)}
+							{icons.totalbags(colors.icons, 15)}
 							<Flex ml={2}>
 								<Regular color={colors.icons}   >{item?.locations}</Regular>
 							</Flex>
@@ -102,6 +142,16 @@ const JobList = ({ navigation }) => {
 						</Flex>
 					</Row>
 				))}
+
+				{item?.driver &&
+					<>
+						{/* <View style={{ marginHorizontal: 20 }}>
+							<Divider bgColor={colors.primary + "22"} style={{ marginHorizontal: 20 }} height={1} mt={10} />
+						</View> */}
+
+						{driverView(item?.driver)}
+					</>}
+
 
 			</Pressable >
 		)
@@ -168,6 +218,7 @@ const JobList = ({ navigation }) => {
 						data={referene}
 						renderItem={__renderItem}
 						showsVerticalScrollIndicator={false}
+						contentContainerStyle={{ paddingBottom: 50 }}
 					/>
 
 				</Flex>
@@ -190,6 +241,7 @@ const referene = [
 	{
 		referene: "Liam Carter",
 		date: "May 29",
+		status: "pending",
 		time: "09:30 PM",
 		phone: "+44 12 2324 6723",
 		locationsArr: [
@@ -200,11 +252,11 @@ const referene = [
 		person: 2,
 		locations: 2,
 		bag: 1,
-		price: 80
+		price: 80,
 	},
 	{
-		referene: "Ava Thompson",
-		date: "Feb 05",
+		referene: "Rosario Warren",
+		date: "Jul 05",
 		time: "01:30 PM",
 		phone: "+44 10 0294 2048",
 		locationsArr: [
@@ -212,23 +264,127 @@ const referene = [
 			{ type: "drop", address: "M3MQ+PFR, Naiki Midhali Road, Sahiwal, Pakistan" }
 		],
 		person: 1,
+		status: "assigned",
 		locations: 5,
 		bag: 1,
-		price: 150
+		price: 150,
+		driver: {
+			id: 3,
+			name: "Michael Johnson",
+			profile: "https://img.freepik.com/free-photo/front-view-business-male-with-laptop_23-2148479543.jpg?uid=R199324511&ga=GA1.1.1320713312.1746686271&semt=ais_items_boosted&w=740",
+			car: "Ford Mustang",
+			carType: "7 Seater",
+			number: "+44 7500 112233",
+			earned: 20,
+			date: "May 29, 09:30PM",
+			jobs: 1,
+			stutus: "On Job",
+			stutusColor:"#A8D14B",
+		},
 	},
+
 	{
-		referene: "Samir Taylor",
-		date: "May 30",
+		referene: "Shelly Hernandez",
+		date: "Apr 30",
 		time: "11:30 AM",
 		phone: "+44 23 2238 1039",
+		status: "live",
 		locationsArr: [
 			{ type: "pickup", address: "Saeed Center 1st Floor office no 2, Sahiwal, 57000, Pakistan", },
 			{ type: "drop", address: "M3MQ+PFR, Naiki Midhali Road, Sahiwal, Pakistan" }
 		],
+		driver: {
+			id: 4,
+			name: "David Goggin",
+			profile: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGHWlh8ku0QRuIe5x3lhBknlQg4six1_9W_A&s",
+			car: "Chevrolet Silverado",
+			number: "+44 7500 445566",
+			carType: "7 Seater",
+			earned: 250,
+			date: "May 29, 09:30PM",
+			jobs: 10,
+			stutus: "Finished",
+			stutusColor:"#3B864B",
+		},
+		person: 5,
+		locations: 2,
+		bag: 2,
+		price: 250,
+		estimated: 120
+	},
+
+	{
+		referene: "Rigoberto Ortega",
+		date: "Jun 31",
+		time: "11:30 AM",
+		phone: "+44 23 2238 1039",
+		status: "completed",
+		locationsArr: [
+			{ type: "pickup", address: "Saeed Center 1st Floor office no 2, Sahiwal, 57000, Pakistan", },
+			{ type: "drop", address: "M3MQ+PFR, Naiki Midhali Road, Sahiwal, Pakistan" }
+		],
+		driver: {
+			id: 5,
+			name: "David Brown",
+			profile: "https://img.freepik.com/free-photo/business-man-by-skyscraper_1303-13655.jpg?uid=R199324511&ga=GA1.1.1320713312.1746686271&semt=ais_items_boosted&w=740",
+			car: "BMW 3 Series",
+			number: "+44 7600 778899",
+			carType: "Saloon",
+			earned: 300,
+			date: "May 29, 09:30PM",
+			jobs: 2,
+			stutus: "Pending",
+			stutusColor:"#EBBD46",
+
+		},
+		person: 5,
+		locations: 2,
+		bag: 2,
+		price: 250,
+		estimated: 120
+	},
+
+
+	{
+		referene: "Gerard Fischer",
+		date: "Sep 31",
+		time: "01:30 AM",
+		phone: "+44 23 2238 1039",
+		status: "cancelled",
+		locationsArr: [
+			{ type: "pickup", address: "Saeed Center 1st Floor office no 2, Sahiwal, 57000, Pakistan", },
+			{ type: "drop", address: "M3MQ+PFR, Naiki Midhali Road, Sahiwal, Pakistan" }
+		],
+
 		person: 5,
 		locations: 2,
 		bag: 2,
 		price: 250,
 		estimated: 120
 	}
+
 ]
+
+let statusColors = {
+	"cancelled": {
+		bg: "#DE4841",
+		text: "#FFFFFF"
+	},
+	"pending": {
+		bg: "#EBBD46",
+		text: "#000000"
+	},
+	"live": {
+		// bg: "#EBBD46",
+		bg: "#A8D14B",
+		text: "#000000"
+	},
+	"completed": {
+		bg: "#3B864B",
+		text: "#FFFFFF"
+	},
+	"assigned": {
+		bg: "#428EDA",
+		text: "#FFFFFF"
+	}
+}
