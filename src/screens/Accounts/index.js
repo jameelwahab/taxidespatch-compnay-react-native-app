@@ -1,14 +1,21 @@
 import { View, TouchableOpacity } from 'react-native'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import RootView from '../../components/RootView'
 import { colors, icons } from '../../utils'
 import { Heading, Regular } from '../../components/Typography'
 import { Row } from '../../UIComponents/FlexViews'
 import routes from '../../navigations/routes'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import MyHeader from '../../components/MyHeader'
+import { LOGOUT } from '../../DAL'
+import { storage } from '../../functions/mmkv'
 
 const Accounts = ({ navigation }) => {
+	const [token, setToken] = useState("")
+
+	useEffect(() => {
+		setToken(storage.getString("token"))
+	}, [])
+
 
 	const headerView = () => {
 		return (
@@ -45,7 +52,10 @@ const Accounts = ({ navigation }) => {
 		{
 			title: "Logout",
 			icon: icons.logout,
-			action: () => navigation.navigate(routes.login),
+			action: () => {
+				storage.delete("token")
+				LOGOUT({ token }).then(_ => navigation.navigate(routes.login))
+			}
 		}
 	]
 

@@ -6,7 +6,6 @@ import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Fontisto from 'react-native-vector-icons/Fontisto';
-import Foundation from 'react-native-vector-icons/Foundation';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Feather from 'react-native-vector-icons/Feather';
 import Entypo from 'react-native-vector-icons/Entypo';
@@ -93,6 +92,7 @@ export const icons = {
 	luggage: (color = colors.icons, size = 20) => <Image source={require("../assets/icons/luggage.png")} style={{ height: size, width: size, tintColor: color }} />,
 
 	seat: (color = colors.icons, size = 20) => <MaterialCommunityIcons name="car-seat" color={color} size={size} />,
+	loading: (color = colors.icons, size = 20) => <MaterialCommunityIcons name="loading" color={color} size={size} />,
 	forwardArrow: (size = 20, color = colors.primary) => { return (<Ionicons name="chevron-forward" color={color} size={size} />) },
 	backwardArrow: (size = 20, color = colors.primary) => { return (<Ionicons name="chevron-back" color={color} size={size} />) },
 	cross: (color = colors.icon, size = 20) => { return (<Ionicons name="close" color={color} size={size} />) },

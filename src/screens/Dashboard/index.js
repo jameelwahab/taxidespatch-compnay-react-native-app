@@ -225,7 +225,7 @@ const Dashboard = ({ navigation }) => {
 					<Divider bgColor={colors.primary + "22"} style={{ marginHorizontal: 20 }} height={1} mt={10} />
 				</View>
 				{item.locationsArr.map((x, i) => (
-					<Row alignItems="center" marginTop={5} >
+					<Row alignItems="center" marginTop={5} key={i} >
 						{icons.location(x?.type == "pickup" ? "#428D4D" : "#D73131", 15)}
 						<Flex ml={5}>
 							<Regular  >{x?.address}</Regular>

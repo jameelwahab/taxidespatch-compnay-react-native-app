@@ -8,6 +8,7 @@ export const MyButton = ({
 	fontType = undefined,
 	style,
 	outline = false,
+	disabled = false,
 	title = "",
 	textColor = "white",
 	color = undefined,
@@ -19,6 +20,7 @@ export const MyButton = ({
 }) => {
 	return (
 		<TouchableOpacity
+			disabled={disabled}
 			onPress={handlePress}
 			style={[{
 				backgroundColor: !outline ? (!!color ? color : colors.secondary) : "white",
@@ -151,4 +153,5 @@ export const formRatioBtn = ({
 			</Row>
 		</View>
 	)
-} 
+}
+

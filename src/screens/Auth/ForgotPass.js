@@ -1,17 +1,24 @@
 import { View, StyleSheet, TouchableOpacity } from "react-native"
 import RootView from "../../components/RootView"
-import { Description, Heading, Regular } from "../../components/Typography"
+import { Heading, Regular } from "../../components/Typography"
 import { Formik } from "formik"
 import MyInputs from "../../components/MyInputs"
-import { colors, icons } from "../../utils"
+import { colors } from "../../utils"
 import { MyButton } from "../../components/Buttons"
-import { Row } from "../../UIComponents/FlexViews"
 import routes from "../../navigations/routes"
 import MyKeyboardAvoidingView from "../../components/MyKeyboardAvoidingView"
+import { EMAIL_VERIFY } from "../../DAL"
+import { string, object } from "yup"
+import { useState } from "react"
+
+const schema = object().shape({
+	email: string().email("Please type the correct email").required("Please provide your email address"),
+})
 
 const ForgotPass = ({ navigation }) => {
+	const [serverErro, setServerError] = useState(undefined)
 	return (
-		<RootView  backgroundColor={colors.white}  barStyle="dark-content">
+		<RootView barStyle="light-content">
 			<MyKeyboardAvoidingView>
 				<View style={__styles.container}>
 
@@ -26,10 +33,25 @@ const ForgotPass = ({ navigation }) => {
 
 					<Formik
 						initialValues={{ email: "", password: "" }}
-						onSubmit={() => navigation.navigate(routes.OTP)}
+						onSubmit={async ({ email }) => {
+							setServerError("")
+							const res = await EMAIL_VERIFY({ data: { email } })
+							if (!!res && res.code == 200) {
+								navigation.navigate(routes.OTP, { email })
+							}
+							else {
+								setServerError("Please enter the registered email address")
+							}
+						}}
+						validationSchema={schema}
 					>
-						{({ values, handleChange, handleSubmit, handleBlur }) =>
+						{({ values, handleChange, handleSubmit, errors, touched }) =>
 							<View style={{ marginTop: 10 }}>
+								{(!!serverErro || (!!errors && touched.email)) &&
+									<Regular align='center' color={colors.tomato}>
+										{errors.email || serverErro}
+									</Regular>
+								}
 								<MyInputs
 									label="Email"
 									value={values.email}
