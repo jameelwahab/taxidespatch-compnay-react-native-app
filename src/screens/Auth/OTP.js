@@ -137,7 +137,7 @@ const OTP = ({ navigation, route }) => {
 
 
 	return (
-		<RootView backgroundColor={colors.white}  barStyle="dark-content" style={{ paddingTop: 100 }}>
+		<RootView backgroundColor={colors.white} barStyle="dark-content" style={{ paddingTop: 100 }}>
 			<Flex flex={1} >
 				<MyKeyboardAvoidingView>
 					<Flex  >
