@@ -2,7 +2,7 @@ import { View, Text, ScrollView, KeyboardAvoidingView, Platform } from 'react-na
 import React from 'react'
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-const MyKeyboardAvoidingView = ({ noScrollView = false, children }) => {
+const MyKeyboardAvoidingView = ({ noScrollView = false, children, keyboardVerticalOffset = 0 }) => {
   const insets = useSafeAreaInsets();
   return (
     <KeyboardAvoidingView
@@ -10,7 +10,7 @@ const MyKeyboardAvoidingView = ({ noScrollView = false, children }) => {
 
       style={{ flex: 1 }}
       behavior={Platform.OS == "ios" ? "padding" : undefined}
-      keyboardVerticalOffset={Platform.OS == "ios" ? (40 + insets.top) : 0}>
+      keyboardVerticalOffset={Platform.OS == "ios" ? (40 + insets.top+keyboardVerticalOffset) : 0}>
       {noScrollView ? children :
         <View style={{ flex: 1 }}>
           <ScrollView

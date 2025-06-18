@@ -17,7 +17,9 @@ const ImageUploader = ({
 	style = undefined,
 	label = "Upload Image",
 	multiple = false,
-	defaultImg = undefined
+	defaultImg = undefined,
+	showError,
+	errorMessage,
 }) => {
 	const [img, setImg] = useState(null)
 	const [showCameraModel, setShowCameraModel] = useState(false)
@@ -78,6 +80,7 @@ const ImageUploader = ({
 						</Flex>
 					</TouchableOpacity>}
 			</Row>
+			{showError && <Description fontSize={12} style={{ marginTop: 3, marginLeft: 3 }} fontFamily='R' color={colors.danger}>{errorMessage}</Description>}
 			{/* <Row alignItems="center" justifyContent="space-between">
 					<Row alignItems="center">
 						{!!img ?

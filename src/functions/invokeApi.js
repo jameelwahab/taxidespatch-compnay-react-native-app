@@ -1,13 +1,21 @@
 import axios from 'axios';
 import { domain } from '../utils/fonts';
+import { storage } from './mmkv';
 
 const invokeApi = async ({
 	path = "",
 	method = "GET",
 	showConsole = __DEV__,
 	postData,
+	hasToken = false,
 	headers,
 }) => {
+	if (hasToken) {
+		headers = {
+			...headers,
+			"x-sh-auth": `${storage.getString("token")}`
+		}
+	}
 
 	const reqObj = {
 		method,
@@ -18,16 +26,10 @@ const invokeApi = async ({
 
 	let results;
 
-	if (method === 'POST') {
-		reqObj.data = { ...postData, type: 1 };
-	}
-	if (method === 'PUT') {
+	if (method != 'GET') {
 		reqObj.data = postData;
 	}
-	if (method === 'DELETE') {
-		reqObj.data = postData;
-	}
-
+	
 	if (showConsole && __DEV__) {
 		console.log(`<===REQUEST-OBJECT===>\t %c${path} \n`, 'background:#FF0; color: #000', reqObj,);
 	}

@@ -145,7 +145,7 @@ export const formRatioBtn = ({
 								style={{ backgroundColor: (index == selected || el == selected) ? colors.primary : colors.lightBG, marginLeft: (index + 1) % 2 == 0 ? 5 : 0, paddingVertical: 5, paddingHorizontal: 10, borderRadius: 5 }}
 								key={index}
 							>
-								<Regular color={(index == selected || el == selected) ? colors.white : undefined}>{el}</Regular>
+								<Regular style={{textTransform:"capitalize"}} color={(index == selected || el == selected) ? colors.white : undefined}>{el}</Regular>
 							</Pressable>
 						)}
 					</Row>

@@ -7,9 +7,89 @@ import { Flex, Row } from "../../UIComponents/FlexViews"
 import { IconsBtnWithTitle } from "../../components/Buttons"
 import { Description } from "../../components/Typography"
 import routes from "../../navigations/routes"
+import { useEffect, useRef, useState } from "react"
+import { DRIVERS_LIST } from "../../DAL"
+import MyLoader from "../../components/MyLoader"
+import { showErrorToast } from "../../functions/showToast"
+import EmptyView from "../../components/EmptyView"
+import MyImage from "../../components/MyImage"
 
 
 const Driver = ({ navigation }) => {
+	const pagingRef = useRef({ canLoadMore: true, page: 0 });
+	const [loaders, setLoaders] = useState({ overall: false, pagination: false, refresh: false });
+	const [drivers, setDrivers] = useState([]);
+
+
+	const disableLoader = () => {
+		setLoaders({ overall: false, pagination: false, refresh: false })
+	}
+
+	const getDriversListFromServer = async () => {
+		const res = await DRIVERS_LIST({ navigation, page: pagingRef.current.page, searchText: "" })
+		if (res.code == 200) {
+			let count = pagingRef.current.page == 0 ? res?.drivers.length : (res?.drivers.length + drivers.length)
+			if (count < res?.total_count) {
+				pagingRef.current.page++;
+				pagingRef.current.canLoadMore = true
+			} else {
+				pagingRef.current.canLoadMore = false
+			}
+			setDrivers(res.drivers)
+			disableLoader()
+		} else {
+			showErrorToast(res.message)
+		}
+
+	}
+
+	useEffect(() => {
+		setLoaders({ ...loaders, overall: true })
+		getDriversListFromServer()
+	}, [])
+
+
+	const __renderItem = ({ item, index }) => {
+		return (<View style={{
+			flex: 1 / 2,
+			marginLeft: index % 2 == 0 ? 5 : 5,
+			marginRight: index % 2 != 0 ? 5 : 5,
+		}} >
+			<TouchableOpacity
+				onPress={() => navigation.navigate(routes.driverDetail, { item })}
+				style={__styles.profile_container}>
+				<View style={{ position: "absolute", right: 10, top: 10 }}>
+					<Flex alignItems="flex-end" >
+						{icons.right(undefined, 12)}
+					</Flex>
+				</View>
+				<Flex alignItems="center">
+					<View>
+						<MyImage source={{ uri: item.image }} style={{ width: 50, height: 50, borderRadius: 50 / 2 }} />
+					</View>
+					<Flex alignItems="center" mt={10}>
+						<Regular fontFamily="B" color={colors.primary}>{item.first_name + " " + item.last_name}</Regular>
+						<Description>{item?.contact_number}</Description>
+						<Description fontFamily="b">{item.vehicle_id?.make + " " + item.vehicle_id?.model + " " + item.vehicle_id?.variant}</Description>
+					</Flex>
+
+
+
+
+
+				</Flex>
+				{/* <Flex mt={10} alignItems="flex-end" >
+					<Row alignItems="center">
+						<Description  color={colors.text}>View Detail</Description>
+						{icons.right(colors.text,15)}
+					</Row>
+				</Flex> */}
+
+			</TouchableOpacity>
+		</View>)
+	}
+
+
 	return (
 		<RootView isInBottomTab paddingHorizontal={0}>
 			<MyHeader
@@ -17,54 +97,20 @@ const Driver = ({ navigation }) => {
 				hideBackButton
 				showDrawer
 			/>
-			<FlatList
-				data={list}
-				ItemSeparatorComponent={<View style={{ height: 10 }} />}
-				numColumns={2}
-				style={{ marginHorizontal: 5, paddingTop: 10 }}
-				showsVerticalScrollIndicator={false}
-				contentContainerStyle={{ paddingBottom: 60 }}
-				KeyExtractor={(_, index) => index.toString()}
-				renderItem={({ item, index }) =>
-					<View style={{
-						flex: 1 / 2,
-						marginLeft: index % 2 == 0 ? 5 : 5,
-						marginRight: index % 2 != 0 ? 5 : 5,
-					}} >
-						<TouchableOpacity
-							onPress={() => navigation.navigate(routes.driverDetail, { item })}
-							style={__styles.profile_container}>
-							<View style={{ position: "absolute", right: 10, top: 10 }}>
-								<Flex alignItems="flex-end" >
-									{icons.right(undefined, 12)}
-								</Flex>
-							</View>
-							<Flex alignItems="center">
-								<View>
-									<Image source={{ uri: item.profile }} style={{ width: 50, height: 50, borderRadius: 50 / 2 }} />
-								</View>
-								<Flex alignItems="center" mt={10}>
-									<Regular fontFamily="B" color={colors.primary}>{item.name}</Regular>
-									<Description>{item?.number}</Description>
-									<Description fontFamily="b">{item.car}</Description>
-								</Flex>
+			<Flex flex={1}>
+				<FlatList
+					data={drivers}
+					ItemSeparatorComponent={<View style={{ height: 10 }} />}
+					numColumns={2}
+					style={{ marginHorizontal: 5, paddingTop: 10 }}
+					showsVerticalScrollIndicator={false}
+					contentContainerStyle={{ paddingBottom: 60 }}
+					KeyExtractor={(item, index) => item?._id}
+					renderItem={__renderItem}
+					ListEmptyComponent={!loaders?.overall && <EmptyView />}
+				/>
+			</Flex>
 
-
-
-
-
-							</Flex>
-							{/* <Flex mt={10} alignItems="flex-end" >
-								<Row alignItems="center">
-									<Description  color={colors.text}>View Detail</Description>
-									{icons.right(colors.text,15)}
-								</Row>
-							</Flex> */}
-
-						</TouchableOpacity>
-					</View>
-				}
-			/>
 			<IconsBtnWithTitle
 				handlePress={() =>
 					navigation.navigate(routes.addEditDriver, { type: "add" })
@@ -74,6 +120,8 @@ const Driver = ({ navigation }) => {
 				// style={{ position: "absolute", bottom: 20, right: 20 }}
 				title="Add Driver"
 			/>
+
+			<MyLoader enable={loaders.overall} />
 		</RootView>
 	)
 }

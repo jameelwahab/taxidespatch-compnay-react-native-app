@@ -12,6 +12,8 @@ import { useFormik } from "formik"
 import { object, string } from "yup"
 import { LOGIN } from "../../DAL"
 import { storage } from "../../functions/mmkv"
+import { useDispatch } from "react-redux"
+import { setUserAndToken } from "../../redux/reducers/userSlice"
 
 let schemeLogin = object().shape({
 	email: string().email("Please type the correct email").required("Please enter your email"),
@@ -21,14 +23,17 @@ let schemeLogin = object().shape({
 const Login = ({ navigation }) => {
 	const [loading, setLoading] = useState(false)
 	const rotateAnimate = useAnimatedValue(0)
+	const dispatch = useDispatch()
 
 	const { values, handleChange, handleBlur, handleSubmit, errors } = useFormik({
 		initialValues: { email: "", password: "" },
 		onSubmit: async (val) => {
-			const res = await LOGIN({ data: { email: val.email, password: val.password } });
+			const res = await LOGIN({ data: {type:1, email: val.email, password: val.password } });
 			if (!!res && res?.code == 200) {
+				
 				storage.set("token", res.token)
 				storage.set("user", JSON.stringify(res.user))
+				dispatch(setUserAndToken({ user: res.user, token: res.token }))
 				navigation.navigate(routes.drawer)
 			}
 		},
