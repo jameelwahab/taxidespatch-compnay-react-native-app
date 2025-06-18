@@ -2,25 +2,24 @@ import axios from 'axios';
 import { domain } from '../utils/fonts';
 
 const invokeApi = async ({
-	api = "",
+	path = "",
 	method = "GET",
-	showConsole = __DpostDataEV__,
+	showConsole = __DEV__,
 	postData,
 	headers,
 }) => {
 
 	const reqObj = {
 		method,
-		url: domain + api,
-		headers: {
-			...headers,
-			"x-sh-auth": token
-		},
+		url: domain + path,
+		headers
 	}
+
+
 	let results;
 
 	if (method === 'POST') {
-		reqObj.data = postData;
+		reqObj.data = { ...postData, type: 1 };
 	}
 	if (method === 'PUT') {
 		reqObj.data = postData;
@@ -32,6 +31,7 @@ const invokeApi = async ({
 	if (showConsole && __DEV__) {
 		console.log(`<===REQUEST-OBJECT===>\t %c${path} \n`, 'background:#FF0; color: #000', reqObj,);
 	}
+
 	try {
 		results = await axios(reqObj);
 		if (showConsole && __DEV__) {
@@ -39,10 +39,11 @@ const invokeApi = async ({
 		}
 		return results.data;
 	}
-	catch (e) {
+	catch (error) {
 		if (showConsole && __DEV__) {
-			console.log(`<===Api-Error===>\t %c${path} \n`, 'background:#F00; color: #FFF', error);
+			console.log(`<===Api-Error===>\t %c${path} \n`, 'background:#F00; color: #FFF', error?.response?.data?.message);
 		}
+
 	}
 }
 

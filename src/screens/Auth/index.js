@@ -1,7 +1,6 @@
 import { View, StyleSheet, TouchableOpacity, Animated, useAnimatedValue, Easing } from "react-native"
 import RootView from "../../components/RootView"
 import { Description, Heading, Regular, Title } from "../../components/Typography"
-import { Formik } from "formik"
 import MyInputs from "../../components/MyInputs"
 import { colors, icons } from "../../utils"
 import { MyButton } from "../../components/Buttons"
@@ -12,6 +11,7 @@ import { useEffect, useState } from "react"
 import { useFormik } from "formik"
 import { object, string } from "yup"
 import { LOGIN } from "../../DAL"
+import { storage } from "../../functions/mmkv"
 
 let schemeLogin = object().shape({
 	email: string().email("Please type the correct email").required("Please enter your email"),
@@ -24,9 +24,13 @@ const Login = ({ navigation }) => {
 
 	const { values, handleChange, handleBlur, handleSubmit, errors } = useFormik({
 		initialValues: { email: "", password: "" },
-		onSubmit: (val) => {
-			LOGIN();
-
+		onSubmit: async (val) => {
+			const res = await LOGIN({ data: { email: val.email, password: val.password } });
+			if (!!res && res?.code == 200) {
+				storage.set("token", res.token)
+				storage.set("user", JSON.stringify(res.user))
+				navigation.navigate(routes.drawer)
+			}
 		},
 		validationSchema: schemeLogin,
 	})
@@ -37,6 +41,13 @@ const Login = ({ navigation }) => {
 		inputRange: [0, 1],
 		outputRange: ['0deg', '360deg']
 	})
+
+	useEffect(() => {
+		const token = storage.getString("token")
+		if (!!token && token != 0) {
+			navigation.navigate(routes.drawer)
+		}
+	}, [])
 
 	useEffect(() => {
 		Animated.loop(

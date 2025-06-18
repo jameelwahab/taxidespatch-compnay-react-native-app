@@ -10,11 +10,14 @@ import OTPInputView from '@twotalltotems/react-native-otp-input';
 import { colors, fonts } from '../../utils'
 import { Heading, Regular } from '../../components/Typography'
 import { MyButton } from '../../components/Buttons'
+import { CODE_VERIFY } from '../../DAL'
 
 
 const OTP = ({ navigation, route }) => {
+	const { email } = route.params;
 	const interval = useRef();
 	const [countDown, setCountDown] = useState(30);
+	const [error, setError] = useState("")
 
 
 	useEffect(() => {
@@ -36,18 +39,35 @@ const OTP = ({ navigation, route }) => {
 			<View>
 				<View style={{ alignItems: 'center', paddingTop: "25%" }}>
 					<Heading fontSize={25} >
-						Reseting your password
+						Verify Your Email
 					</Heading>
-					<Regular color={colors.icon} fontFamily='m' >
-						Please enter your email. So we could verify it.
+					<Regular color={colors.icon} fontFamily='m' alignItems="center">
+						Please Enter  6 digit code we sent to
+					</Regular>
+					<Regular color={colors.icon} alignItems="center" underlined>
+						{email}
 					</Regular>
 				</View>
+				<Regular align='center' color={colors.tomato} style={{ marginTop: 10 }}>
+					{error}
+				</Regular>
+
 			</View>
 		)
 	}
 
-	const onSubmit = () => {
-		navigation.navigate(routes.resetPass)
+	const onSubmit = async ({ code }) => {
+		if (code.length != 6) setError("Please Enter The OTP")
+		else {
+			setError("")
+			const res = await CODE_VERIFY({ data: { verification_code: code, email } })
+			if (!!res && res.code == 200) {
+				setError("")
+				navigation.navigate(routes.resetPass, { email })
+			}
+			else
+				setError("Please enter the correct OTP code")
+		}
 	}
 
 	const counter = () => {
@@ -79,7 +99,7 @@ const OTP = ({ navigation, route }) => {
 				initialValues={{ code: "" }}
 				onSubmit={onSubmit}
 			>
-				{({ handleChange, values, handleBlur, handleSubmit, errors, touched, isValidating }) => {
+				{({ handleSubmit, setFieldValue }) => {
 					return (
 						<View style={{ marginTop: 20 }}>
 							<View style={{}}>
@@ -110,8 +130,8 @@ const OTP = ({ navigation, route }) => {
 										// fontFamily: fonts.bold
 									}}
 									// keyboardAppearance="dark"
-									onCodeFilled={(code) => {
-										console.log("")
+									onCodeChanged={(code) => {
+										setFieldValue("code", code)
 									}}
 								/>
 
@@ -137,7 +157,7 @@ const OTP = ({ navigation, route }) => {
 
 
 	return (
-		<RootView backgroundColor={colors.white} barStyle="dark-content" style={{ paddingTop: 100 }}>
+		<RootView style={{ paddingTop: 100 }}>
 			<Flex flex={1} >
 				<MyKeyboardAvoidingView>
 					<Flex  >
