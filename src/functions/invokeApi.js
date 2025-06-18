@@ -1,6 +1,5 @@
 import axios from 'axios';
-import { domain } from '../utils/fonts';
-import { storage } from './mmkv';
+import { domain } from '../utils';
 
 const invokeApi = async ({
 	path = "",

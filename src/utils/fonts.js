@@ -13,4 +13,3 @@ export const fonts = {
 	boldItalic: 'Nunito-BoldItalic',
 }
 
-export const domain = "http://192.168.1.234:4001/"

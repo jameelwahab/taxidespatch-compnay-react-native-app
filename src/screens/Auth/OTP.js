@@ -1,7 +1,6 @@
 import { View, StyleSheet, TouchableOpacity, Platform } from 'react-native'
 import React, { useEffect, useRef, useState } from 'react'
 import RootView from '../../components/RootView'
-import MyHeader from '../../components/MyHeader'
 import { Flex } from '../../UIComponents/FlexViews'
 import { Formik } from 'formik'
 import MyKeyboardAvoidingView from '../../components/MyKeyboardAvoidingView'
@@ -11,7 +10,6 @@ import { colors, fonts } from '../../utils'
 import { Heading, Regular } from '../../components/Typography'
 import { MyButton } from '../../components/Buttons'
 import { CODE_VERIFY } from '../../DAL'
-
 
 const OTP = ({ navigation, route }) => {
 	const { email } = route.params;
@@ -72,12 +70,20 @@ const OTP = ({ navigation, route }) => {
 
 	const counter = () => {
 
+		const handlePress = async () => {
+			setLoading(true)
+			const res = await EMAIL_VERIFY({ data: { email } })
+			if (!!res && res.code == 200) {
+				setLoading(false)
+				setCountDown(30)
+			}
+		}
 		return (
 			<View style={{ marginTop: 40 }}>
 				<View style={{ alignItems: "center" }}>
 					<Regular color={colors.icon} fontFamily="b">{"Don't receive email?"}</Regular>
 					<TouchableOpacity
-						onPress={() => setCountDown(30)}
+						onPress={handlePress}
 						disabled={countDown != 0}
 						hitSlop={{ left: 10, bottom: 10, top: 10, right: 10 }}
 						style={[__styles.forgotPasswordView, { marginTop: 5 }]} >

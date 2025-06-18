@@ -22,51 +22,35 @@ let schemeLogin = object().shape({
 
 const Login = ({ navigation }) => {
 	const [loading, setLoading] = useState(false)
-	const rotateAnimate = useAnimatedValue(0)
-	const dispatch = useDispatch()
 
-	const { values, handleChange, handleBlur, handleSubmit, errors } = useFormik({
+	const { values, handleChange, handleBlur, handleSubmit, errors, touched, setFieldError } = useFormik({
 		initialValues: { email: "", password: "" },
 		onSubmit: async (val) => {
-			const res = await LOGIN({ data: {type:1, email: val.email, password: val.password } });
+			setLoading(true)
+			const res = await LOGIN({ data: { email: val.email, password: val.password } });
 			if (!!res && res?.code == 200) {
 				
 				storage.set("token", res.token)
 				storage.set("user", JSON.stringify(res.user))
-				dispatch(setUserAndToken({ user: res.user, token: res.token }))
-				navigation.navigate(routes.drawer)
+				navigation.popTo(routes.drawer)
+				setLoading(false)
+			}
+			else {
+				setFieldError("email", "Invalid Email or Password")
+				setLoading(false)
 			}
 		},
 		validationSchema: schemeLogin,
 	})
 
 
-
-	const spin = rotateAnimate.interpolate({
-		inputRange: [0, 1],
-		outputRange: ['0deg', '360deg']
-	})
-
 	useEffect(() => {
 		const token = storage.getString("token")
-		if (!!token && token != 0) {
-			navigation.navigate(routes.drawer)
+		if (!!token && token != "") {
+			// navigation.navigate(routes.drawer)
 		}
 	}, [])
 
-	useEffect(() => {
-		Animated.loop(
-			Animated.timing(
-				rotateAnimate,
-				{
-					toValue: 1,
-					duration: 1000,
-					easing: Easing.linear,
-					useNativeDriver: true
-				}
-			)
-		).start();
-	}, [])
 
 	return (
 		<RootView barStyle="light-content">
@@ -81,7 +65,7 @@ const Login = ({ navigation }) => {
 
 					<View style={{ marginTop: 10 }}>
 						<Row alignItems="center" justifyContent="center">
-							{!!errors &&
+							{(!!errors && (touched.email || touched.password)) &&
 								<Regular align='center' color={colors.tomato}>
 									{!!errors.email ? errors.email : errors.password}
 								</Regular>
@@ -112,19 +96,10 @@ const Login = ({ navigation }) => {
 							</TouchableOpacity>
 						</Row>
 						<MyButton
-							disabled={loading}
+							loading={loading}
 							handlePress={handleSubmit}
-							style={{ marginTop: 30, opacity: loading ? 0.8 : 1 }} letterSpacing={3}
-							customView={() =>
-								loading ?
-									<Animated.View style={{ transform: [{ rotate: spin }] }}>
-										{icons.loading(colors.white)}
-									</Animated.View>
-									:
-									<Title
-										color={colors.white}
-									>LOGIN</Title>
-							}
+							style={{ marginTop: 30 }} letterSpacing={3}
+							title="LOGIN"
 						/>
 					</View>
 				</View >
