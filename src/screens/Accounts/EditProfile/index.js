@@ -3,7 +3,7 @@ import RootView from "../../../components/RootView"
 import { Image, TouchableOpacity, View } from "react-native"
 import { colors, icons } from "../../../utils"
 import { IconButton } from "../../../components/Buttons"
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import ImageSelector from "../../../components/ImageSelector"
 import { MyButton } from "../../../components/Buttons"
 import { useFormik } from "formik"
@@ -12,8 +12,11 @@ import MyCalender from "../../../components/MyCalender"
 import MyInputs from "../../../components/MyInputs"
 import MyKeyboardAvoidingView from "../../../components/MyKeyboardAvoidingView"
 import dayjs from "dayjs"
+import { storage } from "../../../functions/mmkv"
 
 const EditProfile = ({ navigation }) => {
+	const [user, setUser] = useState({})
+
 	const [img, setImg] = useState(undefined)
 	const [showCameraModel, setShowCameraModel] = useState(false)
 	const ref_calender = useRef(null)
@@ -22,10 +25,18 @@ const EditProfile = ({ navigation }) => {
 		initialValues: {
 			firstName: "John", lastName: "Smith",
 			email: "johnsmith@gmail.com",
-			contactnumber: "+44 238923411",
-			dateofbirth: "DD-MM-YYYY", address: "Saeed center near jail road"
+			contact_number: "",
+			dateofbirth: "DD-MM-YYYY",
+			address: user?.address,
 		}
 	})
+
+	useEffect(() => {
+		const user = JSON.parse(storage.getString("user"));
+		for (const [key, value] of Object.entries(user)) {
+			setFieldValue(key, value)
+		}
+	}, [])
 
 
 	const headerView = () => {
@@ -83,15 +94,15 @@ const EditProfile = ({ navigation }) => {
 					placeholder="10/10/2025"
 					value={values.dateofbirth}
 					onPress={() => ref_calender.current.openModal(undefined, "birth")}
-					rightIcon={() => icons.calendar() }
+					rightIcon={() => icons.calendar()}
 				/>
 
 				<MyInputs
 					label="Contact Number"
 					placeholder="0101000661"
 					isNumber={true}
-					value={values.contactnumber}
-					handleChange={handleChange('contactnumber')}
+					value={values.contact_number}
+					handleChange={handleChange('contact_number')}
 				/>
 				<MyInputs
 					label="Address"
