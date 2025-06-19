@@ -1,73 +1,26 @@
-import { View, Text, TouchableOpacity, Pressable, TouchableNativeFeedback } from 'react-native'
-import React, { useState } from 'react'
+import { View, Text, TouchableOpacity, Image, Pressable, TouchableNativeFeedback } from 'react-native'
+import React, { useEffect, useState } from 'react'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Dashboard from '../../screens/Dashboard';
 import Driver from '../../screens/Driver';
 import JobList from '../../screens/Job/JobList';
 import Accounts from '../../screens/Accounts';
-import { colors, fonts, icons } from '../../utils';
+import { IMG_URL, colors, fonts, icons } from '../../utils';
 import routes from '../routes';
-import { Description } from '../../components/Typography';
-import RootView from '../../components/RootView';
-import { Flex } from '../../UIComponents/FlexViews';
+import { Description, Regular } from '../../components/Typography';
+import { storage } from '../../functions/mmkv';
 
-const MyBottomTabs = () => {
+const MyBottomTabs = ({ navigation, route }) => {
 	const [curRoute, setCurRoute] = useState("");
+	const [user, setUser] = useState({})
 	const Tab = createBottomTabNavigator();
 
-	const myTabbarButton = (text, icon, route, onPress) => {
-		const isSelected = route == curRoute;
-		return (
-			<Flex flex={1} alignItems="center" justifyContent="flex-end" >
-				<Pressable
-					onPress={onPress}
-					style={{ backgroundColor: isSelected ? colors.secondary : colors.primary, borderRadius: 100, width: 80, alignItems: "center", height: 40 }}>
-					<Flex mt={3} alignItems="center">
-						{icon(isSelected ? colors.white : "#7E818F", 18)}
-					</Flex>
-					<Flex mt={2}>
-						<Description color={isSelected ? colors.white : "#7E818F"} fontFamily='B'  >{text}</Description>
-					</Flex>
-				</Pressable>
-			</Flex>
-		)
-	}
-
-	const profileTabbarButton = (text, icon, route, onPress) => {
-		const isSelected = route == curRoute;
-		return (
-			<Flex flex={1} alignItems="center" justifyContent="flex-end" >
-				<Pressable
-					onPress={onPress}
-					style={{ backgroundColor: isSelected ? colors.secondary : colors.primary, borderRadius: 100, width: 80, alignItems: "center", justifyContent: "center", height: 40 }}>
-					<Flex alignItems="center">
-						<View>
-							<View style={{ height: 22, width: 22, borderRadius: 15, overflow: "hidden" }}>
-								{icons.profile(22)}
-							</View>
-							{/* <View style={{
-								position: "absolute",
-								bottom: 0,
-								right: -5,
-								backgroundColor: isSelected ? colors.white : "#7E818F",
-								padding: 2,
-								borderRadius: 50,
-							}}>
-								{icons.menu((isSelected ? colors.black : colors.white), 10)}
-							</View> */}
-						</View>
-					</Flex>
-					<Flex >
-						<Description color={isSelected ? colors.white : "#7E818F"} fontFamily='B'  >{text}</Description>
-					</Flex>
-				</Pressable>
-			</Flex>
-		)
-	}
+	useEffect(() => {
+		setUser(JSON.parse(storage.getString("user")))
+	}, [route])
 
 	return (
 		<Tab.Navigator
-			// android_ripple={null}
 			screenListeners={{
 				state: (e) => {
 					if (!!e?.data?.state) {
@@ -88,7 +41,7 @@ const MyBottomTabs = () => {
 				tabBarActiveTintColor: colors.white,
 				tabBarInactiveTintColor: "#7E818F",
 				// animation:"shift",
-				
+
 
 
 			}}>
@@ -134,9 +87,14 @@ const MyBottomTabs = () => {
 					title: "Account",
 					// tabBarButton: ({ onPress }) => profileTabbarButton("Account", icons.menu, routes.accounts, onPress),
 					tabBarIcon: ({ focused }) => <View>
-						<View style={{ height: 30, width: 30, borderRadius: 15, overflow: "hidden" }}>
-							{icons.profile(30)}
-						</View>
+
+						{user.logo == "" ? <View style={{ height: 30, width: 30, borderRadius: 15, overflow: "hidden", backgroundColor: colors.white + '90', alignItems: 'center', justifyContent: 'center' }}>
+							<Regular>R</Regular>
+						</View> :
+							<Image source={{ uri: IMG_URL + user.logo }} style={{ height: 30, width: 30, borderRadius: 100 }} />
+						}
+
+
 						<View style={{
 							position: "absolute",
 							bottom: 0,

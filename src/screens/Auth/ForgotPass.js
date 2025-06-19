@@ -3,8 +3,8 @@ import RootView from "../../components/RootView"
 import { Heading, Regular } from "../../components/Typography"
 import { Formik } from "formik"
 import MyInputs from "../../components/MyInputs"
-import { colors } from "../../utils"
-import { MyButton } from "../../components/Buttons"
+import { colors, icons } from "../../utils"
+import { IconButton, MyButton } from "../../components/Buttons"
 import routes from "../../navigations/routes"
 import MyKeyboardAvoidingView from "../../components/MyKeyboardAvoidingView"
 import { EMAIL_VERIFY } from "../../DAL"
@@ -22,7 +22,14 @@ const ForgotPass = ({ navigation }) => {
 			<MyKeyboardAvoidingView>
 				<View style={__styles.container}>
 
-					<View style={{ alignItems: 'center', paddingTop: "25%" }}>
+					<IconButton
+						style={{ marginTop: 15 }}
+						icon={icons.back}
+						color={colors.lightBG}
+						handlePress={() => navigation.goBack()}
+					/>
+
+					<View style={{ alignItems: 'center', paddingTop: "15%" }}>
 						<Heading fontSize={25} >
 							Reseting your password
 						</Heading>
@@ -39,19 +46,11 @@ const ForgotPass = ({ navigation }) => {
 							if (!!res && res.code == 200) {
 								navigation.navigate(routes.OTP, { email })
 							}
-							else {
-								setServerError("Please enter the registered email address")
-							}
 						}}
 						validationSchema={schema}
 					>
 						{({ values, handleChange, handleSubmit, errors, touched }) =>
 							<View style={{ marginTop: 10 }}>
-								{(!!serverErro || (!!errors && touched.email)) &&
-									<Regular align='center' color={colors.tomato}>
-										{errors.email || serverErro}
-									</Regular>
-								}
 								<MyInputs
 									label="Email"
 									value={values.email}
@@ -60,7 +59,11 @@ const ForgotPass = ({ navigation }) => {
 									style={{ width: "100%" }}
 									autoFocus={true}
 								/>
-
+								{(!!errors.email && touched.email) &&
+									<Regular color={colors.tomato}>
+										{errors.email}
+									</Regular>
+								}
 								<MyButton
 									handlePress={handleSubmit}
 									title="Verify" style={{ marginTop: 30, }} letterSpacing={3} />

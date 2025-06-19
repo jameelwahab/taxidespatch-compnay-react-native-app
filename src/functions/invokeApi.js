@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { domain } from '../utils';
+import { colors, domain } from '../utils';
 import { storage } from './mmkv';
 import { showErrorToast } from './showToast';
 import routes from '../navigations/routes';
@@ -22,10 +22,15 @@ const invokeApi = async ({
 		}
 	}
 
+	const token = storage.getString("token");
+
 	const reqObj = {
 		method,
 		url: domain + path,
-		headers
+		headers: {
+			...headers,
+			"x-sh-auth": token
+		}
 	}
 
 	let results;
@@ -74,7 +79,7 @@ const invokeApi = async ({
 		} else {
 			if (!noAlerts) {
 				if (!!error?.response?.data?.message) {
-					showErrorToast({ body: error?.response?.data?.message, title: "Error" });
+					showErrorToast({ body: error?.response?.data?.message, title: "Error", bgColor: colors.icon });
 				} else {
 					showErrorToast({ body: error.message, title: "Error" });
 				}

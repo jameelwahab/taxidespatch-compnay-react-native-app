@@ -3,41 +3,38 @@ import invokeApi from "../functions/invokeApi";
 export const LOGIN = ({ data }) => invokeApi({
 	path: "api/app_api/login",
 	method: "POST",
-	postData: data,
+	postData: { ...data, type: 1 },
 })
 
 export const EMAIL_VERIFY = ({ data }) => invokeApi({
 	path: "api/app_api/email_verification",
 	method: "POST",
-	postData: data,
+	postData: { ...data, type: 1 },
 })
 
 export const CODE_VERIFY = ({ data }) => invokeApi({
 	path: "api/app_api/code_verification",
 	method: "POST",
-	postData: data,
+	postData: { ...data, type: 1 },
 })
 
 export const RESET_PASSWORD = ({ data }) => invokeApi({
 	path: "api/app_api/reset_password",
 	method: "POST",
-	postData: data,
+	postData: { ...data, type: 1 },
 })
 
-export const CHANGE_PASSWORD = ({ token, data }) => invokeApi({
+export const CHANGE_PASSWORD = ({ data }) => invokeApi({
 	path: "api/app_api/change_password",
 	method: "PUT",
-	postData: data,
-	headers: {
-		"x-sh-auth": token
-	}
+	postData: { ...data, type: 1 },
 })
 
-export const LOGOUT = ({ token }) => invokeApi({
+export const LOGOUT = () => invokeApi({
 	path: "api/app_api/logout",
+	hasToken,
 	headers: {
 		"logout_from": "all",
-		"x-sh-auth": token
 	}
 })
 
