@@ -3,8 +3,8 @@ import RootView from "../../components/RootView"
 import { Heading, Regular } from "../../components/Typography"
 import { useFormik } from "formik"
 import MyInputs from "../../components/MyInputs"
-import { colors } from "../../utils"
-import { MyButton } from "../../components/Buttons"
+import { colors, icons } from "../../utils"
+import { IconButton, MyButton } from "../../components/Buttons"
 import routes from "../../navigations/routes"
 import MyKeyboardAvoidingView from "../../components/MyKeyboardAvoidingView"
 import { CHANGE_PASSWORD } from "../../DAL"
@@ -36,7 +36,14 @@ const ChangePass = ({ navigation, route }) => {
 			<MyKeyboardAvoidingView>
 				<View style={__styles.container}>
 
-					<View style={{ alignItems: 'center', paddingTop: "25%" }}>
+					<IconButton
+						style={{ marginTop: 15 }}
+						icon={icons.back}
+						color={colors.lightBG}
+						handlePress={() => navigation.goBack()}
+					/>
+
+					<View style={{ alignItems: 'center', paddingTop: "15%" }}>
 						<Heading fontSize={25} >
 							Reset your password
 						</Heading>

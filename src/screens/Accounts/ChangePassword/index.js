@@ -2,7 +2,7 @@ import { View, StyleSheet } from "react-native"
 import RootView from "../../../components/RootView"
 import { Formik, useFormik } from "formik"
 import MyInputs from "../../../components/MyInputs"
-import { MyButton } from "../../../components/Buttons"
+import { IconButton, MyButton } from "../../../components/Buttons"
 import routes from "../../../navigations/routes"
 import MyKeyboardAvoidingView from "../../../components/MyKeyboardAvoidingView"
 import MyHeader from "../../../components/MyHeader"
@@ -10,7 +10,7 @@ import { storage } from "../../../functions/mmkv"
 import { CHANGE_PASSWORD } from "../../../DAL"
 import { string, object, ref } from "yup"
 import { Regular } from "../../../components/Typography"
-import { colors } from "../../../utils"
+import { colors, icons } from "../../../utils"
 
 const scheme = object().shape({
 	old_password: string().required("Please enter your old password"),
@@ -40,6 +40,7 @@ const ChangePassword = ({ navigation }) => {
 			<MyHeader title="Change Password" />
 			<MyKeyboardAvoidingView>
 				<View style={__styles.container}>
+
 					<View style={{ marginTop: 10 }}>
 
 						<MyInputs
