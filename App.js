@@ -9,6 +9,10 @@ import Toast, {
   SuccessToast,
 } from 'react-native-toast-message';
 import { colors, fonts } from './src/utils';
+import { useEffect } from 'react';
+import dayjs from 'dayjs';
+import customParseFormat from "dayjs/plugin/customParseFormat";
+
 
 const toastConfig = {
   success: props => (
@@ -29,8 +33,12 @@ const toastConfig = {
   ),
 };
 
-const App = () => {
 
+const App = () => {
+  
+  useEffect(()=>{
+      dayjs.extend(customParseFormat);
+  },[])
 
 	return (
 		<Provider store={store}>

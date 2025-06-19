@@ -13,7 +13,7 @@ const MyRefreshControl = ({
       refreshing={refreshing}
       onRefresh={onRefresh}
       colors={[colors.secondary]}
-      tintColor={colors.primaryLight}
+      tintColor={colors.secondary}
       {...props}
 
     />

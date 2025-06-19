@@ -11,11 +11,10 @@ export const DRIVERS_LIST = ({navigation, page, searchText }) => invokeApi({
 })
 
 
-export const DRIVERS_DETAIL = ({ data }) => invokeApi({
-  path: `api/driver/detail_driver_app`,
-  method: "POST",
+export const DRIVERS_DETAIL = ({ driverId }) => invokeApi({
+  path: `api/driver/detail_driver/${driverId}`,
+  method: "GET",
   hasToken: true,
-  postData: data,
 })
 
 export const DELETE_DRIVER = ({ driverId }) => invokeApi({

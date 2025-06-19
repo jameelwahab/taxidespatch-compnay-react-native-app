@@ -221,7 +221,8 @@ const JobDetail = ({ navigation, route }) => {
 	return (
 		<RootView paddingHorizontal={0}>
 			<Flex ph={10}>
-				<MyHeader title='Job Overview' rightIcon={() => icons.threeDots(colors.white, 13)}
+				<MyHeader title='Job Overview'
+				 rightIcon={() => icons.threeDots(colors.white, 13)}
 					rightIconOnPress={() => ref_options?.current?.openModal(optionList)}
 				/>
 			</Flex>

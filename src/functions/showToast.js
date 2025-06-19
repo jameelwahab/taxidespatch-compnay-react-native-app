@@ -2,18 +2,18 @@ import Toast from 'react-native-toast-message';
 
 
 
-const showSuccessToast = (body, title = 'Success') => {
-	Toast.hide();
-	setTimeout(() => {
-		Toast.show({
-			type: "success",
-			text1: title,
-			text2: body,
-			autoHide: true,
-			visibilityTime: 3000,
-			topOffset: 50,
-		});
-	}, 150);
+const showSuccessToast = (body, title="") => {
+  Toast.hide();
+  setTimeout(() => {
+    Toast.show({
+      type: "success",
+      text1: !!title ? title : body,
+      text2: !!title ? body : undefined,
+      autoHide: true,
+      visibilityTime: 3000,
+      topOffset: 50,
+    });
+  }, 150);
 };
 
 const showErrorToast = ({ body, title = 'Error' }) => {
