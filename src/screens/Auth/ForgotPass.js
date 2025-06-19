@@ -39,19 +39,11 @@ const ForgotPass = ({ navigation }) => {
 							if (!!res && res.code == 200) {
 								navigation.navigate(routes.OTP, { email })
 							}
-							else {
-								setServerError("Please enter the registered email address")
-							}
 						}}
 						validationSchema={schema}
 					>
 						{({ values, handleChange, handleSubmit, errors, touched }) =>
 							<View style={{ marginTop: 10 }}>
-								{(!!serverErro || (!!errors && touched.email)) &&
-									<Regular align='center' color={colors.tomato}>
-										{errors.email || serverErro}
-									</Regular>
-								}
 								<MyInputs
 									label="Email"
 									value={values.email}
@@ -60,7 +52,11 @@ const ForgotPass = ({ navigation }) => {
 									style={{ width: "100%" }}
 									autoFocus={true}
 								/>
-
+								{(!!errors.email && touched.email) &&
+									<Regular color={colors.tomato}>
+										{errors.email}
+									</Regular>
+								}
 								<MyButton
 									handlePress={handleSubmit}
 									title="Verify" style={{ marginTop: 30, }} letterSpacing={3} />

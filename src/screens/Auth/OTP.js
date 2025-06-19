@@ -9,13 +9,14 @@ import OTPInputView from '@twotalltotems/react-native-otp-input';
 import { colors, fonts } from '../../utils'
 import { Heading, Regular } from '../../components/Typography'
 import { MyButton } from '../../components/Buttons'
-import { CODE_VERIFY } from '../../DAL'
+import { CODE_VERIFY, EMAIL_VERIFY } from '../../DAL'
 
 const OTP = ({ navigation, route }) => {
 	const { email } = route.params;
 	const interval = useRef();
 	const [countDown, setCountDown] = useState(30);
 	const [error, setError] = useState("")
+	const [loading, setLoading] = useState(false)
 
 
 	useEffect(() => {
@@ -46,16 +47,12 @@ const OTP = ({ navigation, route }) => {
 						{email}
 					</Regular>
 				</View>
-				<Regular align='center' color={colors.tomato} style={{ marginTop: 10 }}>
-					{error}
-				</Regular>
-
 			</View>
 		)
 	}
 
 	const onSubmit = async ({ code }) => {
-		if (code.length != 6) setError("Please Enter The OTP")
+		if (code.length != 6) setError("Please enter all 6 digits of otp")
 		else {
 			setError("")
 			const res = await CODE_VERIFY({ data: { verification_code: code, email } })
@@ -84,7 +81,7 @@ const OTP = ({ navigation, route }) => {
 					<Regular color={colors.icon} fontFamily="b">{"Don't receive email?"}</Regular>
 					<TouchableOpacity
 						onPress={handlePress}
-						disabled={countDown != 0}
+						disabled={(countDown != 0) || loading}
 						hitSlop={{ left: 10, bottom: 10, top: 10, right: 10 }}
 						style={[__styles.forgotPasswordView, { marginTop: 5 }]} >
 						{countDown != 0 ?
@@ -143,6 +140,9 @@ const OTP = ({ navigation, route }) => {
 
 							</View>
 
+							<Regular color={colors.tomato} style={{ marginTop: 0 }}>
+								{error}
+							</Regular>
 
 
 							<MyButton

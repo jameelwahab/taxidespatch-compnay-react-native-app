@@ -1,7 +1,7 @@
-import { View, TouchableOpacity } from 'react-native'
+import { View, TouchableOpacity, Image } from 'react-native'
 import React, { useEffect, useState } from 'react'
 import RootView from '../../components/RootView'
-import { colors, icons } from '../../utils'
+import { IMG_URL, colors, icons } from '../../utils'
 import { Heading, Regular } from '../../components/Typography'
 import { Row } from '../../UIComponents/FlexViews'
 import routes from '../../navigations/routes'
@@ -10,18 +10,25 @@ import { LOGOUT } from '../../DAL'
 import { storage } from '../../functions/mmkv'
 
 const Accounts = ({ navigation, route }) => {
-	const [token, setToken] = useState("")
+	const [user, setUser] = useState({})
 
 	useEffect(() => {
-		setToken(storage.getString("token"))
+		setUser(JSON.parse(storage.getString("user")))
 	}, [])
 
 	const headerView = () => {
 		return (
 			<View style={{ alignItems: "center", justifyContent: "center", marginTop: 15, zIndex: 1 }}>
-				{icons.johnSmith(undefined, 90, 100)}
-				<Heading>John Smith</Heading>
-				<Regular>johnsmith@gmail.com</Regular>
+				{user.logo != "" ?
+					<Image source={{ uri: IMG_URL + user.logo }} style={{ height: 90, width: 90, borderRadius: 100 }} />
+					:
+					<View style={{ height: 80, width: 80, borderRadius: 100, backgroundColor: colors.secondary + '50', alignItems: 'center', justifyContent: 'center' }}>
+						<Title fontSize={30}>{values.name[0]}</Title>
+					</View>
+
+				}
+				<Heading style={{ marginTop: 5 }}>{user.name}</Heading>
+				<Regular>{user.email}</Regular>
 			</View>
 		)
 	}
@@ -53,7 +60,7 @@ const Accounts = ({ navigation, route }) => {
 			icon: icons.logout,
 			action: () => {
 				storage.delete("token")
-				LOGOUT({ token }).then(_ => navigation.navigate(routes.login))
+				LOGOUT().then(_ => navigation.navigate(routes.login))
 			}
 		}
 	]

@@ -12,8 +12,6 @@ import { useFormik } from "formik"
 import { object, string } from "yup"
 import { LOGIN } from "../../DAL"
 import { storage } from "../../functions/mmkv"
-import { useDispatch } from "react-redux"
-import { setUserAndToken } from "../../redux/reducers/userSlice"
 
 let schemeLogin = object().shape({
 	email: string().email("Please type the correct email").required("Please enter your email"),
@@ -27,7 +25,7 @@ const Login = ({ navigation }) => {
 		initialValues: { email: "", password: "" },
 		onSubmit: async (val) => {
 			setLoading(true)
-			const res = await LOGIN({ data: {type:1, email: val.email, password: val.password } });
+			const res = await LOGIN({ data: { type: 1, email: val.email, password: val.password } });
 			if (!!res && res?.code == 200) {
 				storage.set("token", res.token)
 				storage.set("user", JSON.stringify(res.user))
@@ -35,7 +33,6 @@ const Login = ({ navigation }) => {
 				setLoading(false)
 			}
 			else {
-				setFieldError("email", "Invalid Email or Password")
 				setLoading(false)
 			}
 		},
@@ -63,13 +60,6 @@ const Login = ({ navigation }) => {
 					</View>
 
 					<View style={{ marginTop: 10 }}>
-						<Row alignItems="center" justifyContent="center">
-							{(!!errors && (touched.email || touched.password)) &&
-								<Regular align='center' color={colors.tomato}>
-									{!!errors.email ? errors.email : errors.password}
-								</Regular>
-							}
-						</Row>
 						<MyInputs
 							label="Email"
 							value={values.email}
@@ -77,6 +67,12 @@ const Login = ({ navigation }) => {
 							placeholder="Johnsmith@gmail.com"
 							style={{ width: "100%" }}
 						/>
+
+						{(!!errors.email && touched.email) &&
+							<Regular color={colors.tomato}>
+								{errors.email}
+							</Regular>
+						}
 
 						<MyInputs
 							label="Password"
@@ -86,6 +82,13 @@ const Login = ({ navigation }) => {
 							onBlur={handleBlur("password")}
 							isPassword={true}
 						/>
+
+						{(!!errors.password && touched.password) &&
+							<Regular color={colors.tomato}>
+								{errors.password}
+							</Regular>
+						}
+
 						<Row justifyContent="flex-end">
 							<TouchableOpacity
 								hitSlop={{ top: 10, left: 10, right: 10, bottom: 10 }}

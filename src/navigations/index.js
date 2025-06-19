@@ -33,8 +33,8 @@ const MainStack = () => {
 
 	return (
 		<Stack.Navigator
-		initialRouteName={storage.getString("token") ? routes.drawer : routes.login}
-		 screenOptions={{ headerShown: false }}>
+			initialRouteName={storage.getString("token") ? routes.drawer : routes.login}
+			screenOptions={{ headerShown: false }}>
 			<Stack.Screen name={routes.login} component={Login} />
 
 			<Stack.Screen name={routes.forgotPass} component={ForgotPass} />

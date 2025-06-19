@@ -1,7 +1,7 @@
 import MyHeader from "../../../components/MyHeader"
 import RootView from "../../../components/RootView"
-import { Image, Pressable, View, VirtualizedList } from "react-native"
-import { colors, icons } from "../../../utils"
+import { Image, Pressable, View } from "react-native"
+import { IMG_URL, colors, icons } from "../../../utils"
 import { IconButton } from "../../../components/Buttons"
 import { useEffect, useState } from "react"
 import ImageSelector from "../../../components/ImageSelector"
@@ -10,9 +10,9 @@ import { useFormik } from "formik"
 import MyInputs from "../../../components/MyInputs"
 import MyKeyboardAvoidingView from "../../../components/MyKeyboardAvoidingView"
 import { storage } from "../../../functions/mmkv"
-import { Description, Regular, Title } from "../../../components/Typography"
+import { Description, Title } from "../../../components/Typography"
 import { object, string, } from "yup"
-import { UPDATE_COMPANY_INFO, UPLOAD_TO_S3 } from "../../../DAL"
+import { UPDATE_COMPANY_INFO, UPLOAD_SINGAL_IMAGE } from "../../../DAL"
 import routes from "../../../navigations/routes"
 
 const schema = object().shape({
@@ -27,6 +27,7 @@ const schema = object().shape({
 
 const EditProfile = ({ navigation }) => {
 	const [showCameraModel, setShowCameraModel] = useState(false)
+	const [loading, setLoading] = useState(false);
 
 	const { values, handleChange, setFieldValue, errors, setErrors, touched, handleSubmit } = useFormik({
 		initialValues: {
@@ -38,39 +39,37 @@ const EditProfile = ({ navigation }) => {
 		},
 		validationSchema: schema,
 		onSubmit: async (val) => {
-			const img_res = await uploadImg();
-
-			if (typeof img_res == "string")
-				setFieldValue("logo", { uri: img_res });
-
-			const res = await UPDATE_COMPANY_INFO({
-				data: {
-					email: val.email,
-					name: val.name,
-					contact_number: val.contact_number,
-					address: val.address,
+			setLoading(true)
+			const img_res = values.logo == undefined || typeof values.logo == 'string' ? "true" : await uploadImg();
+			if (typeof img_res == "string") {
+				const res = await UPDATE_COMPANY_INFO({
+					data: {
+						email: val.email,
+						name: val.name,
+						contact_number: val.contact_number,
+						address: val.address,
+						logo: img_res,
+					}
+				})
+				if (!!res && res.code == 200) {
+					storage.delete("user")
+					storage.set("user", JSON.stringify(res.company));
+					navigation.navigate(routes.drawer, { route: routes.accounts })
 				}
-			})
-			if (!!res && res.code == 200) {
-				storage.delete("user")
-				storage.set("user", JSON.stringify(res.company));
-				navigation.goBack()
 			}
 
+			setLoading(false)
 		}
 	})
 
-	console.log(errors)
-
 	const uploadImg = async () => {
-		if (!!values.logo) {
-			const file = new FormData()
-			file.append("file", values.logo)
-			return UPLOAD_TO_S3({ file: file })
-				.then(res => res.path).catch(_ => undefined)
-		}
-		return undefined
+		const file = new FormData()
+		file.append("file", values.logo)
+		return UPLOAD_SINGAL_IMAGE({ file })
+			.then(res => res.path).catch(_ => undefined)
 	}
+
+
 
 	useEffect(() => {
 		const user = JSON.parse(storage.getString("user"));
@@ -81,13 +80,16 @@ const EditProfile = ({ navigation }) => {
 
 
 	const headerView = () => {
+		function imgCheck() {
+			return typeof values.logo == "string" ? IMG_URL + values.logo : values.logo.uri
+		}
 		return (
 			<View style={{ alignItems: "center", justifyContent: "center", marginTop: 20 }}>
 				<View style={{ borderRadius: 100, }}>
 					{!!values.logo ?
 						<Pressable
 						>
-							<Image source={{ uri: values.logo.uri }} style={{ height: 80, width: 80, borderRadius: 100 }} />
+							<Image source={{ uri: imgCheck() }} style={{ height: 80, width: 80, borderRadius: 100 }} />
 						</Pressable>
 						:
 						<View style={{ height: 80, width: 80, borderRadius: 100, backgroundColor: colors.secondary + '50', alignItems: 'center', justifyContent: 'center' }}>
@@ -162,6 +164,7 @@ const EditProfile = ({ navigation }) => {
 				{headerView()}
 				{formsView()}
 				<MyButton
+					loading={loading}
 					title="Save"
 					handlePress={handleSubmit}
 				/>

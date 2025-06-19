@@ -1,7 +1,4 @@
 export { LOGIN, EMAIL_VERIFY, CODE_VERIFY, RESET_PASSWORD as CHANGE_PASSWORD, LOGOUT } from "./auth"
-
-export { UPLOAD_TO_S3 } from './s3'
 export { UPDATE_COMPANY_INFO } from "./company"
 export { DRIVERS_LIST, DRIVERS_DETAIL, DELETE_DRIVER, ADD_DRIVER, UPDATE_DRIVER, CAR_CATEGORIES } from "./driver"
-
 export { UPLOAD_SINGAL_IMAGE, UPLOAD_MULTIPLE_IMAGE } from "./upload"

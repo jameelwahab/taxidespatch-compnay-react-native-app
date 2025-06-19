@@ -1,17 +1,36 @@
-import { View, StyleSheet, TouchableOpacity } from "react-native"
+import { View, StyleSheet } from "react-native"
 import RootView from "../../components/RootView"
-import { Description, Heading, Regular } from "../../components/Typography"
-import { Formik } from "formik"
+import { Heading, Regular } from "../../components/Typography"
+import { useFormik } from "formik"
 import MyInputs from "../../components/MyInputs"
-import { colors, icons } from "../../utils"
+import { colors } from "../../utils"
 import { MyButton } from "../../components/Buttons"
-import { Row } from "../../UIComponents/FlexViews"
 import routes from "../../navigations/routes"
 import MyKeyboardAvoidingView from "../../components/MyKeyboardAvoidingView"
 import { CHANGE_PASSWORD } from "../../DAL"
+import { object, ref, string } from 'yup'
+
+const scheme = object().shape({
+	password: string().required("Please enter the password"),
+	confirm_password: string()
+		.oneOf([ref("password")], "Password and confirm ins't the same")
+		.required("Please enter the confirm password"),
+})
 
 const ChangePass = ({ navigation, route }) => {
 	const { email } = route.params;
+
+	const { values, handleChange, handleSubmit, handleBlur, touched, errors } = useFormik({
+		initialValues: { password: "", confirm_password: "" },
+		validationSchema: scheme,
+		onSubmit: async (val) => {
+			const res = await CHANGE_PASSWORD({ data: { ...val, email } })
+			if (!!res && res.code == 200) {
+				navigation.navigate(routes.login)
+			}
+		},
+	})
+
 	return (
 		<RootView >
 			<MyKeyboardAvoidingView>
@@ -26,46 +45,43 @@ const ChangePass = ({ navigation, route }) => {
 						</Regular>
 					</View>
 
-					<Formik
-						initialValues={{ password: "", confirm_password: "" }}
-						onSubmit={async (val) => {
-							const res = await CHANGE_PASSWORD({ data: { ...val, email } })
-							if (!!res && res.code == 200) {
-								navigation.navigate(routes.login)
-							}
-						}}
-					>
-						{({ values, handleChange, handleSubmit, handleBlur }) =>
-							<View style={{ marginTop: 10 }}>
+					<View style={{ marginTop: 10 }}>
 
-								<MyInputs
-									label="Password"
-									placeholder=""
-									value={values?.password}
-									handleChange={handleChange("password")}
-									onBlur={handleBlur("password")}
-									style={{ width: "100%" }}
-									isPassword={true}
-								/>
+						<MyInputs
+							label="Password"
+							placeholder=""
+							value={values?.password}
+							handleChange={handleChange("password")}
+							onBlur={handleBlur("password")}
+							style={{ width: "100%" }}
+							isPassword={true}
+						/>
+						{(!!errors.password && touched.password) &&
+							<Regular color={colors.tomato}>
+								{errors.password}
+							</Regular>
+						}
+						<MyInputs
+							label="Confirm Password"
+							placeholder=""
+							value={values?.confirm_password}
+							handleChange={handleChange("confirm_password")}
+							onBlur={handleBlur("password")}
+							style={{ width: "100%" }}
+							isPassword={true}
+						/>
+						{(!!errors.confirm_password && touched.confirm_password) &&
+							<Regular color={colors.tomato}>
+								{errors.confirm_password}
+							</Regular>
+						}
 
-								<MyInputs
-									label="Confirm Password"
-									placeholder=""
-									value={values?.confirm_password}
-									handleChange={handleChange("confirm_password")}
-									onBlur={handleBlur("password")}
-									style={{ width: "100%" }}
-									isPassword={true}
-								/>
-
-
-								<MyButton
-									handlePress={handleSubmit}
-									title="Reset"
-									style={{ marginTop: 30, }}
-									letterSpacing={3} />
-							</View>}
-					</Formik>
+						<MyButton
+							handlePress={handleSubmit}
+							title="Reset"
+							style={{ marginTop: 30, }}
+							letterSpacing={3} />
+					</View>
 				</View >
 			</MyKeyboardAvoidingView>
 		</RootView >
