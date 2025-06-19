@@ -26,7 +26,7 @@ const Driver = ({ navigation }) => {
 	}
 
 	const getDriversListFromServer = async () => {
-		const res = await DRIVERS_LIST({ navigation, page: pagingRef.current.page, searchText: "" })
+		let res = await DRIVERS_LIST({ navigation, page: pagingRef.current.page, searchText: "" });
 		if (res.code == 200) {
 			let count = pagingRef.current.page == 0 ? res?.drivers.length : (res?.drivers.length + drivers.length)
 			if (count < res?.total_count) {

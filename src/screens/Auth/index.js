@@ -27,12 +27,11 @@ const Login = ({ navigation }) => {
 		initialValues: { email: "", password: "" },
 		onSubmit: async (val) => {
 			setLoading(true)
-			const res = await LOGIN({ data: { email: val.email, password: val.password } });
+			const res = await LOGIN({ data: {type:1, email: val.email, password: val.password } });
 			if (!!res && res?.code == 200) {
-				
 				storage.set("token", res.token)
 				storage.set("user", JSON.stringify(res.user))
-				navigation.popTo(routes.drawer)
+				navigation.navigate(routes.drawer)
 				setLoading(false)
 			}
 			else {
