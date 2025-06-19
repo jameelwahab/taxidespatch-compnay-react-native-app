@@ -23,7 +23,7 @@ const Accounts = ({ navigation, route }) => {
 					<Image source={{ uri: IMG_URL + user.logo }} style={{ height: 90, width: 90, borderRadius: 100 }} />
 					:
 					<View style={{ height: 80, width: 80, borderRadius: 100, backgroundColor: colors.secondary + '50', alignItems: 'center', justifyContent: 'center' }}>
-						<Title fontSize={30}>{values.name[0]}</Title>
+						<Title fontSize={30}>{user.name[0]}</Title>
 					</View>
 
 				}
@@ -60,7 +60,8 @@ const Accounts = ({ navigation, route }) => {
 			icon: icons.logout,
 			action: () => {
 				storage.delete("token")
-				LOGOUT().then(_ => navigation.navigate(routes.login))
+				storage.delete("user")
+				LOGOUT().then(_ => navigation.popTo(routes.login))
 			}
 		}
 	]

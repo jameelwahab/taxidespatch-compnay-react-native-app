@@ -48,7 +48,7 @@ const EditProfile = ({ navigation }) => {
 						name: val.name,
 						contact_number: val.contact_number,
 						address: val.address,
-						logo: img_res,
+						logo: img_res == "true" ? "" : img_res,
 					}
 				})
 				if (!!res && res.code == 200) {

@@ -17,7 +17,6 @@ const MyBottomTabs = ({ navigation, route }) => {
 
 	useEffect(() => {
 		setUser(JSON.parse(storage.getString("user")))
-		console.log(JSON.parse(storage.getString("user")))
 	}, [route])
 
 	return (
