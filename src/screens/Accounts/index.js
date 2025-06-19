@@ -9,13 +9,12 @@ import MyHeader from '../../components/MyHeader'
 import { LOGOUT } from '../../DAL'
 import { storage } from '../../functions/mmkv'
 
-const Accounts = ({ navigation }) => {
+const Accounts = ({ navigation, route }) => {
 	const [token, setToken] = useState("")
 
 	useEffect(() => {
 		setToken(storage.getString("token"))
 	}, [])
-
 
 	const headerView = () => {
 		return (

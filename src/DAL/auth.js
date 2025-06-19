@@ -24,20 +24,16 @@ export const RESET_PASSWORD = ({ data }) => invokeApi({
 	postData: data,
 })
 
-export const CHANGE_PASSWORD = ({ token, data }) => invokeApi({
+export const CHANGE_PASSWORD = ({ data }) => invokeApi({
 	path: "api/app_api/change_password",
 	method: "PUT",
 	postData: data,
-	headers: {
-		"x-sh-auth": token
-	}
 })
 
-export const LOGOUT = ({ token }) => invokeApi({
+export const LOGOUT = () => invokeApi({
 	path: "api/app_api/logout",
 	headers: {
 		"logout_from": "all",
-		"x-sh-auth": token
 	}
 })
 

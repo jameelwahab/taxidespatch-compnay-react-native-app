@@ -44,7 +44,7 @@ const Login = ({ navigation }) => {
 	useEffect(() => {
 		const token = storage.getString("token")
 		if (!!token && token != "") {
-			// navigation.navigate(routes.drawer)
+			navigation.navigate(routes.drawer)
 		}
 	}, [])
 

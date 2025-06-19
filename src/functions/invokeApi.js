@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { domain } from '../utils';
+import { storage } from './mmkv';
 
 const invokeApi = async ({
 	path = "",
@@ -9,10 +10,15 @@ const invokeApi = async ({
 	headers,
 }) => {
 
+	const token = storage.getString("token");
+
 	const reqObj = {
 		method,
 		url: domain + path,
-		headers
+		headers: {
+			...headers,
+			"x-sh-auth": token
+		}
 	}
 
 
