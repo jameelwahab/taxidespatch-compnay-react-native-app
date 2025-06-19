@@ -182,6 +182,7 @@ const MyCalender = forwardRef(({ onDateSelected, minimum, maximun }, ref) => {
 								}}
 								onDayPress={(day) => {
 									setIsVisible(false);
+									// console.log(day)
 									onDateSelected?.(dayjs(day.dateString, "YYYY-MM-DD"), type);
 								}}
 								renderHeader={() => null}

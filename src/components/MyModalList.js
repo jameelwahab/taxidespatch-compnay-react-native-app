@@ -38,14 +38,14 @@ const MyModalList = forwardRef(({ list = [], title, onSelected }, ref) => {
 			<View style={{ backgroundColor: colors.white, marginTop: 'auto', padding: 15 }}>
 				<SafeAreaView>
 					<Row alignItems="center" justifyContent="space-between">
-						<Title>{title || "Watashi wa"}</Title>
+						<Title>{title}</Title>
 						<IconButton color={colors.primary + '22'} icon={() => icons.cross(colors.primary, 17)} handlePress={closeModal} />
 					</Row>
 
 					<FlatList
 						data={list}
 						style={{ marginHorizontal: -15 }}
-						KeyExtector={(_, index) => index.toString()}
+						KeyExtector={(item, index) => item?._id}
 						renderItem={({ item }) =>
 							<TouchableHighlight
 								onPress={() => {
@@ -55,7 +55,7 @@ const MyModalList = forwardRef(({ list = [], title, onSelected }, ref) => {
 								style={{ padding: 15 }}
 								underlayColor={colors.lightBG}
 							>
-								<Regular fontFamily="S">{item}</Regular>
+								<Regular fontFamily="S">{item?.name}</Regular>
 							</TouchableHighlight>
 						}
 					/>

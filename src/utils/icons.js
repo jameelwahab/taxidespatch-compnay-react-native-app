@@ -102,5 +102,6 @@ export const icons = {
 
 	personWithChild: (color = undefined, size = 20) => <Image source={require("../assets/icons/withChild.png")} style={{ height: size, width: size, tintColor: color }} />,
 	totalbags: (color = undefined, size = 20) => <Image source={require("../assets/icons/suitcase.png")} style={{ height: size, width: size, tintColor: color }} />,
+	emptyBox: (color = undefined, size = 20) => <Image source={require("../assets/icons/empty-box.png")} style={{ height: size, width: size, tintColor: color }} />,
 
 }

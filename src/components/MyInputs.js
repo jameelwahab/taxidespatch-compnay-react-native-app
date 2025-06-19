@@ -20,10 +20,12 @@ const MyInputs = ({
 	autoFocus = false,
 	multiline = false,
 	enabled = true,
+	errorMessage = "",
+	showError = false,
 }) => {
 	const [showPassword, setShowPassword] = useState(false)
 
-
+// console.log(label,value)
 	const textInputView = () => {
 		return (
 			<View style={[{ marginTop: 10 }, style]}>
@@ -49,9 +51,9 @@ const MyInputs = ({
 							keyboardType={isNumber ? "decimal-pad" : isEmail ? "email-address" : "default"}
 							secureTextEntry={isPassword ? !showPassword : false}
 							// multiline={multiline}
-							render={innerProps => (
-								<NativeTextInput {...innerProps}
-									style={[{ paddingHorizontal: 12, height: HP('2'), },]} />)}
+							// render={innerProps => (
+							// 	<NativeTextInput {...innerProps}
+							// 		style={[{ paddingHorizontal: 12, height: HP('2'), },]} />)}
 						/>
 					</Flex>
 					{isPassword ?
@@ -63,6 +65,7 @@ const MyInputs = ({
 						</TouchableOpacity> :
 						rightIcon ? rightIcon() : null}
 				</View>
+				{showError && <Description fontSize={12} style={{ marginTop: 3, marginLeft: 3 }} fontFamily='R' color={colors.danger}>{errorMessage}</Description>}
 			</View>
 		)
 	}

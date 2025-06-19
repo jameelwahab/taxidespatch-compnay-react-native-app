@@ -12,8 +12,8 @@ const PhoneInput = ({
   handleBlur,
   value,
   handleChange,
-  error,
-  touched,
+  showError,
+  errorMessage,
   isPassword,
   isEmail,
   placeholder,
@@ -55,8 +55,8 @@ const PhoneInput = ({
             />
           </Flex>
         </View>
-        {touched && error &&
-          <Description color={colors.danger} style={{ marginTop: 2 }} >{error}</Description>}
+        {showError &&
+          <Description fontSize={12} style={{ marginTop: 3, marginLeft: 3 }} fontFamily='R' color={colors.danger}>{errorMessage}</Description>}
       </View>
       <CountryModal
         isVisible={isCountryPickterVisible}

@@ -21,6 +21,7 @@ import ChangePassword from '../screens/Accounts/ChangePassword';
 import AddAdress from '../screens/Job/AddAdress';
 import MapView from '../screens/Job/MapView';
 import Tracking from '../screens/Job/Tracking.js';
+import { storage } from '../functions/mmkv.js';
 
 const Stack = createNativeStackNavigator();
 
@@ -31,7 +32,9 @@ const MainStack = () => {
 	}, [])
 
 	return (
-		<Stack.Navigator screenOptions={{ headerShown: false }}>
+		<Stack.Navigator
+		initialRouteName={storage.getString("token") ? routes.drawer : routes.login}
+		 screenOptions={{ headerShown: false }}>
 			<Stack.Screen name={routes.login} component={Login} />
 
 			<Stack.Screen name={routes.forgotPass} component={ForgotPass} />

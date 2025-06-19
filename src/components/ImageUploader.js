@@ -4,36 +4,46 @@ import { Flex, Row } from "../UIComponents/FlexViews"
 import { colors, icons } from "../utils"
 import Model from "react-native-modal"
 import ImagePicker from "react-native-image-crop-picker";
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { IconButton } from "./Buttons"
 import ImageSelector from "./ImageSelector"
 import ImageView from "react-native-image-viewing";
 import isArray from "../functions/isArray"
 import isObject from "../functions/isObject"
 import ImageZoomer from "./ImageZoomer"
+import breakReference from "../functions/breakReference"
 
 const imageSize = (Dimensions.get("window").width - 70) / 5;
 const ImageUploader = ({
 	style = undefined,
 	label = "Upload Image",
 	multiple = false,
-	defaultImg = undefined
+	defaultImg = undefined,
+	onImageSelected,
+	showError,
+	errorMessage,
 }) => {
 	const [img, setImg] = useState(null)
 	const [showCameraModel, setShowCameraModel] = useState(false)
 	const [selectImg, setSelectImg] = useState({ img: [], index: 0 })
 
-	const closeModal = () => setShowCameraModel(false)
+	const closeModal = () => setShowCameraModel(false);
+
+
 
 
 	const removeImage = (index) => {
 		if (img.length == 0) {
 			setImg(null)
+			onImageSelected?.(null)
 		} else {
 			img.splice(index, 1);
+			setImg([...img])
+			onImageSelected?.([...img])
 		}
-		setImg([...img])
 	}
+
+
 	return (
 		<View style={[{ marginTop: 15 }, style]}>
 			<Regular fontFamily="B">{label}</Regular>
@@ -62,7 +72,10 @@ const ImageUploader = ({
 						</TouchableOpacity>
 						<Pressable
 							hitSlop={{ top: 5, bottom: 5, left: 5, right: 5 }}
-							onPress={() => setImg(null)}
+							onPress={() => {
+								setImg(null)
+								onImageSelected?.(null)
+							}}
 							style={__styles.removeImageView}>
 							{icons.cross(colors.white,)}
 						</Pressable>
@@ -78,6 +91,7 @@ const ImageUploader = ({
 						</Flex>
 					</TouchableOpacity>}
 			</Row>
+			{showError && <Description fontSize={12} style={{ marginTop: 3, marginLeft: 3 }} fontFamily='R' color={colors.danger}>{errorMessage}</Description>}
 			{/* <Row alignItems="center" justifyContent="space-between">
 					<Row alignItems="center">
 						{!!img ?
@@ -105,11 +119,14 @@ const ImageUploader = ({
 				isVisible={showCameraModel}
 				closeModal={closeModal}
 				onImagePicked={(res) => {
+					let imgs = breakReference(img)
 					if (multiple) {
-						setImg((old) => !!old ? [...old, ...res] : res)
+						imgs = !!imgs ? [...imgs, ...res] : res
 					} else {
-						setImg(res)
+						imgs = res
 					}
+					setImg(imgs)
+					onImageSelected?.(imgs)
 				}}
 			/>
 			<ImageZoomer

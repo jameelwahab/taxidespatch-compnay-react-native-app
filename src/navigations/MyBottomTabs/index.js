@@ -14,7 +14,7 @@ import { Flex } from '../../UIComponents/FlexViews';
 const MyBottomTabs = () => {
 	const [curRoute, setCurRoute] = useState("");
 	const Tab = createBottomTabNavigator();
-	console.log(curRoute, "curRoute")
+
 	const myTabbarButton = (text, icon, route, onPress) => {
 		const isSelected = route == curRoute;
 		return (
@@ -75,7 +75,6 @@ const MyBottomTabs = () => {
 					}
 				},
 			}}
-
 			screenOptions={{
 				tabBarButton: (props) => <TouchableOpacity activeOpacity={1} {...props} />,
 				headerShown: false,
@@ -89,6 +88,7 @@ const MyBottomTabs = () => {
 				tabBarActiveTintColor: colors.white,
 				tabBarInactiveTintColor: "#7E818F",
 				// animation:"shift",
+				
 
 
 			}}>
