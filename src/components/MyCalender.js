@@ -15,7 +15,7 @@ const MyCalender = forwardRef(({ onDateSelected, minimum, maximun }, ref) => {
 	const [minDate, setMinDate] = useState(!!minimum ? minimum : null);
 
 	const openModal = (date, type = "", minimimDate = undefined) => {
-		setDate(!!date ? dayjs(date).format("YYYY-MM-DD") : dayjs().format("YYYY-MM-DD"));
+		setDate(!!date ? dayjs(date,"DD-MM-YYYY").format("YYYY-MM-DD") : dayjs().format("YYYY-MM-DD"));
 		setType(type);
 		if (!!minimimDate && !minimum) {
 			setMinDate(minimimDate);

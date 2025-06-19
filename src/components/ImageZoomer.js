@@ -9,7 +9,7 @@ import {
 import React, { useEffect, useState } from 'react';
 import ImageViewer from 'react-native-image-zoom-viewer';
 import Modal from 'react-native-modal';
-import { colors, icons } from '../utils';
+import { bucketUrl, colors, icons } from '../utils';
 // import downloadImage from '../functions/downloadImage';
 import { Title } from './Typography';
 
@@ -86,9 +86,9 @@ const ImageZoomer = ({
               onChange={(index) => setIndex(index)}
               saveToLocalByLongPress={false}
               imageUrls={!!list ?
-                list.map(x => ({ url: x?.uri })) :
+                list.map(x => ({ url: bucketUrl + x })) :
                 [
-                  { url: noUrl ? url : url },
+                  { url: noUrl ? url : bucketUrl + url },
                 ]}
               index={!!index ? index : 0}
               useNativeDriver={true}

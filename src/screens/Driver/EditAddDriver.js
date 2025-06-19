@@ -19,7 +19,7 @@ import * as Yup from 'yup';
 import PhoneInput from "../../components/PhoneInput";
 import SwiperFlatList from "react-native-swiper-flatlist";
 import { ADD_DRIVER, CAR_CATEGORIES, UPLOAD_MULTIPLE_IMAGE, UPLOAD_SINGAL_IMAGE } from "../../DAL";
-import { showErrorToast } from "../../functions/showToast";
+import { showErrorToast, showSuccessToast } from "../../functions/showToast";
 
 
 const width = Dimensions.get("screen").width
@@ -224,8 +224,9 @@ const EditAddDriver = ({ navigation, route }) => {
 			arr.push(UPLOAD_MULTIPLE_IMAGE({ file: fd6, navigation }))
 
 			let uploadedImages = await Promise.all(arr);
-			console.log(uploadedImages, "uploadedImages")
+			// console.log(uploadedImages, "uploadedImages")
 
+			console.log(data.current, "data.current")
 
 			let obj = {
 				first_name: data.current.firstName,
@@ -237,7 +238,7 @@ const EditAddDriver = ({ navigation, route }) => {
 				gender: data.current.gender,
 				email: data.current.email,
 				password: data.current.password,
-				license_no: data.current.licenceID,
+				licence_no: data.current.licenceID,
 				licence_expiry_date: dayjs(data.current.licenceExpiry, "DD-MM-YYYY").format("YYYY-MM-DD"),
 				licence_front_image: uploadedImages[1]?.path,
 				licence_back_image: uploadedImages[2]?.path,
@@ -254,7 +255,7 @@ const EditAddDriver = ({ navigation, route }) => {
 					images: uploadedImages[3]?.path,
 					insurance_info: {
 						insurance_id: data.current.insuranceid,
-						insurance_expiry_date: dayjs(data.current.insuranceExpiry, "DD-MM-YYYY").format("YYYY-MM-DD"),	
+						insurance_expiry_date: dayjs(data.current.insuranceExpiry, "DD-MM-YYYY").format("YYYY-MM-DD"),
 						insurance_documents: uploadedImages[4]?.path,
 					},
 					mot_info: {
@@ -262,10 +263,10 @@ const EditAddDriver = ({ navigation, route }) => {
 						mot_expiry_date: dayjs(data.current.motExpiry, "DD-MM-YYYY").format("YYYY-MM-DD"),
 						mot_documents: uploadedImages[5]?.path,
 					},
-					license_info: {
-						license_id: data.current.taxiID,
-						license_expiry_date: dayjs(data.current.taxiExpiry, "DD-MM-YYYY").format("YYYY-MM-DD"),
-						license_documents: uploadedImages[6].path,
+					taxi_licence_info: {
+						licence_id: data.current.taxiID,
+						licence_expiry_date: dayjs(data.current.taxiExpiry, "DD-MM-YYYY").format("YYYY-MM-DD"),
+						licence_documents: uploadedImages[6].path,
 					},
 				},
 

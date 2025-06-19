@@ -1,45 +1,93 @@
-import { colors, icons } from "../../utils"
-import { StyleSheet, View, Image, TouchableOpacity, FlatList, StatusBar, Pressable, Share, Linking } from "react-native"
+import { bucketUrl, colors, icons } from "../../utils"
+import { StyleSheet, View, Image, TouchableOpacity, FlatList, StatusBar, Pressable, Share, Linking, Alert } from "react-native"
 import { Flex, Row } from "../../UIComponents/FlexViews"
 import { Description, Heading, Regular } from "../../components/Typography"
 import { IconButton } from "../../components/Buttons"
 import ImageView from "react-native-image-viewing";
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import RootView from "../../components/RootView"
 import routes from "../../navigations/routes"
 import MyHeader from "../../components/MyHeader"
+import { DELETE_DRIVER, DRIVERS_DETAIL } from "../../DAL"
+import isObject from "../../functions/isObject"
+import MyLoader from "../../components/MyLoader"
+import MyImage from "../../components/MyImage"
+import dayjs from "dayjs"
+import ImageZoomer from "../../components/ImageZoomer"
+import { showSuccessToast } from "../../functions/showToast"
 
 const DriverDetails = ({ navigation, route }) => {
-	const { item, edit } = route.params
-	const [selectedImg, setSelectedImg] = useState({ isVisible: false, img: [{ uri: "" }], index: 0 })
-	// const { top } = useSafeAreaInsets()
+	const ref_options = useRef()
+	const { item, edit, driverId ,callback} = route.params
+	const [selectedImg, setSelectedImg] = useState({ isVisible: false, img: [], index: 0 })
+	const [driver, setDriver] = useState(null);
+	const [loader, setLoader] = useState(false);
+
+
+	const onSelect = (item) => {
+		const { value } = item;
+		ref_options?.current?.closeModal();
+		setTimeout(() => {
+			if (value == 'delete') {
+				Alert.alert("Delete", "Are you sure you want to delete this driver?", [
+					{ text: "No" },
+					{ text: "Yes", onPress: () => deleteFromServer() },
+				])
+
+			}
+
+		}, 200);
+	}
+
+	const deleteFromServer = async () => {
+		setLoader(true)
+		let resp = await DELETE_DRIVER({ navigation, driverId })
+		setLoader(false)
+		if (resp.code == 200) {
+			showSuccessToast(resp?.message)
+			callback?.(driverId, null)
+			navigation.goBack()
+		}
+	}
+
+	const getDriverDetails = async () => {
+		let resp = await DRIVERS_DETAIL({ navigation, driverId })
+		if (resp.code == 200) {
+			setDriver(resp?.driver)
+			setLoader(false)
+		} else {
+			setLoader(false)
+		}
+	}
+
+	useEffect(() => {
+		setLoader(true)
+		getDriverDetails()
+	}, [])
 
 	const profileView = () => {
-
 		return (
-			<View
-				style={[__styles.profile_container, {}]}>
-
-
-
+			<View style={[__styles.profile_container, {}]}>
 				<View style={{ alignItems: "center", justifyContent: "center", marginVertical: 20 }}>
 					<View style={{}}>
-						<Image source={{ uri: item.profile }}
-							style={{ width: 70, height: 70, borderRadius: 50 }}
+						<MyImage
+							source={{ uri: bucketUrl + driver?.image }}
+							style={{ width: 70, height: 70, }}
+							imageStyle={{ borderRadius: 50 }}
 						/>
 					</View>
 
 					<View style={{ alignItems: "center", marginTop: 10 }}>
-						<Heading fontFamily="B" color={colors.white}>{item.name}</Heading>
-						<Regular color={colors.white}>{item.number}</Regular>
+						<Heading fontFamily="B" color={colors.white}>{driver?.first_name + " " + driver?.last_name}</Heading>
+						<Regular color={colors.white}>{driver?.contact_number}</Regular>
 					</View>
 
 					<View style={{ marginTop: 15, marginBottom: 10 }}>
 						<Row>
 							<IconButton
 								handlePress={() => {
-									Linking.openURL(`sms:03013636007`)
+									Linking.openURL(`sms:${driver?.contact_number}`)
 								}}
 								icon={() => icons.message2(colors.white)}
 								color={colors.white + '00'}
@@ -48,7 +96,7 @@ const DriverDetails = ({ navigation, route }) => {
 							/>
 							<IconButton
 								handlePress={() => {
-									Linking.openURL(`tel:03013636007`)
+									Linking.openURL(`tel:${driver?.contact_number}`)
 								}}
 								icon={() => icons.phone(colors.white)}
 								color={colors.white + '00'}
@@ -56,7 +104,7 @@ const DriverDetails = ({ navigation, route }) => {
 								size={40}
 							/>
 							<IconButton
-								handlePress={() => Linking.openURL('whatsapp://send?text=&phone=03013636007')}
+								handlePress={() => Linking.openURL(`whatsapp://send?text=&phone=${driver?.contact_number}`)}
 								icon={() => icons.whatsapp(colors.white)}
 								color={colors.white + '00'}
 								style={{ borderWidth: 1, borderColor: colors.white, marginRight: 15 }}
@@ -73,55 +121,62 @@ const DriverDetails = ({ navigation, route }) => {
 
 	const summaryView = () => {
 
-		const context = [
-			{
-				for: "Car Info",
-				values: [
-				]
-			}
-		]
-
 		const __renderItem = ({ item, index }) => {
-			if (item.type == "imgs")
+			if (item?.type == "imgs" || item?.type == "img") {
+
+				let images;
+				if (item?.type == "imgs") {
+					images = item?.innerValueKey2 ? driver[item?.valueKey][item?.innerValueKey][item?.innerValueKey2] : driver[item?.valueKey][item?.innerValueKey]
+				} else {
+					images = item?.valueKey.map(el => driver[el]);
+				}
 				return (
 					<View style={{ marginTop: 10 }}>
 						<Row style={{}}>
-							{item.imgs.map((el, index) => index < 4 &&
+							{images.map((el, index) => index < 4 &&
 								<TouchableOpacity
 									style={{ marginRight: 10 }}
 									key={index}
-									onPress={() => setSelectedImg({ isVisible: true, img: item.imgs, index })}
+									onPress={() => setSelectedImg({ isVisible: true, img: images, index })}
 								>
 									<View style={{ borderRadius: 5, overflow: "hidden" }}>
 										{index == 3 &&
 											<View
 												style={{ zIndex: 1, backgroundColor: colors.black + '50', alignItems: 'center', justifyContent: "center", position: "absolute", width: "100%", height: "100%" }}>
-												<Description color={colors.white}>{item.imgs.length - 4 + "+"}</Description>
+												<Description color={colors.white}>{images.length - 4 + "+"}</Description>
 											</View>}
-										<Image source={el} style={{ width: 78, height: 78, }} />
+										<MyImage source={{ uri: bucketUrl + el }} style={{ width: 70, height: 70, }} />
 									</View>
 								</TouchableOpacity>
 							)}
 						</Row>
 					</View>
-
 				)
-			return (
-				<View>
-					<Row alignItems="center" justifyContent="space-between">
-						<Row alignItems="center">
-							<IconButton
-								disable
-								icon={() => item.icon(colors.primary, 15)}
-								size={25}
-								color={colors.primary + '22'}
-							/>
-							<Description style={{ marginLeft: 5 }}>{item.title}</Description>
+			} else {
+				return (
+					<View>
+						<Row alignItems="center" justifyContent="space-between">
+							<Row alignItems="center">
+								{item?.icon &&
+									<IconButton
+										disable
+										icon={() => item?.icon(colors.primary, 15)}
+										size={25}
+										color={colors.primary + '22'}
+									/>}
+								<Description style={{ marginLeft: 5 }}>{item?.title}</Description>
+							</Row>
+
+							<Regular style={{ textTransform: item?.dontCapitalize ? undefined : "capitalize", width: "60%" }} fontFamily="B" align="right">
+								{item?.type == "password" ? "*********" :
+									item?.type == "date" ? dayjs(driver?.[item?.valueKey]).format("DD-MM-YYYY") :
+										item?.innerValueKey2 ? driver[item?.valueKey][item?.innerValueKey][item?.innerValueKey2] :
+											item?.innerValueKey ? driver[item?.valueKey][item?.innerValueKey] :
+												driver[item?.valueKey]}</Regular>
 						</Row>
-						<Regular style={{ width: "60%" }} fontFamily="B" align="right">{item.value}</Regular>
-					</Row>
-				</View>
-			)
+					</View>
+				)
+			}
 		}
 
 		return (
@@ -131,20 +186,20 @@ const DriverDetails = ({ navigation, route }) => {
 					data={personalInfo}
 					style={{ marginBottom: 15 }}
 					ListHeaderComponent={
-						<Row  marginBottom={10} alignItems="center" justifyContent="space-between">
+						<Row marginBottom={10} alignItems="center" justifyContent="space-between">
 							<Heading color={colors.black}>{"Personal Info"}</Heading>
 							{edit != false &&
-							<TouchableOpacity
-								style={{ padding: 5,}}
-								onPress={() => navigation.navigate(routes.addEditDriver, {
-									item: personalInfo,
-									type: "Edit",
-									index: 0,
-									profile: item.profile,
-								})}
-							>
-								{icons.edit2(undefined, 13)}
-							</TouchableOpacity>}
+								<TouchableOpacity
+									style={{ padding: 5, }}
+									onPress={() => navigation.navigate(routes.addEditDriver, {
+										item: personalInfo,
+										type: "Edit",
+										index: 0,
+										profile: driver?.profile,
+									})}
+								>
+									{icons.edit2(undefined, 13)}
+								</TouchableOpacity>}
 						</Row>
 					}
 					ItemSeparatorComponent={<View style={{ height: 10 }} />}
@@ -160,17 +215,17 @@ const DriverDetails = ({ navigation, route }) => {
 						<Row marginBottom={10} alignItems="center" justifyContent="space-between">
 							<Heading color={colors.black}>{"Credentials Info"}</Heading>
 							{edit != false &&
-							<TouchableOpacity
-								style={{ padding: 5, }}
-								onPress={() => navigation.navigate(routes.addEditDriver, {
-									item: credentials,
-									type: "Edit",
-									index: 1,
-									profile: item.profile,
-								})}
-							>
-								{icons.edit2(undefined, 13)}
-							</TouchableOpacity>}
+								<TouchableOpacity
+									style={{ padding: 5, }}
+									onPress={() => navigation.navigate(routes.addEditDriver, {
+										item: credentials,
+										type: "Edit",
+										index: 1,
+										profile: driver?.profile,
+									})}
+								>
+									{icons.edit2(undefined, 13)}
+								</TouchableOpacity>}
 						</Row>
 					}
 					ItemSeparatorComponent={<View style={{ height: 10 }} />}
@@ -186,17 +241,17 @@ const DriverDetails = ({ navigation, route }) => {
 						<Row marginBottom={10} alignItems="center" justifyContent="space-between">
 							<Heading color={colors.black}>{"Licences Info"}</Heading>
 							{edit != false &&
-							<TouchableOpacity
-								style={{ padding: 5, }}
-								onPress={() => navigation.navigate(routes.addEditDriver, {
-									item: licence,
-									type: "Edit",
-									index: 2,
-									profile: item.profile,
-								})}
-							>
-								{icons.edit2(undefined, 13)}
-							</TouchableOpacity>}
+								<TouchableOpacity
+									style={{ padding: 5, }}
+									onPress={() => navigation.navigate(routes.addEditDriver, {
+										item: licence,
+										type: "Edit",
+										index: 2,
+										profile: driver?.profile,
+									})}
+								>
+									{icons.edit2(undefined, 13)}
+								</TouchableOpacity>}
 						</Row>
 					}
 					ItemSeparatorComponent={<View style={{ height: 10 }} />}
@@ -218,7 +273,7 @@ const DriverDetails = ({ navigation, route }) => {
 										item: [...carInfo, ...insuranceInfo, ...motInfo, ...taxiLicence],
 										type: "Edit",
 										index: 3,
-										profile: item.profile,
+										profile: driver?.profile,
 									})}
 								>
 									{icons.edit2(undefined, 13)}
@@ -239,17 +294,17 @@ const DriverDetails = ({ navigation, route }) => {
 						<Row marginBottom={10} alignItems="center" justifyContent="space-between">
 							<Heading color={colors.black} fontSize={15}>{"Car Insurance Info"}</Heading>
 							{edit != false &&
-							<TouchableOpacity
-								style={{ padding: 5,  }}
-								onPress={() => navigation.navigate(routes.addEditDriver, {
-									item: [...carInfo, ...insuranceInfo, ...motInfo, ...taxiLicence],
-									type: "Edit",
-									index: 3,
-									profile: item.profile,
-								})}
-							>
-								{icons.edit2(undefined, 13)}
-							</TouchableOpacity>}
+								<TouchableOpacity
+									style={{ padding: 5, }}
+									onPress={() => navigation.navigate(routes.addEditDriver, {
+										item: [...carInfo, ...insuranceInfo, ...motInfo, ...taxiLicence],
+										type: "Edit",
+										index: 3,
+										profile: driver?.profile,
+									})}
+								>
+									{icons.edit2(undefined, 13)}
+								</TouchableOpacity>}
 						</Row>
 					}
 					ItemSeparatorComponent={<View style={{ height: 10 }} />}
@@ -265,17 +320,17 @@ const DriverDetails = ({ navigation, route }) => {
 						<Row marginBottom={10} alignItems="center" justifyContent="space-between">
 							<Heading color={colors.black} fontSize={15}>{"Car MOT Info"}</Heading>
 							{edit != false &&
-							<TouchableOpacity
-								style={{ padding: 5}}
-								onPress={() => navigation.navigate(routes.addEditDriver, {
-									item: [...carInfo, ...insuranceInfo, ...motInfo, ...taxiLicence],
-									type: "Edit",
-									index: 3,
-									profile: item.profile,
-								})}
-							>
-								{icons.edit2(undefined, 13)}
-							</TouchableOpacity>}
+								<TouchableOpacity
+									style={{ padding: 5 }}
+									onPress={() => navigation.navigate(routes.addEditDriver, {
+										item: [...carInfo, ...insuranceInfo, ...motInfo, ...taxiLicence],
+										type: "Edit",
+										index: 3,
+										profile: driver?.profile,
+									})}
+								>
+									{icons.edit2(undefined, 13)}
+								</TouchableOpacity>}
 						</Row>
 					}
 					ItemSeparatorComponent={<View style={{ height: 10 }} />}
@@ -292,17 +347,17 @@ const DriverDetails = ({ navigation, route }) => {
 						<Row marginBottom={10} alignItems="center" justifyContent="space-between">
 							<Heading color={colors.black} fontSize={15}>{"Taxi licence Info"}</Heading>
 							{edit != false &&
-							<TouchableOpacity
-								style={{ padding: 5,  }}
-								onPress={() => navigation.navigate(routes.addEditDriver, {
-									item: [...carInfo, ...insuranceInfo, ...motInfo, ...taxiLicence],
-									type: "Edit",
-									index: 3,
-									profile: item.profile,
-								})}
-							>
-								{icons.edit2(undefined, 13)}
-							</TouchableOpacity>}
+								<TouchableOpacity
+									style={{ padding: 5, }}
+									onPress={() => navigation.navigate(routes.addEditDriver, {
+										item: [...carInfo, ...insuranceInfo, ...motInfo, ...taxiLicence],
+										type: "Edit",
+										index: 3,
+										profile: driver?.profile,
+									})}
+								>
+									{icons.edit2(undefined, 13)}
+								</TouchableOpacity>}
 						</Row>
 					}
 					ItemSeparatorComponent={<View style={{ height: 10 }} />}
@@ -319,63 +374,84 @@ const DriverDetails = ({ navigation, route }) => {
 	return (
 		<RootView paddingHorizontal={0}>
 			<Flex ph={10}>
-				<MyHeader />
+				<MyHeader
+					rightIcon={() => icons.threeDots(colors.white, 13)}
+					rightIconOnPress={() => ref_options?.current?.openModal(optionList)}
+				/>
 			</Flex>
-			<FlatList
-				data={[0]}
-				contentContainerStyle={{ paddingBottom: 50 }}
-				showsVerticalScrollIndicator={false}
-				bounces={false}
-				renderItem={() =>
-					<>
-						{profileView()}
-						{summaryView()}
-					</>
-				}
+
+			<Flex flex={1}>
+				{isObject(driver) &&
+					<FlatList
+						data={[0]}
+						contentContainerStyle={{ paddingBottom: 50 }}
+						showsVerticalScrollIndicator={false}
+						bounces={false}
+						renderItem={() =>
+							<>
+								{profileView()}
+								{summaryView()}
+							</>
+						}
+					/>}
+
+				<MyLoader enable={loader} />
+			</Flex>
+			<OptionModal
+				onSelect={onSelect}
+				ref={ref_options}
+
 			/>
-			<ImageView
-				images={selectedImg.img}
-				imageIndex={selectedImg.index}
+
+			<ImageZoomer
 				visible={selectedImg.isVisible}
-				onRequestClose={() => setSelectedImg({ isVisible: false, img: [{ uri: "" }] })}
+				list={selectedImg.img}
+				closeModal={() => setSelectedImg({ isVisible: false, img: [] })}
 			/>
+
 		</RootView>
 	)
 }
 
+export default DriverDetails
+
 const personalInfo = [
 	{
 		title: "Email",
-		value: "johnsmith@gmail.com",
-		icon: icons.message2
+		valueKey: "email",
+		icon: icons.message2,
+		dontCapitalize: true
 	},
 	{
 		title: "Address",
-		value: "Saeeb Center, Street 8, near neon school",
+		valueKey: "address",
 		icon: icons.point,
 	},
 	{
 		title: "Date of birth",
-		value: "DD-MM-YYYY",
-		icon: icons.calendar
+		valueKey: "date_of_birth",
+		icon: icons.calendar,
+		type: "date"
 	},
 	{
 		title: "Gender",
-		value: "Male",
+		valueKey: "gender",
 		icon: icons.person,
+
 	}
 ]
 
 const credentials = [
 	{
 		title: "Email",
-		value: "johnsmith@gmail.com",
+		valueKey: "email",
 		icon: icons.message2
 	},
 	{
 		title: "Password",
-		value: "***********",
+		valueKey: "password",
 		icon: icons.lock,
+		type: "password"
 	}
 ]
 
@@ -383,61 +459,63 @@ const licence = [
 	{
 		title: "Number",
 		key: "licenceID",
-		value: "2323kj23h23v23p23j23k",
+		valueKey: "licence_no",
 		icon: icons.card
 	},
 	{
 		title: "Expiry Date",
 		key: "licenceExpiry",
-		value: "DD-MM-YYYY",
+		valueKey: "licence_expiry_date",
+		type: "date",
 		icon: icons.calendar
 	},
 	{
-		type: "imgs",
-		imgs: [
-			{ uri: "https://npr.brightspotcdn.com/dims4/default/4d8d296/2147483647/strip/true/crop/410x268+0+0/resize/880x575!/quality/90/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Flegacy%2Fsites%2Fkplu%2Ffiles%2F201304%2F032613AJ_ConfidentialLicense2_0.jpg" },
-			{ uri: "https://internationaldrivingpermit.org/wp-content/uploads/2024/03/fakeIDp3.png" }
-		],
-	}
+		type: "img",
+		valueKey: ["licence_front_image", "licence_back_image"]
+	},
+
 ]
 
 const carInfo = [
 	{
+		title: "Car Brand",
+		key: "vehicle_id.make",
+		valueKey: "vehicle_id",
+		innerValueKey: "make",
+		icon: icons.car,
+	},
+	{
 		title: "Model Name",
-		key: "modelName",
-		value: "Toyota F1 F2",
+		key: "variant",
+		valueKey: "vehicle_id",
+		innerValueKey: "variant",
 		icon: icons.car,
 	},
 	{
 		title: "Model Year",
-		key: "modelYear",
-		value: "2024",
+		key: "vehicle_id.model",
+		valueKey: "vehicle_id",
+		innerValueKey: "model",
 		icon: icons.calendar,
 	},
 	{
-		title: "Car Number",
-		key: "carNumber",
-		value: "66456",
+		title: "Registration Number",
+		key: "vehicle_id.plate_number",
+		valueKey: "vehicle_id",
+		innerValueKey: "plate_number",
 		icon: icons.car,
 	},
 	{
-		title: "Seats",
-		key: "seats",
-		value: "4",
+		title: "No. of Seats",
+		key: "vehicle_id.number_of_seats",
+		valueKey: "vehicle_id",
+		innerValueKey: "number_of_seats",
 		icon: icons.seat,
 	},
 	{
 		type: "imgs",
-		imgs: [
-			{ uri: "https://preview.redd.it/v4b1yhny2b091.jpg?width=640&crop=smart&auto=webp&s=80678ed62f539a7ee8bdf1b50a5879d839184ba2" },
-			{ uri: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQutxhG9WzLe6pCkGrUzRDcn8aHdT8-eI4IKvDxoAq0oG7CNDuOik_Gv6ss21j8hwjERDU&usqp=CAU" },
-			{ uri: "https://s1.cdn.autoevolution.com/images/news/toyota-supra-gt-r-looks-like-a-supercar-killer-146329_1.jpg" },
-			{ uri: "https://w0.peakpx.com/wallpaper/5/149/HD-wallpaper-nissan-gtr-vs-supra-nissan-gtr-toyota-supra-cars-deviantart.jpg" },
-			{ uri: "https://preview.redd.it/v4b1yhny2b091.jpg?width=640&crop=smart&auto=webp&s=80678ed62f539a7ee8bdf1b50a5879d839184ba2" },
-			{ uri: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQutxhG9WzLe6pCkGrUzRDcn8aHdT8-eI4IKvDxoAq0oG7CNDuOik_Gv6ss21j8hwjERDU&usqp=CAU" },
-			{ uri: "https://s1.cdn.autoevolution.com/images/news/toyota-supra-gt-r-looks-like-a-supercar-killer-146329_1.jpg" },
-			{ uri: "https://w0.peakpx.com/wallpaper/5/149/HD-wallpaper-nissan-gtr-vs-supra-nissan-gtr-toyota-supra-cars-deviantart.jpg" }
-		],
+		valueKey: "vehicle_id",
+		innerValueKey: "images",
 	}
 ]
 
@@ -445,37 +523,50 @@ const insuranceInfo = [
 	{
 		title: "Insurance ID",
 		key: "insuranceID",
-		value: "32j32kj23if0das0aj0dsfj0",
+		valueKey: "vehicle_id",
+		innerValueKey: "insurance_info",
+		innerValueKey2: "insurance_id",
 		icon: icons.card,
 	},
 	{
 		title: "Expiry Date",
-		key: "insuranceExpiry",
-		value: "DD-MM-YYYY",
+		valueKey: "vehicle_id",
+		innerValueKey: "insurance_info",
+		innerValueKey2: "insurance_expiry_date",
+		type: "date",
 		icon: icons.calendar
 	},
+	{
+		type: "imgs",
+		valueKey: "vehicle_id",
+		innerValueKey: "insurance_info",
+		innerValueKey2: "insurance_documents",
+	}
 ]
 
 const motInfo = [
 	{
 		title: "MOT ID",
 		key: "motID",
-		value: "32j32kj23if0das0aj0dsfj0",
+		valueKey: "vehicle_id",
+		innerValueKey: "mot_info",
+		innerValueKey2: "mot_id",
 		icon: icons.card,
 	},
 	{
 		title: "Expiry Date",
 		key: "motExpiry",
-		value: "DD-MM-YYYY",
-		icon: icons.calendar
+		valueKey: "vehicle_id",
+		innerValueKey: "mot_info",
+		innerValueKey2: "mot_expiry_date",
+		icon: icons.calendar,
+		type: "date"
 	},
 	{
 		type: "imgs",
-		imgs: [
-			{ uri: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxLPrPtp7VDexHVNnJ8PoldUcRLhrycE3DFw&s" },
-			{ uri: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVK0roJUh64fS4M1oeZUlCIY82N5-_xdB4gg&s" },
-			{ uri: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1z9uSwjABayjZh1ERwmD5BQm_OoUNuWazMQ&s" }
-		]
+		valueKey: "vehicle_id",
+		innerValueKey: "mot_info",
+		innerValueKey2: "mot_documents",
 	}
 
 ]
@@ -484,21 +575,25 @@ const taxiLicence = [
 	{
 		title: "Licence ID",
 		key: "taxiID",
-		value: "32j32kj23if0das0aj0dsfj0",
+		valueKey: "vehicle_id",
+		innerValueKey: "taxi_licence_info",
+		innerValueKey2: "licence_id",
 		icon: icons.card,
 	},
 	{
 		title: "Expiry Date",
 		key: "taxiExpiry",
-		value: "DD-MM-YYYY",
-		icon: icons.calendar
+		valueKey: "vehicle_id",
+		innerValueKey: "taxi_licence_info",
+		innerValueKey2: "licence_expiry_date",
+		icon: icons.calendar,
+		type: "date"
 	},
 	{
 		type: "imgs",
-		imgs: [
-			{ uri: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLQE-sBAIry1bfy88w1On6e8WvBA2aVbruYg&s" },
-			{ uri: "https://thumbs.dreamstime.com/b/new-jersey-driver-s-license-isolated-white-background-person-352499021.jpg" }
-		]
+		valueKey: "vehicle_id",
+		innerValueKey: "taxi_licence_info",
+		innerValueKey2: "licence_documents",
 	}
 ]
 
@@ -517,4 +612,13 @@ const __styles = StyleSheet.create({
 	}
 })
 
-export default DriverDetails
+
+const optionList = () => [
+	{
+		title: "Delete",
+		icon: () => icons.trashFilled(colors.icon),
+		value: 'delete'
+	}
+]
+
+
