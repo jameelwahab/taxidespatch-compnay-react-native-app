@@ -167,7 +167,7 @@ const Driver = ({ navigation }) => {
 				title="Add Driver"
 			/>
 
-			<MyLoader enable={true||loaders.overall} />
+			<MyLoader enable={loaders.overall} />
 		</RootView>
 	)
 }
