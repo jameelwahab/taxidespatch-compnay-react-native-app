@@ -2,7 +2,7 @@ import { View, Text, ActivityIndicator, Platform } from 'react-native';
 import React from 'react';
 import { colors } from '../utils';
 
-// import LottieView from "lottie-react-native";
+import LottieView from "lottie-react-native";
 
 
 const MyLoader = ({
@@ -27,24 +27,32 @@ const MyLoader = ({
           },
         ]}>
         <View style={{
-          backgroundColor: colors.secondary,
+          backgroundColor: colors.white,
           borderRadius: 900,
           alignItems: "center",
           justifyContent: "center",
-          height: 50,
-          width: 50,
-          borderRadius: 50 / 2,
+          height: 60,
+          width: 60,
+          borderRadius: 60 / 2,
+          shadowColor: "#000",
+          shadowOffset: {
+            width: 0,
+            height: 2,
+          },
+          shadowOpacity: 0.25,
+          shadowRadius: 3.84,
+          elevation: 5,
         }} >
-          <ActivityIndicator size={"small"} color={colors.white} />
-          {/* <LottieView
-            source={require("../assets/animations/loader1.json")}
+          {/* <ActivityIndicator size={"small"} color={colors.white} /> */}
+          <LottieView
+            source={require("../assets/animation/loader.json")}
             style={{
-              height: 50,
-              width: 50,
+              height: 80,
+              width: 80,
             }}
             autoPlay
             loop
-          /> */}
+          />
         </View>
         {/* <ActivityIndicator size={'large'} color={colors.primary} /> */}
       </View>
