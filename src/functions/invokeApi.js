@@ -14,22 +14,14 @@ const invokeApi = async ({
 	navigation,
 	noAlerts = false,
 }) => {
-	console.log(path,"path")
-	if (hasToken) {
-		headers = {
-			...headers,
-			"x-sh-auth": `${storage.getString("token")}`
-		}
-	}
 
-	const token = storage.getString("token");
 
 	const reqObj = {
 		method,
 		url: domain + path,
 		headers: {
 			...headers,
-			"x-sh-auth": token
+			"x-sh-auth": storage.getString("token"),
 		}
 	}
 
