@@ -86,7 +86,7 @@ const ImageZoomer = ({
               onChange={(index) => setIndex(index)}
               saveToLocalByLongPress={false}
               imageUrls={!!list ?
-                list.map(x => ({ url: bucketUrl + x })) :
+                list.map(x => ({ url: x?.uri ? x?.uri : bucketUrl + x })) :
                 [
                   { url: noUrl ? url : bucketUrl + url },
                 ]}

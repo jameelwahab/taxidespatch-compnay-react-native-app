@@ -19,10 +19,15 @@ import { showSuccessToast } from "../../functions/showToast"
 
 const DriverDetails = ({ navigation, route }) => {
 	const ref_options = useRef()
-	const { item, edit, driverId ,callback} = route.params
+	const { item, edit, driverId, callback } = route.params
 	const [selectedImg, setSelectedImg] = useState({ isVisible: false, img: [], index: 0 })
 	const [driver, setDriver] = useState(null);
 	const [loader, setLoader] = useState(false);
+
+	const afterEdit = (driverId, driver) => {
+		getDriverDetails()
+		callback?.(driverId, driver)
+	}
 
 
 	const onSelect = (item) => {
@@ -34,9 +39,7 @@ const DriverDetails = ({ navigation, route }) => {
 					{ text: "No" },
 					{ text: "Yes", onPress: () => deleteFromServer() },
 				])
-
 			}
-
 		}, 200);
 	}
 
@@ -123,7 +126,6 @@ const DriverDetails = ({ navigation, route }) => {
 
 		const __renderItem = ({ item, index }) => {
 			if (item?.type == "imgs" || item?.type == "img") {
-
 				let images;
 				if (item?.type == "imgs") {
 					images = item?.innerValueKey2 ? driver[item?.valueKey][item?.innerValueKey][item?.innerValueKey2] : driver[item?.valueKey][item?.innerValueKey]
@@ -181,7 +183,6 @@ const DriverDetails = ({ navigation, route }) => {
 
 		return (
 			<View style={{ marginHorizontal: 10, marginTop: 20 }}>
-
 				<FlatList
 					data={personalInfo}
 					style={{ marginBottom: 15 }}
@@ -192,10 +193,10 @@ const DriverDetails = ({ navigation, route }) => {
 								<TouchableOpacity
 									style={{ padding: 5, }}
 									onPress={() => navigation.navigate(routes.addEditDriver, {
-										item: personalInfo,
-										type: "Edit",
+										item: driver,
 										index: 0,
-										profile: driver?.profile,
+										callback: afterEdit
+
 									})}
 								>
 									{icons.edit2(undefined, 13)}
@@ -218,10 +219,9 @@ const DriverDetails = ({ navigation, route }) => {
 								<TouchableOpacity
 									style={{ padding: 5, }}
 									onPress={() => navigation.navigate(routes.addEditDriver, {
-										item: credentials,
-										type: "Edit",
+										item: driver,
 										index: 1,
-										profile: driver?.profile,
+										callback: afterEdit
 									})}
 								>
 									{icons.edit2(undefined, 13)}
@@ -244,10 +244,9 @@ const DriverDetails = ({ navigation, route }) => {
 								<TouchableOpacity
 									style={{ padding: 5, }}
 									onPress={() => navigation.navigate(routes.addEditDriver, {
-										item: licence,
-										type: "Edit",
+										item: driver,
 										index: 2,
-										profile: driver?.profile,
+										callback: afterEdit
 									})}
 								>
 									{icons.edit2(undefined, 13)}
@@ -270,10 +269,9 @@ const DriverDetails = ({ navigation, route }) => {
 								<TouchableOpacity
 									style={{ padding: 5, }}
 									onPress={() => navigation.navigate(routes.addEditDriver, {
-										item: [...carInfo, ...insuranceInfo, ...motInfo, ...taxiLicence],
-										type: "Edit",
+										item: driver,
 										index: 3,
-										profile: driver?.profile,
+										callback: afterEdit
 									})}
 								>
 									{icons.edit2(undefined, 13)}
@@ -297,10 +295,9 @@ const DriverDetails = ({ navigation, route }) => {
 								<TouchableOpacity
 									style={{ padding: 5, }}
 									onPress={() => navigation.navigate(routes.addEditDriver, {
-										item: [...carInfo, ...insuranceInfo, ...motInfo, ...taxiLicence],
-										type: "Edit",
+										item: driver,
 										index: 3,
-										profile: driver?.profile,
+										callback: afterEdit
 									})}
 								>
 									{icons.edit2(undefined, 13)}
@@ -323,10 +320,9 @@ const DriverDetails = ({ navigation, route }) => {
 								<TouchableOpacity
 									style={{ padding: 5 }}
 									onPress={() => navigation.navigate(routes.addEditDriver, {
-										item: [...carInfo, ...insuranceInfo, ...motInfo, ...taxiLicence],
-										type: "Edit",
+										item: driver,
 										index: 3,
-										profile: driver?.profile,
+										callback: afterEdit
 									})}
 								>
 									{icons.edit2(undefined, 13)}
@@ -350,10 +346,9 @@ const DriverDetails = ({ navigation, route }) => {
 								<TouchableOpacity
 									style={{ padding: 5, }}
 									onPress={() => navigation.navigate(routes.addEditDriver, {
-										item: [...carInfo, ...insuranceInfo, ...motInfo, ...taxiLicence],
-										type: "Edit",
+										item: driver,
 										index: 3,
-										profile: driver?.profile,
+										callback: afterEdit
 									})}
 								>
 									{icons.edit2(undefined, 13)}
@@ -416,12 +411,7 @@ const DriverDetails = ({ navigation, route }) => {
 export default DriverDetails
 
 const personalInfo = [
-	{
-		title: "Email",
-		valueKey: "email",
-		icon: icons.message2,
-		dontCapitalize: true
-	},
+
 	{
 		title: "Address",
 		valueKey: "address",
@@ -445,7 +435,8 @@ const credentials = [
 	{
 		title: "Email",
 		valueKey: "email",
-		icon: icons.message2
+		icon: icons.message2,
+		dontCapitalize: true
 	},
 	{
 		title: "Password",

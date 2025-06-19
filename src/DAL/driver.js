@@ -1,8 +1,8 @@
 import invokeApi from "../functions/invokeApi";
 
-export const DRIVERS_LIST = ({navigation, page, searchText }) => invokeApi({
+export const DRIVERS_LIST = ({ navigation, page, searchText }) => invokeApi({
   path: `api/driver/list_driver?page=${page}&limit=10`,
-  navigation:navigation,
+  navigation: navigation,
   method: "POST",
   hasToken: true,
   postData: {
@@ -31,18 +31,27 @@ export const ADD_DRIVER = ({ data }) => invokeApi({
   postData: data,
 })
 
-export const UPDATE_DRIVER = ({ data ,driverId}) => invokeApi({
-  path: `api/driver/update_driver_app/${driverId}`,
+export const UPDATE_DRIVER = ({ data, driverId }) => invokeApi({
+  path: `api/driver/update_driver/${driverId}`,
   method: "PUT",
   hasToken: true,
   postData: data,
 })
 
 
-export const CAR_CATEGORIES = ({ navigation}) => invokeApi({
+export const CAR_CATEGORIES = ({ navigation }) => invokeApi({
   path: `api/vehicle_category/list_active_vehicle_category`,
   method: "GET",
   hasToken: true,
+  navigation: navigation,
+})
+
+
+export const CHECK_DRIVER_EXIST = ({ navigation, email }) => invokeApi({
+  path: `api/app_api/check_email`,
+  method: "GET",
+  hasToken: true,
+  navigation: navigation,
 })
 
 

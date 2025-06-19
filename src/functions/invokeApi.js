@@ -14,6 +14,7 @@ const invokeApi = async ({
 	navigation,
 	noAlerts = false,
 }) => {
+	console.log(path,"path")
 	if (hasToken) {
 		headers = {
 			...headers,
