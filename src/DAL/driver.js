@@ -47,11 +47,12 @@ export const CAR_CATEGORIES = ({ navigation }) => invokeApi({
 })
 
 
-export const CHECK_DRIVER_EXIST = ({ navigation, email }) => invokeApi({
+export const CHECK_DRIVER_EXIST = ({ navigation, data }) => invokeApi({
   path: `api/app_api/check_email`,
-  method: "GET",
+  method: "POST",
   hasToken: true,
   navigation: navigation,
+  postData: data,
 })
 
 

@@ -42,9 +42,9 @@ const ForgotPass = ({ navigation }) => {
 						initialValues={{ email: "", password: "" }}
 						onSubmit={async ({ email }) => {
 							setServerError("")
-							const res = await EMAIL_VERIFY({ data: { email } })
+							const res = await EMAIL_VERIFY({ data: { email: email.toLowerCase() } })
 							if (!!res && res.code == 200) {
-								navigation.navigate(routes.OTP, { email })
+								navigation.navigate(routes.OTP, { email: email.toLowerCase() })
 							}
 						}}
 						validationSchema={schema}

@@ -4,12 +4,13 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Dashboard from '../../screens/Dashboard';
 import Driver from '../../screens/Driver';
 import JobList from '../../screens/Job/JobList';
-import Accounts from '../../screens/Accounts';
+import Accounts from '../../screens/Accounts/Accounts';
 import { bucketUrl, colors, fonts, icons } from '../../utils';
 import routes from '../routes';
 import { Description, Regular } from '../../components/Typography';
 import { storage } from '../../functions/mmkv';
 import MyImage from '../../components/MyImage';
+import EditProfile from '../../screens/Accounts/EditProfile';
 
 const MyBottomTabs = ({ navigation, route }) => {
 	const [curRoute, setCurRoute] = useState("");
@@ -89,13 +90,14 @@ const MyBottomTabs = ({ navigation, route }) => {
 					// tabBarButton: ({ onPress }) => profileTabbarButton("Account", icons.menu, routes.accounts, onPress),
 					tabBarIcon: ({ focused }) => <View>
 
-						{user.logo == "" ? <View style={{ height: 30, width: 30, borderRadius: 15, overflow: "hidden", backgroundColor: colors.white + '90', alignItems: 'center', justifyContent: 'center' }}>
-							<Regular>R</Regular>
-						</View> :
+						{user.logo == "" ?
+							<View style={{ height: 30, width: 30, borderRadius: 15, overflow: "hidden", backgroundColor: colors.white + '90', alignItems: 'center', justifyContent: 'center' }}>
+								<Regular>R</Regular>
+							</View> :
 							<MyImage
-							 source={{ uri: bucketUrl + user.logo }}
-							 style={{ height: 30, width: 30, }}
-							imageStyle={{ borderRadius: 15 }} />
+								source={{ uri: bucketUrl + user.logo }}
+								style={{ height: 30, width: 30, }}
+								imageStyle={{ borderRadius: 15 }} />
 						}
 
 

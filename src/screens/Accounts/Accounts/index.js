@@ -1,14 +1,14 @@
 import { View, TouchableOpacity, Image } from 'react-native'
 import React, { useEffect, useState } from 'react'
-import RootView from '../../components/RootView'
-import { bucketUrl, colors, icons } from '../../utils'
-import { Heading, Regular } from '../../components/Typography'
-import { Row } from '../../UIComponents/FlexViews'
-import routes from '../../navigations/routes'
-import MyHeader from '../../components/MyHeader'
-import { LOGOUT } from '../../DAL'
-import { storage } from '../../functions/mmkv'
-import MyImage from '../../components/MyImage'
+import RootView from '../../../components/RootView'
+import { bucketUrl, colors, icons } from '../../../utils'
+import { Heading, Regular, Title } from '../../../components/Typography'
+import { Row } from '../../../UIComponents/FlexViews'
+import routes from '../../../navigations/routes'
+import MyHeader from '../../../components/MyHeader'
+import { LOGOUT } from '../../../DAL'
+import { storage } from '../../../functions/mmkv'
+import MyImage from '../../../components/MyImage'
 
 const Accounts = ({ navigation, route }) => {
 	const [user, setUser] = useState({})

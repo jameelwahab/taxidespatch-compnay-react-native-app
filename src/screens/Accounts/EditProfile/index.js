@@ -1,6 +1,6 @@
 import MyHeader from "../../../components/MyHeader"
 import RootView from "../../../components/RootView"
-import { Image, Pressable, View } from "react-native"
+import { Image, KeyboardAvoidingView, Pressable, View } from "react-native"
 import { bucketUrl, colors, icons } from "../../../utils"
 import { IconButton } from "../../../components/Buttons"
 import { useEffect, useState } from "react"
@@ -15,6 +15,7 @@ import { object, string, } from "yup"
 import { UPDATE_COMPANY_INFO, UPLOAD_SINGAL_IMAGE } from "../../../DAL"
 import routes from "../../../navigations/routes"
 import MyImage from "../../../components/MyImage"
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view"
 
 const schema = object().shape({
 	name: string()

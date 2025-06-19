@@ -18,10 +18,11 @@ import MyKeyboardAvoidingView from "../../components/MyKeyboardAvoidingView";
 import * as Yup from 'yup';
 import PhoneInput from "../../components/PhoneInput";
 import SwiperFlatList from "react-native-swiper-flatlist";
-import { ADD_DRIVER, CAR_CATEGORIES, UPDATE_DRIVER, UPLOAD_MULTIPLE_IMAGE, UPLOAD_SINGAL_IMAGE } from "../../DAL";
+import { ADD_DRIVER, CAR_CATEGORIES, CHECK_DRIVER_EXIST, UPDATE_DRIVER, UPLOAD_MULTIPLE_IMAGE, UPLOAD_SINGAL_IMAGE } from "../../DAL";
 import { showErrorToast, showSuccessToast } from "../../functions/showToast";
 import isArray from "../../functions/isArray";
 import MyLoader from "../../components/MyLoader";
+
 
 
 const width = Dimensions.get("screen").width
@@ -36,7 +37,7 @@ const EditAddDriver = ({ navigation, route }) => {
 		contactnumber: item?.contact_number,
 		address: item?.address,
 		profile: item?.image,
-		email: item?.email,
+		email: item?.email.toLowerCase(),
 		licenceID: item?.licence_no,
 		licenceExpiry: dayjs(item?.licence_expiry_date).format("DD-MM-YYYY"),
 		licenceFrontImg: item?.licence_front_image,
@@ -254,6 +255,17 @@ const EditAddDriver = ({ navigation, route }) => {
 		getCarCategories()
 	}, [])
 
+	const checkDriverExistAlready = async (obj) => {
+		let resp = await CHECK_DRIVER_EXIST({
+			data: { email: obj.email.toLowerCase(), type: 2, }, navigation
+		})
+		if (resp.code == 200) {
+			return !resp.is_exist
+		} else {
+			return true
+		}
+	}
+
 	const addDriverToServer = async (obj) => {
 		let resp = await ADD_DRIVER({ data: obj, navigation })
 		if (resp.code == 200) {
@@ -455,10 +467,17 @@ const EditAddDriver = ({ navigation, route }) => {
 
 
 
-	const handleSubmit = (values) => {
+	const handleSubmit = async (values) => {
 		data.current = { ...data.current, ...values }
 		try {
 			let index = swiperRef?.current?.getCurrentIndex();
+			if ((index == 1 && !isEdit) || (index ==1 && isEdit && item?.email != data.current.email)) {
+				let isExist = await checkDriverExistAlready(data.current);
+				if (!isExist) {
+					showErrorToast("Driver already exist with this email", "Alert")
+					return
+				}
+			}
 			if (currSwiper < 3 && !isEdit) {
 				swiperRef.current?.scrollToIndex({ index: index + 1, animated: true })
 			} else {
@@ -544,110 +563,114 @@ const EditAddDriver = ({ navigation, route }) => {
 
 	const infoForms = () => {
 		return (
-			<MyKeyboardAvoidingView keyboardVerticalOffset={75}>
-				<Formik
-					initialValues={{
-						firstName: isEdit && headerIndex == 0 && !!item?.first_name ? item.first_name : "",
-						lastName: isEdit && headerIndex == 0 && !!item?.last_name ? item.last_name : "",
-						gender: isEdit && headerIndex == 0 && !!item?.gender ? item.gender : "male",
-						dateofbirth: isEdit && headerIndex == 0 && !!item?.date_of_birth ? dayjs(item.date_of_birth).format("DD-MM-YYYY") : "",
-						contactnumber: isEdit && headerIndex == 0 && !!item?.contact_number ? item.contact_number : "",
-						countryCode: "",
-						address: isEdit && headerIndex == 0 && !!item?.address ? item.address : "",
-						profile: isEdit && headerIndex == 0 && !!item?.image ? item.image : null,
-					}}
-					validationSchema={validationSchema}
-					onSubmit={handleSubmit}
-				>
-					{({ handleSubmit, values, errors, handleChange, touched, setFieldValue }) => {
-						return (
-							<View style={{ width: width, paddingHorizontal: 10, marginTop: isEdit ? 10 : 20 }}>
-								<Title>Personal Info</Title>
-								<Description>Please fill the driver personal information in belows fields.</Description>
-								<View>
-									<MyInputs
-										label="First Name"
-										value={values.firstName}
-										placeholder="John"
-										handleChange={handleChange('firstName')}
-										showError={touched.firstName && errors.firstName}
-										errorMessage={errors.firstName}
+			<MyKeyboardAvoidingView>
+				<View>
+					<Formik
+						initialValues={{
+							firstName: isEdit && headerIndex == 0 && !!item?.first_name ? item.first_name : "",
+							lastName: isEdit && headerIndex == 0 && !!item?.last_name ? item.last_name : "",
+							gender: isEdit && headerIndex == 0 && !!item?.gender ? item.gender : "male",
+							dateofbirth: isEdit && headerIndex == 0 && !!item?.date_of_birth ? dayjs(item.date_of_birth).format("DD-MM-YYYY") : "",
+							contactnumber: isEdit && headerIndex == 0 && !!item?.contact_number ? item.contact_number : "",
+							countryCode: "",
+							address: isEdit && headerIndex == 0 && !!item?.address ? item.address : "",
+							profile: isEdit && headerIndex == 0 && !!item?.image ? item.image : null,
+						}}
+						validationSchema={validationSchema}
+						onSubmit={handleSubmit}
+					>
+						{({ handleSubmit, values, errors, handleChange, touched, setFieldValue }) => {
+							return (
+
+								<View style={{ width: width, paddingHorizontal: 10, marginTop: isEdit ? 10 : 20 }}>
+									<Title>Personal Info</Title>
+									<Description>Please fill the driver personal information in belows fields.</Description>
+									<View>
+										<MyInputs
+											label="First Name"
+											value={values.firstName}
+											placeholder="John"
+											handleChange={handleChange('firstName')}
+											showError={touched.firstName && errors.firstName}
+											errorMessage={errors.firstName}
+										/>
+										<MyInputs
+											label="Last Name"
+											placeholder="Smith"
+											value={values.lastName}
+											handleChange={handleChange('lastName')}
+											showError={touched.lastName && errors.lastName}
+											errorMessage={errors.lastName}
+										/>
+										<ImageUploader
+											style={{ marginTop: 10, marginBottom: 5 }}
+											defaultImg={values?.profile ? bucketUrl + values?.profile : null}
+											onImageSelected={(img) => setFieldValue("profile", img)}
+											showError={touched.profile && errors.profile}
+											errorMessage={errors.profile}
+										/>
+
+										{formRatioBtn({
+											title: "Gender",
+											list: ["male", "female"],
+											selected: values.gender,
+											handleSelect: (el) => setFieldValue("gender", el),
+											style: { marginBottom: -5, }
+										})}
+
+
+										<MyCalender
+											ref={ref_calender1}
+											onDateSelected={(date, type) => {
+												setFieldValue("dateofbirth", dayjs(date).format("DD-MM-YYYY"))
+											}}
+										/>
+
+										<MyInputs
+											label="Date of Birth"
+											placeholder="DD-MM-YYYY"
+											value={values.dateofbirth}
+											onPress={() => ref_calender1.current.openModal(values.dateofbirth, "dateofbirth")}
+											rightIcon={() => icons.calendar()}
+											showError={touched.dateofbirth && errors.dateofbirth}
+											errorMessage={errors.dateofbirth}
+										/>
+
+
+										<PhoneInput
+											label="Contact Number"
+											placeholder="0101000661"
+											isNumber={true}
+											value={values.contactnumber}
+											handleChange={handleChange('contactnumber')}
+											onCountryChange={handleChange("countryCode")}
+											showError={touched.contactnumber && errors.contactnumber}
+											errorMessage={errors.contactnumber}
+										/>
+										<MyInputs
+											label="Address"
+											placeholder="Uk, London, Street 145"
+											value={values.address}
+											handleChange={handleChange('address')}
+											showError={touched.address && errors.address}
+											errorMessage={errors.address}
+										/>
+
+
+
+									</View>
+									<MyButton
+										style={{ marginTop: 15 }}
+										handlePress={handleSubmit}
+										title={(currSwiper != 3 && !isEdit) ? "Next" : "Submit"}
 									/>
-									<MyInputs
-										label="Last Name"
-										placeholder="Smith"
-										value={values.lastName}
-										handleChange={handleChange('lastName')}
-										showError={touched.lastName && errors.lastName}
-										errorMessage={errors.lastName}
-									/>
-									<ImageUploader
-										style={{ marginTop: 10, marginBottom: 5 }}
-										defaultImg={values?.profile ? bucketUrl + values?.profile : null}
-										onImageSelected={(img) => setFieldValue("profile", img)}
-										showError={touched.profile && errors.profile}
-										errorMessage={errors.profile}
-									/>
-
-									{formRatioBtn({
-										title: "Gender",
-										list: ["male", "female"],
-										selected: values.gender,
-										handleSelect: (el) => setFieldValue("gender", el),
-										style: { marginBottom: -5, }
-									})}
-
-
-									<MyCalender
-										ref={ref_calender1}
-										onDateSelected={(date, type) => {
-											setFieldValue("dateofbirth", dayjs(date).format("DD-MM-YYYY"))
-										}}
-									/>
-
-									<MyInputs
-										label="Date of Birth"
-										placeholder="DD-MM-YYYY"
-										value={values.dateofbirth}
-										onPress={() => ref_calender1.current.openModal(values.dateofbirth, "dateofbirth")}
-										rightIcon={() => icons.calendar()}
-										showError={touched.dateofbirth && errors.dateofbirth}
-										errorMessage={errors.dateofbirth}
-									/>
-
-
-									<PhoneInput
-										label="Contact Number"
-										placeholder="0101000661"
-										isNumber={true}
-										value={values.contactnumber}
-										handleChange={handleChange('contactnumber')}
-										onCountryChange={handleChange("countryCode")}
-										showError={touched.contactnumber && errors.contactnumber}
-										errorMessage={errors.contactnumber}
-									/>
-									<MyInputs
-										label="Address"
-										placeholder="Uk, London, Street 145"
-										value={values.address}
-										handleChange={handleChange('address')}
-										showError={touched.address && errors.address}
-										errorMessage={errors.address}
-									/>
-
-
-
 								</View>
-								<MyButton
-									style={{ marginTop: 15 }}
-									handlePress={handleSubmit}
-									title={(currSwiper != 3 && !isEdit) ? "Next" : "Submit"}
-								/>
-							</View>
-						)
-					}
-					}
-				</Formik>
+
+							)
+						}
+						}
+					</Formik >
+				</View>
 			</MyKeyboardAvoidingView>
 		)
 	}
@@ -1052,7 +1075,6 @@ const EditAddDriver = ({ navigation, route }) => {
 			</Flex>
 			<Flex flex={1}>
 				{/* <MyKeyboardAvoidingView noScrollView> */}
-
 				{headerViews()}
 				<View style={{ flex: 1 }}>
 					<SwiperFlatList
