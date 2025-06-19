@@ -1,13 +1,14 @@
 import { View, TouchableOpacity, Image } from 'react-native'
 import React, { useEffect, useState } from 'react'
 import RootView from '../../components/RootView'
-import { IMG_URL, colors, icons } from '../../utils'
+import { bucketUrl, colors, icons } from '../../utils'
 import { Heading, Regular } from '../../components/Typography'
 import { Row } from '../../UIComponents/FlexViews'
 import routes from '../../navigations/routes'
 import MyHeader from '../../components/MyHeader'
 import { LOGOUT } from '../../DAL'
 import { storage } from '../../functions/mmkv'
+import MyImage from '../../components/MyImage'
 
 const Accounts = ({ navigation, route }) => {
 	const [user, setUser] = useState({})
@@ -20,7 +21,7 @@ const Accounts = ({ navigation, route }) => {
 		return (
 			<View style={{ alignItems: "center", justifyContent: "center", marginTop: 15, zIndex: 1 }}>
 				{user.logo != "" ?
-					<Image source={{ uri: IMG_URL + user.logo }} style={{ height: 90, width: 90, borderRadius: 100 }} />
+					<MyImage source={{ uri: bucketUrl + user.logo }} style={{ height: 90, width: 90 }} imageStyle={{ borderRadius: 100 }} />
 					:
 					<View style={{ height: 80, width: 80, borderRadius: 100, backgroundColor: colors.secondary + '50', alignItems: 'center', justifyContent: 'center' }}>
 						<Title fontSize={30}>{user.name[0]}</Title>
@@ -59,9 +60,10 @@ const Accounts = ({ navigation, route }) => {
 			title: "Logout",
 			icon: icons.logout,
 			action: () => {
+				LOGOUT();
 				storage.delete("token")
 				storage.delete("user")
-				LOGOUT().then(_ => navigation.popTo(routes.login))
+        navigation.popTo(routes.login)
 			}
 		}
 	]

@@ -1,7 +1,7 @@
 import MyHeader from "../../../components/MyHeader"
 import RootView from "../../../components/RootView"
 import { Image, Pressable, View } from "react-native"
-import { IMG_URL, colors, icons } from "../../../utils"
+import { bucketUrl, colors, icons } from "../../../utils"
 import { IconButton } from "../../../components/Buttons"
 import { useEffect, useState } from "react"
 import ImageSelector from "../../../components/ImageSelector"
@@ -14,6 +14,7 @@ import { Description, Title } from "../../../components/Typography"
 import { object, string, } from "yup"
 import { UPDATE_COMPANY_INFO, UPLOAD_SINGAL_IMAGE } from "../../../DAL"
 import routes from "../../../navigations/routes"
+import MyImage from "../../../components/MyImage"
 
 const schema = object().shape({
 	name: string()
@@ -81,7 +82,7 @@ const EditProfile = ({ navigation }) => {
 
 	const headerView = () => {
 		function imgCheck() {
-			return typeof values.logo == "string" ? IMG_URL + values.logo : values.logo.uri
+			return typeof values.logo == "string" ? bucketUrl + values.logo : values.logo.uri
 		}
 		return (
 			<View style={{ alignItems: "center", justifyContent: "center", marginTop: 20 }}>
@@ -89,7 +90,7 @@ const EditProfile = ({ navigation }) => {
 					{!!values.logo ?
 						<Pressable
 						>
-							<Image source={{ uri: imgCheck() }} style={{ height: 80, width: 80, borderRadius: 100 }} />
+							<MyImage source={{ uri: imgCheck() }} style={{ height: 80, width: 80, }} imageStyle={{ borderRadius: 100 }} />
 						</Pressable>
 						:
 						<View style={{ height: 80, width: 80, borderRadius: 100, backgroundColor: colors.secondary + '50', alignItems: 'center', justifyContent: 'center' }}>

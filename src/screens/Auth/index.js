@@ -29,7 +29,10 @@ const Login = ({ navigation }) => {
 			if (!!res && res?.code == 200) {
 				storage.set("token", res.token)
 				storage.set("user", JSON.stringify(res.user))
-				navigation.navigate(routes.drawer)
+				navigation.reset({
+					routes: [{ name: routes.drawer }],
+					index: 0,
+				})
 				setLoading(false)
 			}
 			else {

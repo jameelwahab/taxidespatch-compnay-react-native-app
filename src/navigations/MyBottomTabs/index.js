@@ -5,10 +5,11 @@ import Dashboard from '../../screens/Dashboard';
 import Driver from '../../screens/Driver';
 import JobList from '../../screens/Job/JobList';
 import Accounts from '../../screens/Accounts';
-import { IMG_URL, colors, fonts, icons } from '../../utils';
+import { bucketUrl, colors, fonts, icons } from '../../utils';
 import routes from '../routes';
 import { Description, Regular } from '../../components/Typography';
 import { storage } from '../../functions/mmkv';
+import MyImage from '../../components/MyImage';
 
 const MyBottomTabs = ({ navigation, route }) => {
 	const [curRoute, setCurRoute] = useState("");
@@ -91,7 +92,10 @@ const MyBottomTabs = ({ navigation, route }) => {
 						{user.logo == "" ? <View style={{ height: 30, width: 30, borderRadius: 15, overflow: "hidden", backgroundColor: colors.white + '90', alignItems: 'center', justifyContent: 'center' }}>
 							<Regular>R</Regular>
 						</View> :
-							<Image source={{ uri: IMG_URL + user.logo }} style={{ height: 30, width: 30, borderRadius: 100 }} />
+							<MyImage
+							 source={{ uri: bucketUrl + user.logo }}
+							 style={{ height: 30, width: 30, }}
+							imageStyle={{ borderRadius: 15 }} />
 						}
 
 
