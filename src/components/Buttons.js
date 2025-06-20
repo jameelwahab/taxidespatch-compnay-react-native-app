@@ -131,6 +131,7 @@ export const IconsBtnWithTitle = (
 				position: "absolute",
 				bottom: 10,
 				right: 10,
+				zIndex:2
 			},
 			!noShadow && {
 				shadowColor: "#000",

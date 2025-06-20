@@ -8,6 +8,7 @@ const CircleIconView = ({
 	noOpacity = false,
 	style
 }) => {
+
 	return (
 		<View style={{ backgroundColor: noOpacity ? color : color + "40", borderRadius: 50, width: size, height: size, alignItems: 'center', justifyContent: 'center', ...style }}>
 			{icon()}

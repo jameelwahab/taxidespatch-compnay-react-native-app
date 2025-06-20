@@ -23,7 +23,7 @@ const SelectionView = ({ label, list, onPress, value }) => {
                     : null,
                 },
               ]}>
-              <Regular fontFamily={'M'} color={x?.value == value?.value ? '#fff' : '#000'} >{x?.title}</Regular>
+              <Regular fontFamily={x?.value == value?.value ? 'B' : 'M'} color={x?.value == value?.value ? '#fff' : '#000'} >{x?.title}</Regular>
             </Pressable>
             {/* <View style={{ width: 1, backgroundColor: colors.text, height: 32 }} /> */}
           </>

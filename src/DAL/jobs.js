@@ -1,0 +1,47 @@
+import invokeApi from '../functions/invokeApi';
+
+export const ADD_JOB = ({navigation, body}) =>
+  invokeApi({
+    path: `api/jobs/add_job`,
+    navigation: navigation,
+    method: 'POST',
+    hasToken: true,
+    postData: body,
+  });
+
+export const DELETE_JOB = ({navigation, jobId}) =>
+  invokeApi({
+    path: `api/jobs/delete_job/${jobId}`,
+    navigation: navigation,
+    method: 'DELETE',
+    hasToken: true,
+  });
+
+export const UPDATE_JOB = ({navigation, jobId, body}) =>
+  invokeApi({
+    path: `api/jobs/update_job/${jobId}`,
+    navigation: navigation,
+    method: 'PUT',
+    hasToken: true,
+    postData: body,
+  });
+
+export const JOBS_LIST = ({navigation, page, jobType, searchText}) =>
+  invokeApi({
+    path: `api/jobs/list_job?page=${page}&limit=10`,
+    navigation: navigation,
+    method: 'POST',
+    hasToken: true,
+    postData: {
+      search: searchText,
+      job_status: jobType,
+    },
+  });
+
+export const JOB_DETAIL = ({navigation, jobId}) =>
+  invokeApi({
+    path: `api/jobs/detail_job/${jobId}`,
+    navigation: navigation,
+    method: 'GET',
+    hasToken: true,
+  });

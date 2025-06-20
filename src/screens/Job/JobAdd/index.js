@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   Alert,
 } from 'react-native';
-import React, {useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import RootView from '../../../components/RootView';
 import MyHeader from '../../../components/MyHeader';
 import {Flex, Row} from '../../../UIComponents/FlexViews';
@@ -20,15 +20,84 @@ import routes from '../../../navigations/routes';
 import MyModalList from '../../../components/MyModalList';
 import OptionModal from '../../../components/OptionModal';
 import CircleIconView from '../../../components/CircleIconView';
+import * as Yup from 'yup';
+import dayjs from 'dayjs';
+import {useFormik} from 'formik';
+import {ADD_JOB, CAR_CATEGORIES} from '../../../DAL';
+import { showSuccessToast } from '../../../functions/showToast';
+import MyLoader from '../../../components/MyLoader';
 
-const JobAdd = ({navigation}) => {
+const JobAdd = ({navigation, route}) => {
   const ref_swiper = useRef();
   const ref_options = useRef();
   const width = useWindowDimensions().width;
-  const [locationList, setLocationList] = useState(taskslist);
-  const [payMeth, setPayMeth] = useState('');
   const ref_car_selection = useRef(null);
-  const [carType, setCarType] = useState('');
+  const [carCategoriesList, setCarCategoriesList] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+  const getCarTypesListFromServer = async () => {
+    let res = await CAR_CATEGORIES({navigation});
+    if (res.code == 200) {
+      setCarCategoriesList(res.vehicle_categories);
+    }
+  };
+
+  useEffect(() => {
+    getCarTypesListFromServer();
+  }, []);
+
+  const addJobToServer = async (body) => {
+    let res = await ADD_JOB({navigation, body});
+    if (res.code == 200) {
+      route?.params?.callback?.(null,res?.job);
+      showSuccessToast(res?.message);
+      navigation.goBack()
+      setLoading(false);
+      
+    }else{
+      setLoading(false);
+    }
+  };
+
+  const onSubmitForm = values => {
+    setLoading(true);
+    let body = {
+      "name": values?.referenceName,
+      "description": values?.detail,
+      "vehicle_category_id": values?.carType?._id,
+      "job_fare": values?.jobFare,
+      "driver_fare": values?.driverFare,
+      "payment_method": values?.paymentOption,
+      "job_routes": values?.routes,
+    };
+    addJobToServer(body);
+  };
+
+  const {handleSubmit, values, handleChange, errors, touched, setFieldValue} =
+    useFormik({
+      initialValues: {
+        referenceName: '',
+        detail: '',
+        carType: null,
+        jobFare: '',
+        driverFare: '',
+        paymentOption: 'cash',
+        routes: [],
+      },
+      validationSchema: validationSchema,
+      onSubmit: onSubmitForm,
+    });
+
+  useEffect(() => {
+    if (route?.params?.route) {
+      if (route?.params?.index || route?.params?.index == 0) {
+        values?.routes?.splice(route?.params?.index, 1, route?.params?.route);
+        setFieldValue('routes', values?.routes);
+      } else {
+        setFieldValue('routes', [...values?.routes, route?.params?.route]);
+      }
+    }
+  }, [route]);
 
   const alphabets = [
     'A',
@@ -59,16 +128,30 @@ const JobAdd = ({navigation}) => {
     'Z',
   ];
 
-  const onSelect = item => {
+  const onSelect = (item, selectedItem) => {
     const {value} = item;
     ref_options?.current?.closeModal();
     setTimeout(() => {
       if (value == 'edit') {
-        navigation.navigate(routes?.addLocation);
+        navigation.navigate(routes?.addLocation, {
+          data: selectedItem.item,
+          index: selectedItem.index,
+          callback: route?.params?.callback,
+        });
       } else if (value == 'delete') {
-        Alert.alert('Delete', 'Are you sure you want to delet this job', [
-          {text: 'Yes'},
+        Alert.alert('Delete', 'Are you sure you want to delete this job', [
           {text: 'No'},
+          {
+            text: 'Yes',
+            onPress: () => {
+              setFieldValue(
+                'routes',
+                values?.routes?.filter(
+                  (_, index) => index !== selectedItem.index,
+                ),
+              );
+            },
+          },
         ]);
       }
     }, 400);
@@ -77,19 +160,32 @@ const JobAdd = ({navigation}) => {
   const informationView = () => {
     return (
       <View style={{width, paddingHorizontal: 10}}>
-        <MyInputs label="Refernce Name" placeholder="John..." />
+        <MyInputs
+          label="Reference"
+          placeholder="Add a reference name for this booking"
+          value={values?.referenceName}
+          handleChange={handleChange('referenceName')}
+          errorMessage={errors?.referenceName}
+          showError={touched?.referenceName && errors?.referenceName}
+        />
 
         <MyInputs
           label="Detail"
           placeholder="Any instruction or detail about job"
+          value={values?.detail}
+          handleChange={handleChange('detail')}
+          errorMessage={errors?.detail}
+          showError={touched?.detail && errors?.detail}
         />
 
         <MyInputs
           label="Car Type"
-          value={carType}
+          value={values?.carType?.name || ''}
           placeholder="Add your car type"
           rightIcon={() => icons.down2(colors.primary, 17)}
           onPress={() => ref_car_selection.current.openModal()}
+          errorMessage={errors?.carType}
+          showError={touched?.carType && errors?.carType}
         />
 
         <Row>
@@ -99,6 +195,10 @@ const JobAdd = ({navigation}) => {
               isNumber={true}
               placeholder="200..."
               rightIcon={() => icons?.pound(colors.primary, 15)}
+              value={values?.jobFare}
+              handleChange={handleChange('jobFare')}
+              errorMessage={errors?.jobFare}
+              showError={touched?.jobFare && errors?.jobFare}
             />
           </Flex>
           <Flex flex={1} ml={10}>
@@ -107,6 +207,10 @@ const JobAdd = ({navigation}) => {
               isNumber={true}
               placeholder="200..."
               rightIcon={() => icons?.pound(colors.primary, 15)}
+              value={values?.driverFare}
+              handleChange={handleChange('driverFare')}
+              errorMessage={errors?.driverFare}
+              showError={touched?.driverFare && errors?.driverFare}
             />
           </Flex>
         </Row>
@@ -118,7 +222,7 @@ const JobAdd = ({navigation}) => {
             <Flex flex={1}>
               <Pressable
                 hitSlop={{left: 10, right: 10, top: 10, bottom: 10}}
-                onPress={() => setPayMeth('cash')}
+                onPress={() => setFieldValue('paymentOption', 'cash')}
                 style={{marginTop: 10, alignSelf: 'flex-start'}}>
                 <Row alignItems="center">
                   <View
@@ -129,7 +233,7 @@ const JobAdd = ({navigation}) => {
                       backgroundColor: colors.white,
                       borderWidth: 5,
                       borderColor:
-                        payMeth == 'cash'
+                        values?.paymentOption == 'cash'
                           ? colors.primary
                           : colors.border + '70',
                       borderRadius: 50,
@@ -145,7 +249,7 @@ const JobAdd = ({navigation}) => {
             <Flex flex={1}>
               <Pressable
                 hitSlop={{left: 10, right: 10, top: 10, bottom: 10}}
-                onPress={() => setPayMeth('bank')}
+                onPress={() => setFieldValue('paymentOption', 'bank')}
                 style={{marginTop: 10, alignSelf: 'flex-start'}}>
                 <Row alignItems="center">
                   <View
@@ -156,7 +260,7 @@ const JobAdd = ({navigation}) => {
                       backgroundColor: colors.white,
                       borderWidth: 5,
                       borderColor:
-                        payMeth == 'bank'
+                        values?.paymentOption == 'bank'
                           ? colors.primary
                           : colors.border + '70',
                       borderRadius: 50,
@@ -171,10 +275,19 @@ const JobAdd = ({navigation}) => {
           </Row>
         </View>
 
-        <Flex mt={10}>
-          <Regular fontFamily="B" style={{marginTop: 5}}>
-            {'Job Routes'}
-          </Regular>
+        <Flex mt={15}>
+          <Row alignItems="baseline">
+            <Regular fontFamily="B">{'Job Routes'}</Regular>
+            {errors?.routes && touched?.routes && (
+              <Description
+                fontSize={12}
+                style={{marginLeft: 5}}
+                fontFamily="R"
+                color={colors.danger}>
+                ({errors?.routes})
+              </Description>
+            )}
+          </Row>
         </Flex>
       </View>
     );
@@ -184,7 +297,12 @@ const JobAdd = ({navigation}) => {
     return (
       <View style={{paddingHorizontal: 10}}>
         <MyButton
-          handlePress={() => navigation.navigate(routes?.addLocation)}
+          handlePress={() =>
+            navigation.navigate(routes?.addLocation, {
+              noTypeLocation: values?.routes?.length == 0,
+              callback: route?.params?.callback,
+            })
+          }
           title="Add Route"
         />
         {/* <Pressable
@@ -197,32 +315,42 @@ const JobAdd = ({navigation}) => {
     );
   };
 
-  const __renderLocation = () => {
-    return <View style={__styles.locationRootView}></View>;
-  };
-  const LoctionView = () => {
+  const routeView = (item, index) => {
     return (
-      <View style={{width, flex: 1}}>
-        <FlatList data={locationList} renderItem={__renderLocation} />
+      <View style={{width: 20, marginRight: 5, alignItems: 'center'}}>
+        <View
+          style={{
+            borderLeftWidth: 1,
+            borderLeftColor: index == 0 ? colors.lightBG : colors.icons,
+            flex: 1,
+          }}
+        />
+        <View
+          style={{
+            width: 20,
+            height: 20,
+            backgroundColor: item?.purpose == 'pickup' ? '#428D4D' : '#D73131',
+            borderRadius: 20 / 2,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}>
+          <Regular fontSize={13} color={colors.white} fontFamily="B">
+            {alphabets[index]}
+          </Regular>
+        </View>
+        <View
+          style={{
+            borderLeftWidth: 1,
+            borderLeftColor:
+              index == values?.routes?.length - 1
+                ? colors.lightBG
+                : colors.icons,
+            flex: 1,
+          }}
+        />
       </View>
     );
   };
-
-  const routeView = (item, index,) => {
-	return (
-		<View style={{ width: 20, marginRight: 5, alignItems: "center" }} >
-			<View style={{ borderLeftWidth: 1, borderLeftColor: (index == 0) ? colors.lightBG : colors.icons, flex: 1 }} />
-			<View style={{ width: 20, height: 20, backgroundColor: item?.type == "pickup" ? "#428D4D" : "#D73131", borderRadius: 20 / 2, alignItems: "center", justifyContent: "center", }}>
-				<Regular fontSize={13}
-					color={colors.white}
-					fontFamily='B' >
-					{alphabets[index]}
-				</Regular>
-			</View>
-			<View style={{ borderLeftWidth: 1, borderLeftColor: (index == (taskslist.length - 1)) ? colors.white : colors.icons, flex: 1 }} />
-		</View>
-	)
-}
 
   const __renderItem = ({item, index}) => {
     return (
@@ -235,29 +363,41 @@ const JobAdd = ({navigation}) => {
                 <Row>
                   <Flex flex={1}>
                     <Title fontFamily="B" style={{textTransform: 'capitalize'}}>
-                      {item?.type}
+                      {item?.purpose == 'pickup' ? 'Pickup' : 'Dropoff'}
                     </Title>
                   </Flex>
 
-                  {item.type != 'drop' && (
-                    <Regular color={colors.secondary} fontFamily="B">
-                      {item?.date + ','}
-                    </Regular>
+                  {item?.purpose != 'dropoff' && (
+                    <>
+                      <Regular color={colors.secondary} fontFamily="B">
+                        {dayjs(item?.date, 'YYYY-MM-DD').format('DD-MM-YYYY') +
+                          ','}
+                      </Regular>
+                      )
+                      <Flex ml={5}>
+                        <Regular
+                          style={{textTransform: 'uppercase'}}
+                          color={colors.secondary}
+                          fontFamily="B">
+                          {item?.time + ' '}
+                        </Regular>
+                      </Flex>
+                    </>
                   )}
-                  <Flex ml={5}>
-                    <Regular color={colors.secondary} fontFamily="B">
-                      {item?.time}
-                    </Regular>
-                  </Flex>
 
                   <TouchableOpacity
-                    onPress={() => ref_options?.current?.openModal(optionList)}
+                    onPress={() =>
+                      ref_options?.current?.openModal(optionList, {
+                        index: index,
+                        item: item,
+                      })
+                    }
                     hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}
                     style={{
                       height: 20,
                       width: 20,
-                      borderRadius: 220 / 2,
-                      backgroundColor: colors.placeholder,
+                      borderRadius: 20 / 2,
+                      backgroundColor: colors.primaryLight,
                       alignItems: 'center',
                       justifyContent: 'center',
                       marginLeft: 5,
@@ -270,14 +410,14 @@ const JobAdd = ({navigation}) => {
                   <Row>
                     <View style={{marginTop: 2}}>
                       {icons.location(
-                        item.type != 'drop'
+                        item?.purpose != 'dropoff'
                           ? colors.pickerPointer
                           : colors.dropPointer,
                         14,
                       )}
                     </View>
                     <Regular fontSize={14} style={{marginLeft: 2}}>
-                      {item?.address}
+                      {item?.location?.address}
                     </Regular>
                   </Row>
                 </Flex>
@@ -303,9 +443,9 @@ const JobAdd = ({navigation}) => {
                       )}
                     </Flex>
 
-                    {item.type != 'drop' && (
+                    {item.purpose != 'dropoff' && (
                       <>
-                        {item?.person && (
+                        {item?.number_of_adults && (
                           <Row alignItems="center">
                             <CircleIconView
                               icon={() => icons.person(colors.secondary, 10)}
@@ -314,13 +454,28 @@ const JobAdd = ({navigation}) => {
                             />
                             <Flex ml={2}>
                               <Regular fontFamily="M" color={colors.primary}>
-                                {item?.person}
+                                {item?.number_of_adults}
                               </Regular>
                             </Flex>
                           </Row>
                         )}
 
-                        {item?.bags && (
+                        {item?.number_of_children && (
+                          <Row style={{marginLeft: 10}} alignItems="center">
+                            <CircleIconView
+                              icon={() => icons.child(colors.secondary, 10)}
+                              color={colors.secondary}
+                              size={18}
+                            />
+                            <Flex ml={2}>
+                              <Regular fontFamily="M" color={colors.primary}>
+                                {item?.number_of_children}
+                              </Regular>
+                            </Flex>
+                          </Row>
+                        )}
+
+                        {item?.number_of_big_bags && (
                           <Row style={{marginLeft: 10}} alignItems="center">
                             <CircleIconView
                               icon={() => icons.luggage(colors.dropPointer, 10)}
@@ -329,13 +484,13 @@ const JobAdd = ({navigation}) => {
                             />
                             <Flex ml={2}>
                               <Regular fontFamily="M" color={colors.primary}>
-                                {item?.bags}
+                                {item?.number_of_big_bags}
                               </Regular>
                             </Flex>
                           </Row>
                         )}
 
-                        {item?.handBag && (
+                        {item?.number_of_handbags && (
                           <Row style={{marginLeft: 10}} alignItems="center">
                             <CircleIconView
                               icon={() => icons.handBag(colors.dropPointer, 10)}
@@ -344,7 +499,7 @@ const JobAdd = ({navigation}) => {
                             />
                             <Flex ml={2}>
                               <Regular fontFamily="M" color={colors.primary}>
-                                {1}
+                                {item?.number_of_handbags}
                               </Regular>
                             </Flex>
                           </Row>
@@ -368,133 +523,21 @@ const JobAdd = ({navigation}) => {
             </Row>
           </Pressable>
         </Flex>
-        {/* <Flex flex={1}>
-					<Pressable
-						style={[__styles.taskView, { padding: 10, backgroundColor: colors.lightBG }]} >
-
-						<Row>
-							<Flex flex={3} style={__styles.rightBox} >
-								<Row alignItems="center">
-									<Flex flex={1}>
-										<Title fontFamily='B' style={{ textTransform: "capitalize" }} >{item?.type}</Title>
-									</Flex>
-
-									{item.type != "drop" &&
-										<Regular color={colors.secondary} fontFamily='B'>{item?.date + ","}</Regular>
-									}
-									<Flex ml={5}>
-										<Regular color={colors.secondary} fontFamily='B'>{item?.time}</Regular>
-									</Flex>
-
-									<TouchableOpacity
-										onPress={() => ref_options?.current?.openModal(optionList)}
-										hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-										style={{ height: 20, width: 20, borderRadius: 220 / 2, backgroundColor: colors.placeholder, alignItems: "center", justifyContent: "center", marginLeft: 5 }} >
-										{icons.threeDots(colors.black, 12)}
-									</TouchableOpacity>
-								</Row>
-
-								<Flex mt={5}>
-									<Row>
-										<View style={{ marginTop: 3 }}>
-											{icons.location(item.type != "drop" ? colors.pickerPointer : colors.dropPointer, 14)}
-										</View>
-										<Regular fontSize={15} fontFamily='S' style={{ marginLeft: 2 }}>{item?.address}</Regular>
-									</Row>
-								</Flex>
-
-
-
-
-								<View style={{ marginTop: 5 }}>
-
-
-									<Row>
-
-
-										<Flex flex={1}>
-											{item?.phone &&
-												<Flex mt={2}>
-													<Row style={{ marginRight: 10 }} alignItems="center">
-														{icons.phoneFilled(colors.primary, 12)}
-														<Flex ml={3}>
-															<Regular fontFamily='M' color={colors.primary}>{item?.phone}</Regular>
-														</Flex>
-													</Row>
-												</Flex>
-											}
-										</Flex>
-
-										{item.type != "drop" && <>
-
-											{item?.person &&
-												<Row alignItems="center">
-													{icons.person(colors.primary, 12)}
-													<Flex ml={2}>
-														<Regular fontFamily='M' color={colors.primary}>{item?.person}</Regular>
-													</Flex>
-												</Row>}
-
-											{item?.child &&
-												<Row style={{ marginLeft: 10 }} alignItems="center">
-													{icons.child(colors.primary, 12)}
-													<Flex ml={2}>
-														<Regular fontFamily='M' color={colors.primary}>{1}</Regular>
-													</Flex>
-												</Row>}
-
-											{item?.bags &&
-												<Row style={{ marginLeft: 10 }} alignItems="center">
-													{icons.luggage(colors.primary, 12)}
-													<Flex ml={2}>
-														<Regular fontFamily='M' color={colors.primary}>{item?.bags}</Regular>
-													</Flex>
-												</Row>
-											}
-
-											{item?.handBag &&
-												<Row style={{ marginLeft: 10 }} alignItems="center">
-													{icons.handBag(colors.primary, 12)}
-													<Flex ml={2}>
-														<Regular fontFamily='M' color={colors.primary}>{1}</Regular>
-													</Flex>
-												</Row>}
-										</>}
-									</Row>
-								</View>
-
-								{item?.note &&
-									<View style={{ marginTop: 3 }}>
-										<Regular><Regular fontFamily='B' color={colors.primary}>Note: </Regular>{item?.note}</Regular>
-									</View>}
-							</Flex>
-						</Row>
-					</Pressable>
-				</Flex> */}
       </Row>
-    );
-  };
-
-  const seprator = (...extra) => {
-    console.log(extra, 'extra');
-    return (
-      <View>
-        <Row marginTop={10} justifyContent="center">
-          {icons.down(colors.icon)}
-        </Row>
-      </View>
     );
   };
 
   const rightView = () => {
     return (
       <TouchableOpacity
-        onPress={() => navigation.goBack()}
+        onPress={handleSubmit}
         style={{
           backgroundColor: colors.secondary,
           borderRadius: 5,
           paddingHorizontal: 15,
-          paddingVertical: 5,
+          height: 30,
+          justifyContent: 'center',
+          // paddingVertical: 5,
         }}>
         <Regular fontFamily="B" color={colors.white}>
           SAVE
@@ -512,20 +555,22 @@ const JobAdd = ({navigation}) => {
           <FlatList
             showsVerticalScrollIndicator={false}
             contentContainerStyle={{paddingBottom: 30}}
-            data={locationList}
+            data={values?.routes}
             keyExtractor={item => item.address}
             renderItem={__renderItem}
             ListHeaderComponent={informationView()}
             ListFooterComponent={footerView()}
           />
         </Flex>
+
+        <MyLoader enable={loading} />
       </Flex>
 
       <MyModalList
-        list={['7-seater', 'Saloon', 'Executive']}
+        list={carCategoriesList}
         title="Please select the car type"
         ref={ref_car_selection}
-        onSelected={data => setCarType(data)}
+        onSelected={data => setFieldValue('carType', data)}
       />
 
       <OptionModal onSelect={onSelect} ref={ref_options} />
@@ -534,6 +579,47 @@ const JobAdd = ({navigation}) => {
 };
 
 export default JobAdd;
+
+const validationSchema = Yup.object().shape({
+  referenceName: Yup.string().required('Reference is required'),
+  detail: Yup.string().optional(),
+  carType: Yup.object().nullable(false).required("Car type is required").
+  shape({
+    name: Yup.string()
+      .required('Car type is required'),
+    _id: Yup.string()
+      .required('Car type is required'),
+  }),
+  jobFare: Yup.number().required('Job fare is required'),
+  driverFare: Yup.number().required('Driver fare is required'),
+  paymentOption: Yup.string().required('Payment option is required'),
+  routes: Yup.array()
+    .of(
+      Yup.object({
+        purpose: Yup.string()
+          .oneOf(['pickup', 'dropoff'])
+          .required('Purpose is required'),
+      }),
+    )
+    .min(2, 'At least one pickup and one dropoff are required')
+    .test(
+      'has-pickup-dropoff',
+      'Must include at least one pickup and one dropoff',
+      stops => {
+        if (!Array.isArray(stops)) return false;
+        const purposes = stops.map(s => s.purpose);
+        return purposes.includes('pickup') && purposes.includes('dropoff');
+      },
+    )
+    .test('first-is-pickup', 'First stop must be pickup', stops => {
+      if (!Array.isArray(stops) || stops.length === 0) return false;
+      return stops[0].purpose === 'pickup';
+    })
+    .test('last-is-dropoff', 'Last stop must be dropoff', stops => {
+      if (!Array.isArray(stops) || stops.length === 0) return false;
+      return stops[stops.length - 1].purpose === 'dropoff';
+    }),
+});
 
 const optionList = () => [
   {
@@ -545,37 +631,5 @@ const optionList = () => [
     title: 'Delete',
     icon: () => icons.trashFilled(colors.icon),
     value: 'delete',
-  },
-];
-
-const taskslist = [
-  {
-    type: 'pickup',
-    person: 2,
-    child: 1,
-    address: 'Saeed Center 1st Floor office no 2, Sahiwal, 57000, Pakistan',
-    date: 'May 29',
-    time: '09:30 PM',
-    phone: '+44 20 7123 4567',
-    bags: 1,
-    handBag: 1,
-  },
-  {
-    type: 'pickup',
-    person: 1,
-    child: 0,
-    address: 'Scheme 2 Farid Town, Sahiwal, Pakistan',
-    date: 'May 29',
-    time: '10:00 PM',
-    bags: 3,
-    handBag: 0,
-    note: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua',
-  },
-  {
-    type: 'drop',
-    person: 2,
-    address: 'M3MQ+PFR, Naiki Midhali Road, Sahiwal, Pakistan',
-    date: 'May 30',
-    time: '12:00 PM',
   },
 ];

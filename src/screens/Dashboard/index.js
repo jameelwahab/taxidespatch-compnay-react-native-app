@@ -96,7 +96,7 @@ const Dashboard = ({ navigation }) => {
 						<View style={{ marginBottom: 5 }} />
 					</>}
 					showsVerticalScrollIndicator={false}
-					data={referene}
+					data={[]}
 					KeyExtractor={(_, index) => index.toString()}
 					renderItem={({ item, index }) => <JobView item={item} index={index} type="dashboard" />}
 				/>
@@ -141,113 +141,7 @@ const Dashboard = ({ navigation }) => {
 	}
 
 
-	const __renderItem = ({ item, index }) => {
-		return (
-			<Pressable
-				onPress={() => navigation.navigate(routes?.jobDetail)}
-				style={__styles.taskView}>
-				<Row alignItems="center">
-					<Flex flex={1}>
-						<Regular color={colors.primary} fontSize={16} fontFamily='S'  >{item?.referene}</Regular>
-						<Row alignItems="center">
-							<Description fontFamily='M' >{item?.phone}</Description>
-
-							<View style={{ marginLeft: 5, paddingHorizontal: 8, paddingVertical: 1, backgroundColor: statusColors[item?.status]?.bg, borderRadius: 10 }}>
-								<Description style={{ textTransform: "capitalize" }} fontFamily='B' color={statusColors[item?.status]?.text} >{item?.status}</Description>
-							</View>
-						</Row>
-					</Flex>
-					<Flex>
-						<Title color={colors.primary} >£{item?.price}</Title>
-					</Flex>
-				</Row>
-
-
-
-				<Row marginTop={5}>
-
-
-
-
-					<Flex flex={1}>
-						<View style={[__styles.chip, { marginLeft: 0 }]} >
-
-							<Row alignItems="center">
-								{icons.calendar(colors.primary, 15)}
-								<Flex ml={2}>
-									<Regular color={colors.primary} fontFamily='B'   >{item?.date}, {item?.time}</Regular>
-								</Flex>
-							</Row>
-						</View>
-
-					</Flex>
-
-					{/* <Flex alignItems="center" justifyContent="center">
-            <View style={{ width: 3, height: 3, borderRadius: 3 / 2, backgroundColor: colors.icons }} />
-          </Flex> */}
-
-
-
-					<View style={__styles.chip} >
-						<Row alignItems="center">
-							{icons.personWithChild(colors.icons, 15)}
-							<Flex ml={2}>
-								<Regular color={colors.icons}   >{item?.person}</Regular>
-							</Flex>
-						</Row>
-					</View>
-
-					{/* <Flex alignItems="center" justifyContent="center">
-            <View style={{ width: 3, height: 3, borderRadius: 3 / 2, backgroundColor: colors.icons }} />
-          </Flex> */}
-
-
-					<View style={__styles.chip} >
-						<Row alignItems="center">
-							{icons.totalbags(colors.icons, 15)}
-							<Flex ml={2}>
-								<Regular color={colors.icons}   >{item?.locations}</Regular>
-							</Flex>
-						</Row>
-					</View>
-
-
-					{/* <Flex flex={1} alignItems="flex-end">
-
-            <Description underlined color={colors.primary}>View Detail</Description>
-
-          </Flex> */}
-
-
-
-				</Row>
-
-				<View style={{ marginHorizontal: 20 }}>
-					<Divider bgColor={colors.primary + "22"} style={{ marginHorizontal: 20 }} height={1} mt={10} />
-				</View>
-				{item.locationsArr.map((x, i) => (
-					<Row alignItems="center" marginTop={5} key={i} >
-						{icons.location(x?.type == "pickup" ? "#428D4D" : "#D73131", 15)}
-						<Flex ml={5}>
-							<Regular  >{x?.address}</Regular>
-						</Flex>
-					</Row>
-				))}
-
-				{item?.driver &&
-					<>
-						{/* <View style={{ marginHorizontal: 20 }}>
-							<Divider bgColor={colors.primary + "22"} style={{ marginHorizontal: 20 }} height={1} mt={10} />
-						</View> */}
-
-						{driverView(item?.driver)}
-					</>}
-
-
-			</Pressable >
-		)
-	}
-
+	
 	return (
 		<RootView isInBottomTab paddingHorizontal={0}>
 			<MyHeader title="Dashboard" hideBackButton />
