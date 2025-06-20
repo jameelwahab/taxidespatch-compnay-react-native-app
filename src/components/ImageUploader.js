@@ -1,7 +1,7 @@
 import { Dimensions, Image, Pressable, StyleSheet, TouchableOpacity, View } from "react-native"
 import { Description, Regular } from "./Typography"
 import { Flex, Row } from "../UIComponents/FlexViews"
-import { colors, icons } from "../utils"
+import { bucketUrl, colors, icons } from "../utils"
 import Model from "react-native-modal"
 import ImagePicker from "react-native-image-crop-picker";
 import { useEffect, useState } from "react"
@@ -12,24 +12,23 @@ import isArray from "../functions/isArray"
 import isObject from "../functions/isObject"
 import ImageZoomer from "./ImageZoomer"
 import breakReference from "../functions/breakReference"
+import MyImage from "./MyImage"
 
 const imageSize = (Dimensions.get("window").width - 70) / 5;
 const ImageUploader = ({
 	style = undefined,
 	label = "Upload Image",
 	multiple = false,
-	defaultImg = undefined,
+	defaultImg = null,
 	onImageSelected,
 	showError,
 	errorMessage,
 }) => {
-	const [img, setImg] = useState(null)
+	const [img, setImg] = useState(defaultImg)
 	const [showCameraModel, setShowCameraModel] = useState(false)
 	const [selectImg, setSelectImg] = useState({ img: [], index: 0 })
 
 	const closeModal = () => setShowCameraModel(false);
-
-
 
 
 	const removeImage = (index) => {
@@ -54,7 +53,7 @@ const ImageUploader = ({
 							<TouchableOpacity
 								onPress={() => setSelectImg({ index: i, img: multiple ? img : [{ uri: img.uri }] })}
 								style={__styles.selectedImageView}>
-								<Image source={{ uri: x?.uri }} style={__styles.selectImage} />
+								<MyImage source={{ uri: !!x?.uri ? x?.uri : bucketUrl + x }} style={__styles.selectImage} />
 							</TouchableOpacity>
 							<Pressable
 								hitSlop={{ top: 5, bottom: 5, left: 5, right: 5 }}
@@ -68,7 +67,7 @@ const ImageUploader = ({
 						<TouchableOpacity
 							onPress={() => setSelectImg({ index: 0, img: multiple ? img : [{ uri: img.uri }] })}
 							style={__styles.selectedImageView}>
-							<Image source={{ uri: img?.uri }} style={__styles.selectImage} />
+							<MyImage source={{ uri: !!img?.uri ? img?.uri : bucketUrl + img }} style={__styles.selectImage} />
 						</TouchableOpacity>
 						<Pressable
 							hitSlop={{ top: 5, bottom: 5, left: 5, right: 5 }}
@@ -92,27 +91,7 @@ const ImageUploader = ({
 					</TouchableOpacity>}
 			</Row>
 			{showError && <Description fontSize={12} style={{ marginTop: 3, marginLeft: 3 }} fontFamily='R' color={colors.danger}>{errorMessage}</Description>}
-			{/* <Row alignItems="center" justifyContent="space-between">
-					<Row alignItems="center">
-						{!!img ?
-							<TouchableOpacity
-								onPress={() => setSelectImg({ isVisible: true, img: multiple ? img : [{ uri: img.uri }] })}
-							>
-								<Image source={{ uri: multiple ? img[0].uri : img.uri }} style={{ height: 50, width: 50, borderRadius: 10 }} />
-							</TouchableOpacity>
-							:
-							<View style={{ width: 50, height: 50, alignItems: "center", justifyContent: "center", backgroundColor: colors.primary + '22', borderRadius: 10 }}>
-								{icons.images(colors.black + "77")}
-							</View>
-						}
-						<Description fontFamily="s" style={{ marginLeft: 5, }}>{!!img ? (multiple ? (img.length != 1 ? img.length + " selected" : img[0].name) : img.name) : "No image selected"}</Description>
-					</Row>
-					<Pressable
-						onPress={() => setShowCameraModel(true)}
-					>
-						{icons.upload()}
-					</Pressable>
-				</Row> */}
+
 
 			<ImageSelector
 				multiple={multiple}
@@ -135,13 +114,6 @@ const ImageUploader = ({
 				list={selectImg.img}
 				index={selectImg?.index}
 			/>
-			{/* <ImageView
-				images={selectImg.img}
-				imageIndex={selectImg.index}
-				visible={selectImg.isVisible}
-				onRequestClose={() => setSelectImg({ isVisible: false, index: 0, img: [{ uri: "" }] })}
-
-			/> */}
 
 		</View>
 	)

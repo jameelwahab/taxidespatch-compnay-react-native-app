@@ -28,7 +28,10 @@ const Stack = createNativeStackNavigator();
 const MainStack = () => {
 
 	useEffect(() => {
-		hideSplash()
+		setTimeout(() => {
+			hideSplash()
+		
+		}, 300);
 	}, [])
 
 	return (

@@ -12,6 +12,7 @@ import Modal from 'react-native-modal';
 import { bucketUrl, colors, icons } from '../utils';
 // import downloadImage from '../functions/downloadImage';
 import { Title } from './Typography';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const ImageZoomer = ({
   visible,
@@ -22,6 +23,7 @@ const ImageZoomer = ({
   url,
   noUrl = false,
 }) => {
+  const insets = useSafeAreaInsets();
   const [curIndex, setIndex] = useState(0);
   useEffect(() => {
     setIndex(index)
@@ -35,6 +37,7 @@ const ImageZoomer = ({
       useNativeDriverForBackdrop={true}
       hideModalContentWhileAnimating={true}
       backdropOpacity={0}
+      statusBarTranslucent={true}
       animationIn="zoomIn"
       animationOut={'zoomOut'}
       animationInTiming={300}
@@ -48,6 +51,7 @@ const ImageZoomer = ({
           alignItems: 'center',
           backgroundColor: !!color ? color : colors.black,
           justifyContent: 'center',
+          paddingBottom: Platform.OS == "android" ? 30 : 0
 
         }}>
         <View style={__styles.buttonRootView} >
@@ -86,7 +90,7 @@ const ImageZoomer = ({
               onChange={(index) => setIndex(index)}
               saveToLocalByLongPress={false}
               imageUrls={!!list ?
-                list.map(x => ({ url: bucketUrl + x })) :
+                list.map(x => ({ url: x?.uri ? x?.uri : bucketUrl + x })) :
                 [
                   { url: noUrl ? url : bucketUrl + url },
                 ]}
@@ -114,7 +118,7 @@ export default ImageZoomer;
 
 const __styles = StyleSheet.create({
   buttonRootView: {
-    top: Platform.OS == 'ios' ? 50 : 10,
+    top: Platform.OS == 'ios' ? 50 : 45,
     left: 10,
     right: 10,
     // right: Platform.OS == 'ios' ? 10 : 10,

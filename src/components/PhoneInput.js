@@ -1,10 +1,19 @@
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, Platform } from 'react-native'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Flex } from '../UIComponents/FlexViews'
 import countriesList from '../assets/data/countryList.json'
 import CountryModal from './CountryModal'
 import { Description, Regular, Title } from './Typography'
 import { icons, colors, fonts } from '../utils'
+import { parsePhoneNumber } from 'libphonenumber-js'
+import dayjs from 'dayjs'
+import utc from "dayjs/plugin/utc";
+import timezone from "dayjs/plugin/timezone";
+import { getCountry } from "react-native-localize";
+
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 const PhoneInput = ({
   rightIcon,
@@ -24,14 +33,44 @@ const PhoneInput = ({
   const [phoneNumber, setPhoneNumber] = useState("");
   const [country, setCountry] = useState(countriesList[0]);
   const [isCountryPickterVisible, setIsCountryPickterVisible] = useState(false);
+
+  const getByCountry = () => {
+    let countyCode = getCountry();
+    if (!!countyCode) {
+      let countryByMoment = countriesList.find(x => x.code == countyCode);
+      setCountry(countryByMoment)
+      onCountryChange?.(countryByMoment?.dial_code)
+    }
+  }
+
+
+  useEffect(() => {
+    if (!!value) {
+      try {
+        let phone = value
+        if (!phone.includes("+")) {
+          phone = "+" + phone
+        }
+        let parsed = parsePhoneNumber(phone);
+        handleChange(parsed?.nationalNumber);
+        let country  = countriesList.find(country => country.dial_code == "+" + parsed?.countryCallingCode)
+        setCountry(country);
+        onCountryChange?.(country?.dial_code)
+      } catch (e) {
+
+      }
+    } else {
+
+      getByCountry()
+    }
+  }, [])
+
   return (
     <>
       <View style={{ marginTop: 10 }}>
         {label &&
           <Regular fontFamily='B' style={{ marginVertical: 5 }} >{label}</Regular>}
         <View style={__styles.text_input_view}>
-          {/* {icons.phone(colors.black3)} */}
-
           <TouchableOpacity
             onPress={() => setIsCountryPickterVisible(true)}
             style={__styles.countryView}>
@@ -50,7 +89,7 @@ const PhoneInput = ({
               autoCorrect={false}
               placeholderTextColor={colors.black3}
               placeholder={"Contact Number"}
-              onChangeText={handleChange}
+              onChangeText={(text) => handleChange(text)}
               keyboardType={"phone-pad"}
             />
           </Flex>
@@ -63,7 +102,7 @@ const PhoneInput = ({
         selectCountry={(country1) => {
           setCountry(country1)
           onChange?.(country1?.dial_code.replace("+", "") + phoneNumber)
-          onCountryChange?.(country1)
+          onCountryChange?.(country1?.dial_code)
         }}
         closeModal={() => setIsCountryPickterVisible(false)}
         showCountryCode

@@ -4,7 +4,7 @@ import { Dimensions, Pressable, View, Platform, TouchableOpacity, ScrollView } f
 import { Description, Regular, Title } from "../../components/Typography";
 import { Flex, Row } from "../../UIComponents/FlexViews";
 import { IconButton, MyButton, formRatioBtn } from "../../components/Buttons";
-import { colors, icons } from "../../utils";
+import { bucketUrl, colors, icons } from "../../utils";
 import { FlatList } from "react-native"
 import { useEffect, useRef, useState } from "react";
 import { Formik } from "formik";
@@ -18,16 +18,48 @@ import MyKeyboardAvoidingView from "../../components/MyKeyboardAvoidingView";
 import * as Yup from 'yup';
 import PhoneInput from "../../components/PhoneInput";
 import SwiperFlatList from "react-native-swiper-flatlist";
-import { ADD_DRIVER, CAR_CATEGORIES, UPLOAD_MULTIPLE_IMAGE, UPLOAD_SINGAL_IMAGE } from "../../DAL";
+import { ADD_DRIVER, CAR_CATEGORIES, CHECK_DRIVER_EXIST, UPDATE_DRIVER, UPLOAD_MULTIPLE_IMAGE, UPLOAD_SINGAL_IMAGE } from "../../DAL";
 import { showErrorToast, showSuccessToast } from "../../functions/showToast";
+import isArray from "../../functions/isArray";
+import MyLoader from "../../components/MyLoader";
+
 
 
 const width = Dimensions.get("screen").width
 
 const EditAddDriver = ({ navigation, route }) => {
-	const data = useRef({});
-	const { type, item, index: headerIndex, profile, imgs } = route.params;
-	const isEdit = type == "Edit" || type == "edit"
+	const { item, index: headerIndex, callback } = route.params;
+	const data = useRef(!!item ? {
+		firstName: item?.first_name,
+		lastName: item?.last_name,
+		gender: item?.gender,
+		dateofbirth: dayjs(item?.date_of_birth).format("DD-MM-YYYY"),
+		contactnumber: item?.contact_number,
+		address: item?.address,
+		profile: item?.image,
+		email: item?.email.toLowerCase(),
+		licenceID: item?.licence_no,
+		licenceExpiry: dayjs(item?.licence_expiry_date).format("DD-MM-YYYY"),
+		licenceFrontImg: item?.licence_front_image,
+		licenceBackImg: item?.licence_back_image,
+		brand: item?.vehicle_id?.make,
+		modelname: item?.vehicle_id?.variant,
+		modelyear: item?.vehicle_id?.model,
+		carnumber: item?.vehicle_id?.plate_number,
+		seats: item?.vehicle_id?.number_of_seats,
+		carType: item?.vehicle_id?.vehicle_category_info,
+		carImages: item?.vehicle_id?.images,
+		insuranceid: item?.vehicle_id?.insurance_info?.insurance_id,
+		insuranceExpiry: dayjs(item?.vehicle_id?.insurance_info?.insurance_expiry_date).format("DD-MM-YYYY"),
+		insuranceImges: item?.vehicle_id?.insurance_info?.insurance_documents,
+		taxiID: item?.vehicle_id?.taxi_licence_info?.licence_id,
+		taxiExpiry: dayjs(item?.vehicle_id?.taxi_licence_info?.licence_expiry_date).format("DD-MM-YYYY"),
+		taxiImages: item?.vehicle_id?.taxi_licence_info?.licence_documents,
+		motID: item?.vehicle_id?.mot_info?.mot_id,
+		motExpiry: dayjs(item?.vehicle_id?.mot_info?.mot_expiry_date).format("DD-MM-YYYY"),
+		motImages: item?.vehicle_id?.mot_info?.mot_documents,
+	} : {});
+	const isEdit = !!item
 	const swiperRef = useRef(null)
 	const ref_calender1 = useRef(null)
 	const ref_calender2 = useRef(null)
@@ -61,11 +93,22 @@ const EditAddDriver = ({ navigation, route }) => {
 		address: Yup.string()
 			.required('Address is required')
 			.min(5, 'Address must be at least 5 characters'),
-		profile: Yup.object().nullable(false).required("Profile Image is required").
-			shape({
-				uri: Yup.string()
-					.required('Profile Image is required')
+		profile: Yup.mixed()
+			.required('Profile Image is required')
+			.test('is-string-or-object-with-uri', 'Profile must be a string or an object with a uri', value => {
+				if (typeof value === 'string') {
+					return value.trim() !== '';
+				}
+				if (typeof value === 'object' && value !== null) {
+					return typeof value.uri === 'string' && value.uri.trim() !== '';
+				}
+				return false;
 			})
+		// profile: Yup.object().nullable(false).required("Profile Image is required").
+		// 	shape({
+		// 		uri: Yup.string()
+		// 			.required('Profile Image is required')
+		// 	})
 	});
 
 	const validationAuth = Yup.object().shape({
@@ -118,12 +161,21 @@ const EditAddDriver = ({ navigation, route }) => {
 			}),
 		carImages: Yup.array()
 			.of(
-				Yup.object().shape({
-					uri: Yup.string()
-						.required('Car Images are required')
-				})
-			).min(1, 'Car Images are required')
-			.required('Car Images are required')
+				Yup.mixed().test(
+					'image-format',
+					'Each car image must be a string or an object with a valid uri',
+					value => {
+						if (typeof value === 'string') {
+							return !!value.trim();
+						}
+						if (typeof value === 'object' && value !== null) {
+							return typeof value.uri === 'string' && !!value.uri.trim();
+						}
+						return false;
+					}
+				)
+			)
+			.min(1, 'Car Images are required')
 			.required('Car Images are required'),
 		insuranceid: Yup.string()
 			.required('Insurance ID is required'),
@@ -131,10 +183,19 @@ const EditAddDriver = ({ navigation, route }) => {
 			.required('Insurance expiry date is required'),
 		insuranceImges: Yup.array()
 			.of(
-				Yup.object().shape({
-					uri: Yup.string()
-						.required('Insurance Images are required')
-				})
+				Yup.mixed().test(
+					'image-format',
+					'Each insurance image must be a string or an object with a valid uri',
+					value => {
+						if (typeof value === 'string') {
+							return !!value.trim();
+						}
+						if (typeof value === 'object' && value !== null) {
+							return typeof value.uri === 'string' && !!value.uri.trim();
+						}
+						return false;
+					}
+				)
 			).min(1, 'Insurance Images are required')
 			.required('Insurance Images are required')
 			.required('Insurance Images are required'),
@@ -144,10 +205,19 @@ const EditAddDriver = ({ navigation, route }) => {
 			.required('Taxi expiry date is required'),
 		taxiImages: Yup.array()
 			.of(
-				Yup.object().shape({
-					uri: Yup.string()
-						.required('Taxi Images are required')
-				})
+				Yup.mixed().test(
+					'image-format',
+					'Each taxi image must be a string or an object with a valid uri',
+					value => {
+						if (typeof value === 'string') {
+							return !!value.trim();
+						}
+						if (typeof value === 'object' && value !== null) {
+							return typeof value.uri === 'string' && !!value.uri.trim();
+						}
+						return false;
+					}
+				)
 			).min(1, 'Taxi Images are required')
 			.required('Taxi Images are required')
 			.required('Taxi Images are required'),
@@ -157,10 +227,19 @@ const EditAddDriver = ({ navigation, route }) => {
 			.required('MOT expiry date is required'),
 		motImages: Yup.array()
 			.of(
-				Yup.object().shape({
-					uri: Yup.string()
-						.required('MOT Images are required')
-				})
+				Yup.mixed().test(
+					'image-format',
+					'Each mot image must be a string or an object with a valid uri',
+					value => {
+						if (typeof value === 'string') {
+							return !!value.trim();
+						}
+						if (typeof value === 'object' && value !== null) {
+							return typeof value.uri === 'string' && !!value.uri.trim();
+						}
+						return false;
+					}
+				)
 			).min(1, 'MOT Images are required')
 	});
 
@@ -176,72 +255,168 @@ const EditAddDriver = ({ navigation, route }) => {
 		getCarCategories()
 	}, [])
 
+	const checkDriverExistAlready = async (obj) => {
+		let resp = await CHECK_DRIVER_EXIST({
+			data: { email: obj.email.toLowerCase(), type: 2, }, navigation
+		})
+		if (resp.code == 200) {
+			return !resp.is_exist
+		} else {
+			return true
+		}
+	}
+
+	const addDriverToServer = async (obj) => {
+		let resp = await ADD_DRIVER({ data: obj, navigation })
+		if (resp.code == 200) {
+			callback(resp?.data?._id, resp?.data?.driver)
+			showSuccessToast(resp?.message)
+			setLoaders(false)
+			navigation.goBack()
+		} else {
+			setLoaders(false)
+		}
+	}
+
+
+	const updDriverToServer = async (obj) => {
+		let resp = await UPDATE_DRIVER({ data: obj, navigation, driverId: item._id })
+		if (resp.code == 200) {
+			callback(resp?.driver?._id, resp?.driver)
+			showSuccessToast(resp?.message)
+			setLoaders(false)
+			navigation.goBack()
+		} else {
+			setLoaders(false)
+		}
+	}
+
 
 	const handleSubmitData = async () => {
 		try {
 
+			setLoaders(true)
 			let arr = [];
-			let fd = new FormData()
-			fd.append("file", data.current.profile)
-			arr.push(UPLOAD_SINGAL_IMAGE({ file: fd, navigation }))
 
-			let fd1 = new FormData()
-			fd1.append("file", data.current.licenceFrontImg)
-			arr.push(UPLOAD_SINGAL_IMAGE({ file: fd1, navigation }))
+			let profile = data.current.profile
+			let licenceFrontImg = data.current.licenceFrontImg
+			let licenceBackImg = data.current.licenceBackImg
+			let carImages = data.current.carImages
+			let insuranceImges = data.current.insuranceImges
+			let taxiImages = data.current.taxiImages
+			let motImages = data.current.motImages
 
 
-			let fd2 = new FormData()
-			fd2.append("file", data.current.licenceBackImg)
-			arr.push(UPLOAD_SINGAL_IMAGE({ file: fd2, navigation }))
+
+
+			if (profile?.uri) {
+				let fd = new FormData()
+				fd.append("file", profile)
+				arr.push(UPLOAD_SINGAL_IMAGE({ file: fd, navigation }))
+			} else {
+				arr.push({ path: profile })
+			}
+
+			if (licenceFrontImg?.uri) {
+				let fd1 = new FormData()
+				fd1.append("file", licenceFrontImg)
+				arr.push(UPLOAD_SINGAL_IMAGE({ file: fd1, navigation }))
+			} else {
+				arr.push({ path: licenceFrontImg })
+			}
+
+			if (licenceBackImg?.uri) {
+				let fd2 = new FormData()
+				fd2.append("file", licenceBackImg)
+				arr.push(UPLOAD_SINGAL_IMAGE({ file: fd2, navigation }))
+			} else {
+				arr.push({ path: licenceBackImg })
+			}
 
 
 			let fd3 = new FormData();
-			data.current.carImages.forEach(el => {
-				fd3.append("file", el)
+			console.log(carImages, "carImages")
+			carImages.forEach(el => {
+				if (el?.uri) {
+					fd3.append("file", el)
+				}
 			})
-			arr.push(UPLOAD_MULTIPLE_IMAGE({ file: fd3, navigation }))
+			carImages = carImages.filter(el => !el?.uri)
+			if (fd3.getParts().length > 0) {
+				arr.push(UPLOAD_MULTIPLE_IMAGE({ file: fd3, navigation }))
+			} else {
+				arr.push({ path: [] })
+			}
 
 
 			let fd4 = new FormData();
-			data.current.insuranceImges.forEach(el => {
-				fd4.append("file", el)
+			insuranceImges.forEach(el => {
+				if (el?.uri) {
+					fd4.append("file", el)
+				}
 			})
-			arr.push(UPLOAD_MULTIPLE_IMAGE({ file: fd4, navigation }))
+			insuranceImges = insuranceImges.filter(el => !el?.uri)
+			if (fd4.getParts().length > 0) {
+				arr.push(UPLOAD_MULTIPLE_IMAGE({ file: fd4, navigation }))
+			} else {
+				arr.push({ path: [] })
+			}
 
 
 			let fd5 = new FormData();
-			data.current.taxiImages.forEach(el => {
-				fd5.append("file", el)
+			taxiImages.forEach(el => {
+				if (el?.uri) {
+					fd5.append("file", el)
+				}
 			})
-			arr.push(UPLOAD_MULTIPLE_IMAGE({ file: fd5, navigation }))
+			taxiImages = taxiImages.filter(el => !el?.uri)
+			if (fd5.getParts().length > 0) {
+				arr.push(UPLOAD_MULTIPLE_IMAGE({ file: fd5, navigation }))
+			} else {
+				arr.push({ path: [] })
+			}
 
 
 
 			let fd6 = new FormData();
-			data.current.motImages.forEach(el => {
-				fd6.append("file", el)
+			motImages.forEach(el => {
+				if (el?.uri) {
+					fd6.append("file", el)
+				}
 			})
-			arr.push(UPLOAD_MULTIPLE_IMAGE({ file: fd6, navigation }))
+			motImages = motImages.filter(el => !el?.uri)
+			if (fd6.getParts().length > 0) {
+				arr.push(UPLOAD_MULTIPLE_IMAGE({ file: fd6, navigation }))
+			} else {
+				arr.push({ path: [] })
+			}
 
 			let uploadedImages = await Promise.all(arr);
-			// console.log(uploadedImages, "uploadedImages")
 
-			console.log(data.current, "data.current")
+
+
+			profile = uploadedImages[0]?.path
+			licenceFrontImg = uploadedImages[1]?.path
+			licenceBackImg = uploadedImages[2]?.path
+			carImages = [...carImages, ...uploadedImages[3]?.path]
+			insuranceImges = [...insuranceImges, ...uploadedImages[4]?.path]
+			taxiImages = [...taxiImages, ...uploadedImages[5]?.path]
+			motImages = [...motImages, ...uploadedImages[6]?.path]
 
 			let obj = {
 				first_name: data.current.firstName,
 				last_name: data.current.lastName,
 				date_of_birth: dayjs(data.current.dateofbirth, "DD-MM-YYYY").format("YYYY-MM-DD"),
-				contact_number: data.current.contactnumber,
+				contact_number: !!data.current.countryCode ? data.current.countryCode + data.current.contactnumber : data.current.contactnumber,
 				address: data.current.address,
-				image: uploadedImages[0]?.path,
+				image: profile,
 				gender: data.current.gender,
 				email: data.current.email,
-				password: data.current.password,
+				password: data.current.password || undefined,
 				licence_no: data.current.licenceID,
 				licence_expiry_date: dayjs(data.current.licenceExpiry, "DD-MM-YYYY").format("YYYY-MM-DD"),
-				licence_front_image: uploadedImages[1]?.path,
-				licence_back_image: uploadedImages[2]?.path,
+				licence_front_image: licenceFrontImg,
+				licence_back_image: licenceBackImg,
 				status: true,
 				vehicle_info: {
 					status: true,
@@ -252,35 +427,37 @@ const EditAddDriver = ({ navigation, route }) => {
 					plate_number: data.current.carnumber,
 					vehicle_category_id: data.current.carType._id,
 					number_of_seats: data.current.seats,
-					images: uploadedImages[3]?.path,
+					images: carImages,
 					insurance_info: {
 						insurance_id: data.current.insuranceid,
 						insurance_expiry_date: dayjs(data.current.insuranceExpiry, "DD-MM-YYYY").format("YYYY-MM-DD"),
-						insurance_documents: uploadedImages[4]?.path,
+						insurance_documents: insuranceImges,
 					},
 					mot_info: {
 						mot_id: data.current.motID,
 						mot_expiry_date: dayjs(data.current.motExpiry, "DD-MM-YYYY").format("YYYY-MM-DD"),
-						mot_documents: uploadedImages[5]?.path,
+						mot_documents: motImages,
 					},
 					taxi_licence_info: {
 						licence_id: data.current.taxiID,
 						licence_expiry_date: dayjs(data.current.taxiExpiry, "DD-MM-YYYY").format("YYYY-MM-DD"),
-						licence_documents: uploadedImages[6].path,
+						licence_documents: taxiImages,
 					},
 				},
 
 			}
+			console.log(obj, "obj")
 
-			let resp = await ADD_DRIVER({ data: obj, navigation })
-			if (resp.code == 200) {
-				showSuccessToast("Driver added successfully")
-				navigation.goBack()
+			if (isEdit) {
+				updDriverToServer(obj)
 			} else {
-
+				addDriverToServer(obj)
 			}
 
+
 		} catch (error) {
+			console.log(error, "error")
+			setLoaders(false)
 			showErrorToast(error.message)
 		}
 
@@ -288,11 +465,20 @@ const EditAddDriver = ({ navigation, route }) => {
 
 
 
-	const handleSubmit = (values) => {
+
+
+	const handleSubmit = async (values) => {
 		data.current = { ...data.current, ...values }
 		try {
 			let index = swiperRef?.current?.getCurrentIndex();
-			if (currSwiper < 3) {
+			if ((index == 1 && !isEdit) || (index ==1 && isEdit && item?.email != data.current.email)) {
+				let isExist = await checkDriverExistAlready(data.current);
+				if (!isExist) {
+					showErrorToast("Driver already exist with this email", "Alert")
+					return
+				}
+			}
+			if (currSwiper < 3 && !isEdit) {
 				swiperRef.current?.scrollToIndex({ index: index + 1, animated: true })
 			} else {
 				handleSubmitData()
@@ -306,23 +492,13 @@ const EditAddDriver = ({ navigation, route }) => {
 	useEffect(() => {
 		if (!isEdit) {
 			swiperRef.current?.scrollToIndex({ index: currSwiper, animated: true })
+		} else {
+
+			swiperRef.current?.scrollToIndex({ index: headerIndex, animated: false })
 		}
 	}, [currSwiper])
 
-	useEffect(() => {
-		if (!isEdit) return
-		item.map(el => {
-			if (el.title == "Name") {
-				setFieldValue("firstName", el.value.split(" ")[0])
-				setFieldValue("lastName", el.value.split(" ")[1])
-			}
-			else {
-				setFieldValue(el?.title?.toLowerCase().split(" ").join(""), el.value)
-				if (!!el.key)
-					setFieldValue(el.key, el.value)
-			}
-		})
-	}, [route])
+
 
 
 
@@ -339,108 +515,6 @@ const EditAddDriver = ({ navigation, route }) => {
 
 	useBackHandler(haneBackPress)
 
-	const infoForms = () => {
-		return (
-			<MyKeyboardAvoidingView keyboardVerticalOffset={75}>
-				<Formik
-					initialValues={{ firstName: "", lastName: "", gender: "male", dateofbirth: "", contactnumber: "", address: "", profile: null, }}
-					validationSchema={validationSchema}
-					onSubmit={handleSubmit}
-				>
-					{({ handleSubmit, values, errors, handleChange, touched, setFieldValue }) => {
-						return (
-							<View style={{ width: width, paddingHorizontal: 10, marginTop: isEdit ? 0 : 20 }}>
-								<Title>Personal Info</Title>
-								<Description>Please fill the driver personal information in belows fields.</Description>
-								<View>
-									{console.log(values, "values")}
-									<MyInputs
-										label="First Name"
-										value={values.firstName}
-										placeholder="John"
-										handleChange={handleChange('firstName')}
-										showError={touched.firstName && errors.firstName}
-										errorMessage={errors.firstName}
-									/>
-									<MyInputs
-										label="Last Name"
-										placeholder="Smith"
-										value={values.lastName}
-										handleChange={handleChange('lastName')}
-										showError={touched.lastName && errors.lastName}
-										errorMessage={errors.lastName}
-									/>
-									{console.log(errors, "errors")}
-									<ImageUploader
-										style={{ marginTop: 10, marginBottom: 5 }}
-										defaultImg={isEdit ? { uri: profile } : undefined}
-										onImageSelected={(img) => setFieldValue("profile", img)}
-										showError={touched.profile && errors.profile}
-										errorMessage={errors.profile}
-									/>
-
-									{formRatioBtn({
-										title: "Gender",
-										list: ["male", "female"],
-										selected: values.gender,
-										handleSelect: (el) => setFieldValue("gender", el),
-										style: { marginBottom: -5, }
-									})}
-
-
-									<MyCalender
-										ref={ref_calender1}
-										onDateSelected={(date, type) => {
-											setFieldValue("dateofbirth", dayjs(date).format("DD-MM-YYYY"))
-										}}
-									/>
-
-									<MyInputs
-										label="Date of Birth"
-										placeholder="DD-MM-YYYY"
-										value={values.dateofbirth}
-										onPress={() => ref_calender1.current.openModal(values.dateofbirth, "dateofbirth")}
-										rightIcon={() => icons.calendar()}
-										showError={touched.dateofbirth && errors.dateofbirth}
-										errorMessage={errors.dateofbirth}
-									/>
-
-
-									<PhoneInput
-										label="Contact Number"
-										placeholder="0101000661"
-										isNumber={true}
-										value={values.contactnumber}
-										handleChange={handleChange('contactnumber')}
-										showError={touched.contactnumber && errors.contactnumber}
-										errorMessage={errors.contactnumber}
-									/>
-									<MyInputs
-										label="Address"
-										placeholder="Uk, London, Street 145"
-										value={values.address}
-										handleChange={handleChange('address')}
-										showError={touched.address && errors.address}
-										errorMessage={errors.address}
-									/>
-
-
-
-								</View>
-								<MyButton
-									style={{ marginTop: 15 }}
-									handlePress={handleSubmit}
-									title={(currSwiper != 3 && !isEdit) ? "Next" : "Submit"}
-								/>
-							</View>
-						)
-					}
-					}
-				</Formik>
-			</MyKeyboardAvoidingView>
-		)
-	}
-
 	const headerViews = () => {
 		if (isEdit) return false
 
@@ -452,7 +526,11 @@ const EditAddDriver = ({ navigation, route }) => {
 					<Row key={index} >
 						<Pressable style={{ alignItems: 'center', justifyContent: 'center' }}>
 							<IconButton
-								handlePress={() => swiperRef?.current?.scrollToIndex({ index: index, animated: true })}
+								handlePress={() => {
+									if (swiperRef?.current?.getCurrentIndex() > index) {
+										swiperRef?.current?.scrollToIndex({ index: index, animated: true })
+									}
+								}}
 								icon={() => curIndex > index ? icons.check(colors.white, 14) : el.icon((curIndex > index || index == curIndex) ? colors.white : undefined, 16)}
 								color={(curIndex > index || index == curIndex) ? colors.secondary : colors.lightBG}
 								size={35}
@@ -483,21 +561,136 @@ const EditAddDriver = ({ navigation, route }) => {
 		)
 	}
 
+	const infoForms = () => {
+		return (
+			<MyKeyboardAvoidingView>
+				<View>
+					<Formik
+						initialValues={{
+							firstName: isEdit && headerIndex == 0 && !!item?.first_name ? item.first_name : "",
+							lastName: isEdit && headerIndex == 0 && !!item?.last_name ? item.last_name : "",
+							gender: isEdit && headerIndex == 0 && !!item?.gender ? item.gender : "male",
+							dateofbirth: isEdit && headerIndex == 0 && !!item?.date_of_birth ? dayjs(item.date_of_birth).format("DD-MM-YYYY") : "",
+							contactnumber: isEdit && headerIndex == 0 && !!item?.contact_number ? item.contact_number : "",
+							countryCode: "",
+							address: isEdit && headerIndex == 0 && !!item?.address ? item.address : "",
+							profile: isEdit && headerIndex == 0 && !!item?.image ? item.image : null,
+						}}
+						validationSchema={validationSchema}
+						onSubmit={handleSubmit}
+					>
+						{({ handleSubmit, values, errors, handleChange, touched, setFieldValue }) => {
+							return (
+
+								<View style={{ width: width, paddingHorizontal: 10, marginTop: isEdit ? 10 : 20 }}>
+									<Title>Personal Info</Title>
+									<Description>Please fill the driver personal information in belows fields.</Description>
+									<View>
+										<MyInputs
+											label="First Name"
+											value={values.firstName}
+											placeholder="John"
+											handleChange={handleChange('firstName')}
+											showError={touched.firstName && errors.firstName}
+											errorMessage={errors.firstName}
+										/>
+										<MyInputs
+											label="Last Name"
+											placeholder="Smith"
+											value={values.lastName}
+											handleChange={handleChange('lastName')}
+											showError={touched.lastName && errors.lastName}
+											errorMessage={errors.lastName}
+										/>
+										<ImageUploader
+											style={{ marginTop: 10, marginBottom: 5 }}
+											defaultImg={values?.profile ? bucketUrl + values?.profile : null}
+											onImageSelected={(img) => setFieldValue("profile", img)}
+											showError={touched.profile && errors.profile}
+											errorMessage={errors.profile}
+										/>
+
+										{formRatioBtn({
+											title: "Gender",
+											list: ["male", "female"],
+											selected: values.gender,
+											handleSelect: (el) => setFieldValue("gender", el),
+											style: { marginBottom: -5, }
+										})}
+
+
+										<MyCalender
+											ref={ref_calender1}
+											onDateSelected={(date, type) => {
+												setFieldValue("dateofbirth", dayjs(date).format("DD-MM-YYYY"))
+											}}
+										/>
+
+										<MyInputs
+											label="Date of Birth"
+											placeholder="DD-MM-YYYY"
+											value={values.dateofbirth}
+											onPress={() => ref_calender1.current.openModal(values.dateofbirth, "dateofbirth")}
+											rightIcon={() => icons.calendar()}
+											showError={touched.dateofbirth && errors.dateofbirth}
+											errorMessage={errors.dateofbirth}
+										/>
+
+
+										<PhoneInput
+											label="Contact Number"
+											placeholder="0101000661"
+											isNumber={true}
+											value={values.contactnumber}
+											handleChange={handleChange('contactnumber')}
+											onCountryChange={handleChange("countryCode")}
+											showError={touched.contactnumber && errors.contactnumber}
+											errorMessage={errors.contactnumber}
+										/>
+										<MyInputs
+											label="Address"
+											placeholder="Uk, London, Street 145"
+											value={values.address}
+											handleChange={handleChange('address')}
+											showError={touched.address && errors.address}
+											errorMessage={errors.address}
+										/>
+
+
+
+									</View>
+									<MyButton
+										style={{ marginTop: 15 }}
+										handlePress={handleSubmit}
+										title={(currSwiper != 3 && !isEdit) ? "Next" : "Submit"}
+									/>
+								</View>
+
+							)
+						}
+						}
+					</Formik >
+				</View>
+			</MyKeyboardAvoidingView>
+		)
+	}
+
 	const authForms = () => {
 		return (
 			<MyKeyboardAvoidingView keyboardVerticalOffset={75}>
 				<Formik
-					initialValues={{ email: "", password: "", }}
+					initialValues={{
+						email: isEdit && headerIndex == 1 && !!item?.email ? item.email : "",
+						password: "",
+					}}
 					validationSchema={validationAuth}
 					onSubmit={(values) => handleSubmit(values)}	>
 					{({ handleSubmit, values, errors, handleChange, handleBlur, touched }) => {
 						return (
-							<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginBottom: 25, marginTop: isEdit ? 0 : 20 }}>
+							<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginBottom: 25, marginTop: isEdit ? 10 : 20 }}>
 								<Title>Account Credentials</Title>
 								<Description>Please Enter the email and password that driver would use to login into the app.</Description>
 								<View style={{ marginTop: 10 }}>
-									{console.log(errors, "errors 1212112")}
-									{console.log(values, "values 12121")}
 									<MyInputs
 										label="Email"
 										value={values.email}
@@ -537,12 +730,17 @@ const EditAddDriver = ({ navigation, route }) => {
 		return (
 			<MyKeyboardAvoidingView keyboardVerticalOffset={75}>
 				<Formik
-					initialValues={{ licenceID: "", licenceExpiry: "", licenceFrontImg: null, licenceBackImg: null, }}
+					initialValues={{
+						licenceID: isEdit && headerIndex == 2 && !!item?.licence_no ? item.licence_no : "",
+						licenceExpiry: isEdit && headerIndex == 2 && !!item?.licence_expiry_date ? dayjs(item.licence_expiry_date).format("DD-MM-YYYY") : "",
+						licenceFrontImg: isEdit && headerIndex == 2 && !!item?.licence_front_image ? item.licence_front_image : null,
+						licenceBackImg: isEdit && headerIndex == 2 && !!item?.licence_back_image ? item.licence_back_image : null,
+					}}
 					validationSchema={licenceAuth}
 					onSubmit={handleSubmit}	>
 					{({ handleSubmit, values, errors, setFieldValue, handleChange, touched }) => {
 						return (
-							<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: isEdit ? 0 : 20, marginBottom: 25 }}>
+							<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: isEdit ? 10 : 20, marginBottom: 25 }}>
 								<Title>Licence Credentials</Title>
 								<Description>{`Please fill the licences form that requir below. As it's import to know if the driver can drive`}</Description>
 								<View style={{ marginTop: 0 }}>
@@ -574,12 +772,16 @@ const EditAddDriver = ({ navigation, route }) => {
 									<ImageUploader
 										label="Licence Front Image"
 										style={{ marginVertical: 10 }}
+										defaultImg={values?.licenceFrontImg ? bucketUrl + values?.licenceFrontImg : null}
 										onImageSelected={(img) => setFieldValue("licenceFrontImg", img)}
 										showError={touched.licenceFrontImg && errors.licenceFrontImg}
 										errorMessage={errors.licenceFrontImg}
 									/>
 
-									<ImageUploader label="Licence Back Image" style={{ marginVertical: 10 }}
+									<ImageUploader
+										label="Licence Back Image"
+										style={{ marginVertical: 10 }}
+										defaultImg={values?.licenceBackImg ? bucketUrl + values?.licenceBackImg : null}
 										onImageSelected={(img) => setFieldValue("licenceBackImg", img)}
 										showError={touched.licenceBackImg && errors.licenceBackImg}
 										errorMessage={errors.licenceBackImg}
@@ -612,13 +814,30 @@ const EditAddDriver = ({ navigation, route }) => {
 		return (
 			<MyKeyboardAvoidingView keyboardVerticalOffset={75}>
 				<Formik
-					initialValues={{ brand: "", modelname: "", modelyear: "", carnumber: "", seats: "", carType: "", carImages: [], insuranceid: "", insuranceExpiry: "", insuranceImges: [], taxiID: "", taxiExpiry: "", taxiImages: [], motID: "", motExpiry: "", motImages: [] }}
+					initialValues={{
+						brand: isEdit && headerIndex == 3 && !!item?.vehicle_id?.make ? item?.vehicle_id?.make : "",
+						modelname: isEdit && headerIndex == 3 && !!item?.vehicle_id?.variant ? item?.vehicle_id?.variant : "",
+						modelyear: isEdit && headerIndex == 3 && !!item?.vehicle_id?.model ? item?.vehicle_id?.model : "",
+						carnumber: isEdit && headerIndex == 3 && !!item?.vehicle_id?.plate_number ? item?.vehicle_id?.plate_number : "",
+						seats: isEdit && headerIndex == 3 && !!item?.vehicle_id?.number_of_seats ? item?.vehicle_id?.number_of_seats.toString() : "",
+						carType: isEdit && headerIndex == 3 && !!item?.vehicle_id?.vehicle_category_info ? item?.vehicle_id?.vehicle_category_info : "",
+						carImages: isEdit && headerIndex == 3 && !!item?.vehicle_id?.images ? item?.vehicle_id?.images : [],
+						insuranceid: isEdit && headerIndex == 3 && !!item?.vehicle_id?.insurance_info?.insurance_id ? item?.vehicle_id?.insurance_info?.insurance_id : "",
+						insuranceExpiry: isEdit && headerIndex == 3 && !!item?.vehicle_id?.insurance_info?.insurance_expiry_date ? dayjs(item?.vehicle_id?.insurance_info?.insurance_expiry_date).format("DD-MM-YYYY") : "",
+						insuranceImges: isEdit && headerIndex == 3 && !!item?.vehicle_id?.insurance_info?.insurance_documents ? item?.vehicle_id?.insurance_info?.insurance_documents : [],
+						taxiID: isEdit && headerIndex == 3 && !!item?.vehicle_id?.taxi_licence_info?.licence_id ? item?.vehicle_id?.taxi_licence_info?.licence_id : "",
+						taxiExpiry: isEdit && headerIndex == 3 && !!item?.vehicle_id?.taxi_licence_info?.licence_expiry_date ? dayjs(item?.vehicle_id?.taxi_licence_info?.licence_expiry_date).format("DD-MM-YYYY") : "",
+						taxiImages: isEdit && headerIndex == 3 && !!item?.vehicle_id?.taxi_licence_info?.licence_documents ? item?.vehicle_id?.taxi_licence_info?.licence_documents : [],
+						motID: isEdit && headerIndex == 3 && !!item?.vehicle_id?.mot_info?.mot_id ? item?.vehicle_id?.mot_info?.mot_id : "",
+						motExpiry: isEdit && headerIndex == 3 && !!item?.vehicle_id?.mot_info?.mot_expiry_date ? dayjs(item?.vehicle_id?.mot_info?.mot_expiry_date).format("DD-MM-YYYY") : "",
+						motImages: isEdit && headerIndex == 3 && !!item?.vehicle_id?.mot_info?.mot_documents ? item?.vehicle_id?.mot_info?.mot_documents : [],
+					}}
 					validationSchema={carAuth}
 					onSubmit={handleSubmit}	>
 					{({ handleSubmit, values, errors, setFieldValue, handleBlur, handleChange, touched }) => {
 
 						return (
-							<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: isEdit ? 0 : 20, marginBottom: 50 }}>
+							<View style={{ flex: 1, width: width, paddingHorizontal: 10, marginTop: isEdit ? 10 : 20, marginBottom: 50 }}>
 								<View style={{ marginTop: 0 }}>
 									<Title>Car information</Title>
 									<Description>{`Please fill the car detail of the driver. It's would be nice to see if car is alright or not.`}</Description>
@@ -712,7 +931,10 @@ const EditAddDriver = ({ navigation, route }) => {
 
 
 
-									<ImageUploader label="Car Images" style={{ marginVertical: 10 }}
+									<ImageUploader
+										defaultImg={isArray(values?.carImages) ? values?.carImages : null}
+										label="Car Images"
+										style={{ marginVertical: 10 }}
 										multiple={true}
 										onImageSelected={(img) => setFieldValue("carImages", img)}
 										showError={touched.carImages && errors.carImages}
@@ -743,7 +965,11 @@ const EditAddDriver = ({ navigation, route }) => {
 											errorMessage={errors.insuranceExpiry}
 										/>
 
-										<ImageUploader label="Insurance Images" multiple={true} style={{ marginVertical: 10 }}
+										<ImageUploader
+											defaultImg={isArray(values?.insuranceImges) ? values?.insuranceImges : null}
+											label="Insurance Images"
+											multiple={true}
+											style={{ marginVertical: 10 }}
 											onImageSelected={(img) => setFieldValue("insuranceImges", img)}
 											showError={touched.insuranceImges && errors.insuranceImges}
 											errorMessage={errors.insuranceImges}
@@ -774,7 +1000,11 @@ const EditAddDriver = ({ navigation, route }) => {
 											errorMessage={errors.taxiExpiry}
 										/>
 
-										<ImageUploader label="Taxi Licence Image" multiple style={{ marginVertical: 10 }}
+										<ImageUploader
+											defaultImg={isArray(values?.taxiImages) ? values?.taxiImages : null}
+											label="Taxi Licence Image"
+											multiple={true}
+											style={{ marginVertical: 10 }}
 											onImageSelected={(img) => setFieldValue("taxiImages", img)}
 											showError={touched.taxiImages && errors.taxiImages}
 											errorMessage={errors.taxiImages}
@@ -806,7 +1036,11 @@ const EditAddDriver = ({ navigation, route }) => {
 											errorMessage={errors.motExpiry}
 										/>
 
-										<ImageUploader label="MOT Image" multiple style={{ marginVertical: 10 }}
+										<ImageUploader
+											defaultImg={isArray(values?.motImages) ? values?.motImages : null}
+											label="MOT Image"
+											multiple={true}
+											style={{ marginVertical: 10 }}
 											onImageSelected={(img) => setFieldValue("motImages", img)}
 											showError={touched.motImages && errors.motImages}
 											errorMessage={errors.motImages}
@@ -837,11 +1071,10 @@ const EditAddDriver = ({ navigation, route }) => {
 		<RootView paddingHorizontal={0}>
 			{/* <KeyboardAvoidingView style={{ flex: 1, }} enabled behavior="padding"> */}
 			<Flex ph={10}>
-				<MyHeader title={type} handleBackPress={haneBackPress} />
+				<MyHeader title={isEdit ? "Edit Driver" : "Add Driver"} handleBackPress={haneBackPress} />
 			</Flex>
 			<Flex flex={1}>
 				{/* <MyKeyboardAvoidingView noScrollView> */}
-
 				{headerViews()}
 				<View style={{ flex: 1 }}>
 					<SwiperFlatList
@@ -850,7 +1083,6 @@ const EditAddDriver = ({ navigation, route }) => {
 						scrollEnabled={false}
 						// index={3}
 						onChangeIndex={({ index }) => {
-							// console.log(index,"cascno")
 							setCurrSwiper(index)
 						}}
 						showsHorizontalScrollIndicator={false}
@@ -861,6 +1093,8 @@ const EditAddDriver = ({ navigation, route }) => {
 						{carForms()}
 					</SwiperFlatList>
 				</View>
+
+				<MyLoader enable={loaders} />
 
 
 				{/* </MyKeyboardAvoidingView> */}

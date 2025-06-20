@@ -24,9 +24,16 @@ const Driver = ({ navigation }) => {
 	const [drivers, setDrivers] = useState([]);
 
 	const ammenList = (Id, newdriver) => {
+		console.log(Id, newdriver)
 		let index = drivers.findIndex(el => el._id == Id)
 		if (index != -1) {
-			drivers.splice(index, 1)
+			if (newdriver) {
+				console.log(newdriver,"newdriver")
+				drivers.splice(index, 1, newdriver)
+			} else {
+				drivers.splice(index, 1)
+			}
+			// console.log(drivers,"drivers")
 			setDrivers([...drivers])
 		} else {
 			drivers.push(newdriver)
@@ -86,7 +93,7 @@ const Driver = ({ navigation }) => {
 			marginRight: index % 2 != 0 ? 5 : 5,
 		}} >
 			<TouchableOpacity
-				onPress={() => navigation.navigate(routes.driverDetail, { callback: ammenList, driverId: item._id })}
+				onPress={() => navigation.navigate(routes.driverDetail, { callback: ammenList, driverId: item?._id })}
 				style={__styles.profile_container}>
 				<View style={{ position: "absolute", right: 10, top: 10 }}>
 					<Flex alignItems="flex-end" >
@@ -96,14 +103,14 @@ const Driver = ({ navigation }) => {
 				<Flex alignItems="center">
 					<View>
 						<MyImage
-							source={{ uri: bucketUrl + item.image }}
+							source={{ uri: bucketUrl + item?.image }}
 							style={{ width: 50, height: 50 }}
 							imageStyle={{ borderRadius: 50 / 2 }} />
 					</View>
 					<Flex alignItems="center" mt={10}>
-						<Regular fontFamily="B" color={colors.primary}>{item.first_name + " " + item.last_name}</Regular>
+						<Regular fontFamily="B" color={colors.primary}>{item?.first_name + " " + item?.last_name}</Regular>
 						<Description>{item?.contact_number}</Description>
-						<Description numberOfLines={1} fontFamily="b">{item.vehicle_id?.make + " " + item.vehicle_id?.model + " " + item.vehicle_id?.variant}</Description>
+						<Description numberOfLines={1} fontFamily="b">{item?.vehicle_id?.make + " " + item?.vehicle_id?.model + " " + item?.vehicle_id?.variant}</Description>
 					</Flex>
 
 

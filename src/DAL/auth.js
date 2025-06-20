@@ -32,7 +32,6 @@ export const CHANGE_PASSWORD = ({ data }) => invokeApi({
 
 export const LOGOUT = () => invokeApi({
 	path: "api/app_api/logout",
-	hasToken,
 	headers: {
 		"logout_from": "all",
 	}

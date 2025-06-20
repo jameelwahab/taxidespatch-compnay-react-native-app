@@ -16,7 +16,7 @@ const showSuccessToast = (body, title="") => {
   }, 150);
 };
 
-const showErrorToast = ({ body, title = 'Error' }) => {
+const showErrorToast = (body, title = 'Error' ) => {
 	Toast.hide();
 	setTimeout(() => {
 		Toast.show({
