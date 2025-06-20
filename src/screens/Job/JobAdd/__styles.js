@@ -32,25 +32,13 @@ export const __styles = StyleSheet.create({
     marginLeft: 10
   },
   taskView: {
-    // backgroundColor: "#F3DD69",
-    marginHorizontal: 10,
-
-marginTop:10,
-
-    borderRadius: 10,
-    borderWidth: 0.2,
-    borderColor: colors.primary + "99",
-    // shadowColor: "#000",
-    // backgroundColor: colors.white,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 1,
-    // },
-    // shadowOpacity: 0.22,
-    // shadowRadius: 2.22,
-    // // marginHorizontal: 2,
-
-    // elevation: 3,
+    backgroundColor: colors.white,
+		padding: 10,
+		borderRadius: 10,
+		marginBottom: 10,
+		marginTop: 5,
+    borderWidth:0.2,
+    borderColor:colors.primary+"99",
 
 
   }

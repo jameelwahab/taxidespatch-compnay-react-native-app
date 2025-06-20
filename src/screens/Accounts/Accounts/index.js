@@ -71,7 +71,7 @@ const Accounts = ({ navigation, route }) => {
 
 	const optionsView = () => {
 		return (
-			<View style={{ marginTop: 40, marginHorizontal: 5, paddingHorizontal: 10, backgroundColor: colors.lightBG, borderRadius: 10, paddingVertical: 5 }}>
+			<View style={{ marginTop: 40, marginHorizontal: 5, paddingHorizontal: 10, backgroundColor: colors.white, borderRadius: 10, paddingVertical: 5 }}>
 				{options.map((el, index) =>
 					<TouchableOpacity
 						onPress={el.action}

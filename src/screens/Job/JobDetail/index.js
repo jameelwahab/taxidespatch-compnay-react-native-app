@@ -10,6 +10,7 @@ import { colors, icons } from '../../../utils'
 import { IconButton, IconsBtnWithTitle, MyButton } from '../../../components/Buttons'
 import OptionModal from '../../../components/OptionModal'
 import routes from '../../../navigations/routes'
+import CircleIconView from '../../../components/CircleIconView'
 
 const JobDetail = ({ navigation, route }) => {
 	const ref_options = useRef()
@@ -64,15 +65,20 @@ const JobDetail = ({ navigation, route }) => {
 
 	const routeView = (item, index,) => {
 		return (
-			<View style={{ width: 20, marginLeft: 5, alignItems: "center" }} >
-				<View style={{ borderLeftWidth: 1, borderLeftColor: (index == 0) ? colors.white : colors.icons, flex: 1 }} />
+			<View style={{ width: 20, marginRight: 5, alignItems: "center" }} >
+				<View style={{ borderLeftWidth: 1, borderLeftColor: (index == 0) ? colors.lightBG : colors.icons, flex: 1 }} />
 				<View style={{ width: 20, height: 20, backgroundColor: item?.type == "pickup" ? "#428D4D" : "#D73131", borderRadius: 20 / 2, alignItems: "center", justifyContent: "center", }}>
-					<Regular fontSize={13} color={colors.white} fontFamily='B' >{alphabets[index]}</Regular>
+					<Regular fontSize={13}
+						color={colors.white}
+						fontFamily='B' >
+						{alphabets[index]}
+					</Regular>
 				</View>
 				<View style={{ borderLeftWidth: 1, borderLeftColor: (index == (taskslist.length - 1)) ? colors.white : colors.icons, flex: 1 }} />
 			</View>
 		)
 	}
+
 
 	const driverView = () => {
 
@@ -152,7 +158,7 @@ const JobDetail = ({ navigation, route }) => {
 
 	const trackView = () => {
 		return (
-			<Flex mt={10} ph={10}>
+			<Flex mt={10} >
 				<Row alignItems="center" justifyContent="space-between">
 					<Title>{"Driver Status"}</Title>
 				</Row>
@@ -219,19 +225,17 @@ const JobDetail = ({ navigation, route }) => {
 		)
 	}
 	return (
-		<RootView paddingHorizontal={0}>
-			<Flex ph={10}>
+		<RootView paddingHorizontal={10}>
 				<MyHeader title='Job Overview'
 				 rightIcon={() => icons.threeDots(colors.white, 13)}
 					rightIconOnPress={() => ref_options?.current?.openModal(optionList)}
 				/>
-			</Flex>
-			<Flex flex={1} >
+			<Flex flex={1}  >
 				<ScrollView showsVerticalScrollIndicator={false}>
 
 					{!!driver && trackView()}
 
-					<Flex mt={15} ph={10}>
+					<Flex mt={15} >
 
 						<Row alignItems="center" justifyContent="space-between">
 							<Title style={{ marginBottom: !!driver ? 5 : 0 }}>{!!driver ? "Assigned Driver" : "Assign Driver"}</Title>
@@ -253,7 +257,7 @@ const JobDetail = ({ navigation, route }) => {
 
 					{/* <Title>{"Ava Thompson"}</Title> */}
 
-					<Flex ml={10} mt={15}>
+					<Flex  mt={15}>
 						<Title>{"Job Information"}</Title>
 					</Flex>
 
@@ -301,28 +305,19 @@ const JobDetail = ({ navigation, route }) => {
 
 
 
-					<Row marginTop={15} paddingHorizontal={10}>
+					<Row marginTop={15} >
 						<Title>{"Routes"}</Title>
 					</Row>
 					<Flex mt={5}>
-						{taskslist.map((item, index) => {
+					{taskslist.map((item, index) => {
 							return (
-								<Row>
+								<Row key={index}>
 									{routeView(item, index)}
 									<Flex flex={1}>
 										<Pressable
-											style={[__styles.taskView, { padding: 10, backgroundColor: colors.lightBG }]} >
+											style={[__styles.taskView, { padding: 10 }]} >
 
 											<Row>
-												{/* <Flex style={__styles.leftBox} flex={1}>
-													<Flex flex={1}>
-														<Regular fontFamily='B'>{item?.time}</Regular>
-														{item.type != "drop" &&
-															<Description >{item?.date}</Description>
-														}
-													</Flex>
-
-												</Flex> */}
 												<Flex flex={3} style={__styles.rightBox} >
 													<Row>
 														<Flex flex={1}>
@@ -360,7 +355,11 @@ const JobDetail = ({ navigation, route }) => {
 																{item?.phone &&
 																	<Flex mt={2}>
 																		<Row style={{ marginRight: 10 }} alignItems="center">
-																			{icons.phoneFilled(colors.primary, 12)}
+																			<CircleIconView
+																				icon={() => icons.phoneFilled(colors.primary, 10)}
+																				color={colors.primary}
+																				size={18}
+																			/>
 																			<Flex ml={3}>
 																				<Regular fontFamily='M' color={colors.primary}>{item?.phone}</Regular>
 																			</Flex>
@@ -373,23 +372,23 @@ const JobDetail = ({ navigation, route }) => {
 
 																{item?.person &&
 																	<Row alignItems="center">
-																		{icons.person(colors.primary, 12)}
+																		<CircleIconView
+																			icon={() => icons.person(colors.secondary, 10)}
+																			color={colors.secondary}
+																			size={18}
+																		/>
 																		<Flex ml={2}>
 																			<Regular fontFamily='M' color={colors.primary}>{item?.person}</Regular>
 																		</Flex>
 																	</Row>}
 
-																{item?.child &&
-																	<Row style={{ marginLeft: 10 }} alignItems="center">
-																		{icons.child(colors.primary, 12)}
-																		<Flex ml={2}>
-																			<Regular fontFamily='M' color={colors.primary}>{1}</Regular>
-																		</Flex>
-																	</Row>}
-
 																{item?.bags &&
 																	<Row style={{ marginLeft: 10 }} alignItems="center">
-																		{icons.luggage(colors.primary, 12)}
+																		<CircleIconView
+																			icon={() => icons.luggage(colors.dropPointer, 10)}
+																			color={colors.dropPointer}
+																			size={18}
+																		/>
 																		<Flex ml={2}>
 																			<Regular fontFamily='M' color={colors.primary}>{item?.bags}</Regular>
 																		</Flex>
@@ -398,7 +397,11 @@ const JobDetail = ({ navigation, route }) => {
 
 																{item?.handBag &&
 																	<Row style={{ marginLeft: 10 }} alignItems="center">
-																		{icons.handBag(colors.primary, 12)}
+																		<CircleIconView
+																			icon={() => icons.handBag(colors.dropPointer, 10)}
+																			color={colors.dropPointer}
+																			size={18}
+																		/>
 																		<Flex ml={2}>
 																			<Regular fontFamily='M' color={colors.primary}>{1}</Regular>
 																		</Flex>

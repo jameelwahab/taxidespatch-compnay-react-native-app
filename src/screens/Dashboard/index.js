@@ -8,6 +8,7 @@ import { FlatList } from "react-native-gesture-handler"
 import { useState } from "react"
 import routes from "../../navigations/routes"
 import Divider from "../../UIComponents/Divider"
+import JobView from "../../MajorComponents/JobView"
 
 const Dashboard = ({ navigation }) => {
 
@@ -66,7 +67,7 @@ const Dashboard = ({ navigation }) => {
 	const tabView = (list, selected, setSelected) => {
 		if (list.length == 0) return null
 		return (
-			<View style={{ backgroundColor: colors.lightBG, padding: 2, borderRadius: 10, borderWidth: 1, borderColor: colors.primary + '22' }}>
+			<View style={{ backgroundColor: colors.white, padding: 2, borderRadius: 10, borderWidth: 1, borderColor: colors.primary + '22' }}>
 				<Row alignItems="center" justifyContent="center">
 					{
 						list.map((el, index) =>
@@ -97,7 +98,7 @@ const Dashboard = ({ navigation }) => {
 					showsVerticalScrollIndicator={false}
 					data={referene}
 					KeyExtractor={(_, index) => index.toString()}
-					renderItem={__renderItem}
+					renderItem={({ item, index }) => <JobView item={item} index={index} type="dashboard" />}
 				/>
 			</View>
 		)

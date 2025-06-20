@@ -73,6 +73,7 @@ const Driver = ({ navigation }) => {
 			}
 			disableLoader()
 		} else {
+			disableLoader()
 			showErrorToast(res.message)
 		}
 
@@ -174,11 +175,11 @@ const Driver = ({ navigation }) => {
 
 const __styles = StyleSheet.create({
 	profile_container: {
-		backgroundColor: colors.lightBG,
+		backgroundColor: colors.white,
 		padding: 10,
 		borderRadius: 10,
-		borderWidth: 1,
-		borderColor: colors.primary + "22"
+		// borderWidth: 1,
+		// borderColor: colors.primary + "22"
 	},
 
 })

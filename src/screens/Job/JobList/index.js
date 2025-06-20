@@ -9,6 +9,7 @@ import { colors, icons } from '../../../utils'
 import { __styles } from './__styles'
 import { Description, Heading, Regular, Title } from '../../../components/Typography'
 import Divider from '../../../UIComponents/Divider'
+import JobView from '../../../MajorComponents/JobView'
 
 const JobList = ({ navigation }) => {
 	const [selectedTab, setSelectedTab] = useState(0)
@@ -166,7 +167,7 @@ const JobList = ({ navigation }) => {
 					maxHeight: 45,
 					overflow: 'hidden',
 					marginVertical: 10,
-					backgroundColor: colors.lightBG,
+					backgroundColor: colors.white,
 					marginHorizontal: 10,
 					borderRadius: 5,
 					paddingVertical: 5,
@@ -191,7 +192,7 @@ const JobList = ({ navigation }) => {
 						style={{
 							borderRadius: 7,
 							paddingHorizontal: 20,
-							paddingTop: 6,
+							justifyContent:"center",
 							alignItems: "center",
 							backgroundColor: index == selectedTab ? colors.primary : undefined,
 						}}>
@@ -212,11 +213,11 @@ const JobList = ({ navigation }) => {
 		<RootView isInBottomTab paddingHorizontal={0} >
 			<MyHeader showDrawer hideBackButton title='Jobs' />
 			{tabsViews()}
-			<Flex flex={1}>
+			<Flex flex={1} ph={10}>
 				<Flex flex={1}>
 					<FlatList
 						data={referene}
-						renderItem={__renderItem}
+						renderItem={({item,index})=> <JobView item={item} index={index} type={selectedTab}/>}
 						showsVerticalScrollIndicator={false}
 						contentContainerStyle={{ paddingBottom: 50 }}
 					/>

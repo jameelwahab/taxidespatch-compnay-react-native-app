@@ -14,10 +14,8 @@ export const __styles = StyleSheet.create({
 
 	taskView: {
 		// backgroundColor: "#F3DD69",
-		backgroundColor: colors.lightBG,
-		marginHorizontal: 10,
+		backgroundColor: colors.white,
 		padding: 10,
-		// paddingBottom:5,
 
 		borderRadius: 10,
 
@@ -25,8 +23,6 @@ export const __styles = StyleSheet.create({
 		// marginTop: 10,
 		marginBottom: 10,
 		marginTop: 5,
-		borderWidth:1,
-    borderColor:colors.primary+"22",
 	},
 	chip: {
 		// borderWidth: 1,
@@ -44,13 +40,13 @@ export const __styles = StyleSheet.create({
 		// backgroundColor: "#F3DD69",
 		// marginHorizontal: 10,
 
-		backgroundColor: colors.lightBG,
+		backgroundColor: colors.white,
 		padding: 10,
 		// marginHorizontal: 10,
 
 		borderRadius: 10,
-		borderWidth:1,
-    borderColor:colors.primary+"22",
+		// borderWidth:1,
+   //  borderColor:colors.primary+"22",
 
 		// marginTop: 15
 		// marginTop: 5
