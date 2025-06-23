@@ -19,7 +19,7 @@ import EditProfile from '../screens/Accounts/EditProfile';
 import WebViewScreen from '../screens/Accounts/WebView';
 import ChangePassword from '../screens/Accounts/ChangePassword';
 import AddAdress from '../screens/Job/AddAdress';
-import MapView from '../screens/Job/MapView';
+import MapViewScreen from '../screens/Job/MapView';
 import Tracking from '../screens/Job/Tracking.js';
 import { storage } from '../functions/mmkv.js';
 
@@ -37,6 +37,7 @@ const MainStack = () => {
 	return (
 		<Stack.Navigator
 			initialRouteName={storage.getString("token") ? routes.drawer : routes.login}
+			// initialRouteName={routes.mapScreen}
 			screenOptions={{ headerShown: false }}>
 			<Stack.Screen name={routes.login} component={Login} />
 
@@ -62,7 +63,7 @@ const MainStack = () => {
 
 			<Stack.Screen name={routes.changePassword} component={ChangePassword} />
 			<Stack.Screen name={routes.addAddress} component={AddAdress} />
-			<Stack.Screen name={routes.mapScreen} component={MapView} />
+			<Stack.Screen name={routes.mapScreen} component={MapViewScreen} />
 			<Stack.Screen name={routes.tracking} component={Tracking} />
 
 		</Stack.Navigator>

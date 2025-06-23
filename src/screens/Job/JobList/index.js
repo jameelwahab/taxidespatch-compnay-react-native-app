@@ -33,10 +33,12 @@ const JobList = ({navigation, route}) => {
   const callback = (jobId, job) => {
     if (jobId) {
       let index = jobsList.findIndex(x => x?._id == jobId);
-      if (index != -1) {
-        jobsList.splice(index, 1);
-      } else {
-        jobsList.splice(index, 1, job);
+      if (index > -1) {
+        if (job) {
+          jobsList.splice(index, 1, job);
+        } else {
+          jobsList.splice(index, 1);
+        }
       }
       setJobsList([...jobsList]);
     } else {

@@ -38,7 +38,9 @@ const MyBottomTabs = ({ navigation, route }) => {
 					fontFamily: fonts.medium
 				},
 				tabBarStyle: {
-					backgroundColor: colors.primary
+					backgroundColor: colors.primary,
+					// height: 60,
+					// paddingTop:3,
 				},
 				tabBarActiveTintColor: colors.white,
 				tabBarInactiveTintColor: "#7E818F",

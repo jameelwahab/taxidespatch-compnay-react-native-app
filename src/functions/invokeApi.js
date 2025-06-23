@@ -10,13 +10,14 @@ const invokeApi = async ({
   showConsole = __DEV__,
   postData,
   hasToken = false,
+  withOutDomain = false,
   headers,
   navigation,
   noAlerts = false,
 }) => {
   const reqObj = {
     method,
-    url: domain + path,
+    url: withOutDomain ? path : domain + path,
     headers: {
       ...headers,
       'x-sh-auth': storage.getString('token'),
@@ -52,7 +53,7 @@ const invokeApi = async ({
       console.log(
         `<===Api-Error===>\t %c${path} \n`,
         'background:#F00; color: #FFF',
-        error?.response?.data?.message,
+        error?.response,
       );
     }
 

@@ -45,6 +45,12 @@ const JobDetail = ({navigation, route}) => {
   const [job, setJob] = useState(undefined);
   const [loader, setLoader] = useState(false);
 
+
+  const callbackForThisScreen = (jobId, job) => {
+    callback?.(jobId, job);
+    setJob(job);
+  }
+
   const getJobDetail = async () => {
     const res = await JOB_DETAIL({
       navigation,
@@ -112,7 +118,10 @@ const JobDetail = ({navigation, route}) => {
     ref_options?.current?.closeModal();
     setTimeout(() => {
       if (value == 'edit') {
-        navigation.navigate(routes?.addJob);
+        navigation.navigate(routes?.addJob,{
+          job:job,
+          callback:callbackForThisScreen,
+        });
       } else if (value == 'delete') {
         Alert.alert('Delete', 'Are you sure you want to delete this job', [
 			  {text: 'No'},

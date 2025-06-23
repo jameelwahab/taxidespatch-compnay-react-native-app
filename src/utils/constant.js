@@ -1,3 +1,6 @@
+export const googleApiKey = "AIzaSyBBlK5WpQDj0nIiXkkDsOoKP3sshlGUfiw"
+
+
 export const statusColors = {
 	"cancelled": {
 		bg: "#DE4841",

@@ -291,7 +291,7 @@ const JobView = ({item, index, type,callback}) => {
 
                 <Description style={{marginLeft: 5}} fontFamily="s">
                   {firstPickup
-                    ? dayjs(firstPickup?.date).format('MMM DD, YYYY') +
+                    ? dayjs(firstPickup?.date).format('MMM DD,') +
                       ' ' +
                       firstPickup?.time
                     : 'N/A'}

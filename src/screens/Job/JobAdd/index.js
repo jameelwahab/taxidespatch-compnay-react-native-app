@@ -23,12 +23,13 @@ import CircleIconView from '../../../components/CircleIconView';
 import * as Yup from 'yup';
 import dayjs from 'dayjs';
 import {useFormik} from 'formik';
-import {ADD_JOB, CAR_CATEGORIES} from '../../../DAL';
-import { showSuccessToast } from '../../../functions/showToast';
+import {ADD_JOB, CAR_CATEGORIES, UPDATE_JOB} from '../../../DAL';
+import {showSuccessToast} from '../../../functions/showToast';
 import MyLoader from '../../../components/MyLoader';
+import isArray from '../../../functions/isArray';
 
 const JobAdd = ({navigation, route}) => {
-  const ref_swiper = useRef();
+  const job = route?.params?.job;
   const ref_options = useRef();
   const width = useWindowDimensions().width;
   const ref_car_selection = useRef(null);
@@ -46,43 +47,84 @@ const JobAdd = ({navigation, route}) => {
     getCarTypesListFromServer();
   }, []);
 
-  const addJobToServer = async (body) => {
-    let res = await ADD_JOB({navigation, body});
+  const updateJobToServer = async body => {
+    let res = await UPDATE_JOB({navigation, body, jobId: job?._id});
     if (res.code == 200) {
-      route?.params?.callback?.(null,res?.job);
+      route?.params?.callback?.(res?.job?._id, res?.job);
       showSuccessToast(res?.message);
-      navigation.goBack()
+      navigation.goBack();
       setLoading(false);
-      
-    }else{
+    } else {
       setLoading(false);
     }
   };
 
+  const addJobToServer = async body => {
+    let res = await ADD_JOB({navigation, body});
+    if (res.code == 200) {
+      route?.params?.callback?.(null, res?.job);
+      showSuccessToast(res?.message);
+      navigation.goBack();
+      setLoading(false);
+    } else {
+      setLoading(false);
+    }
+  };
+
+
   const onSubmitForm = values => {
     setLoading(true);
     let body = {
-      "name": values?.referenceName,
-      "description": values?.detail,
-      "vehicle_category_id": values?.carType?._id,
-      "job_fare": values?.jobFare,
-      "driver_fare": values?.driverFare,
-      "payment_method": values?.paymentOption,
-      "job_routes": values?.routes,
+      name: values?.referenceName,
+      description: values?.detail,
+      vehicle_category_id: values?.carType?._id,
+      job_fare: values?.jobFare,
+      driver_fare: values?.driverFare,
+      payment_method: values?.paymentOption,
+      job_routes: values?.routes,
     };
-    addJobToServer(body);
+    if (job) {
+      updateJobToServer(body);
+    } else {
+      addJobToServer(body);
+    }
   };
 
   const {handleSubmit, values, handleChange, errors, touched, setFieldValue} =
     useFormik({
       initialValues: {
-        referenceName: '',
-        detail: '',
-        carType: null,
-        jobFare: '',
-        driverFare: '',
-        paymentOption: 'cash',
-        routes: [],
+        referenceName: job?.name || '',
+        detail: job?.description || '',
+        carType: job?.vehicle_category_info || null,
+        jobFare: job?.job_fare.toString() || '',
+        driverFare: job?.driver_fare.toString() || '',
+        paymentOption: job?.payment_method || 'cash',
+        routes: isArray(job?.job_routes)? job?.job_routes.map(item => {
+          if(item?.purpose == 'pickup'){
+          return {
+            purpose: item?.purpose,
+            location: {
+              address: item?.location?.address,
+            },
+            date:dayjs(item?.date).format('YYYY-MM-DD'),
+            time: item?.time,
+            number_of_adults: item?.number_of_adults,
+            number_of_children: item?.number_of_children,
+            number_of_handbags: item?.number_of_handbags,
+            number_of_big_bags: item?.number_of_big_bags,
+            contact_number: item?.contact_number,
+            note: item?.note || "",
+          }
+        }else{
+          return {
+            purpose: item?.purpose,
+            location: {
+              address: item?.location?.address,
+            },
+            note: item?.note || "",
+          }
+        }
+        }) : [],
       },
       validationSchema: validationSchema,
       onSubmit: onSubmitForm,
@@ -136,7 +178,7 @@ const JobAdd = ({navigation, route}) => {
         navigation.navigate(routes?.addLocation, {
           data: selectedItem.item,
           index: selectedItem.index,
-          callback: route?.params?.callback,
+          defaultParams: route?.params,
         });
       } else if (value == 'delete') {
         Alert.alert('Delete', 'Are you sure you want to delete this job', [
@@ -300,17 +342,11 @@ const JobAdd = ({navigation, route}) => {
           handlePress={() =>
             navigation.navigate(routes?.addLocation, {
               noTypeLocation: values?.routes?.length == 0,
-              callback: route?.params?.callback,
+              defaultParams: route?.params,
             })
           }
           title="Add Route"
         />
-        {/* <Pressable
-          onPress={() => navigation.navigate(routes?.addLocation)}
-          style={__styles.addView}>
-          {icons.plus(colors.primary)}
-          <Title color={colors.primary} >{"Add Route"}</Title>
-        </Pressable> */}
       </View>
     );
   };
@@ -370,8 +406,7 @@ const JobAdd = ({navigation, route}) => {
                   {item?.purpose != 'dropoff' && (
                     <>
                       <Regular color={colors.secondary} fontFamily="B">
-                        {dayjs(item?.date, 'YYYY-MM-DD').format('DD-MM-YYYY') +
-                          ','}
+                        {dayjs(item?.date, 'YYYY-MM-DD').format('MMM DD, YYYY') +' '}
                       </Regular>
                       )
                       <Flex ml={5}>
@@ -422,10 +457,10 @@ const JobAdd = ({navigation, route}) => {
                   </Row>
                 </Flex>
 
-                <View style={{marginTop: 3}}>
+                <View style={{marginTop: 5}}>
                   <Row>
                     <Flex flex={1}>
-                      {item?.phone && (
+                      {item?.contact_number && (
                         <Flex mt={2}>
                           <Row style={{marginRight: 10}} alignItems="center">
                             <CircleIconView
@@ -435,7 +470,7 @@ const JobAdd = ({navigation, route}) => {
                             />
                             <Flex ml={3}>
                               <Regular fontFamily="M" color={colors.primary}>
-                                {item?.phone}
+                                {item?.contact_number}
                               </Regular>
                             </Flex>
                           </Row>
@@ -510,7 +545,7 @@ const JobAdd = ({navigation, route}) => {
                 </View>
 
                 {item?.note && (
-                  <View style={{marginTop: 3}}>
+                  <View style={{marginTop: 5}}>
                     <Regular>
                       <Regular fontFamily="B" color={colors.primary}>
                         Note:{' '}
@@ -545,11 +580,15 @@ const JobAdd = ({navigation, route}) => {
       </TouchableOpacity>
     );
   };
+
   return (
     <RootView paddingHorizontal={0}>
       <Flex flex={1}>
         <View style={{paddingHorizontal: 10}}>
-          <MyHeader title="Add Job" rightView={rightView} />
+          <MyHeader
+            title={job ? 'Edit Job' : 'Add Job'}
+            rightView={rightView}
+          />
         </View>
         <Flex flex={1}>
           <FlatList
@@ -583,13 +622,13 @@ export default JobAdd;
 const validationSchema = Yup.object().shape({
   referenceName: Yup.string().required('Reference is required'),
   detail: Yup.string().optional(),
-  carType: Yup.object().nullable(false).required("Car type is required").
-  shape({
-    name: Yup.string()
-      .required('Car type is required'),
-    _id: Yup.string()
-      .required('Car type is required'),
-  }),
+  carType: Yup.object()
+    .nullable(false)
+    .required('Car type is required')
+    .shape({
+      name: Yup.string().required('Car type is required'),
+      _id: Yup.string().required('Car type is required'),
+    }),
   jobFare: Yup.number().required('Job fare is required'),
   driverFare: Yup.number().required('Driver fare is required'),
   paymentOption: Yup.string().required('Payment option is required'),

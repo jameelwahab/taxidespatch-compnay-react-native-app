@@ -1,4 +1,4 @@
-import {View, Text, ScrollView} from 'react-native';
+import {View, Text, ScrollView, TouchableOpacity} from 'react-native';
 import React, {useRef, useState} from 'react';
 import RootView from '../../../components/RootView';
 import MyHeader from '../../../components/MyHeader';
@@ -7,7 +7,12 @@ import MyInputs from '../../../components/MyInputs';
 import SelectionView from '../../../components/SelectionView';
 import {colors, icons} from '../../../utils';
 import {MyButton} from '../../../components/Buttons';
-import {Label, Regular, Title} from '../../../components/Typography';
+import {
+  Description,
+  Label,
+  Regular,
+  Title,
+} from '../../../components/Typography';
 import PhoneInput from '../../../components/PhoneInput';
 import MyCheckBox from '../../../components/MyCheckBox';
 import MyKeyboardAvoidingView from '../../../components/MyKeyboardAvoidingView';
@@ -19,9 +24,15 @@ import MyDateTimePicker from '../../../components/MyDateTimePicker';
 import routes from '../../../navigations/routes';
 import * as Yup from 'yup';
 
+import Collapsible from 'react-native-collapsible';
+import {GET_AUTOCOMPLETE_PLACES} from '../../../DAL';
+import {__styles} from './__styles';
+
 const LocationAdd = ({navigation, route}) => {
   const data = route?.params?.data;
   const index = route?.params?.index;
+
+  const [addressList, setAddressList] = useState([]);
 
   const [type, setType] = useState(
     data?.purpose ? typeObj[data?.purpose] : typeObj.pickup,
@@ -34,16 +45,23 @@ const LocationAdd = ({navigation, route}) => {
 
   const closeTimePicker = () => setDateTime({isVisible: false});
 
+  const getPlacesFromGoogle = async text => {
+    const res = await GET_AUTOCOMPLETE_PLACES({navigation, searchText: text});
+    if (res.status == 'OK') {
+      setAddressList(res?.predictions);
+    } else {
+      setAddressList([]);
+    }
+  };
+
   const onSubmitForm = values => {
     let routeObj = {};
     if (type?.value == 'pickup') {
       routeObj = {
         purpose: type?.value,
         location: {
-			address: values?.address,
-			lat: 24.8607,
-			lng: 67.0011,
-		},
+          address: values?.address,
+        },
         date: dayjs(values?.date, 'DD-MM-YYYY').format('YYYY-MM-DD'),
         time: values?.time,
         number_of_adults: values?.adults,
@@ -52,26 +70,27 @@ const LocationAdd = ({navigation, route}) => {
         number_of_big_bags: values?.bigBags,
         contact_number: values?.countryCode + values?.numnber,
         note: values?.notes,
-		  
       };
     } else {
       routeObj = {
         purpose: type?.value,
         location: {
-			address: values?.address,
-			lat: 24.8607,
-			lng: 67.0011,
-		},
+          address: values?.address,
+        },
         note: values?.notes,
       };
     }
-    navigation.popTo(routes?.addJob, {route: routeObj,index:index,callback:route?.params?.callback});
+    navigation.popTo(routes?.addJob, {
+      route: routeObj,
+      index: index,
+      ...route?.params?.defaultParams,
+    });
   };
-  console.log(data, 'data');
+
   const {handleSubmit, values, handleChange, errors, touched, setFieldValue} =
     useFormik({
       initialValues: {
-        address: data?.location || '',
+        address: data?.location?.address || '',
         date: !!data?.date
           ? dayjs(data?.date, 'YYYY-MM-DD').format('DD-MM-YYYY')
           : '',
@@ -102,16 +121,47 @@ const LocationAdd = ({navigation, route}) => {
           />
 
           <MyInputs
+            style={addressList.length > 0 ? __styles.addressField : undefined}
             label={
               type?.value == 'pickup' ? 'Pickup Address' : 'Drop off Address'
             }
             value={values.address}
-            handleChange={handleChange('address')}
+            handleChange={text => {
+              handleChange('address')(text);
+              getPlacesFromGoogle(text);
+            }}
             // onPress={()=>navigation.navigate(routes?.mapScreen)}
             rightIcon={() => icons.location(colors.primary)}
             errorMessage={errors.address}
             showError={touched.address && errors.address}
           />
+
+          <Collapsible collapsed={addressList.length == 0}>
+            <View style={__styles.addressList}>
+              {addressList.map((item, index) => (
+                <TouchableOpacity
+                  style={{
+                    minHeight: 40,
+                    justifyContent: 'center',
+                    paddingHorizontal: 5,
+                  }}
+                  key={index}
+                  onPress={() => {
+                    setFieldValue('address', item.description);
+                    setAddressList([]);
+                  }}>
+                  <Row alignItems="center">
+                    {icons.location(undefined, 15)}
+                    <View style={{width: 5}} />
+                    <Flex flex={1}>
+                      <Description>{item.description}</Description>
+                    </Flex>
+                    Â
+                  </Row>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </Collapsible>
 
           {type?.value == 'pickup' ? (
             <Row>
@@ -133,8 +183,8 @@ const LocationAdd = ({navigation, route}) => {
                   label="Time"
                   value={values.time}
                   onPress={() => setDateTime({isVisible: true})}
-						// style={{textTransform: 'uppercase'}}
-                  placeholder="hh:mm AM/PM"
+                  // style={{textTransform: 'uppercase'}}
+                  placeholder="HH:MM AM/PM"
                   rightIcon={() => icons.clock(colors.primary)}
                   errorMessage={errors.time}
                   showError={touched.time && errors.time}
