@@ -45,3 +45,12 @@ export const JOB_DETAIL = ({navigation, jobId}) =>
     method: 'GET',
     hasToken: true,
   });
+
+export const ASSIGN_DRIVER_TO_JOB = ({navigation, jobId, driverId}) =>
+  invokeApi({
+    path: `api/jobs/update_job_driver`,
+    navigation: navigation,
+    method: 'POST',
+    hasToken: true,
+    postData: {driver_id: driverId, job_id: jobId},
+  });

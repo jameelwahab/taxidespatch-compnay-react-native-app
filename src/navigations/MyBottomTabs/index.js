@@ -35,8 +35,10 @@ const MyBottomTabs = ({ navigation, route }) => {
 				headerShown: false,
 				tabBarLabelStyle: {
 					fontSize: 12,
-					fontFamily: fonts.medium
+					fontFamily: fonts.medium,
+
 				},
+
 				tabBarStyle: {
 					backgroundColor: colors.primary,
 					// height: 60,
@@ -57,7 +59,7 @@ const MyBottomTabs = ({ navigation, route }) => {
 					// tabBarButton: ({ onPress }) => myTabbarButton("Home", icons.home, routes.dashboard, onPress),
 					tabBarIcon: ({ color }) => icons.home(color),
 					tabBarLabel: ({ focused, color, children }) =>
-						<Description style={{ marginTop: 2 }} fontFamily={"B"} color={color} >{children}</Description>
+						<Description style={{ marginTop: 2}} fontFamily={"B"} color={color} >{children}</Description>
 				}}
 			/>
 

@@ -527,9 +527,9 @@ const EditAddDriver = ({ navigation, route }) => {
 						<Pressable style={{ alignItems: 'center', justifyContent: 'center' }}>
 							<IconButton
 								handlePress={() => {
-									// if (swiperRef?.current?.getCurrentIndex() > index) {
+									if (swiperRef?.current?.getCurrentIndex() > index) {
 										swiperRef?.current?.scrollToIndex({ index: index, animated: true })
-									// }
+									}
 								}}
 								icon={() => curIndex > index ? icons.check(colors.white, 14) : el.icon((curIndex > index || index == curIndex) ? colors.divider : undefined, 16)}
 								color={(curIndex > index || index == curIndex) ? colors.secondary : colors.divider}

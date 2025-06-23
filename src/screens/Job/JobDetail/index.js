@@ -22,7 +22,7 @@ import MyHeader from '../../../components/MyHeader';
 import {Flex, Row} from '../../../UIComponents/FlexViews';
 import StatView from '../../../components/StatView';
 import {__styles} from './__styles';
-import {colors, icons, statusColors} from '../../../utils';
+import {bucketUrl, colors, icons, statusColors} from '../../../utils';
 import {
   IconButton,
   IconsBtnWithTitle,
@@ -31,12 +31,13 @@ import {
 import OptionModal from '../../../components/OptionModal';
 import routes from '../../../navigations/routes';
 import CircleIconView from '../../../components/CircleIconView';
-import {DELETE_JOB, JOB_DETAIL} from '../../../DAL';
+import {ASSIGN_DRIVER_TO_JOB, DELETE_JOB, JOB_DETAIL} from '../../../DAL';
 import MyLoader from '../../../components/MyLoader';
 import isObject from '../../../functions/isObject';
 import EmptyView from '../../../components/EmptyView';
 import dayjs from 'dayjs';
-import { showSuccessToast } from '../../../functions/showToast';
+import {showSuccessToast} from '../../../functions/showToast';
+import MyImage from '../../../components/MyImage';
 
 const JobDetail = ({navigation, route}) => {
   const {jobId, callback} = route?.params;
@@ -45,11 +46,10 @@ const JobDetail = ({navigation, route}) => {
   const [job, setJob] = useState(undefined);
   const [loader, setLoader] = useState(false);
 
-
   const callbackForThisScreen = (jobId, job) => {
     callback?.(jobId, job);
     setJob(job);
-  }
+  };
 
   const getJobDetail = async () => {
     const res = await JOB_DETAIL({
@@ -98,19 +98,36 @@ const JobDetail = ({navigation, route}) => {
     'Z',
   ];
 
-
-
   const deleteJob = async () => {
     setLoader(true);
     const res = await DELETE_JOB({navigation, jobId: jobId});
     if (res.code == 200) {
-      showSuccessToast(res?.message)
+      showSuccessToast(res?.message);
       setLoader(false);
-		navigation.goBack()
-		route?.params?.callback?.(jobId)
+      navigation.goBack();
+      route?.params?.callback?.(jobId);
     } else {
       setLoader(false);
     }
+  };
+
+  const assignDriverToJob = async driver => {
+    const res = await ASSIGN_DRIVER_TO_JOB({
+      navigation,
+      jobId: jobId,
+      driverId: driver?.user_id,
+    });
+    if (res.code == 200) {
+      setJob(res?.job);
+      showSuccessToast(res?.message);
+      setLoader(false);
+    } else {
+      setLoader(false);
+    }
+  };
+
+  const onDriverSelect = driver => {
+    assignDriverToJob(driver);
   };
 
   const onSelect = item => {
@@ -118,22 +135,18 @@ const JobDetail = ({navigation, route}) => {
     ref_options?.current?.closeModal();
     setTimeout(() => {
       if (value == 'edit') {
-        navigation.navigate(routes?.addJob,{
-          job:job,
-          callback:callbackForThisScreen,
+        navigation.navigate(routes?.addJob, {
+          job: job,
+          callback: callbackForThisScreen,
         });
       } else if (value == 'delete') {
         Alert.alert('Delete', 'Are you sure you want to delete this job', [
-			  {text: 'No'},
+          {text: 'No'},
           {text: 'Yes', onPress: deleteJob},
         ]);
       }
     }, 400);
   };
-
-  useEffect(() => {
-    if (!!route?.params?.driver) setDriver(route?.params?.driver);
-  }, [route]);
 
   const detailView = (icon, title, value, isCapitalize = true) => {
     return (
@@ -182,7 +195,9 @@ const JobDetail = ({navigation, route}) => {
           style={{
             borderLeftWidth: 1,
             borderLeftColor:
-              index == job?.job_routes.length - 1 ? colors.white : colors.icons,
+              index == job?.job_routes.length - 1
+                ? colors.lightBG
+                : colors.icons,
             flex: 1,
           }}
         />
@@ -194,9 +209,10 @@ const JobDetail = ({navigation, route}) => {
     return (
       <View style={__styles.profile_container}>
         <Row alignItems="center">
-          <Image
-            source={{uri: driver.profile}}
-            style={{width: 50, height: 50, borderRadius: 50 / 2}}
+          <MyImage
+            source={{uri: bucketUrl + job?.driver_info?.image}}
+            style={{width: 40, height: 40}}
+            imageStyle={{borderRadius: 40 / 2}}
           />
 
           <Flex flex={1} ml={10}>
@@ -207,27 +223,48 @@ const JobDetail = ({navigation, route}) => {
                   edit: false,
                 })
               }>
-              <Title color={colors.primary}>{driver.name}</Title>
+              <Title fontSize={14} color={colors.primary}>
+                {job?.driver_info?.first_name +
+                  ' ' +
+                  job?.driver_info?.last_name}
+              </Title>
               <Row alignItems="center">
-                <Regular fontFamily="S">{driver.car + ' '}</Regular>
-                <Description>({driver.carType})</Description>
+                <Regular fontSize={12} fontFamily="S">
+                  {job?.vehicle_info?.make +
+                    ' ' +
+                    job?.vehicle_info?.variant +
+                    ' ' +
+                    job?.vehicle_info?.model +
+                    ' '}
+                </Regular>
+                <Description>({job?.vehicle_category_info?.name})</Description>
               </Row>
             </TouchableOpacity>
           </Flex>
 
           {/* <TouchableOpacity style={{alignSelf:"flex-end" }}> */}
-          <View style={{justifyContent: 'center'}}>
-            <IconsBtnWithTitle
-              style={{marginTop: 0, paddingVertical: 8, paddingHorizontal: 10}}
-              noShadow
-              nofloating
-              icon={() => icons.change(colors.white, 15)}
-              handlePress={() =>
-                navigation.navigate(routes?.selectDriver, {driver})
-              }
-              title={'Change'}
-            />
-          </View>
+          {job?.job_status == 'assigned' ||
+            (job?.job_status == 'pending' && (
+              <View style={{justifyContent: 'center'}}>
+                <IconsBtnWithTitle
+                  style={{
+                    marginTop: 0,
+                    paddingVertical: 8,
+                    paddingHorizontal: 10,
+                  }}
+                  noShadow
+                  nofloating
+                  icon={() => icons.change(colors.white, 15)}
+                  handlePress={() =>
+                    navigation.navigate(routes?.selectDriver, {
+                      driver,
+                      onDriverSelect,
+                    })
+                  }
+                  title={'Change'}
+                />
+              </View>
+            ))}
           {/* <Row>
 							{icons.change()}
 							<Title>Change</Title>
@@ -368,30 +405,42 @@ const JobDetail = ({navigation, route}) => {
       <Flex flex={1}>
         {isObject(job) ? (
           <ScrollView showsVerticalScrollIndicator={false}>
-            {!!driver && trackView()}
+            {isObject(job?.driver_info) && trackView()}
 
-            <Flex mt={15}>
-              <Row alignItems="center" justifyContent="space-between">
-                <Title style={{marginBottom: !!driver ? 5 : 0}}>
-                  {!!driver ? 'Assigned Driver' : 'Assign Driver'}
-                </Title>
-              </Row>
+            {(isObject(job?.driver_info) ||
+              job?.job_status == 'pending' ||
+              job?.job_status == 'assigned') && (
+              <Flex mt={15}>
+                <Row alignItems="center" justifyContent="space-between">
+                  <Title
+                    style={{marginBottom: isObject(job?.driver_info) ? 5 : 0}}>
+                    {isObject(job?.driver_info)
+                      ? 'Assigned Driver'
+                      : 'Assign Driver'}
+                  </Title>
+                </Row>
+              </Flex>
+            )}
 
-              {!!driver ? (
-                driverView()
-              ) : (
-                <Flex>
-                  <View style={{paddingHorizontal: 10}}>
-                    <Pressable
-                      onPress={() => navigation.navigate(routes?.selectDriver)}
-                      style={__styles.addView}>
-                      {icons.plus(colors.white)}
-                      <Title color={colors.white}>{'Select Driver'}</Title>
-                    </Pressable>
-                  </View>
-                </Flex>
-              )}
-            </Flex>
+            {isObject(job?.driver_info) ? (
+              driverView()
+            ) : job?.job_status == 'pending' ||
+              job?.job_status == 'assigned' ? (
+              <Flex>
+                <View style={{paddingHorizontal: 10}}>
+                  <Pressable
+                    onPress={() =>
+                      navigation.navigate(routes?.selectDriver, {
+                        onDriverSelect,
+                      })
+                    }
+                    style={__styles.addView}>
+                    {icons.plus(colors.white)}
+                    <Title color={colors.white}>{'Select Driver'}</Title>
+                  </Pressable>
+                </View>
+              </Flex>
+            ) : null}
 
             {/* <Title>{"Ava Thompson"}</Title> */}
 
@@ -615,7 +664,6 @@ const JobDetail = ({navigation, route}) => {
                                         </Flex>
                                       </Row>
                                     )}
-												
                                   </>
                                 )}
                               </Row>
@@ -668,4 +716,3 @@ const optionList = () => [
     value: 'delete',
   },
 ];
-

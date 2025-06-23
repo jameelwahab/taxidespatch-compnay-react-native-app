@@ -304,7 +304,7 @@ const JobView = ({item, index, type,callback}) => {
       <View style={{marginTop: 15}}>
         {item?.job_routes.map((x, i) => (
           <Row alignItems="center" marginTop={5} key={i}>
-            {icons.location(x?.type == 'pickup' ? '#428D4D' : '#D73131', 15)}
+            {icons.location(x?.purpose == 'pickup' ? '#428D4D' : '#D73131', 15)}
             <Flex ml={5}>
               <Description fontFamily="s" numberOfLines={1}>
                 {x?.location?.address}

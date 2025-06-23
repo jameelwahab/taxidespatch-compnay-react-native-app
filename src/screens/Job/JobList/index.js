@@ -18,6 +18,7 @@ import JobView from '../../../MajorComponents/JobView';
 import {JOBS_LIST} from '../../../DAL';
 import MyLoader from '../../../components/MyLoader';
 import MyRefreshControl from '../../../components/MyRefreshControl';
+import EmptyView from '../../../components/EmptyView';
 
 const JobList = ({navigation, route}) => {
   const [selectedTab, setSelectedTab] = useState(0);
@@ -198,6 +199,7 @@ const JobList = ({navigation, route}) => {
                 onRefresh={onRefresh}
               />
             }
+            ListEmptyComponent={ !loaders?.overall ? <EmptyView/> : null}
             onEndReached={onEndReached}
             data={jobsList}
             renderItem={({item, index}) => (
