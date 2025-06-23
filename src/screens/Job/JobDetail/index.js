@@ -243,28 +243,27 @@ const JobDetail = ({navigation, route}) => {
           </Flex>
 
           {/* <TouchableOpacity style={{alignSelf:"flex-end" }}> */}
-          {job?.job_status == 'assigned' ||
-            (job?.job_status == 'pending' && (
-              <View style={{justifyContent: 'center'}}>
-                <IconsBtnWithTitle
-                  style={{
-                    marginTop: 0,
-                    paddingVertical: 8,
-                    paddingHorizontal: 10,
-                  }}
-                  noShadow
-                  nofloating
-                  icon={() => icons.change(colors.white, 15)}
-                  handlePress={() =>
-                    navigation.navigate(routes?.selectDriver, {
-                      driver,
-                      onDriverSelect,
-                    })
-                  }
-                  title={'Change'}
-                />
-              </View>
-            ))}
+          {(job?.job_status == 'assigned' || job?.job_status == 'pending') && (
+            <View style={{justifyContent: 'center'}}>
+              <IconsBtnWithTitle
+                style={{
+                  marginTop: 0,
+                  paddingVertical: 8,
+                  paddingHorizontal: 10,
+                }}
+                noShadow
+                nofloating
+                icon={() => icons.change(colors.white, 15)}
+                handlePress={() =>
+                  navigation.navigate(routes?.selectDriver, {
+                    driver,
+                    onDriverSelect,
+                  })
+                }
+                title={'Change'}
+              />
+            </View>
+          )}
           {/* <Row>
 							{icons.change()}
 							<Title>Change</Title>
@@ -355,43 +354,50 @@ const JobDetail = ({navigation, route}) => {
           </TouchableOpacity>
         </Flex>
 
-        <Row marginTop={15} alignItems="center" justifyContent="space-between">
-          <Title>{"Driver's Location"}</Title>
-        </Row>
+        {job?.job_status == 'live' && (
+          <>
+            <Row
+              marginTop={15}
+              alignItems="center"
+              justifyContent="space-between">
+              <Title>{"Driver's Location"}</Title>
+            </Row>
 
-        <Pressable
-          onPress={() => openMap()}
-          style={{
-            marginTop: 5,
-            height: 120,
-            borderRadius: 10,
-            overflow: 'hidden',
-            borderWidth: 1,
-            borderColor: colors.primary + '22',
-          }}>
-          <ImageBackground
-            source={require('../../../assets/temp/map.png')}
-            style={{height: '100%', width: '100%'}}>
-            <View
+            <Pressable
+              onPress={() => openMap()}
               style={{
-                alignItems: 'center',
-                justifyContent: 'center',
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: 0,
-                bottom: 0,
+                marginTop: 5,
+                height: 120,
+                borderRadius: 10,
+                overflow: 'hidden',
+                borderWidth: 1,
+                borderColor: colors.primary + '22',
               }}>
-              {icons.location(colors.tomato, 32)}
-            </View>
-            <View style={{position: 'absolute', left: 5, bottom: 5}}>
-              <Image
-                source={require('../../../assets/temp/google.png')}
-                style={{height: 20, width: 60}}
-              />
-            </View>
-          </ImageBackground>
-        </Pressable>
+              <ImageBackground
+                source={require('../../../assets/temp/map.png')}
+                style={{height: '100%', width: '100%'}}>
+                <View
+                  style={{
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                  }}>
+                  {icons.location(colors.tomato, 32)}
+                </View>
+                <View style={{position: 'absolute', left: 5, bottom: 5}}>
+                  <Image
+                    source={require('../../../assets/temp/google.png')}
+                    style={{height: 20, width: 60}}
+                  />
+                </View>
+              </ImageBackground>
+            </Pressable>
+          </>
+        )}
       </Flex>
     );
   };
@@ -405,7 +411,9 @@ const JobDetail = ({navigation, route}) => {
       <Flex flex={1}>
         {isObject(job) ? (
           <ScrollView showsVerticalScrollIndicator={false}>
-            {isObject(job?.driver_info) && trackView()}
+            {isObject(job?.driver_info) &&
+              (job?.job_status == 'live' || job?.job_status == 'completed') &&
+              trackView()}
 
             {(isObject(job?.driver_info) ||
               job?.job_status == 'pending' ||

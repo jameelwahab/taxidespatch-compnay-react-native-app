@@ -143,13 +143,14 @@ const JobList = ({navigation, route}) => {
         style={{
           maxHeight: 45,
           overflow: 'hidden',
-          marginVertical: 10,
+          // marginVertical: 10,
           backgroundColor: colors.white,
           marginHorizontal: 10,
           borderRadius: 5,
           paddingVertical: 5,
           borderWidth: 1,
           borderColor: colors.primary + '22',
+          marginTop:10
         }}
         ref={tab_ref}
         KeyExtractor={(_, index) => _?.value}

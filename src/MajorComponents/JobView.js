@@ -9,7 +9,7 @@ import clipName from '../functions/clipName';
 import routes from '../navigations/routes';
 import dayjs from 'dayjs';
 
-const JobView = ({item, index, type,callback}) => {
+const JobView = ({item, index, type, callback}) => {
   const navigation = useNavigation();
   const route = useRoute();
 
@@ -41,7 +41,7 @@ const JobView = ({item, index, type,callback}) => {
         paddingHorizontal: 10,
         paddingBottom: 10,
         borderRadius: 10,
-        marginBottom: 10,
+        marginTop: 10,
       }}>
       {type == 0 && (
         <Row justifyContent="center">
@@ -72,79 +72,12 @@ const JobView = ({item, index, type,callback}) => {
         </View>
       </Row>
 
-      <View style={{marginTop: 15, paddingHorizontal: 10}}>
+      <View style={{marginTop: 10, paddingHorizontal: 5}}>
         <View style={{}}>
           <Row style={{}} alignItems="center" justifyContent="space-between">
             <Flex flex={1}>
-              <Regular fontFamily="b">Fare</Regular>
-              <Row marginTop={5} alignItems="center">
-                <CircaleIconView
-                  icon={() => icons.pound(colors.primary, 10)}
-                  color={colors.secondary}
-                  size={18}
-                />
-                <Flex ml={3}>
-                  <Description fontFamily="s">{item?.job_fare}</Description>
-                </Flex>
-              </Row>
-            </Flex>
-
-            {/* <View style={{ alignItems: 'center', justifyContent: 'center', marginRight: 10 }}>
-            <Regular fontFamily="b" style={{ marginLeft: 5 }}>Price</Regular>
-            <Row alignItems="center">
-              <CircaleIconView
-                icon={() => icons.cash(undefined, 10)}
-                color={colors.secondary}
-              />
-
-              <Heading style={{ marginTop: 3 }}>£20</Heading>
-            </Row>
-          </View> */}
-
-            {divider()}
-
-            <Flex flex={1} ml={10}>
               {/* <View style={{ backgroundColor: colors.lightBG, borderRadius: 10, padding: 5, }}> */}
-              <Regular fontFamily="b">Driver's Fare</Regular>
-              <Row marginTop={5} alignItems="center">
-                <CircaleIconView
-                  icon={() => icons.pound(colors.primary, 10)}
-                  color={colors.secondary}
-                  size={18}
-                />
-                <Flex ml={3}>
-                  <Description fontFamily="s">{item?.driver_fare}</Description>
-                </Flex>
-              </Row>
-              {/* </View> */}
-            </Flex>
-
-            {/* <View style={{ alignItems: 'center', }}>
-            <Row>
-
-              <CircaleIconView
-                icon={() => icons.money(colors.pickerPointer, 10)}
-                color={colors.pickerPointer}
-                size={20}
-              />
-
-              <Regular fontFamily="b" style={{ marginLeft: 5 }}>Pay Type</Regular>
-            </Row>
-            <Row style={{ paddingTop: 5 }} >
-
-              <Row alignItems="center">
-                <Description fontFamily="s" style={{ marginRight: 5 }}>Cash</Description>
-
-              </Row>
-
-            </Row>
-          </View> */}
-
-            {divider()}
-
-            <Flex flex={1.3} ml={10}>
-              {/* <View style={{ backgroundColor: colors.lightBG, borderRadius: 10, padding: 5, }}> */}
-              <Regular fontFamily="b">Price</Regular>
+              <Regular fontFamily="B">Price</Regular>
               <Row marginTop={5} alignItems="center">
                 <CircaleIconView
                   icon={() => icons.money(colors.primary, 8)}
@@ -161,52 +94,45 @@ const JobView = ({item, index, type,callback}) => {
               </Row>
               {/* </View> */}
             </Flex>
-            {/* <Flex flex={1.3} ml={10} >
-              <Regular fontFamily="b" >Contact</Regular>
+            {divider()}
+
+            <Flex flex={1} ml={10}>
+              <Regular fontFamily="b">Fare</Regular>
               <Row marginTop={5} alignItems="center">
                 <CircaleIconView
-                  icon={() => icons.phoneFilled(colors.primary, 10)}
+                  icon={() => icons.pound(colors.primary, 10)}
                   color={colors.secondary}
                   size={18}
                 />
                 <Flex ml={3}>
-                  <Description fontFamily="s">{item?.routes.find(x => x?.type == "pickup" && x?.contact_number)?.contact_number}</Description>
+                  <Description fontFamily="s">{item?.job_fare}</Description>
                 </Flex>
               </Row>
-            </Flex> */}
+            </Flex>
+
+            {divider()}
+
+            <Flex flex={1.3} ml={10}>
+              <Regular fontFamily="b">Driver's Fare</Regular>
+              <Row marginTop={5} alignItems="center">
+                <CircaleIconView
+                  icon={() => icons.pound(colors.primary, 10)}
+                  color={colors.secondary}
+                  size={18}
+                />
+                <Flex ml={3}>
+                  <Description fontFamily="s">{item?.driver_fare}</Description>
+                </Flex>
+              </Row>
+              {/* </View> */}
+            </Flex>
           </Row>
         </View>
 
-        {/* <Divider height={1} mt={10} mb={10} /> */}
 
         <View style={{marginTop: 15}}>
           <Row alignItems="center" justifyContent="space-between">
-            {/* <View style={{ alignItems: 'center', }}>
-            <Regular fontFamily="b" style={{ marginLeft: 5 }}>Passengers</Regular>
 
-            <Row style={{ paddingTop: 15 }} >
-
-              <Row style={{ paddingRight: 15 }} alignItems="center">
-                <Description style={{ marginRight: 5 }}>2</Description>
-
-                <CircaleIconView
-                  icon={() => icons.person(colors.pickerPointer, 8)}
-                  color={colors.pickerPointer}
-                  size={15}
-                />
-              </Row>
-
-              <Row alignItems="center">
-                <Description style={{ marginRight: 5 }}>2</Description>
-                <CircaleIconView
-                  icon={() => icons.child(colors.pickerPointer, 10)}
-                  color={colors.pickerPointer}
-                  size={18}
-                />
-              </Row>
-
-            </Row>
-          </View> */}
             <Flex flex={1}>
               <Regular fontFamily="b">Passengers</Regular>
               <Row marginTop={5}>
@@ -240,7 +166,6 @@ const JobView = ({item, index, type,callback}) => {
               </Row>
             </Flex>
             {divider()}
-            {/* <View style={{ height: "100%", width: 1, backgroundColor: colors.border, opacity: 0.2 }} /> */}
 
             <Flex flex={1} ml={10}>
               <Row>
@@ -283,12 +208,6 @@ const JobView = ({item, index, type,callback}) => {
               <Regular fontFamily="b">Scheduled at</Regular>
               <Row marginTop={5} alignItems="center">
                 {icons.clock(colors.secondary, 12)}
-                {/* <CircaleIconView
-                icon={() => icons.clock(colors.secondary, 12)}
-                color={colors.secondary}
-                size={15}
-              /> */}
-
                 <Description style={{marginLeft: 5}} fontFamily="s">
                   {firstPickup
                     ? dayjs(firstPickup?.date).format('MMM DD,') +
@@ -301,6 +220,7 @@ const JobView = ({item, index, type,callback}) => {
           </Row>
         </View>
       </View>
+
       <View style={{marginTop: 15}}>
         {item?.job_routes.map((x, i) => (
           <Row alignItems="center" marginTop={5} key={i}>
