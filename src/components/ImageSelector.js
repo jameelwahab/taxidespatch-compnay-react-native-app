@@ -226,6 +226,7 @@ const __modalStyle = StyleSheet.create({
 		marginTop: "auto",
 		borderTopLeftRadius: 15,
 		borderTopRightRadius: 15,
+		paddingBottom: 10,
 	},
 	innerView: {
 		paddingTop: 15,

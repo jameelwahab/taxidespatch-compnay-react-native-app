@@ -12,10 +12,11 @@ import { storage } from '../../functions/mmkv';
 import MyImage from '../../components/MyImage';
 import EditProfile from '../../screens/Accounts/EditProfile';
 
+const Tab = createBottomTabNavigator();
+
 const MyBottomTabs = ({ navigation, route }) => {
 	const [curRoute, setCurRoute] = useState("");
 	const [user, setUser] = useState({})
-	const Tab = createBottomTabNavigator();
 
 	useEffect(() => {
 		setUser(JSON.parse(storage.getString("user")))
@@ -30,6 +31,7 @@ const MyBottomTabs = ({ navigation, route }) => {
 					}
 				},
 			}}
+			
 			screenOptions={{
 				tabBarButton: (props) => <TouchableOpacity activeOpacity={1} {...props} />,
 				headerShown: false,

@@ -1,13 +1,15 @@
 import {View, Text, TouchableOpacity} from 'react-native';
 import React from 'react';
 import {useNavigation, useRoute} from '@react-navigation/native';
-import {colors, icons, statusColors} from '../utils';
+import {bucketUrl, colors, icons, statusColors} from '../utils';
 import {Row, Flex} from '../UIComponents/FlexViews';
 import CircaleIconView from '../components/CircleIconView';
 import {Regular, Title, Description} from '../components/Typography';
 import clipName from '../functions/clipName';
 import routes from '../navigations/routes';
 import dayjs from 'dayjs';
+import MyImage from '../components/MyImage';
+import UserImage from '../components/UserImage';
 
 const JobView = ({item, index, type, callback}) => {
   const navigation = useNavigation();
@@ -25,6 +27,54 @@ const JobView = ({item, index, type, callback}) => {
   );
 
   const firstPickup = item?.job_routes.find(x => x?.purpose == 'pickup');
+
+  const driverView = () => {
+    return (
+      <View style={{
+        backgroundColor: colors.primaryLight,
+        padding: 10,
+        borderRadius: 10,
+        borderWidth: 1,
+        borderColor: colors.primary + '22',
+        marginTop: 10,
+      }}>
+        <Row alignItems="center">
+          <UserImage
+            image={item?.driver_info?.image}
+            name={item?.driver_info?.first_name }
+            size={30}
+            borderWidth={0}
+            borderColor={colors.primary}
+          />
+
+          <Flex flex={1} ml={10}>
+            <View>
+              <Regular color={colors.primary}>{item?.driver_info?.first_name + ' ' + item?.driver_info?.last_name }</Regular>
+              <Row alignItems="center">
+                <Regular fontFamily="S">{item?.vehicle_info?.make + " "  + item?.vehicle_info?.variant + " " + item?.vehicle_info?.model}</Regular>
+                <Description>({item?.vehicle_category_info?.name})</Description>
+              </Row>
+            </View>
+          </Flex>
+
+          <Row alignItems="center">
+            <View
+              style={{
+                marginRight: 5,
+                height: 10,
+                width: 10,
+                borderRadius: 10 / 2,
+                backgroundColor: "#428D4D",
+              }}
+            />
+            <Regular color={colors.text} fontFamily="B">
+              {"Active"}
+            </Regular>
+          </Row>
+        </Row>
+      </View>
+    );
+  };
 
   return (
     <TouchableOpacity
@@ -94,6 +144,7 @@ const JobView = ({item, index, type, callback}) => {
               </Row>
               {/* </View> */}
             </Flex>
+
             {divider()}
 
             <Flex flex={1} ml={10}>
@@ -129,10 +180,8 @@ const JobView = ({item, index, type, callback}) => {
           </Row>
         </View>
 
-
         <View style={{marginTop: 15}}>
           <Row alignItems="center" justifyContent="space-between">
-
             <Flex flex={1}>
               <Regular fontFamily="b">Passengers</Regular>
               <Row marginTop={5}>
@@ -233,6 +282,9 @@ const JobView = ({item, index, type, callback}) => {
           </Row>
         ))}
       </View>
+
+
+      {item?.driver_info && driverView()}
     </TouchableOpacity>
   );
 };
