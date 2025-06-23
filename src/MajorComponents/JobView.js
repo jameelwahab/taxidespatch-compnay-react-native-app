@@ -57,7 +57,7 @@ const JobView = ({item, index, type, callback}) => {
             </View>
           </Flex>
 
-          <Row alignItems="center">
+          {/* <Row alignItems="center">
             <View
               style={{
                 marginRight: 5,
@@ -70,7 +70,7 @@ const JobView = ({item, index, type, callback}) => {
             <Regular color={colors.text} fontFamily="B">
               {"Active"}
             </Regular>
-          </Row>
+          </Row> */}
         </Row>
       </View>
     );
