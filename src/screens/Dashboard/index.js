@@ -20,19 +20,22 @@ import { useState, useEffect, useCallback } from 'react';
 import routes from '../../navigations/routes';
 import Divider from '../../UIComponents/Divider';
 import JobView from '../../MajorComponents/JobView';
-import { DASHBOARD } from '../../DAL';
+import { COMPANY_DETAILS, DASHBOARD } from '../../DAL';
 import MyLoader from '../../components/MyLoader';
 import { isObject } from 'formik';
 import EmptyView from '../../components/EmptyView';
 import MyRefreshControl from '../../components/MyRefreshControl';
 import { useFocusEffect } from '@react-navigation/native';
 import CircleIconView from '../../components/CircleIconView';
+import { useDispatch } from "react-redux"
+import { setUser } from '../../redux/reducers/userSlice';
 
 const Dashboard = ({ navigation }) => {
 	const [jobtab, setJobTab] = useState(0);
 	const [data, setData] = useState(null);
 	const [loading, setLoading] = useState(false);
 	const [refreshing, setRefreshing] = useState(false);
+	const dispatch = useDispatch()
 
 	const getDashboardData = async () => {
 		let res = await DASHBOARD({ navigation });
@@ -54,9 +57,18 @@ const Dashboard = ({ navigation }) => {
 		}, []),
 	);
 
+	async function getCompanyDetails() {
+		const res = await COMPANY_DETAILS({ navigation })
+		if (!!res && res.code == 200)
+			console.log(res.company)
+		dispatch(setUser({ user: res.company, }))
+
+	}
+
 	useEffect(() => {
 		setLoading(true);
 		getDashboardData();
+		getCompanyDetails()
 	}, []);
 
 	const statsView = () => {

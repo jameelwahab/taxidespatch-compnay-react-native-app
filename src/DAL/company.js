@@ -5,3 +5,8 @@ export const UPDATE_COMPANY_INFO = ({ data }) => invokeApi({
 	method: "PUT",
 	postData: data
 })
+
+export const COMPANY_DETAILS = ({ navigation }) => invokeApi({
+	path: "api/company/detail_company_app",
+})
+
