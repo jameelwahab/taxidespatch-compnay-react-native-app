@@ -221,7 +221,7 @@ const JobDetail = ({navigation, route}) => {
             <TouchableOpacity
               onPress={() =>
                 navigation.navigate(routes?.driverDetail, {
-                  item: driver,
+                  driverId: job?.driver_info?.user,
                   edit: false,
                 })
               }>
