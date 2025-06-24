@@ -1,6 +1,6 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import routes from './routes';
-import Login from '../screens/Auth';
+import Login from '../screens/Auth/Login.js';
 import EditAddDriver from '../screens/Driver/EditAddDriver';
 import { useEffect } from 'react';
 import { hideSplash } from 'react-native-splash-view';

@@ -19,6 +19,8 @@ import PhoneInput from '../../../components/PhoneInput';
 import validatePhoneNumber from '../../../functions/validatePhoneNumber';
 import getPhoneNumberAnditsCounrtyCode from '../../../functions/getPhoneNumberAnditsCounrtyCode';
 import { isValidEmail } from '../../../functions/isValidEmail';
+import { useDispatch, useSelector } from 'react-redux';
+import { selectUser, setUserAndToken } from '../../../redux/reducers/userSlice';
 
 const schema = object().shape({
 	name: string()
@@ -47,6 +49,8 @@ const schema = object().shape({
 const EditProfile = ({ navigation }) => {
 	const [showCameraModel, setShowCameraModel] = useState(false);
 	const [loading, setLoading] = useState(false);
+	const {user} = useSelector(selectUser)
+	const dispatch = useDispatch()
 
 	const {
 		values,
@@ -82,9 +86,9 @@ const EditProfile = ({ navigation }) => {
 					},
 				});
 				if (!!res && res.code == 200) {
-					storage.delete('user');
 					storage.set('user', JSON.stringify(res.company));
-					navigation.navigate(routes.drawer, { route: routes.accounts });
+					dispatch(setUserAndToken({user:res.company,token:res.token}	))
+navigation.goBack()
 				}
 			}
 
@@ -101,7 +105,6 @@ const EditProfile = ({ navigation }) => {
 	};
 
 	useEffect(() => {
-		const user = JSON.parse(storage.getString('user'));
 		for (const [key, value] of Object.entries(user)) {
 			if (key == 'contact_number') {
 				let { phone, country } = getPhoneNumberAnditsCounrtyCode(value);
@@ -161,8 +164,8 @@ const EditProfile = ({ navigation }) => {
 		return (
 			<View style={{}}>
 				<MyInputs
-					label="Name"
-					placeholder="John Smith LTD"
+					label="Company Name"
+					placeholder="your company name"
 					value={values.name}
 					handleChange={handleChange('name')}
 					showError={touched.name && errors.name}
@@ -171,7 +174,7 @@ const EditProfile = ({ navigation }) => {
 
 				<MyInputs
 					label="Email"
-					placeholder="johnsmith@gmail.com"
+					placeholder="company@example.com"
 					value={values.email}
 					handleChange={handleChange('email')}
 					showError={touched.email && errors.email}
