@@ -9,25 +9,25 @@ import MyHeader from '../../../components/MyHeader'
 import { LOGOUT } from '../../../DAL'
 import { storage } from '../../../functions/mmkv'
 import MyImage from '../../../components/MyImage'
+import UserImage from '../../../components/UserImage'
+import { useSelector } from 'react-redux'
+import { selectUser } from '../../../redux/reducers/userSlice'
 
 const Accounts = ({ navigation, route }) => {
-	const [user, setUser] = useState({})
-
-	useEffect(() => {
-		setUser(JSON.parse(storage.getString("user")))
-	}, [])
+const {user} = useSelector(selectUser)  
 
 	const headerView = () => {
 		return (
 			<View style={{ alignItems: "center", justifyContent: "center", marginTop: 15, zIndex: 1 }}>
-				{user.logo != "" ?
+        <UserImage image={user?.logo} size={80} name={user?.name} borderWidth={0} />
+				{/* {user.logo != "" ?
 					<MyImage source={{ uri: bucketUrl + user.logo }} style={{ height: 90, width: 90 }} imageStyle={{ borderRadius: 100 }} />
 					:
 					<View style={{ height: 80, width: 80, borderRadius: 100, backgroundColor: colors.secondary + '50', alignItems: 'center', justifyContent: 'center' }}>
 						<Title fontSize={30}>{user.name[0]}</Title>
 					</View>
 
-				}
+				} */}
 				<Heading style={{ marginTop: 5 }}>{user.name}</Heading>
 				<Regular>{user.email}</Regular>
 			</View>

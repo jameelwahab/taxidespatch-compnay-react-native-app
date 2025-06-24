@@ -1,224 +1,226 @@
 import MyHeader from '../../../components/MyHeader';
 import RootView from '../../../components/RootView';
-import {Image, KeyboardAvoidingView, Pressable, View} from 'react-native';
-import {bucketUrl, colors, icons} from '../../../utils';
-import {IconButton} from '../../../components/Buttons';
-import {useEffect, useState} from 'react';
+import { Image, KeyboardAvoidingView, Pressable, View } from 'react-native';
+import { bucketUrl, colors, icons } from '../../../utils';
+import { IconButton } from '../../../components/Buttons';
+import { useEffect, useState } from 'react';
 import ImageSelector from '../../../components/ImageSelector';
-import {MyButton} from '../../../components/Buttons';
-import {useFormik} from 'formik';
+import { MyButton } from '../../../components/Buttons';
+import { useFormik } from 'formik';
 import MyInputs from '../../../components/MyInputs';
 import MyKeyboardAvoidingView from '../../../components/MyKeyboardAvoidingView';
-import {storage} from '../../../functions/mmkv';
-import {Description, Title} from '../../../components/Typography';
-import {object, string} from 'yup';
-import {UPDATE_COMPANY_INFO, UPLOAD_SINGAL_IMAGE} from '../../../DAL';
+import { storage } from '../../../functions/mmkv';
+import { Description, Title } from '../../../components/Typography';
+import { object, string } from 'yup';
+import { UPDATE_COMPANY_INFO, UPLOAD_SINGAL_IMAGE } from '../../../DAL';
 import routes from '../../../navigations/routes';
 import MyImage from '../../../components/MyImage';
 import PhoneInput from '../../../components/PhoneInput';
 import validatePhoneNumber from '../../../functions/validatePhoneNumber';
 import getPhoneNumberAnditsCounrtyCode from '../../../functions/getPhoneNumberAnditsCounrtyCode';
-import {isValidEmail} from '../../../functions/isValidEmail';
+import { isValidEmail } from '../../../functions/isValidEmail';
+import { useDispatch, useSelector } from 'react-redux';
+import { selectUser, setUserAndToken } from '../../../redux/reducers/userSlice';
 
 const schema = object().shape({
-  name: string()
-    .min(5, 'Name Should be at least 5 characters long')
-    .max(29, "Company can't be more then 20 characters")
-    .required('Please Enter the Company name'),
-  email: string().test(
-    'is-valid-email',
-    'Please enter a valid email',
-    value => {
-      if (!value) return false;
-      return isValidEmail(value);
-    },
-  ),
-  contact_number: string().test(
-    'is-valid-phone-number',
-    'Please enter a valid phone number',
-    (value, param) => {
-      if (!value) return false;
-      return validatePhoneNumber(value, param?.parent?.countryCode);
-    },
-  ),
-  address: string().required('Please enter the company address'),
+	name: string()
+		.min(5, 'Name Should be at least 5 characters long')
+		.max(29, "Company can't be more then 20 characters")
+		.required('Please Enter the Company name'),
+	email: string().test(
+		'is-valid-email',
+		'Please enter a valid email',
+		value => {
+			if (!value) return false;
+			return isValidEmail(value);
+		},
+	),
+	contact_number: string().test(
+		'is-valid-phone-number',
+		'Please enter a valid phone number',
+		(value, param) => {
+			if (!value) return false;
+			return validatePhoneNumber(value, param?.parent?.countryCode);
+		},
+	),
+	address: string().required('Please enter the company address'),
 });
 
-const EditProfile = ({navigation}) => {
-  const [showCameraModel, setShowCameraModel] = useState(false);
-  const [loading, setLoading] = useState(false);
+const EditProfile = ({ navigation }) => {
+	const [showCameraModel, setShowCameraModel] = useState(false);
+	const [loading, setLoading] = useState(false);
+	const {user} = useSelector(selectUser)
+	const dispatch = useDispatch()
 
-  const {
-    values,
-    handleChange,
-    setFieldValue,
-    errors,
-    setErrors,
-    touched,
-    handleSubmit,
-  } = useFormik({
-    initialValues: {
-      logo: undefined,
-      name: '',
-      email: '',
-      contact_number: '',
-      address: '',
-      countryCode: '',
-    },
-    validationSchema: schema,
-    onSubmit: async val => {
-      setLoading(true);
-      const img_res =
-        values.logo == undefined || typeof values.logo == 'string'
-          ? 'true'
-          : await uploadImg();
-      if (typeof img_res == 'string') {
-        const res = await UPDATE_COMPANY_INFO({
-          data: {
-            email: val.email,
-            name: val.name,
-            contact_number: val.countryCode + val.contact_number,
-            address: val.address,
-            logo: img_res == 'true' ? '' : img_res,
-          },
-        });
-        if (!!res && res.code == 200) {
-          storage.delete('user');
-          storage.set('user', JSON.stringify(res.company));
-          navigation.navigate(routes.drawer, {route: routes.accounts});
-        }
-      }
+	const {
+		values,
+		handleChange,
+		setFieldValue,
+		errors,
+		setErrors,
+		touched,
+		handleSubmit,
+	} = useFormik({
+		initialValues: {
+			logo: undefined,
+			name: '',
+			email: '',
+			contact_number: '',
+			address: '',
+			countryCode: '',
+		},
+		validationSchema: schema,
+		onSubmit: async val => {
+			setLoading(true);
 
-      setLoading(false);
-    },
-  });
+			const img_res = values.logo == undefined || typeof values.logo == 'string' ? "true" : await uploadImg();
 
-  const uploadImg = async () => {
-    const file = new FormData();
-    file.append('file', values.logo);
-    return UPLOAD_SINGAL_IMAGE({file})
-      .then(res => res.path)
-      .catch(_ => undefined);
-  };
+			if (typeof img_res == 'string') {
+				const res = await UPDATE_COMPANY_INFO({
+					data: {
+						email: val.email,
+						name: val.name,
+						contact_number: val.countryCode + val.contact_number,
+						address: val.address,
+						logo: img_res == 'true' ? values.logo : img_res,
+					},
+				});
+				if (!!res && res.code == 200) {
+					storage.set('user', JSON.stringify(res.company));
+					dispatch(setUserAndToken({user:res.company,token:res.token}	))
+navigation.goBack()
+				}
+			}
 
-  useEffect(() => {
-    const user = JSON.parse(storage.getString('user'));
-    for (const [key, value] of Object.entries(user)) {
-      if (key == 'contact_number') {
-        let {phone, country} = getPhoneNumberAnditsCounrtyCode(value);
-        setFieldValue('contact_number', phone);
-        setFieldValue('countryCode', country?.dial_code);
-      } else {
-        setFieldValue(key, value);
-      }
-    }
-  }, []);
+			setLoading(false);
+		},
+	});
 
-  const headerView = () => {
-    function imgCheck() {
-      return typeof values.logo == 'string'
-        ? bucketUrl + values.logo
-        : values.logo.uri;
-    }
-    return (
-      <View
-        style={{alignItems: 'center', justifyContent: 'center', marginTop: 20}}>
-        <View style={{borderRadius: 100}}>
-          {!!values.logo ? (
-            <Pressable>
-              <MyImage
-                source={{uri: imgCheck()}}
-                style={{height: 80, width: 80}}
-                imageStyle={{borderRadius: 100}}
-              />
-            </Pressable>
-          ) : (
-            <View
-              style={{
-                height: 80,
-                width: 80,
-                borderRadius: 100,
-                backgroundColor: colors.secondary + '50',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}>
-              <Title fontSize={30}>{values.name[0]}</Title>
-            </View>
-          )}
-          <IconButton
-            handlePress={() => setShowCameraModel(true)}
-            icon={() => icons.edit2(undefined, 15)}
-            color={colors.lightBG}
-            style={{position: 'absolute', right: 0, bottom: 0}}
-            size={25}
-          />
-        </View>
-      </View>
-    );
-  };
+	const uploadImg = async () => {
+		const file = new FormData();
+		file.append('file', values.logo);
+		return UPLOAD_SINGAL_IMAGE({ file })
+			.then(res => res.path)
+			.catch(_ => undefined);
+	};
 
-  const formsView = () => {
-    return (
-      <View style={{}}>
-        <MyInputs
-          label="Name"
-          placeholder="John Smith LTD"
-          value={values.name}
-          handleChange={handleChange('name')}
-          showError={touched.name && errors.name}
-          errorMessage={errors.name}
-        />
+	useEffect(() => {
+		for (const [key, value] of Object.entries(user)) {
+			if (key == 'contact_number') {
+				let { phone, country } = getPhoneNumberAnditsCounrtyCode(value);
+				setFieldValue('contact_number', phone);
+				setFieldValue('countryCode', country?.dial_code);
+			} else {
+				setFieldValue(key, value);
+			}
+		}
+	}, []);
 
-        <MyInputs
-          label="Email"
-          placeholder="johnsmith@gmail.com"
-          value={values.email}
-          handleChange={handleChange('email')}
-          showError={touched.email && errors.email}
-          errorMessage={errors.email}
-        />
+	const headerView = () => {
+		function imgCheck() {
+			return typeof values.logo == 'string'
+				? bucketUrl + values.logo
+				: values.logo.uri;
+		}
+		return (
+			<View
+				style={{ alignItems: 'center', justifyContent: 'center', marginTop: 20 }}>
+				<View style={{ borderRadius: 100 }}>
+					{!!values.logo ? (
+						<Pressable>
+							<MyImage
+								source={{ uri: imgCheck() }}
+								style={{ height: 80, width: 80 }}
+								imageStyle={{ borderRadius: 100 }}
+							/>
+						</Pressable>
+					) : (
+						<View
+							style={{
+								height: 80,
+								width: 80,
+								borderRadius: 100,
+								backgroundColor: colors.secondary + '50',
+								alignItems: 'center',
+								justifyContent: 'center',
+							}}>
+							<Title fontSize={30}>{values.name[0]}</Title>
+						</View>
+					)}
+					<IconButton
+						handlePress={() => setShowCameraModel(true)}
+						icon={() => icons.edit2(undefined, 15)}
+						color={colors.lightBG}
+						style={{ position: 'absolute', right: 0, bottom: 0 }}
+						size={25}
+					/>
+				</View>
+			</View>
+		);
+	};
 
-        <PhoneInput
-          label="Contact Number"
-          placeholder="Your number"
-          isNumber={true}
-          value={values.contact_number}
-          handleChange={handleChange('contact_number')}
-          onCountryChange={handleChange('countryCode')}
-          defaultCountryCode={values.countryCode}
-          showError={touched.contact_number && errors.contact_number}
-          errorMessage={errors.contact_number}
-        />
+	const formsView = () => {
+		return (
+			<View style={{}}>
+				<MyInputs
+					label="Company Name"
+					placeholder="your company name"
+					value={values.name}
+					handleChange={handleChange('name')}
+					showError={touched.name && errors.name}
+					errorMessage={errors.name}
+				/>
 
-        <MyInputs
-          label="Address"
-          placeholder="Some place only you know"
-          value={values.address}
-          handleChange={handleChange('address')}
-          showError={touched.address && errors.address}
-          errorMessage={errors.address}
-        />
-      </View>
-    );
-  };
+				<MyInputs
+					label="Email"
+					placeholder="company@example.com"
+					value={values.email}
+					handleChange={handleChange('email')}
+					showError={touched.email && errors.email}
+					errorMessage={errors.email}
+				/>
 
-  return (
-    <RootView>
-      <MyHeader title="Edit Profile" />
-      <MyKeyboardAvoidingView>
-        {headerView()}
-        {formsView()}
-        <MyButton loading={loading} title="Save" handlePress={handleSubmit} />
-        <ImageSelector
-          isVisible={showCameraModel}
-          closeModal={() => setShowCameraModel(false)}
-          onImagePicked={res => {
-            setFieldValue('logo', res);
-          }}
-        />
-      </MyKeyboardAvoidingView>
-    </RootView>
-  );
+				<PhoneInput
+					label="Contact Number"
+					placeholder="Your number"
+					isNumber={true}
+					value={values.contact_number}
+					handleChange={handleChange('contact_number')}
+					onCountryChange={handleChange('countryCode')}
+					defaultCountryCode={values.countryCode}
+					showError={touched.contact_number && errors.contact_number}
+					errorMessage={errors.contact_number}
+				/>
+
+				<MyInputs
+					label="Address"
+					placeholder="Some place only you know"
+					value={values.address}
+					handleChange={handleChange('address')}
+					showError={touched.address && errors.address}
+					errorMessage={errors.address}
+				/>
+			</View>
+		);
+	};
+
+	return (
+		<RootView>
+			<MyHeader title="Edit Profile" />
+			<MyKeyboardAvoidingView>
+				{headerView()}
+				{formsView()}
+				<MyButton loading={loading} title="Save" handlePress={handleSubmit} />
+				<ImageSelector
+					isVisible={showCameraModel}
+					closeModal={() => setShowCameraModel(false)}
+					onImagePicked={res => {
+						setFieldValue('logo', res);
+					}}
+				/>
+			</MyKeyboardAvoidingView>
+		</RootView>
+	);
 };
 
 export default EditProfile;

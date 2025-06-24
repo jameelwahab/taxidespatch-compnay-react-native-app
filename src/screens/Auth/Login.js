@@ -13,6 +13,8 @@ import { object, string } from "yup"
 import { LOGIN } from "../../DAL"
 import { storage } from "../../functions/mmkv"
 import { isValidEmail } from "../../functions/isValidEmail"
+import { setUserAndToken } from "../../redux/reducers/userSlice"
+import { useDispatch } from "react-redux"
 
 let schemeLogin = object().shape({
 	email: string().test(
@@ -28,6 +30,7 @@ let schemeLogin = object().shape({
 
 const Login = ({ navigation }) => {
 	const [loading, setLoading] = useState(false)
+	const dispatch = useDispatch()
 
 	const { values, handleChange, handleBlur, handleSubmit, errors, touched, setFieldError } = useFormik({
 		initialValues: { email: "", password: "" },
@@ -37,6 +40,7 @@ const Login = ({ navigation }) => {
 			if (!!res && res?.code == 200) {
 				storage.set("token", res.token)
 				storage.set("user", JSON.stringify(res.user))
+				dispatch(setUserAndToken({user:res.user,token:res.token}	))
 				navigation.reset({
 					routes: [{ name: routes.drawer }],
 					index: 0,

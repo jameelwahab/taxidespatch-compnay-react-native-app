@@ -25,7 +25,7 @@ const UserImage = ({
         borderColor: borderColor,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: backgroundTransparent ? '#00000000' : colors.secondary + '50',
+        backgroundColor: backgroundTransparent ? '#00000000' : colors.border ,
       }}>
       {!!image ? (
         <>
@@ -39,7 +39,7 @@ const UserImage = ({
           )}
         </>
       ) : (
-        <Regular color={colors.white}>
+        <Regular fontSize={size/2} color={colors.white}>
           {!!name ? name.charAt(0).toUpperCase() : 'N/A'}
         </Regular>
       )}
