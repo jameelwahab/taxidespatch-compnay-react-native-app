@@ -38,6 +38,7 @@ import EmptyView from '../../../components/EmptyView';
 import dayjs from 'dayjs';
 import {showSuccessToast} from '../../../functions/showToast';
 import MyImage from '../../../components/MyImage';
+import { status } from '../../../utils/constant';
 
 const JobDetail = ({navigation, route}) => {
   const {jobId, callback} = route?.params;
@@ -118,6 +119,7 @@ const JobDetail = ({navigation, route}) => {
       driverId: driver?.user_id,
     });
     if (res.code == 200) {
+      callback?.(jobId, res?.job);
       setJob(res?.job);
       showSuccessToast(res?.message);
       setLoader(false);
@@ -219,7 +221,7 @@ const JobDetail = ({navigation, route}) => {
             <TouchableOpacity
               onPress={() =>
                 navigation.navigate(routes?.driverDetail, {
-                  item: driver,
+                  driverId: job?.driver_info?.user,
                   edit: false,
                 })
               }>
@@ -325,19 +327,27 @@ const JobDetail = ({navigation, route}) => {
         <View style={[__styles.profile_container, {marginTop: 5}]}>
           <Row>
             <Flex flex={0.3}>
-              <Regular fontFamily="B">May 29</Regular>
-              <Regular>12:00 PM</Regular>
+              <Regular fontFamily="B">
+                {dayjs(job?.job_tracking?.date).format('hh:mm A')}
+              </Regular>
+              <Regular>
+                {dayjs(job?.job_tracking?.date).format('MMM DD')}
+              </Regular>
             </Flex>
             <Flex flex={0.7}>
               <Row>
-                <View style={{marginTop: 2}}>
-                  {icons.location(colors.dropPointer, 16)}
-                </View>
                 <Flex flex={1}>
-                  <Regular fontFamily="B">Heading to Drop</Regular>
-                  <Regular>
-                    Saeed Center 1st Floor office no 2, Sahiwal, 57000, Pakistan
+                  <Regular fontFamily="B">
+                    {job?.job_tracking?.route_status == 'heading_toward' ||
+                    job?.job_tracking?.route_status == 'reached'
+                      ? status[
+                          job?.job_tracking?.route_status +
+                            '_' +
+                            job?.job_tracking?.route?.purpose
+                        ]
+                      : status[job?.job_tracking?.route_status]}
                   </Regular>
+                  <Regular>{job?.job_tracking?.location?.address}</Regular>
                 </Flex>
               </Row>
             </Flex>
@@ -346,7 +356,9 @@ const JobDetail = ({navigation, route}) => {
 
         <Flex alignItems="flex-end">
           <TouchableOpacity
-            onPress={() => navigation.navigate(routes?.tracking)}
+            onPress={() =>
+              navigation.navigate(routes?.tracking, {jobId: jobId})
+            }
             style={{padding: 5}}>
             <Regular color={colors.primary} fontFamily="B" underlined>
               View all history
@@ -401,12 +413,28 @@ const JobDetail = ({navigation, route}) => {
       </Flex>
     );
   };
+
+  const isJobisOnPendingOrAssigned = () => {
+    return (
+      (isObject(job) && job?.job_status == 'pending') ||
+      job?.job_status == 'assigned'
+    );
+  };
+
   return (
     <RootView paddingHorizontal={10}>
       <MyHeader
         title="Job Overview"
-        rightIcon={() => icons.threeDots(colors.white, 13)}
-        rightIconOnPress={() => ref_options?.current?.openModal(optionList)}
+        rightIcon={
+          isJobisOnPendingOrAssigned()
+            ? () => icons.threeDots(colors.white, 13)
+            : undefined
+        }
+        rightIconOnPress={
+          isJobisOnPendingOrAssigned()
+            ? () => ref_options?.current?.openModal(optionList)
+            : undefined
+        }
       />
       <Flex flex={1}>
         {isObject(job) ? (
@@ -585,7 +613,7 @@ const JobDetail = ({navigation, route}) => {
 
                                 {item.purpose == 'pickup' && (
                                   <>
-                                    {item?.person && (
+                                    {!!item?.person && (
                                       <Row alignItems="center">
                                         <CircleIconView
                                           icon={() =>
@@ -604,7 +632,7 @@ const JobDetail = ({navigation, route}) => {
                                       </Row>
                                     )}
 
-                                    {item?.person && (
+                                    {!!item?.person && (
                                       <Row
                                         style={{marginLeft: 10}}
                                         alignItems="center">
@@ -625,7 +653,7 @@ const JobDetail = ({navigation, route}) => {
                                       </Row>
                                     )}
 
-                                    {item?.number_of_big_bags && (
+                                    {!!item?.number_of_big_bags && (
                                       <Row
                                         style={{marginLeft: 10}}
                                         alignItems="center">
@@ -649,7 +677,7 @@ const JobDetail = ({navigation, route}) => {
                                       </Row>
                                     )}
 
-                                    {item?.number_of_handbags && (
+                                    {!!item?.number_of_handbags && (
                                       <Row
                                         style={{marginLeft: 10}}
                                         alignItems="center">

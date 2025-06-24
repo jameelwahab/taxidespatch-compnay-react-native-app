@@ -24,3 +24,14 @@ export const statusColors = {
 		text: "#FFFFFF"
 	}
 }
+
+export const status = {
+	completed: 'Finished',
+	heading_toward_pickup: 'Heading to Pickup the passenger',
+	heading_toward_dropoff: 'Heading to Drop the passenger at destination',
+	picked: 'Picked up the passengers',
+	live: 'Start the job',
+	dropped: 'Dropped passengers at destination',
+	reached_pickup: 'Reached at Pickup address',
+	reached_dropoff: 'Arrived on Dropoff address',
+ };

@@ -18,13 +18,21 @@ import MyImage from '../../../components/MyImage';
 import PhoneInput from '../../../components/PhoneInput';
 import validatePhoneNumber from '../../../functions/validatePhoneNumber';
 import getPhoneNumberAnditsCounrtyCode from '../../../functions/getPhoneNumberAnditsCounrtyCode';
+import {isValidEmail} from '../../../functions/isValidEmail';
 
 const schema = object().shape({
   name: string()
     .min(5, 'Name Should be at least 5 characters long')
     .max(29, "Company can't be more then 20 characters")
     .required('Please Enter the Company name'),
-  email: string().email().required('Please enter the company email address'),
+  email: string().test(
+    'is-valid-email',
+    'Please enter a valid email',
+    value => {
+      if (!value) return false;
+      return isValidEmail(value);
+    },
+  ),
   contact_number: string().test(
     'is-valid-phone-number',
     'Please enter a valid phone number',
@@ -96,14 +104,13 @@ const EditProfile = ({navigation}) => {
   useEffect(() => {
     const user = JSON.parse(storage.getString('user'));
     for (const [key, value] of Object.entries(user)) {
-		if(key == "contact_number"){
-			let {phone,country} = getPhoneNumberAnditsCounrtyCode(value)
-			setFieldValue("contact_number",phone)
-			setFieldValue("countryCode",country?.dial_code)
-		}
-		else{
-			setFieldValue(key, value);
-		}
+      if (key == 'contact_number') {
+        let {phone, country} = getPhoneNumberAnditsCounrtyCode(value);
+        setFieldValue('contact_number', phone);
+        setFieldValue('countryCode', country?.dial_code);
+      } else {
+        setFieldValue(key, value);
+      }
     }
   }, []);
 
@@ -150,7 +157,6 @@ const EditProfile = ({navigation}) => {
     );
   };
 
-
   const formsView = () => {
     return (
       <View style={{}}>
@@ -179,10 +185,9 @@ const EditProfile = ({navigation}) => {
           value={values.contact_number}
           handleChange={handleChange('contact_number')}
           onCountryChange={handleChange('countryCode')}
-		  defaultCountryCode={values.countryCode}
+          defaultCountryCode={values.countryCode}
           showError={touched.contact_number && errors.contact_number}
           errorMessage={errors.contact_number}
-
         />
 
         <MyInputs

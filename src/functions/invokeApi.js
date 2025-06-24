@@ -1,5 +1,5 @@
 import axios from 'axios';
-import {colors, domain} from '../utils';
+import {API_SECRET_KEY, colors, domain} from '../utils';
 import {storage} from './mmkv';
 import {showErrorToast} from './showToast';
 import routes from '../navigations/routes';
@@ -9,18 +9,25 @@ const invokeApi = async ({
   method = 'GET',
   showConsole = __DEV__,
   postData,
-  hasToken = false,
   withOutDomain = false,
-  headers,
+  headers = {},
   navigation,
   noAlerts = false,
+  checkAuth = true,
 }) => {
+  try {
+  let token = storage.getString('token');
+  if(token){
+    headers["x-sh-auth"] = token;
+  }
+
+
   const reqObj = {
     method,
     url: withOutDomain ? path : domain + path,
     headers: {
       ...headers,
-      'x-sh-auth': storage.getString('token'),
+      "x-sh-key":API_SECRET_KEY,
     },
   };
 
@@ -38,7 +45,7 @@ const invokeApi = async ({
     );
   }
 
-  try {
+  
     results = await axios(reqObj);
     if (showConsole && __DEV__) {
       console.log(
@@ -56,7 +63,6 @@ const invokeApi = async ({
         error?.response,
       );
     }
-
     if (error.code == 'ERR_NETWORK') {
       if (!noAlerts) {
         showErrorToast('No Internet Connection', 'Network Error');
@@ -65,15 +71,15 @@ const invokeApi = async ({
         code: 'ERR_NETWORK',
         message: 'No Internet Connection',
       };
-    } else if (
-      error?.response?.data?.code === 401 &&
-      checkAuth == true &&
-      alertShown == false
-    ) {
+    } else if (error?.response?.status === 401 && checkAuth == true) {
       if (!noAlerts) {
         showErrorToast('Please login again', 'Authentication failed');
       }
-      storage.delete('token');
+      try {
+        storage.delete('token');
+      } catch (error) {
+        console.log(error);
+      }
       if (navigation) {
         navigation.reset({
           index: 0,

@@ -26,6 +26,7 @@ import {isObject} from 'formik';
 import EmptyView from '../../components/EmptyView';
 import MyRefreshControl from '../../components/MyRefreshControl';
 import {useFocusEffect} from '@react-navigation/native';
+import CircleIconView from '../../components/CircleIconView';
 
 const Dashboard = ({navigation}) => {
   const [jobtab, setJobTab] = useState(0);
@@ -78,49 +79,86 @@ const Dashboard = ({navigation}) => {
           <Row alignItems="center" justifyContent="space-between">
             {jobs.map((el, index) => (
               <View
-                key={index}
-                style={[
-                  {
-                    backgroundColor:
-                      index == 0
-                        ? '#A3D3CD'
-                        : index == 1
-                        ? '#DCEFAF'
-                        : '#E4B4B5',
-                    flex: 1,
-                    paddingVertical: 10,
-                    paddingHorizontal: 10,
-                    borderRadius: 10,
-                    marginLeft: index != 0 ? 10 : 0,
-                  },
-                  __styles.some_shadow,
-                ]}>
-                <Row
-                  justifyContent="flex-end"
-                  alignItems="flex-end"
-                  style={{flex: 1}}>
-                  {el.icon(
-                    index == 2
-                      ? '#b8474f'
-                      : index == 1
-                      ? '#b6db57'
-                      : index == 0
-                      ? '#65b3ab'
-                      : undefined,
-                  )}
-                </Row>
-                <View style={{marginTop: 0}}>
-                  {console.log(el, 'cjecl')}
-                  {console.log(data, 'data')}
-                  <Heading align="right" fontSize={35} color={colors.black}>
-                    {index == 2 ? '£' : ''}
+                style={{
+                  flex: 1,
+                  backgroundColor: colors.white,
+                  marginRight: index != 0 ? 5 : 0,
+                  marginLeft: index != 0 ? 5 : 0,
+                  borderRadius: 10,
+                  padding: 10,
+                }}>
+                <Title color={colors.primary}>{el.title}</Title>
+                <Row alignItems="center" style={{}}>
+                  {/* <Heading fontSize={30} color={colors.icons}>£</Heading> */}
+                  <CircleIconView
+                    icon={() => icons.job(colors.primary, 15)}
+                    color={colors.secondary}
+                    size={30}
+                  />
+                  {/* {icons.pound(colors.black, 25)} */}
+                  <Heading
+                    style={{marginLeft: 10}}
+                    fontSize={30}
+                    color={colors.black}>
                     {data[el?.valueKey]}
                   </Heading>
-                  <Regular fontFamily="b" fontSize={11}>
-                    {el.title}
-                  </Regular>
-                </View>
+                </Row>
+{/* 
+                <View
+                  style={{
+                    backgroundColor: colors.white,
+                    alignItems: 'flex-end',
+                    marginTop: 5,
+                  }}>
+                  <Description color={colors.secondary}>
+                    Since last month
+                  </Description>
+                </View> */}
               </View>
+              // <View
+              //   key={index}
+              //   style={[
+              //     {
+              //       backgroundColor:
+              //         index == 0
+              //           ? '#A3D3CD'
+              //           : index == 1
+              //           ? '#DCEFAF'
+              //           : '#E4B4B5',
+              //       flex: 1,
+              //       paddingVertical: 10,
+              //       paddingHorizontal: 10,
+              //       borderRadius: 10,
+              //       marginLeft: index != 0 ? 10 : 0,
+              //     },
+              //     __styles.some_shadow,
+              //   ]}>
+              //   <Row
+              //     justifyContent="flex-end"
+              //     alignItems="flex-end"
+              //     style={{flex: 1}}>
+              //     {el.icon(
+              //       index == 2
+              //         ? '#b8474f'
+              //         : index == 1
+              //         ? '#b6db57'
+              //         : index == 0
+              //         ? '#65b3ab'
+              //         : undefined,
+              //     )}
+              //   </Row>
+              //   <View style={{marginTop: 0}}>
+              //     {console.log(el, 'cjecl')}
+              //     {console.log(data, 'data')}
+              //     <Heading align="right" fontSize={35} color={colors.black}>
+              //       {index == 2 ? '£' : ''}
+              //       {data[el?.valueKey]}
+              //     </Heading>
+              //     <Regular fontFamily="b" fontSize={11}>
+              //       {el.title}
+              //     </Regular>
+              //   </View>
+              // </View>
             ))}
           </Row>
         </View>
@@ -196,7 +234,6 @@ const Dashboard = ({navigation}) => {
       </View>
     );
   };
-
 
   return (
     <RootView isInBottomTab paddingHorizontal={0}>

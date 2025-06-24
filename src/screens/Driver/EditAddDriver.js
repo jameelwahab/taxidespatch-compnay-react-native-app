@@ -22,6 +22,8 @@ import { ADD_DRIVER, CAR_CATEGORIES, CHECK_DRIVER_EXIST, UPDATE_DRIVER, UPLOAD_M
 import { showErrorToast, showSuccessToast } from "../../functions/showToast";
 import isArray from "../../functions/isArray";
 import MyLoader from "../../components/MyLoader";
+import validatePhoneNumber from "../../functions/validatePhoneNumber";
+import { isValidEmail } from "../../functions/isValidEmail";
 
 
 
@@ -86,9 +88,14 @@ const EditAddDriver = ({ navigation, route }) => {
 			.required('Date of birth is required')
 			.max(new Date(), 'Date of birth cannot be in the future'),
 
-		contactnumber: Yup.string()
-			.required('Contact number is required')
-			.matches(/^\d{10,15}$/, 'Contact number must be 10 to 15 digits'),
+		contactnumber: Yup.string().test(
+			'is-valid-phone-number',
+			'Please enter a valid phone number',
+			(value, param) => {
+			  if (!value) return false;
+			  return validatePhoneNumber(value, param?.parent?.countryCode);
+			},
+		 ),
 
 		address: Yup.string()
 			.required('Address is required')
@@ -114,7 +121,14 @@ const EditAddDriver = ({ navigation, route }) => {
 	const validationAuth = Yup.object().shape({
 		email: Yup.string()
 			.required('Email is required')
-			.matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Invalid email format'),
+			.test(
+				'is-valid-email',
+				'Please enter a valid email',
+				(value) => {
+					if (!value) return false;
+					return isValidEmail(value);
+				},
+			),
 
 		password: Yup.string()
 			.min(6, 'Password must be at least 6 characters')
