@@ -23,6 +23,7 @@ import { showErrorToast, showSuccessToast } from "../../functions/showToast";
 import isArray from "../../functions/isArray";
 import MyLoader from "../../components/MyLoader";
 import validatePhoneNumber from "../../functions/validatePhoneNumber";
+import { isValidEmail } from "../../functions/isValidEmail";
 
 
 
@@ -120,7 +121,14 @@ const EditAddDriver = ({ navigation, route }) => {
 	const validationAuth = Yup.object().shape({
 		email: Yup.string()
 			.required('Email is required')
-			.matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Invalid email format'),
+			.test(
+				'is-valid-email',
+				'Please enter a valid email',
+				(value) => {
+					if (!value) return false;
+					return isValidEmail(value);
+				},
+			),
 
 		password: Yup.string()
 			.min(6, 'Password must be at least 6 characters')

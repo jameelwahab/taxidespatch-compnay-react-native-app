@@ -4,5 +4,6 @@ export { icons } from "./icons.js"
 export { statusColors } from "./constant.js"
 
 
-export const domain = "http://192.168.1.234:4001/"
+// export const domain = "http://192.168.1.234:4001/"
+export const domain = "https://apicabbee.metadevzone.com/"
 export const bucketUrl = "https://cabbee.lon1.digitaloceanspaces.com/"

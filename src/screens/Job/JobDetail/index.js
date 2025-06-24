@@ -326,8 +326,12 @@ const JobDetail = ({navigation, route}) => {
         <View style={[__styles.profile_container, {marginTop: 5}]}>
           <Row>
             <Flex flex={0.3}>
-              <Regular fontFamily="B">{dayjs(job?.job_tracking?.date).format('MMM DD')}</Regular>
-              <Regular>{dayjs(job?.job_tracking?.date).format('hh:mm A')}</Regular>
+              <Regular fontFamily="B">
+                {dayjs(job?.job_tracking?.date).format('MMM DD')}
+              </Regular>
+              <Regular>
+                {dayjs(job?.job_tracking?.date).format('hh:mm A')}
+              </Regular>
             </Flex>
             <Flex flex={0.7}>
               <Row>
@@ -335,10 +339,10 @@ const JobDetail = ({navigation, route}) => {
                   {icons.location(colors.dropPointer, 16)}
                 </View>
                 <Flex flex={1}>
-                  <Regular fontFamily="B">{job?.job_tracking?.route_status}</Regular>
-                  <Regular>
-                    {job?.job_tracking?.location?.address}
+                  <Regular fontFamily="B">
+                    {job?.job_tracking?.route_status}
                   </Regular>
+                  <Regular>{job?.job_tracking?.location?.address}</Regular>
                 </Flex>
               </Row>
             </Flex>
@@ -347,7 +351,9 @@ const JobDetail = ({navigation, route}) => {
 
         <Flex alignItems="flex-end">
           <TouchableOpacity
-            onPress={() => navigation.navigate(routes?.tracking, { jobId: jobId })}
+            onPress={() =>
+              navigation.navigate(routes?.tracking, {jobId: jobId})
+            }
             style={{padding: 5}}>
             <Regular color={colors.primary} fontFamily="B" underlined>
               View all history
@@ -585,8 +591,8 @@ const JobDetail = ({navigation, route}) => {
                                 </Flex>
 
                                 {item.purpose == 'pickup' && (
-                                  <>
-                                    {item?.person && (
+                                  <View>
+                                    {!!item?.person && (
                                       <Row alignItems="center">
                                         <CircleIconView
                                           icon={() =>
@@ -605,7 +611,7 @@ const JobDetail = ({navigation, route}) => {
                                       </Row>
                                     )}
 
-                                    {item?.person && (
+                                    {!!item?.person && (
                                       <Row
                                         style={{marginLeft: 10}}
                                         alignItems="center">
@@ -626,7 +632,7 @@ const JobDetail = ({navigation, route}) => {
                                       </Row>
                                     )}
 
-                                    {item?.number_of_big_bags && (
+                                    {!!item?.number_of_big_bags && (
                                       <Row
                                         style={{marginLeft: 10}}
                                         alignItems="center">
@@ -650,7 +656,7 @@ const JobDetail = ({navigation, route}) => {
                                       </Row>
                                     )}
 
-                                    {item?.number_of_handbags && (
+                                    {!!item?.number_of_handbags && (
                                       <Row
                                         style={{marginLeft: 10}}
                                         alignItems="center">
@@ -673,7 +679,7 @@ const JobDetail = ({navigation, route}) => {
                                         </Flex>
                                       </Row>
                                     )}
-                                  </>
+                                  </View>
                                 )}
                               </Row>
                             </View>

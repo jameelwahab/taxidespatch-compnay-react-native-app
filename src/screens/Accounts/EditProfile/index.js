@@ -18,13 +18,21 @@ import MyImage from '../../../components/MyImage';
 import PhoneInput from '../../../components/PhoneInput';
 import validatePhoneNumber from '../../../functions/validatePhoneNumber';
 import getPhoneNumberAnditsCounrtyCode from '../../../functions/getPhoneNumberAnditsCounrtyCode';
+import {isValidEmail} from '../../../functions/isValidEmail';
 
 const schema = object().shape({
   name: string()
     .min(5, 'Name Should be at least 5 characters long')
     .max(29, "Company can't be more then 20 characters")
     .required('Please Enter the Company name'),
-  email: string().email().required('Please enter the company email address'),
+  email: string().test(
+    'is-valid-email',
+    'Please enter a valid email',
+    value => {
+      if (!value) return false;
+      return isValidEmail(value);
+    },
+  ),
   contact_number: string().test(
     'is-valid-phone-number',
     'Please enter a valid phone number',

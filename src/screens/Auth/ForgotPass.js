@@ -10,9 +10,17 @@ import MyKeyboardAvoidingView from "../../components/MyKeyboardAvoidingView"
 import { EMAIL_VERIFY } from "../../DAL"
 import { string, object } from "yup"
 import { useState } from "react"
+import { isValidEmail } from "../../functions/isValidEmail"
 
 const schema = object().shape({
-	email: string().email("Please type the correct email").required("Please provide your email address"),
+	email: string().test(
+		'is-valid-email',
+		'Please enter a valid email',
+		(value) => {
+			if (!value) return false;
+			return isValidEmail(value);
+		},
+	),
 })
 
 const ForgotPass = ({ navigation }) => {

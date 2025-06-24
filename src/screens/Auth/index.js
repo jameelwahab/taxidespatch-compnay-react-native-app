@@ -12,9 +12,17 @@ import { useFormik } from "formik"
 import { object, string } from "yup"
 import { LOGIN } from "../../DAL"
 import { storage } from "../../functions/mmkv"
+import { isValidEmail } from "../../functions/isValidEmail"
 
 let schemeLogin = object().shape({
-	email: string().email("Please type the correct email").required("Please enter your email"),
+	email: string().test(
+		'is-valid-email',
+		'Please enter a valid email',
+		(value) => {
+			if (!value) return false;
+			return isValidEmail(value);
+		},
+	),
 	password: string().required("Please enter your password"),
 })
 
@@ -69,13 +77,11 @@ const Login = ({ navigation }) => {
 							handleChange={handleChange('email')}
 							placeholder="Johnsmith@gmail.com"
 							style={{ width: "100%" }}
+							showError={!!errors.email && touched.email}
+							errorMessage={errors.email}
 						/>
 
-						{(!!errors.email && touched.email) &&
-							<Regular color={colors.tomato}>
-								{errors.email}
-							</Regular>
-						}
+						
 
 						<MyInputs
 							label="Password"
@@ -84,13 +90,11 @@ const Login = ({ navigation }) => {
 							handleChange={handleChange("password")}
 							onBlur={handleBlur("password")}
 							isPassword={true}
+							showError={!!errors.password && touched.password}
+							errorMessage={errors.password}
 						/>
 
-						{(!!errors.password && touched.password) &&
-							<Regular color={colors.tomato}>
-								{errors.password}
-							</Regular>
-						}
+					
 
 						<Row justifyContent="flex-end">
 							<TouchableOpacity

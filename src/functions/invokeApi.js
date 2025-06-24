@@ -9,18 +9,20 @@ const invokeApi = async ({
   method = 'GET',
   showConsole = __DEV__,
   postData,
-  hasToken = false,
   withOutDomain = false,
   headers,
   navigation,
   noAlerts = false,
+  checkAuth = true,
 }) => {
+
+
   const reqObj = {
     method,
     url: withOutDomain ? path : domain + path,
     headers: {
       ...headers,
-      'x-sh-auth': storage.getString('token'),
+      'x-sh-auth': storage.getString('token')|| undefined,
     },
   };
 
@@ -56,7 +58,6 @@ const invokeApi = async ({
         error?.response,
       );
     }
-
     if (error.code == 'ERR_NETWORK') {
       if (!noAlerts) {
         showErrorToast('No Internet Connection', 'Network Error');
@@ -65,15 +66,15 @@ const invokeApi = async ({
         code: 'ERR_NETWORK',
         message: 'No Internet Connection',
       };
-    } else if (
-      error?.response?.data?.code === 401 &&
-      checkAuth == true &&
-      alertShown == false
-    ) {
+    } else if (error?.response?.status === 401 && checkAuth == true) {
       if (!noAlerts) {
         showErrorToast('Please login again', 'Authentication failed');
       }
-      storage.delete('token');
+      try {
+        storage.delete('token');
+      } catch (error) {
+        console.log(error);
+      }
       if (navigation) {
         navigation.reset({
           index: 0,
