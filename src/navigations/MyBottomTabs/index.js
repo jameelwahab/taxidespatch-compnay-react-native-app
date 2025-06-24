@@ -24,6 +24,7 @@ const MyBottomTabs = ({ navigation, route }) => {
 
 	return (
 		<Tab.Navigator
+			initialRouteName={route?.params?.route || routes.dashboard}
 			screenListeners={{
 				state: (e) => {
 					if (!!e?.data?.state) {
@@ -31,7 +32,7 @@ const MyBottomTabs = ({ navigation, route }) => {
 					}
 				},
 			}}
-			
+
 			screenOptions={{
 				tabBarButton: (props) => <TouchableOpacity activeOpacity={1} {...props} />,
 				headerShown: false,
@@ -61,7 +62,7 @@ const MyBottomTabs = ({ navigation, route }) => {
 					// tabBarButton: ({ onPress }) => myTabbarButton("Home", icons.home, routes.dashboard, onPress),
 					tabBarIcon: ({ color }) => icons.home(color),
 					tabBarLabel: ({ focused, color, children }) =>
-						<Description style={{ marginTop: 2}} fontFamily={"B"} color={color} >{children}</Description>
+						<Description style={{ marginTop: 2 }} fontFamily={"B"} color={color} >{children}</Description>
 				}}
 			/>
 
