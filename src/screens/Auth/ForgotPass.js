@@ -66,12 +66,9 @@ const ForgotPass = ({ navigation }) => {
 									placeholder="Johnsmith@gmail.com"
 									style={{ width: "100%" }}
 									autoFocus={true}
+									showError={!!errors.email && touched.email}
+									errorMessage={errors.email}
 								/>
-								{(!!errors.email && touched.email) &&
-									<Regular color={colors.tomato}>
-										{errors.email}
-									</Regular>
-								}
 								<MyButton
 									handlePress={handleSubmit}
 									title="Verify" style={{ marginTop: 30, }} letterSpacing={3} />

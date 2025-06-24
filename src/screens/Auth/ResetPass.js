@@ -7,7 +7,7 @@ import { colors, icons } from "../../utils"
 import { IconButton, MyButton } from "../../components/Buttons"
 import routes from "../../navigations/routes"
 import MyKeyboardAvoidingView from "../../components/MyKeyboardAvoidingView"
-import { CHANGE_PASSWORD } from "../../DAL"
+import {  RESET_PASSWORD } from "../../DAL"
 import { object, ref, string } from 'yup'
 
 const scheme = object().shape({
@@ -17,14 +17,14 @@ const scheme = object().shape({
 		.required("Please enter the confirm password"),
 })
 
-const ChangePass = ({ navigation, route }) => {
+const ResetPass = ({ navigation, route }) => {
 	const { email } = route.params;
 
 	const { values, handleChange, handleSubmit, handleBlur, touched, errors } = useFormik({
 		initialValues: { password: "", confirm_password: "" },
 		validationSchema: scheme,
 		onSubmit: async (val) => {
-			const res = await CHANGE_PASSWORD({ data: { ...val, email } })
+			const res = await RESET_PASSWORD({ data: { ...val, email } })
 			if (!!res && res.code == 200) {
 				navigation.navigate(routes.login)
 			}
@@ -101,4 +101,4 @@ const __styles = StyleSheet.create({
 	}
 })
 
-export default ChangePass
+export default ResetPass

@@ -13,7 +13,7 @@ import Notification from '../screens/Notifications';
 import Chats from '../screens/Chats';
 import DriversList from '../screens/Job/DriversList';
 import ForgotPass from '../screens/Auth/ForgotPass';
-import ChangePass from '../screens/Auth/ChangePass';
+import ResetPass from '../screens/Auth/ResetPass.js';
 import OTP from '../screens/Auth/OTP';
 import EditProfile from '../screens/Accounts/EditProfile';
 import WebViewScreen from '../screens/Accounts/WebView';
@@ -55,7 +55,7 @@ const dispatch = useDispatch()
 
 			<Stack.Screen name={routes.forgotPass} component={ForgotPass} />
 			<Stack.Screen name={routes.OTP} component={OTP} />
-			<Stack.Screen name={routes.resetPass} component={ChangePass} />
+			<Stack.Screen name={routes.resetPass} component={ResetPass} />
 
 			<Stack.Screen name={routes.drawer} component={MyBottomTabs} />
 			<Stack.Screen name={routes.driverDetail} component={DriverDetails} />
