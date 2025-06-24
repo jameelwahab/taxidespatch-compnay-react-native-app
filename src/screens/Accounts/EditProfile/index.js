@@ -96,14 +96,13 @@ const EditProfile = ({navigation}) => {
   useEffect(() => {
     const user = JSON.parse(storage.getString('user'));
     for (const [key, value] of Object.entries(user)) {
-		if(key == "contact_number"){
-			let {phone,country} = getPhoneNumberAnditsCounrtyCode(value)
-			setFieldValue("contact_number",phone)
-			setFieldValue("countryCode",country?.dial_code)
-		}
-		else{
-			setFieldValue(key, value);
-		}
+      if (key == 'contact_number') {
+        let {phone, country} = getPhoneNumberAnditsCounrtyCode(value);
+        setFieldValue('contact_number', phone);
+        setFieldValue('countryCode', country?.dial_code);
+      } else {
+        setFieldValue(key, value);
+      }
     }
   }, []);
 
@@ -150,7 +149,6 @@ const EditProfile = ({navigation}) => {
     );
   };
 
-
   const formsView = () => {
     return (
       <View style={{}}>
@@ -179,10 +177,9 @@ const EditProfile = ({navigation}) => {
           value={values.contact_number}
           handleChange={handleChange('contact_number')}
           onCountryChange={handleChange('countryCode')}
-		  defaultCountryCode={values.countryCode}
+          defaultCountryCode={values.countryCode}
           showError={touched.contact_number && errors.contact_number}
           errorMessage={errors.contact_number}
-
         />
 
         <MyInputs
