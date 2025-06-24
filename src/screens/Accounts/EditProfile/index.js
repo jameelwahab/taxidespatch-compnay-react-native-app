@@ -69,7 +69,7 @@ const EditProfile = ({ navigation }) => {
 		onSubmit: async val => {
 			setLoading(true);
 
-			const img_res = values.logo == undefined || typeof values.image == 'string' ? "true" : await uploadImg();
+			const img_res = values.logo == undefined || typeof values.logo == 'string' ? "true" : await uploadImg();
 
 			if (typeof img_res == 'string') {
 				const res = await UPDATE_COMPANY_INFO({
@@ -111,6 +111,7 @@ const EditProfile = ({ navigation }) => {
 				setFieldValue(key, value);
 			}
 		}
+
 	}, []);
 
 	const headerView = () => {
