@@ -25,7 +25,7 @@ const UserImage = ({
         borderColor: borderColor,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: backgroundTransparent ? '#00000000' : colors.border,
+        backgroundColor: backgroundTransparent ? '#00000000' : colors.secondary + '50',
       }}>
       {!!image ? (
         <>

@@ -4,11 +4,11 @@ const initialState = {
   user: null,
   token: "",
 };
+
 const userSlice = createSlice({
   name: "user",
   initialState: initialState,
   reducers: {
-
     clearUser: (state) => {
       state.user = null
     },
