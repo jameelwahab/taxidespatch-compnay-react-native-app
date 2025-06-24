@@ -460,7 +460,7 @@ const JobAdd = ({navigation, route}) => {
                 <View style={{marginTop: 5}}>
                   <Row>
                     <Flex flex={1}>
-                      {item?.contact_number && (
+                      {!!item?.contact_number && (
                         <Flex mt={2}>
                           <Row style={{marginRight: 10}} alignItems="center">
                             <CircleIconView
@@ -480,7 +480,7 @@ const JobAdd = ({navigation, route}) => {
 
                     {item.purpose != 'dropoff' && (
                       <>
-                        {item?.number_of_adults && (
+                        {!!item?.number_of_adults && (
                           <Row alignItems="center">
                             <CircleIconView
                               icon={() => icons.person(colors.secondary, 10)}
@@ -495,7 +495,7 @@ const JobAdd = ({navigation, route}) => {
                           </Row>
                         )}
 
-                        {item?.number_of_children && (
+                        {!!item?.number_of_children && (
                           <Row style={{marginLeft: 10}} alignItems="center">
                             <CircleIconView
                               icon={() => icons.child(colors.secondary, 10)}
@@ -510,7 +510,7 @@ const JobAdd = ({navigation, route}) => {
                           </Row>
                         )}
 
-                        {item?.number_of_big_bags && (
+                        {!!item?.number_of_big_bags && (
                           <Row style={{marginLeft: 10}} alignItems="center">
                             <CircleIconView
                               icon={() => icons.luggage(colors.dropPointer, 10)}
@@ -544,7 +544,7 @@ const JobAdd = ({navigation, route}) => {
                   </Row>
                 </View>
 
-                {item?.note && (
+                {!!item?.note && (
                   <View style={{marginTop: 5}}>
                     <Regular>
                       <Regular fontFamily="B" color={colors.primary}>

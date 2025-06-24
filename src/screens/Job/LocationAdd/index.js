@@ -25,15 +25,17 @@ import routes from '../../../navigations/routes';
 import * as Yup from 'yup';
 
 import Collapsible from 'react-native-collapsible';
-import {GET_AUTOCOMPLETE_PLACES} from '../../../DAL';
+import {GET_AUTOCOMPLETE_PLACES, GET_LAT_LNG_FROM_PLACE_ID} from '../../../DAL';
 import {__styles} from './__styles';
+import validatePhoneNumber from '../../../functions/validatePhoneNumber';
 
 const LocationAdd = ({navigation, route}) => {
   const data = route?.params?.data;
   const index = route?.params?.index;
-
+  const [loader, setLoader] = useState(false);
   const [addressList, setAddressList] = useState([]);
 
+ 
   const [type, setType] = useState(
     data?.purpose ? typeObj[data?.purpose] : typeObj.pickup,
   );
@@ -54,43 +56,64 @@ const LocationAdd = ({navigation, route}) => {
     }
   };
 
-  const onSubmitForm = values => {
+  const onSubmitForm = async values => {
     let routeObj = {};
-    if (type?.value == 'pickup') {
-      routeObj = {
-        purpose: type?.value,
-        location: {
-          address: values?.address,
-        },
-        date: dayjs(values?.date, 'DD-MM-YYYY').format('YYYY-MM-DD'),
-        time: values?.time,
-        number_of_adults: values?.adults,
-        number_of_children: values?.childs,
-        number_of_handbags: values?.handsBags,
-        number_of_big_bags: values?.bigBags,
-        contact_number: values?.countryCode + values?.numnber,
-        note: values?.notes,
-      };
-    } else {
-      routeObj = {
-        purpose: type?.value,
-        location: {
-          address: values?.address,
-        },
-        note: values?.notes,
-      };
+    let resp = {status: "OK"  }
+    if(values?.placeId && !values?.lat && !values?.lng){
+      setLoader(true);
+      resp = await GET_LAT_LNG_FROM_PLACE_ID({placeId: values?.placeId});
+      setLoader(false);
     }
-    navigation.popTo(routes?.addJob, {
-      ...route?.params?.defaultParams,
-      route: routeObj,
-      index: index,
-    });
+    
+    if (resp?.status == 'OK') {
+      let latLng = resp?.result?.geometry?.location;
+
+      if (type?.value == 'pickup') {
+        routeObj = {
+          purpose: type?.value,
+          location: {
+            address: values?.address,
+            lat: latLng?.lat,
+            lng: latLng?.lng,
+            placeId: values?.placeId,
+          },
+          date: dayjs(values?.date, 'DD-MM-YYYY').format('YYYY-MM-DD'),
+          time: values?.time,
+          number_of_adults: values?.adults,
+          number_of_children: values?.childs,
+          number_of_handbags: values?.handsBags,
+          number_of_big_bags: values?.bigBags,
+          contact_number:values?.numnber ? values?.countryCode + values?.numnber : "",
+          note: values?.notes,
+        };
+      } else {
+        routeObj = {
+          purpose: type?.value,
+          location: {
+            address: values?.address,
+            lat: latLng?.lat,
+            lng: latLng?.lng,
+            placeId: values?.placeId,
+          },
+          note: values?.notes,
+        };
+      }
+
+      navigation.popTo(routes?.addJob, {
+        ...route?.params?.defaultParams,
+        route: routeObj,
+        index: index,
+      });
+    }
   };
 
   const {handleSubmit, values, handleChange, errors, touched, setFieldValue} =
     useFormik({
       initialValues: {
         address: data?.location?.address || '',
+        placeId: data?.location?.placeId || '',
+        lat: data?.location?.lat || '',
+        lng: data?.location?.lng || '',
         date: !!data?.date
           ? dayjs(data?.date, 'YYYY-MM-DD').format('DD-MM-YYYY')
           : '',
@@ -148,6 +171,9 @@ const LocationAdd = ({navigation, route}) => {
                   key={index}
                   onPress={() => {
                     setFieldValue('address', item.description);
+                    setFieldValue('placeId', item.place_id);
+                    setFieldValue('lat', "");
+                    setFieldValue('lng', "");
                     setAddressList([]);
                   }}>
                   <Row alignItems="center">
@@ -234,10 +260,11 @@ const LocationAdd = ({navigation, route}) => {
               handleChange={handleChange('numnber')}
               label="Phone Number"
               placeholder=""
+              value={values?.numnber}
               countryCode={values?.countryCode}
               onCountryChange={code => setFieldValue('countryCode', code)}
-              errorMessage={errors.phone}
-              showError={touched.phone && errors.phone}
+              errorMessage={errors.numnber}
+              showError={touched.numnber && errors.numnber}
             />
           )}
 
@@ -249,7 +276,8 @@ const LocationAdd = ({navigation, route}) => {
           />
 
           <Flex mt={10}>
-            <MyButton title="Add" handlePress={handleSubmit} />
+            <MyButton title="Add"
+            loading={loader} handlePress={handleSubmit} />
           </Flex>
         </MyKeyboardAvoidingView>
 
@@ -284,7 +312,14 @@ const pickupValidationSchema = Yup.object().shape({
   childs: Yup.number().required('Childs is required'),
   handsBags: Yup.number().required('Hands Bags is required'),
   bigBags: Yup.number().required('Big Bags is required'),
-  phone: Yup.string().optional(),
+  numnber: Yup.string().test(
+    'is-valid-phone-number',
+    'Please enter a valid phone number',
+    (value, param) => {
+      if (!value) return true;
+      return validatePhoneNumber(value, param?.parent?.countryCode);
+    },
+  ),
   notes: Yup.string().optional(),
 });
 

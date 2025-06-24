@@ -8,6 +8,7 @@ import {colors, icons} from '../../../utils';
 import {GET_JOB_TRACKING_HISTORY} from '../../../DAL';
 import dayjs from 'dayjs';
 import MyLoader from '../../../components/MyLoader';
+import { status } from '../../../utils/constant';
 
 const Tracking = ({navigation, route}) => {
   const {jobId} = route?.params;
@@ -80,20 +81,23 @@ const Tracking = ({navigation, route}) => {
       <View style={{}}>
         <Row style={{}}>
           {routeView(item, index)}
-          <Flex mt={15} ml={10} flex={0.3}>
+          <Flex justifyContent="center" ml={10} flex={0.3}>
             <Regular fontFamily="B">
-              {dayjs(item?.date).format('DD MMM')}
+              {dayjs(item?.date).format('hh:mm A')}
             </Regular>
-            <Regular>{dayjs(item?.date).format('hh:mm A')}</Regular>
+            <Regular>{dayjs(item?.date).format('MMM DD')}</Regular>
           </Flex>
-          <Flex mt={15} flex={0.7}>
+          <Flex mt={15} flex={0.8}>
             <Row>
               {/* <View style={{ marginTop: 2 }}>
               {icons.location(colors.dropPointer, 16)}
             </View> */}
               <Flex flex={1}>
                 <Regular fontSize={15} fontFamily="B" color={colors.primary}>
-                  {item?.route_status}
+                  {item?.route_status == 'heading_toward' ||
+                  item?.route_status == 'reached'
+                    ? status[item?.route_status + '_' + item?.route?.purpose]
+                    : status[item?.route_status]}
                 </Regular>
                 <Regular>{item?.route?.location?.address}</Regular>
               </Flex>
@@ -123,82 +127,4 @@ const Tracking = ({navigation, route}) => {
 
 export default Tracking;
 
-const list = [
-  {
-    date: 'May 29',
-    time: '05:20 PM',
-    title: 'Finished the job',
-    address: 'Saeed Center 1st Floor office no 2, Sahiwal, 57000, Pakistan',
-    completed: false,
-  },
-  {
-    date: 'May 29',
-    time: '05:15 PM',
-    title: 'Drop Pessengers',
-    address: 'Saeed Center 1st Floor office no 2, Sahiwal, 57000, Pakistan',
-    completed: false,
-  },
-  {
-    date: 'May 29',
-    time: '05:00 PM',
-    title: 'Reached at Destination',
-    address: 'Main Bazaar, Sahiwal, 57000, Pakistan',
-    completed: false,
-  },
-  {
-    date: 'May 29',
-    time: '03:20 PM',
-    title: 'Heading to Destination',
-    address: 'Sahiwal Railway Station, Sahiwal, 57000, Pakistan',
-    completed: true,
-  },
-  {
-    date: 'May 29',
-    time: '03:15 PM',
-    title: 'Picked up other pessengers',
-    address: 'Gulshan-e-Iqbal, Sahiwal, 57000, Pakistan',
-    completed: true,
-  },
-  {
-    date: 'May 29',
-    time: '3:00 PM',
-    title: 'Reached at Pickup Location B',
-    address: 'Gulshan-e-Iqbal, Sahiwal, 57000, Pakistan',
-    completed: true,
-  },
-  {
-    date: 'May 29',
-    time: '01:20 PM',
-    title: 'Heading to pick other pessengers',
-    address: 'Allama Iqbal Town, Lahore, 54000, Pakistan',
-    completed: true,
-  },
-  {
-    date: 'May 30',
-    time: '01:15 PM',
-    title: 'Picked the pessengers',
-    address: 'Driver HQ, Lahore, 54000, Pakistan',
-    completed: true,
-  },
-  {
-    date: 'May 29',
-    time: '01:00 PM',
-    title: 'Reached at Pickup Location A',
-    address: 'Gulshan-e-Iqbal, Sahiwal, 57000, Pakistan',
-    completed: true,
-  },
-  {
-    date: 'May 30',
-    time: '12:00 PM',
-    title: 'Heading to Pickup',
-    address: 'Johar Town, Lahore, 54000, Pakistan',
-    completed: true,
-  },
-  {
-    date: 'May 30',
-    time: '11:30 AM',
-    title: 'Started Job',
-    address: 'Emporium Mall, Lahore, 54000, Pakistan',
-    completed: true,
-  },
-];
+

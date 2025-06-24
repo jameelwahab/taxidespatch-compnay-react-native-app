@@ -38,6 +38,7 @@ import EmptyView from '../../../components/EmptyView';
 import dayjs from 'dayjs';
 import {showSuccessToast} from '../../../functions/showToast';
 import MyImage from '../../../components/MyImage';
+import { status } from '../../../utils/constant';
 
 const JobDetail = ({navigation, route}) => {
   const {jobId, callback} = route?.params;
@@ -327,20 +328,24 @@ const JobDetail = ({navigation, route}) => {
           <Row>
             <Flex flex={0.3}>
               <Regular fontFamily="B">
-                {dayjs(job?.job_tracking?.date).format('MMM DD')}
+                {dayjs(job?.job_tracking?.date).format('hh:mm A')}
               </Regular>
               <Regular>
-                {dayjs(job?.job_tracking?.date).format('hh:mm A')}
+                {dayjs(job?.job_tracking?.date).format('MMM DD')}
               </Regular>
             </Flex>
             <Flex flex={0.7}>
               <Row>
-                <View style={{marginTop: 2}}>
-                  {icons.location(colors.dropPointer, 16)}
-                </View>
                 <Flex flex={1}>
                   <Regular fontFamily="B">
-                    {job?.job_tracking?.route_status}
+                    {job?.job_tracking?.route_status == 'heading_toward' ||
+                    job?.job_tracking?.route_status == 'reached'
+                      ? status[
+                          job?.job_tracking?.route_status +
+                            '_' +
+                            job?.job_tracking?.route?.purpose
+                        ]
+                      : status[job?.job_tracking?.route_status]}
                   </Regular>
                   <Regular>{job?.job_tracking?.location?.address}</Regular>
                 </Flex>
@@ -607,7 +612,7 @@ const JobDetail = ({navigation, route}) => {
                                 </Flex>
 
                                 {item.purpose == 'pickup' && (
-                                  <View>
+                                  <>
                                     {!!item?.person && (
                                       <Row alignItems="center">
                                         <CircleIconView
@@ -695,7 +700,7 @@ const JobDetail = ({navigation, route}) => {
                                         </Flex>
                                       </Row>
                                     )}
-                                  </View>
+                                  </>
                                 )}
                               </Row>
                             </View>
