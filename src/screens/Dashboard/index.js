@@ -29,6 +29,8 @@ import {useFocusEffect} from '@react-navigation/native';
 import CircleIconView from '../../components/CircleIconView';
 import {setSettings} from '../../redux/reducers/settingSlice';
 import {useDispatch} from 'react-redux';
+import {setUser} from '../../redux/reducers/userSlice';
+import {storage} from '../../functions/mmkv';
 
 const Dashboard = ({navigation}) => {
   const [jobtab, setJobTab] = useState(0);
@@ -41,6 +43,8 @@ const Dashboard = ({navigation}) => {
     let res = await DASHBOARD({navigation});
     if (res.code == 200) {
       setData(res?.dashboard);
+      storage.set('user', JSON.stringify(res?.dashboard?.company));
+      dispatch(setUser(res?.dashboard?.company));
       dispatch(
         setSettings({
           privacyURL: res?.dashboard?.privacy_policy,
