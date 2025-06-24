@@ -118,6 +118,7 @@ const JobDetail = ({navigation, route}) => {
       driverId: driver?.user_id,
     });
     if (res.code == 200) {
+      callback?.(jobId, res?.job);
       setJob(res?.job);
       showSuccessToast(res?.message);
       setLoader(false);

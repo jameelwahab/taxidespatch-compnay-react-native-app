@@ -81,9 +81,9 @@ const LocationAdd = ({navigation, route}) => {
       };
     }
     navigation.popTo(routes?.addJob, {
+      ...route?.params?.defaultParams,
       route: routeObj,
       index: index,
-      ...route?.params?.defaultParams,
     });
   };
 
