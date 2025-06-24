@@ -1,6 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit'
 import userReducer from './reducers/userSlice'
-
+import settingReducer from './reducers/settingSlice'
 
 
 export const store = configureStore({
@@ -9,5 +9,6 @@ export const store = configureStore({
   }),
   reducer: {
     user: userReducer,
+    settings: settingReducer,
   },
 })

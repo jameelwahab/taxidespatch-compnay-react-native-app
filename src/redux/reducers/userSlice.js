@@ -12,6 +12,9 @@ const userSlice = createSlice({
     clearUser: (state) => {
       state.user = null
     },
+    setUser: (state, action) => {
+      state.user = action.payload;
+    },
     setUserAndToken: (state, action) => {
       state.user = action.payload.user;
       state.token = action.payload.token;
@@ -24,6 +27,6 @@ const userSlice = createSlice({
     },
   }
 })
-export const { clearUser, setUserAndToken, clearUserAndToken } = userSlice.actions;
+export const { clearUser, setUserAndToken,setUser, clearUserAndToken } = userSlice.actions;
 export const selectUser = (state) => state.user;
 export default userSlice.reducer;

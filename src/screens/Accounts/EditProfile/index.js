@@ -21,6 +21,7 @@ import getPhoneNumberAnditsCounrtyCode from '../../../functions/getPhoneNumberAn
 import { isValidEmail } from '../../../functions/isValidEmail';
 import { useDispatch, useSelector } from 'react-redux';
 import { selectUser, setUserAndToken } from '../../../redux/reducers/userSlice';
+import { showSuccessToast } from '../../../functions/showToast';
 
 const schema = object().shape({
 	name: string()
@@ -86,6 +87,7 @@ const EditProfile = ({ navigation }) => {
 					},
 				});
 				if (!!res && res.code == 200) {
+					showSuccessToast("Profile updated successfully")
 					storage.set('user', JSON.stringify(res.company));
 					dispatch(setUserAndToken({user:res.company,token:res.token}	))
 navigation.goBack()

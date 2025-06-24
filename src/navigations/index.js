@@ -22,13 +22,25 @@ import AddAdress from '../screens/Job/AddAdress';
 import MapViewScreen from '../screens/Job/MapView';
 import Tracking from '../screens/Job/Tracking.js';
 import { storage } from '../functions/mmkv.js';
+import { setUser } from '../redux/reducers/userSlice.js';
+import { useDispatch } from 'react-redux';
 
 const Stack = createNativeStackNavigator();
 
 const MainStack = () => {
+const dispatch = useDispatch()
+
+	const init = async () => {
+		let token = storage.getString("token");
+		if(token){
+			dispatch(setUser(JSON.parse(storage.getString("user"))))
+		}
+	}
 
 	useEffect(() => {
+		init()
 		setTimeout(() => {
+
 			hideSplash()
 		
 		}, 300);

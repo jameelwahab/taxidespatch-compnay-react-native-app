@@ -12,10 +12,12 @@ import MyImage from '../../../components/MyImage'
 import UserImage from '../../../components/UserImage'
 import { useSelector } from 'react-redux'
 import { selectUser } from '../../../redux/reducers/userSlice'
+import { selectSettings } from '../../../redux/reducers/settingSlice'
 
 const Accounts = ({ navigation, route }) => {
 const {user} = useSelector(selectUser)  
-
+const {privacyURL,termsURL} = useSelector(selectSettings)
+console.log(privacyURL,termsURL)
 	const headerView = () => {
 		return (
 			<View style={{ alignItems: "center", justifyContent: "center", marginTop: 15, zIndex: 1 }}>
@@ -48,13 +50,12 @@ const {user} = useSelector(selectUser)
 		{
 			title: "Term of Use",
 			icon: icons.shield,
-			action: () => navigation.navigate(routes.webView, { data: terms, title: "Term of Use" }),
+			action: () => navigation.navigate(routes.webView, { url: termsURL, title: "Term of Use" }),
 		},
 		{
 			title: "Privacy Policy",
 			icon: icons.privacy,
-			html: privacy,
-			action: () => navigation.navigate(routes.webView, { data: privacy, title: "Privacy Policy" }),
+			action: () => navigation.navigate(routes.webView, { url: privacyURL, title: "Privacy Policy" }),
 		},
 		{
 			title: "Logout",
