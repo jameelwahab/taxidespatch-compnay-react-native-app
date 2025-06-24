@@ -1,5 +1,5 @@
 import axios from 'axios';
-import {colors, domain} from '../utils';
+import {API_SECRET_KEY, colors, domain} from '../utils';
 import {storage} from './mmkv';
 import {showErrorToast} from './showToast';
 import routes from '../navigations/routes';
@@ -10,11 +10,16 @@ const invokeApi = async ({
   showConsole = __DEV__,
   postData,
   withOutDomain = false,
-  headers,
+  headers = {},
   navigation,
   noAlerts = false,
   checkAuth = true,
 }) => {
+  try {
+  let token = storage.getString('token');
+  if(token){
+    headers["x-sh-auth"] = token;
+  }
 
 
   const reqObj = {
@@ -22,7 +27,7 @@ const invokeApi = async ({
     url: withOutDomain ? path : domain + path,
     headers: {
       ...headers,
-      'x-sh-auth': storage.getString('token')|| undefined,
+      "x-sh-key":API_SECRET_KEY,
     },
   };
 
@@ -40,7 +45,7 @@ const invokeApi = async ({
     );
   }
 
-  try {
+  
     results = await axios(reqObj);
     if (showConsole && __DEV__) {
       console.log(
