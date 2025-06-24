@@ -36,8 +36,7 @@ const Driver = ({ navigation }) => {
 			// console.log(drivers,"drivers")
 			setDrivers([...drivers])
 		} else {
-			drivers.push(newdriver)
-			setDrivers([...drivers])
+			setDrivers([newdriver,...drivers])
 		}
 
 	}

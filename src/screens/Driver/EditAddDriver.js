@@ -283,7 +283,7 @@ const EditAddDriver = ({ navigation, route }) => {
 	const addDriverToServer = async (obj) => {
 		let resp = await ADD_DRIVER({ data: obj, navigation })
 		if (resp.code == 200) {
-			callback(resp?.data?._id, resp?.data?.driver)
+			callback?.(null, resp?.driver)
 			showSuccessToast(resp?.message)
 			setLoaders(false)
 			navigation.goBack()
