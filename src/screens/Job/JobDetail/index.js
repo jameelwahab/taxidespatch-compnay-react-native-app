@@ -548,7 +548,7 @@ const JobDetail = ({navigation, route}) => {
                                 </Title>
                               </Flex>
 
-                              {item.purpose != 'drop' && (
+                              {item.purpose == 'pickup' && (
                                 <Regular
                                   color={colors.secondary}
                                   fontFamily="B">
