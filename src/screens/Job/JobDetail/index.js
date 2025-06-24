@@ -408,12 +408,28 @@ const JobDetail = ({navigation, route}) => {
       </Flex>
     );
   };
+
+  const isJobisOnPendingOrAssigned = () => {
+    return (
+      (isObject(job) && job?.job_status == 'pending') ||
+      job?.job_status == 'assigned'
+    );
+  };
+
   return (
     <RootView paddingHorizontal={10}>
       <MyHeader
         title="Job Overview"
-        rightIcon={() => icons.threeDots(colors.white, 13)}
-        rightIconOnPress={() => ref_options?.current?.openModal(optionList)}
+        rightIcon={
+          isJobisOnPendingOrAssigned()
+            ? () => icons.threeDots(colors.white, 13)
+            : undefined
+        }
+        rightIconOnPress={
+          isJobisOnPendingOrAssigned()
+            ? () => ref_options?.current?.openModal(optionList)
+            : undefined
+        }
       />
       <Flex flex={1}>
         {isObject(job) ? (
