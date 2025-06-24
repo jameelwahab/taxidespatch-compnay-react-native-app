@@ -326,8 +326,8 @@ const JobDetail = ({navigation, route}) => {
         <View style={[__styles.profile_container, {marginTop: 5}]}>
           <Row>
             <Flex flex={0.3}>
-              <Regular fontFamily="B">May 29</Regular>
-              <Regular>12:00 PM</Regular>
+              <Regular fontFamily="B">{dayjs(job?.job_tracking?.date).format('MMM DD')}</Regular>
+              <Regular>{dayjs(job?.job_tracking?.date).format('hh:mm A')}</Regular>
             </Flex>
             <Flex flex={0.7}>
               <Row>
@@ -335,9 +335,9 @@ const JobDetail = ({navigation, route}) => {
                   {icons.location(colors.dropPointer, 16)}
                 </View>
                 <Flex flex={1}>
-                  <Regular fontFamily="B">Heading to Drop</Regular>
+                  <Regular fontFamily="B">{job?.job_tracking?.route_status}</Regular>
                   <Regular>
-                    Saeed Center 1st Floor office no 2, Sahiwal, 57000, Pakistan
+                    {job?.job_tracking?.location?.address}
                   </Regular>
                 </Flex>
               </Row>
@@ -347,7 +347,7 @@ const JobDetail = ({navigation, route}) => {
 
         <Flex alignItems="flex-end">
           <TouchableOpacity
-            onPress={() => navigation.navigate(routes?.tracking)}
+            onPress={() => navigation.navigate(routes?.tracking, { jobId: jobId })}
             style={{padding: 5}}>
             <Regular color={colors.primary} fontFamily="B" underlined>
               View all history
