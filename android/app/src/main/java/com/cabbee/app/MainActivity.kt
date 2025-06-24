@@ -1,4 +1,4 @@
-package com.taxi_operator_app
+package com.cabbee.app
 
 import android.os.Bundle
 import com.facebook.react.ReactActivity

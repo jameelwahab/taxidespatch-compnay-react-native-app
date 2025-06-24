@@ -99,9 +99,11 @@ export const icons = {
 	download: (color = colors.icon, size = 20) => { return (<Feather name="download" color={color} size={size} />) },
 	change: (color = colors.icon, size = 20) => { return (<FontAwesome name="refresh" color={color} size={size} />) },
 	info: (color = colors.icon, size = 20) => { return (<Entypo name="info-with-circle" color={color} size={size} />) },
+	currentLocation: (color = colors.icons, size = 20) => <MaterialIcons name="my-location" color={color} size={size} />,
 
 	personWithChild: (color = undefined, size = 20) => <Image source={require("../assets/icons/withChild.png")} style={{ height: size, width: size, tintColor: color }} />,
 	totalbags: (color = undefined, size = 20) => <Image source={require("../assets/icons/suitcase.png")} style={{ height: size, width: size, tintColor: color }} />,
 	emptyBox: (color = undefined, size = 20) => <Image source={require("../assets/icons/empty-box.png")} style={{ height: size, width: size, tintColor: color }} />,
+	pin: (color = undefined, size = 20) => <Image source={require("../assets/icons/pin.png")} style={{ height: size, width: size, tintColor: color }} />,
 
 }

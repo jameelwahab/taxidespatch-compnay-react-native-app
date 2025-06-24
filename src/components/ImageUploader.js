@@ -123,9 +123,14 @@ export default ImageUploader
 
 
 const __styles = StyleSheet.create({
-	selectView: { marginTop: 10, backgroundColor: colors.primaryLight, height: imageSize, width: imageSize, borderRadius: 5, alignItems: "center", justifyContent: "center" },
+	selectView: { marginTop: 10,
+		borderWidth: 0.2,
+		borderColor: colors.primary + "99",
+		 backgroundColor: colors.white,
+		  height: imageSize, width: imageSize, borderRadius: 5, alignItems: "center", justifyContent: "center" },
 	removeImageView: { height: 20, width: 20, borderRadius: 20 / 2, alignItems: "center", justifyContent: "center", backgroundColor: colors.tomato, position: "absolute", right: 2, top: 0 },
-	selectedImageView: { backgroundColor: colors.primaryLight, height: imageSize, width: imageSize, overflow: "hidden", borderRadius: 5, alignItems: "center", justifyContent: "center", marginRight: 10, marginTop: 10 },
+	selectedImageView: {borderWidth: 0.2,
+		borderColor: colors.primary + "99", backgroundColor: colors.primaryLight, height: imageSize, width: imageSize, overflow: "hidden", borderRadius: 5, alignItems: "center", justifyContent: "center", marginRight: 10, marginTop: 10 },
 	selectImage: { height: "100%", width: "100%", }
 
 })

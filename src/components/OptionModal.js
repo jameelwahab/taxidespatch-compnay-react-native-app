@@ -16,14 +16,19 @@ import { Regular } from './Typography';
 export default OptionModal = forwardRef(({noIcon=false, renderItem, onSelect, titleKey }, ref) => {
   const [isVisible, setIsVisible] = useState(false);
   const [list, setList] = useState([])
+  const [selectedItem, setSelectedItem] = useState(null)
 
   const closeModal = () => {
     setIsVisible(false);
+    setSelectedItem(null)
   }
 
 
-  const openModal = (items) => {
+  const openModal = (items,selectedItem) => {
     setList(items)
+    if(selectedItem){
+      setSelectedItem(selectedItem)
+    }
     setIsVisible(true);
   }
 
@@ -39,7 +44,9 @@ export default OptionModal = forwardRef(({noIcon=false, renderItem, onSelect, ti
   const __renderItem = ({ item, index }) => {
     return (
       <TouchableHighlight
-        onPress={() => onSelect(item)}
+        onPress={() => {
+          onSelect(item,selectedItem)
+        }}
         underlayColor={colors.primaryLight} >
         <View style={{ paddingVertical: 12, flexDirection: "row", alignItems: "center", paddingLeft: 20 }}>
           {!!item.icon && noIcon == false &&

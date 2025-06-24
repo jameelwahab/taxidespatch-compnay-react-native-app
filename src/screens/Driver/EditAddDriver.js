@@ -531,8 +531,8 @@ const EditAddDriver = ({ navigation, route }) => {
 										swiperRef?.current?.scrollToIndex({ index: index, animated: true })
 									}
 								}}
-								icon={() => curIndex > index ? icons.check(colors.white, 14) : el.icon((curIndex > index || index == curIndex) ? colors.white : undefined, 16)}
-								color={(curIndex > index || index == curIndex) ? colors.secondary : colors.lightBG}
+								icon={() => curIndex > index ? icons.check(colors.white, 14) : el.icon((curIndex > index || index == curIndex) ? colors.divider : undefined, 16)}
+								color={(curIndex > index || index == curIndex) ? colors.secondary : colors.divider}
 								size={35}
 							/>
 							<Regular fontSize={11} fontFamily="s">{el.title}</Regular>
@@ -540,7 +540,7 @@ const EditAddDriver = ({ navigation, route }) => {
 						{index != 3 && <View
 							style={{
 								width: width / (Platform.OS == "android" ? 6.6 : 5.6),
-								backgroundColor: curIndex - 1 == index ? undefined : (curIndex > index ? colors.secondary : colors.lightBG),
+								backgroundColor: curIndex - 1 == index ? undefined : (curIndex > index ? colors.secondary : colors.divider),
 								height: 5,
 								borderRadius: 50,
 								marginTop: 17,

@@ -12,10 +12,11 @@ import { storage } from '../../functions/mmkv';
 import MyImage from '../../components/MyImage';
 import EditProfile from '../../screens/Accounts/EditProfile';
 
+const Tab = createBottomTabNavigator();
+
 const MyBottomTabs = ({ navigation, route }) => {
 	const [curRoute, setCurRoute] = useState("");
 	const [user, setUser] = useState({})
-	const Tab = createBottomTabNavigator();
 
 	useEffect(() => {
 		setUser(JSON.parse(storage.getString("user")))
@@ -30,15 +31,20 @@ const MyBottomTabs = ({ navigation, route }) => {
 					}
 				},
 			}}
+			
 			screenOptions={{
 				tabBarButton: (props) => <TouchableOpacity activeOpacity={1} {...props} />,
 				headerShown: false,
 				tabBarLabelStyle: {
 					fontSize: 12,
-					fontFamily: fonts.medium
+					fontFamily: fonts.medium,
+
 				},
+
 				tabBarStyle: {
-					backgroundColor: colors.primary
+					backgroundColor: colors.primary,
+					// height: 60,
+					// paddingTop:3,
 				},
 				tabBarActiveTintColor: colors.white,
 				tabBarInactiveTintColor: "#7E818F",
@@ -55,7 +61,7 @@ const MyBottomTabs = ({ navigation, route }) => {
 					// tabBarButton: ({ onPress }) => myTabbarButton("Home", icons.home, routes.dashboard, onPress),
 					tabBarIcon: ({ color }) => icons.home(color),
 					tabBarLabel: ({ focused, color, children }) =>
-						<Description style={{ marginTop: 2 }} fontFamily={"B"} color={color} >{children}</Description>
+						<Description style={{ marginTop: 2}} fontFamily={"B"} color={color} >{children}</Description>
 				}}
 			/>
 

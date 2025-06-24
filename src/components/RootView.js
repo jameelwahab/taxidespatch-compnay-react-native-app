@@ -36,7 +36,7 @@ const RootView = ({
 					paddingBottom: isInBottomTab ? undefined : bottom,
 					backgroundColor: backgroundColor,
 				}}>
-					<View style={{ flex: 1, backgroundColor: colors.white, paddingHorizontal: paddingHorizontal }}>
+					<View style={{ flex: 1, backgroundColor: colors.lightBG, paddingHorizontal: paddingHorizontal }}>
 						{children}
 					</View>
 				</View>}
