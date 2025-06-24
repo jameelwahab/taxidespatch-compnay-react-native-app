@@ -114,6 +114,7 @@ navigation.goBack()
 				setFieldValue(key, value);
 			}
 		}
+
 	}, []);
 
 	const headerView = () => {
