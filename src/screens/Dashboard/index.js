@@ -6,7 +6,7 @@ import {
   Image,
 } from 'react-native';
 import RootView from '../../components/RootView';
-import {colors, icons} from '../../utils';
+import {colors, icons, socketUrl} from '../../utils';
 import {Flex, Row} from '../../UIComponents/FlexViews';
 import {
   Description,
@@ -28,11 +28,13 @@ import MyRefreshControl from '../../components/MyRefreshControl';
 import {useFocusEffect} from '@react-navigation/native';
 import CircleIconView from '../../components/CircleIconView';
 import {setSettings} from '../../redux/reducers/settingSlice';
-import {useDispatch} from 'react-redux';
-import {setUser} from '../../redux/reducers/userSlice';
+import {useDispatch, useSelector} from 'react-redux';
+import {setUser, selectUser, setSocket} from '../../redux/reducers/userSlice';
 import {storage} from '../../functions/mmkv';
+import io from 'socket.io-client';
 
 const Dashboard = ({navigation}) => {
+  const {socket} = useSelector(selectUser);
   const [jobtab, setJobTab] = useState(0);
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -51,9 +53,20 @@ const Dashboard = ({navigation}) => {
           termsURL: res?.dashboard?.privacy_policy,
         }),
       );
+      try {
+        if (!socket) {
+          let socket = io(
+            socketUrl + '?user_id=' + res?.dashboard?.company?.user_id,
+          );
+          dispatch(setSocket(socket));
+        }
+      } catch (e) {
+        console.log(e, 'e');
+      }
+
+      setLoading(false);
+      setRefreshing(false);
     }
-    setLoading(false);
-    setRefreshing(false);
   };
 
   const onRefresh = async () => {

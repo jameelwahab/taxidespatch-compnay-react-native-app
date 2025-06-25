@@ -38,7 +38,7 @@ import EmptyView from '../../../components/EmptyView';
 import dayjs from 'dayjs';
 import {showSuccessToast} from '../../../functions/showToast';
 import MyImage from '../../../components/MyImage';
-import { status } from '../../../utils/constant';
+import {status} from '../../../utils/constant';
 
 const JobDetail = ({navigation, route}) => {
   const {jobId, callback} = route?.params;
@@ -376,7 +376,17 @@ const JobDetail = ({navigation, route}) => {
             </Row>
 
             <Pressable
-              onPress={() => openMap()}
+              onPress={() =>
+                navigation.navigate(routes?.driverTracking, {
+                  jobId: jobId,
+                  location: job?.driver_current_location,
+                  callback: (location, jobId) => {
+                    if (jobId == job?._id) {
+                      setJob({...job, driver_current_location: location});
+                    }
+                  },
+                })
+              }
               style={{
                 marginTop: 5,
                 height: 120,
@@ -549,20 +559,23 @@ const JobDetail = ({navigation, route}) => {
                               </Flex>
 
                               {item.purpose == 'pickup' && (
-                                <Regular
-                                  color={colors.secondary}
-                                  fontFamily="B">
-                                  {dayjs(item?.date).format('MMM DD, YYYY') +
-                                    ','}
-                                </Regular>
+                                <>
+                                  <Regular
+                                    color={colors.secondary}
+                                    fontFamily="B">
+                                    {dayjs(item?.date).format('MMM DD, YYYY') +
+                                      ','}
+                                  </Regular>
+
+                                  <Flex ml={5}>
+                                    <Regular
+                                      color={colors.secondary}
+                                      fontFamily="B">
+                                      {item?.time}
+                                    </Regular>
+                                  </Flex>
+                                </>
                               )}
-                              <Flex ml={5}>
-                                <Regular
-                                  color={colors.secondary}
-                                  fontFamily="B">
-                                  {item?.time}
-                                </Regular>
-                              </Flex>
                             </Row>
 
                             <Flex mt={5}>

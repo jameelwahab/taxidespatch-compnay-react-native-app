@@ -24,6 +24,7 @@ import Tracking from '../screens/Job/Tracking.js';
 import { storage } from '../functions/mmkv.js';
 import { setUser } from '../redux/reducers/userSlice.js';
 import { useDispatch } from 'react-redux';
+import DriverTracking from '../screens/Job/DriverTracking/index.js';
 
 const Stack = createNativeStackNavigator();
 
@@ -77,7 +78,7 @@ const dispatch = useDispatch()
 			<Stack.Screen name={routes.addAddress} component={AddAdress} />
 			<Stack.Screen name={routes.mapScreen} component={MapViewScreen} />
 			<Stack.Screen name={routes.tracking} component={Tracking} />
-
+			<Stack.Screen name={routes.driverTracking} component={DriverTracking} />
 		</Stack.Navigator>
 	);
 }

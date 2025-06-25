@@ -30,7 +30,8 @@ const routes = {
 
 	addAddress: "ADD_ADDRESS_SCREEN",
 	mapScreen: "MAP_SCREEN",
-	tracking:"TRACKIN_SCREEN"
+	tracking:"TRACKING_SCREEN",
+	driverTracking:"DRIVER_TRACKING_SCREEN"
 
 
 }
