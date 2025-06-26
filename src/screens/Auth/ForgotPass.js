@@ -25,6 +25,7 @@ const schema = object().shape({
 
 const ForgotPass = ({ navigation }) => {
 	const [serverErro, setServerError] = useState(undefined)
+	const [loading, setLoading] = useState(false)
 	return (
 		<RootView barStyle="light-content">
 			<MyKeyboardAvoidingView>
@@ -50,10 +51,13 @@ const ForgotPass = ({ navigation }) => {
 						initialValues={{ email: "", password: "" }}
 						onSubmit={async ({ email }) => {
 							setServerError("")
+							setLoading(true)
 							const res = await EMAIL_VERIFY({ data: { email: email.toLowerCase() } })
+							setLoading(false)
 							if (!!res && res.code == 200) {
 								navigation.navigate(routes.OTP, { email: email.toLowerCase() })
 							}
+						
 						}}
 						validationSchema={schema}
 					>
@@ -71,6 +75,7 @@ const ForgotPass = ({ navigation }) => {
 								/>
 								<MyButton
 									handlePress={handleSubmit}
+									loading={loading}
 									title="Verify" style={{ marginTop: 30, }} letterSpacing={3} />
 							</View>}
 					</Formik>

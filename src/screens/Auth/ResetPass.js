@@ -9,6 +9,7 @@ import routes from "../../navigations/routes"
 import MyKeyboardAvoidingView from "../../components/MyKeyboardAvoidingView"
 import {  RESET_PASSWORD } from "../../DAL"
 import { object, ref, string } from 'yup'
+import { useState } from "react"
 
 const scheme = object().shape({
 	password: string().required("Please enter the password"),
@@ -19,12 +20,14 @@ const scheme = object().shape({
 
 const ResetPass = ({ navigation, route }) => {
 	const { email } = route.params;
-
+	const [loading, setLoading] = useState(false)
 	const { values, handleChange, handleSubmit, handleBlur, touched, errors } = useFormik({
 		initialValues: { password: "", confirm_password: "" },
 		validationSchema: scheme,
 		onSubmit: async (val) => {
+			setLoading(true)
 			const res = await RESET_PASSWORD({ data: { ...val, email } })
+			setLoading(false)
 			if (!!res && res.code == 200) {
 				navigation.navigate(routes.login)
 			}
@@ -62,12 +65,10 @@ const ResetPass = ({ navigation, route }) => {
 							onBlur={handleBlur("password")}
 							style={{ width: "100%" }}
 							isPassword={true}
+							showError={!!errors.password && touched.password}
+							errorMessage={errors.password}
 						/>
-						{(!!errors.password && touched.password) &&
-							<Regular color={colors.tomato}>
-								{errors.password}
-							</Regular>
-						}
+						
 						<MyInputs
 							label="Confirm Password"
 							placeholder=""
@@ -76,15 +77,14 @@ const ResetPass = ({ navigation, route }) => {
 							onBlur={handleBlur("password")}
 							style={{ width: "100%" }}
 							isPassword={true}
+							showError={!!errors.confirm_password && touched.confirm_password}
+							errorMessage={errors.confirm_password}
 						/>
-						{(!!errors.confirm_password && touched.confirm_password) &&
-							<Regular color={colors.tomato}>
-								{errors.confirm_password}
-							</Regular>
-						}
+						
 
 						<MyButton
 							handlePress={handleSubmit}
+							loading={loading}
 							title="Reset"
 							style={{ marginTop: 30, }}
 							letterSpacing={3} />
