@@ -22,7 +22,7 @@ const RootView = ({
 			style={{
 				backgroundColor: backgroundColor,
 				flex: 1,
-				// paddingTop: (!noStatusBarHeight && noSafeArea) ? StatusBar.currentHeight : undefined, ...style
+				paddingTop: (!noStatusBarHeight && noSafeArea) ? StatusBar.currentHeight : undefined, ...style
 			}}
 		>
 			<StatusBar translucent backgroundColor={statusColor} barStyle={barStyle} />

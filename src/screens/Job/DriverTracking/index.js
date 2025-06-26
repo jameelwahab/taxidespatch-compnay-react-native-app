@@ -1,6 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {View, StatusBar, StyleSheet} from 'react-native';
-import {colors} from '../../../utils';
+import {colors, defaultLocation} from '../../../utils';
 import MapView, {Marker} from 'react-native-maps';
 import isObject from '../../../functions/isObject';
 import {useSelector} from 'react-redux';
@@ -11,12 +11,10 @@ import {Flex} from '../../../UIComponents/FlexViews';
 
 const DriverTracking = ({navigation, route}) => {
   const {jobId, location} = route.params;
-  console.log(location, 'location');
   const [driverLocation, setDriverLocation] = useState(
     isObject(location) ? location : null,
   );
   const {socket} = useSelector(selectUser);
-  console.log(socket, 'socket');
 
   const socketEvents = () => {
     if (socket?.connected) {
@@ -30,7 +28,6 @@ const DriverTracking = ({navigation, route}) => {
           socket,
         );
       }
-      disableSocket?.();
       enableSocket?.();
     });
 
@@ -57,10 +54,10 @@ const DriverTracking = ({navigation, route}) => {
     if (socket) {
       console.log('location_updated');
       socket.on('location_updated', data => {
-        console.log(data, 'data');
+        console.log(data, '--> location_updated data socket', jobId);
         if (data?.job_id === jobId) {
-          // setDriverLocation(data?.location);
-          // callback?.(data?.location, jobId);
+          setDriverLocation(data?.location);
+          callback?.(data?.location, jobId);
         }
       });
     }
@@ -72,7 +69,7 @@ const DriverTracking = ({navigation, route}) => {
   };
 
   useEffect(() => {
-    // socketEvents();
+    socketEvents();
   }, []);
 
   return (
@@ -83,25 +80,17 @@ const DriverTracking = ({navigation, route}) => {
       <Flex flex={1}>
         <MapView
           style={StyleSheet.absoluteFillObject}
-          region={{
-            latitude: "30.6632952",
-            longitude: "73.095901",
-            latitudeDelta: 0.01,
-            longitudeDelta: 0.01,
-          }}
-          />
-          {/* // region={
-          //   isObject(driverLocation)
-          //     ? {
-          //         latitude: driverLocation?.lat,
-          //         longitude: driverLocation?.lng,
-          //         latitudeDelta: 0.01,
-          //         longitudeDelta: 0.01,
-          //       }
-          //     : undefined
-          // } */}
-          
-          {/* {isObject(driverLocation) && (
+          region={
+            isObject(driverLocation)
+              ? {
+                  latitude: driverLocation?.lat,
+                  longitude: driverLocation?.lng,
+                  latitudeDelta: 0.01,
+                  longitudeDelta: 0.01,
+                }
+              : defaultLocation
+          }>
+          {isObject(driverLocation) && (
             <Marker
               coordinate={{
                 latitude: driverLocation?.lat,
@@ -109,8 +98,8 @@ const DriverTracking = ({navigation, route}) => {
               }}
               image={require('../../../assets/icons/carpin.png')}
             />
-          )} */}
-        {/* // </MapView> */}
+          )}
+        </MapView>
       </Flex>
     </RootView>
   );

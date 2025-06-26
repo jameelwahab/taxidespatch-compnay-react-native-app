@@ -9,6 +9,7 @@ import {
   StyleSheet,
   ImageBackground,
   Linking,
+  Dimensions,
 } from 'react-native';
 import React, {useEffect, useRef, useState} from 'react';
 import RootView from '../../../components/RootView';
@@ -22,7 +23,13 @@ import MyHeader from '../../../components/MyHeader';
 import {Flex, Row} from '../../../UIComponents/FlexViews';
 import StatView from '../../../components/StatView';
 import {__styles} from './__styles';
-import {bucketUrl, colors, icons, statusColors} from '../../../utils';
+import {
+  bucketUrl,
+  colors,
+  defaultLocation,
+  icons,
+  statusColors,
+} from '../../../utils';
 import {
   IconButton,
   IconsBtnWithTitle,
@@ -39,13 +46,25 @@ import dayjs from 'dayjs';
 import {showSuccessToast} from '../../../functions/showToast';
 import MyImage from '../../../components/MyImage';
 import {status} from '../../../utils/constant';
+import MapView, {Marker} from 'react-native-maps';
+import Modal from 'react-native-modal';
+import CancelModal from './CancelModal';
+import isArray from '../../../functions/isArray';
+import ImageZoomer from '../../../components/ImageZoomer';
 
+const imageSize = (Dimensions.get('window').width - 55) / 4;
 const JobDetail = ({navigation, route}) => {
   const {jobId, callback} = route?.params;
   const ref_options = useRef();
+  const ref_cancelModal = useRef();
   const [driver, setDriver] = useState(undefined);
   const [job, setJob] = useState(undefined);
   const [loader, setLoader] = useState(false);
+  const [selectedImg, setSelectedImg] = useState({
+    isVisible: false,
+    img: [],
+    index: 0,
+  });
 
   const callbackForThisScreen = (jobId, job) => {
     callback?.(jobId, job);
@@ -99,6 +118,10 @@ const JobDetail = ({navigation, route}) => {
     'Z',
   ];
 
+  const cancelCallback = jobId => {
+    console.log(jobId, 'jobId');
+  };
+
   const deleteJob = async () => {
     setLoader(true);
     const res = await DELETE_JOB({navigation, jobId: jobId});
@@ -146,6 +169,8 @@ const JobDetail = ({navigation, route}) => {
           {text: 'No'},
           {text: 'Yes', onPress: deleteJob},
         ]);
+      } else if (value == 'cancel') {
+        ref_cancelModal?.current?.openModal(jobId);
       }
     }, 400);
   };
@@ -276,6 +301,55 @@ const JobDetail = ({navigation, route}) => {
     );
   };
 
+  const jobCompletedView = () => {
+    return (
+      <Flex mt={10}>
+        <Row alignItems="center" justifyContent="space-between">
+          <Title>{"Driver's Remarks"}</Title>
+        </Row>
+        <View style={[__styles.profile_container, {marginTop: 5}]}>
+          <Description>{job?.feedback?.note}</Description>
+
+          {isArray(job?.feedback?.images) && (
+            <Flex>
+              <Title fontSize={12} fontFamily="B" marginTop={10}>
+                {'Attachments'}
+              </Title>
+              <Row marginTop={5} flexWrap="wrap">
+                {job?.feedback?.images.map((item, index) => (
+                  <Pressable
+                    onPress={() =>
+                      setSelectedImg({
+                        isVisible: true,
+                        img: job?.feedback?.images,
+                        index,
+                      })
+                    }
+                    style={{
+                      height: imageSize,
+                      width: imageSize,
+                      borderRadius: 10,
+                      overflow: 'hidden',
+                      borderWidth: 1,
+                      borderColor: colors.primary + 22,
+                      marginRight: (index + 1) % 4 == 0 ? 0 : 5,
+                      marginTop: 5,
+                    }}>
+                    <MyImage
+                      key={index}
+                      source={{uri: bucketUrl + item}}
+                      style={{width: '100%', height: '100%'}}
+                    />
+                  </Pressable>
+                ))}
+              </Row>
+            </Flex>
+          )}
+        </View>
+      </Flex>
+    );
+  };
+
   const jobStatus = () => {
     return (
       <Flex mt={10}>
@@ -299,22 +373,6 @@ const JobDetail = ({navigation, route}) => {
         </View>
       </Flex>
     );
-  };
-
-  const openMap = () => {
-    let lat = 30.663292;
-    let lng = 73.0959501;
-    let label = 'en';
-    const scheme = Platform.select({
-      ios: `maps://?q=${label}&ll=${lat},${lng}`,
-      android: `geo:${lat},${lng}?q=${lat},${lng}(${label})`,
-    });
-
-    if (scheme) {
-      Linking.openURL(scheme).catch(err =>
-        console.error('Error opening map: ', err),
-      );
-    }
   };
 
   const trackView = () => {
@@ -366,6 +424,10 @@ const JobDetail = ({navigation, route}) => {
           </TouchableOpacity>
         </Flex>
 
+        {job?.job_status == 'completed' &&
+          (!!job?.feedback?.note || isArray(job?.feedback?.images)) &&
+          jobCompletedView()}
+
         {job?.job_status == 'live' && (
           <>
             <Row
@@ -381,6 +443,7 @@ const JobDetail = ({navigation, route}) => {
                   jobId: jobId,
                   location: job?.driver_current_location,
                   callback: (location, jobId) => {
+                    console.log(location, jobId, 'callback ƒlocation');
                     if (jobId == job?._id) {
                       setJob({...job, driver_current_location: location});
                     }
@@ -395,28 +458,28 @@ const JobDetail = ({navigation, route}) => {
                 borderWidth: 1,
                 borderColor: colors.primary + '22',
               }}>
-              <ImageBackground
-                source={require('../../../assets/temp/map.png')}
-                style={{height: '100%', width: '100%'}}>
-                <View
-                  style={{
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                  }}>
-                  {icons.location(colors.tomato, 32)}
-                </View>
-                <View style={{position: 'absolute', left: 5, bottom: 5}}>
-                  <Image
-                    source={require('../../../assets/temp/google.png')}
-                    style={{height: 20, width: 60}}
+              <MapView
+                style={StyleSheet.absoluteFillObject}
+                region={
+                  isObject(job?.driver_current_location)
+                    ? {
+                        latitude: job?.driver_current_location?.lat,
+                        longitude: job?.driver_current_location?.lng,
+                        latitudeDelta: 0.01,
+                        longitudeDelta: 0.01,
+                      }
+                    : defaultLocation
+                }>
+                {isObject(job?.driver_current_location) && (
+                  <Marker
+                    coordinate={{
+                      latitude: job?.driver_current_location?.lat,
+                      longitude: job?.driver_current_location?.lng,
+                    }}
+                    image={require('../../../assets/icons/carpin.png')}
                   />
-                </View>
-              </ImageBackground>
+                )}
+              </MapView>
             </Pressable>
           </>
         )}
@@ -429,6 +492,23 @@ const JobDetail = ({navigation, route}) => {
       (isObject(job) && job?.job_status == 'pending') ||
       job?.job_status == 'assigned'
     );
+  };
+
+  const cancelReasonView = () => {
+    if (job?.job_status == 'cancelled' && !!job?.note) {
+      return (
+        <Row marginTop={10} alignItems="center">
+          <Flex mt={0} ml={0}>
+            {/* <Regular fontSize={12} color={colors.dropPointer} fontFamily="B">
+              {'Cancellation Reason'}
+            </Regular> */}
+            <Description style={{fontStyle: 'italic'}} color={colors.dropPointer} fontSize={12}>
+              {job?.note}
+            </Description>
+          </Flex>
+        </Row>
+      );
+    } else return null;
   };
 
   return (
@@ -511,6 +591,8 @@ const JobDetail = ({navigation, route}) => {
                 </Row>
               </Row>
 
+              {cancelReasonView()}
+
               <Row marginTop={5}>
                 <Flex flex={1}>
                   {detailView(icons.pound, 'Job Fare (£)', job?.job_fare)}
@@ -533,6 +615,7 @@ const JobDetail = ({navigation, route}) => {
                 </Flex>
                 <Flex flex={1}>{jobStatus()}</Flex>
               </Row>
+              
               {detailView(icons.pound, 'Payment Type', job?.payment_method)}
               {detailView(icons.pound, 'Detail', job?.description, false)}
             </View>
@@ -747,6 +830,12 @@ const JobDetail = ({navigation, route}) => {
       </Flex>
 
       <OptionModal onSelect={onSelect} ref={ref_options} />
+      <CancelModal ref={ref_cancelModal} callback={cancelCallback} />
+      <ImageZoomer
+        visible={selectedImg.isVisible}
+        list={selectedImg.img}
+        closeModal={() => setSelectedImg({isVisible: false, img: []})}
+      />
     </RootView>
   );
 };
@@ -755,10 +844,16 @@ export default JobDetail;
 
 const optionList = () => [
   {
+    title: 'Cancel',
+    icon: () => icons.cross(colors.icon),
+    value: 'cancel',
+  },
+  {
     title: 'Edit',
     icon: () => icons.edit2(colors.icon),
     value: 'edit',
   },
+
   {
     title: 'Delete',
     icon: () => icons.trashFilled(colors.icon),

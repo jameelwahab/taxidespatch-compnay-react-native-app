@@ -55,11 +55,19 @@ export const ASSIGN_DRIVER_TO_JOB = ({navigation, jobId, driverId}) =>
     postData: {driver_id: driverId, job_id: jobId},
   });
 
+export const GET_JOB_TRACKING_HISTORY = ({navigation, jobId}) =>
+  invokeApi({
+    path: `api/jobs/get_job_tracking/${jobId}`,
+    navigation: navigation,
+    method: 'GET',
+    hasToken: true,
+  });
 
-  export const GET_JOB_TRACKING_HISTORY = ({navigation, jobId}) =>
-    invokeApi({
-      path: `api/jobs/get_job_tracking/${jobId}`,
-      navigation: navigation,
-      method: 'GET',
-      hasToken: true,
-    });
+export const CANCEL_JOB = ({navigation, jobId, reason}) =>
+  invokeApi({
+    path: `api/jobs/update_job_status`,
+    navigation: navigation,
+    method: 'POST',
+    postData: {job_id: jobId, job_status: 'cancelled', note: reason},
+    hasToken: true,
+  });
