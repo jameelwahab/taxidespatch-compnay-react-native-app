@@ -52,12 +52,19 @@ const ForgotPass = ({ navigation }) => {
 						onSubmit={async ({ email }) => {
 							setServerError("")
 							setLoading(true)
-							const res = await EMAIL_VERIFY({ data: { email: email.toLowerCase() } })
-							setLoading(false)
-							if (!!res && res.code == 200) {
-								navigation.navigate(routes.OTP, { email: email.toLowerCase() })
+							try {
+								const res = await EMAIL_VERIFY({ data: { email: email.toLowerCase() } })
+								if (!!res && res.code == 200) {
+									navigation.navigate(routes.OTP, { email: email.toLowerCase() })
+								}
 							}
-						
+							catch (e) {
+								console.log(e, "error")
+							}
+							finally {
+								setLoading(false)
+							}
+
 						}}
 						validationSchema={schema}
 					>

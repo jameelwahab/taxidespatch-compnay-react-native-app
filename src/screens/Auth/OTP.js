@@ -62,6 +62,7 @@ const OTP = ({ navigation, route }) => {
 	const onSubmit = async ({ code }) => {
 		if (code.length != 6) setError("Please enter all 6 digits of otp")
 		else {
+
 			setError("")
 			const res = await CODE_VERIFY({ data: { verification_code: code, email } })
 			if (!!res && res.code == 200) {
@@ -71,16 +72,24 @@ const OTP = ({ navigation, route }) => {
 			else
 				setError("Please enter the correct OTP code")
 		}
+		setLoading(false)
 	}
 
 	const counter = () => {
 
 		const handlePress = async () => {
 			setLoading(true)
-			const res = await EMAIL_VERIFY({ data: { email } })
-			if (!!res && res.code == 200) {
+			try {
+				const res = await EMAIL_VERIFY({ data: { email } })
+				if (!!res && res.code == 200) {
+					setCountDown(30)
+				}
+			}
+			catch (e) {
+				console.log(e, "otp")
+			}
+			finally {
 				setLoading(false)
-				setCountDown(30)
 			}
 		}
 		return (
