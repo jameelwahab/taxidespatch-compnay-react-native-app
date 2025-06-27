@@ -173,7 +173,7 @@ const OTP = ({ navigation, route }) => {
 
 
 	return (
-		<RootView style={{ paddingTop: 100 }}>
+		<RootView style={{ paddingTop: 0 }}>
 			<Flex flex={1} >
 				<MyKeyboardAvoidingView>
 					<Flex  >
