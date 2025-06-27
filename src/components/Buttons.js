@@ -1,8 +1,7 @@
-import { Text, View, Animated, TouchableOpacity, Pressable, useAnimatedValue, Easing } from "react-native"
+import { View, TouchableOpacity, Pressable, useAnimatedValue, ActivityIndicator } from "react-native"
 import { colors, icons } from "../utils"
 import { Regular, Title } from "./Typography"
 import { Row } from "../UIComponents/FlexViews"
-import { useEffect } from "react"
 
 export const MyButton = ({
 	fontSize = 15,
@@ -20,25 +19,6 @@ export const MyButton = ({
 }) => {
 	const rotateAnimate = useAnimatedValue(0)
 
-	useEffect(() => {
-		Animated.loop(
-			Animated.timing(
-				rotateAnimate,
-				{
-					toValue: 1,
-					duration: 1000,
-					easing: Easing.linear,
-					useNativeDriver: true
-				}
-			)
-		).start();
-	}, [])
-
-	const spin = rotateAnimate.interpolate({
-		inputRange: [0, 1],
-		outputRange: ['0deg', '360deg']
-	})
-
 
 	return (
 		<TouchableOpacity
@@ -47,7 +27,6 @@ export const MyButton = ({
 			style={[{
 				backgroundColor: !outline ? (!!color ? color : colors.secondary) : "white",
 				paddingHorizontal: 10,
-				// paddingVertical: 5,
 				height: 45,
 				marginTop: 15,
 				borderRadius: radius,
@@ -59,9 +38,7 @@ export const MyButton = ({
 			}, style]}
 		>
 			{loading ?
-				<Animated.View style={{ transform: [{ rotate: spin }] }}>
-					{icons.loading(colors.white)}
-				</Animated.View>
+				<ActivityIndicator color={colors.white} />
 				: !!customView ? customView() :
 					<Title fontSize={fontSize} type={fontType} color={colors.white} style={{
 						letterSpacing
@@ -131,7 +108,7 @@ export const IconsBtnWithTitle = (
 				position: "absolute",
 				bottom: 10,
 				right: 10,
-				zIndex:2
+				zIndex: 2
 			},
 			!noShadow && {
 				shadowColor: "#000",
@@ -166,7 +143,7 @@ export const formRatioBtn = ({
 		<View style={{ paddingTop: 10, ...style }}>
 			<Row alignItems="center" justifyContent="space-between">
 				<Regular fontFamily='B' style={{ marginVertical: 5 }} fontSize={14} >{title}</Regular>
-				<View style={{ backgroundColor: colors.white, paddingHorizontal: 5, paddingVertical: 5, borderRadius: 10,	borderWidth:  0.2,	borderColor: colors.primary + "99", }}>
+				<View style={{ backgroundColor: colors.white, paddingHorizontal: 5, paddingVertical: 5, borderRadius: 10, borderWidth: 0.2, borderColor: colors.primary + "99", }}>
 					<Row justifyContent="space-between">
 						{list.map((el, index) =>
 							<Pressable
@@ -174,7 +151,7 @@ export const formRatioBtn = ({
 								style={{ backgroundColor: (index == selected || el == selected) ? colors.primary : colors.white, marginLeft: (index + 1) % 2 == 0 ? 5 : 0, paddingVertical: 5, paddingHorizontal: 10, borderRadius: 5 }}
 								key={index}
 							>
-								<Regular style={{textTransform:"capitalize"}} color={(index == selected || el == selected) ? colors.white : undefined}>{el}</Regular>
+								<Regular style={{ textTransform: "capitalize" }} color={(index == selected || el == selected) ? colors.white : undefined}>{el}</Regular>
 							</Pressable>
 						)}
 					</Row>

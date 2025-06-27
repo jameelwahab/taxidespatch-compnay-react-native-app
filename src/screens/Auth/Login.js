@@ -36,18 +36,21 @@ const Login = ({ navigation }) => {
 		initialValues: { email: "", password: "" },
 		onSubmit: async (val) => {
 			setLoading(true)
-			const res = await LOGIN({ data: { type: 1, email: val.email.toLowerCase(), password: val.password } });
-			if (!!res && res?.code == 200) {
-				storage.set("token", res.token)
-				storage.set("user", JSON.stringify(res.user))
-				dispatch(setUserAndToken({user:res.user,token:res.token}	))
-				navigation.reset({
-					routes: [{ name: routes.drawer }],
-					index: 0,
-				})
-				setLoading(false)
+			try {
+				const res = await LOGIN({ data: { type: 1, email: val.email.toLowerCase(), password: val.password } });
+				if (!!res && res?.code == 200) {
+					storage.set("token", res.token)
+					dispatch(setUserAndToken({ user: res.user, token: res.token }))
+					navigation.reset({
+						routes: [{ name: routes.drawer }],
+						index: 0,
+					})
+				}
 			}
-			else {
+			catch (e) {
+				console.log(e, "login")
+			}
+			finally {
 				setLoading(false)
 			}
 		},
@@ -85,7 +88,7 @@ const Login = ({ navigation }) => {
 							errorMessage={errors.email}
 						/>
 
-						
+
 
 						<MyInputs
 							label="Password"
@@ -98,7 +101,7 @@ const Login = ({ navigation }) => {
 							errorMessage={errors.password}
 						/>
 
-					
+
 
 						<Row justifyContent="flex-end">
 							<TouchableOpacity

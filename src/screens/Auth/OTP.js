@@ -17,6 +17,7 @@ const OTP = ({ navigation, route }) => {
 	const [countDown, setCountDown] = useState(30);
 	const [error, setError] = useState("")
 	const [loading, setLoading] = useState(false)
+	const otpInputRef = useRef(null)
 
 
 	useEffect(() => {
@@ -31,6 +32,13 @@ const OTP = ({ navigation, route }) => {
 	}, [countDown]);
 
 
+	useEffect(() => {
+		const timeout = setTimeout(() => {
+			otpInputRef.current.focusField(0);
+		}, 300);
+
+		return () => clearTimeout(timeout);
+	}, []);
 
 
 	const topView = () => {
@@ -54,6 +62,7 @@ const OTP = ({ navigation, route }) => {
 	const onSubmit = async ({ code }) => {
 		if (code.length != 6) setError("Please enter all 6 digits of otp")
 		else {
+
 			setError("")
 			const res = await CODE_VERIFY({ data: { verification_code: code, email } })
 			if (!!res && res.code == 200) {
@@ -63,16 +72,24 @@ const OTP = ({ navigation, route }) => {
 			else
 				setError("Please enter the correct OTP code")
 		}
+		setLoading(false)
 	}
 
 	const counter = () => {
 
 		const handlePress = async () => {
 			setLoading(true)
-			const res = await EMAIL_VERIFY({ data: { email } })
-			if (!!res && res.code == 200) {
+			try {
+				const res = await EMAIL_VERIFY({ data: { email } })
+				if (!!res && res.code == 200) {
+					setCountDown(30)
+				}
+			}
+			catch (e) {
+				console.log(e, "otp")
+			}
+			finally {
 				setLoading(false)
-				setCountDown(30)
 			}
 		}
 		return (
@@ -114,11 +131,12 @@ const OTP = ({ navigation, route }) => {
 										alignSelf: 'center',
 
 									}}
+									ref={otpInputRef}
 									pinCount={6}
 									placeholderCharacter=""
 									placeholderTextColor="#BABABA"
 									selectionColor="#353636"
-									// autoFocusOnLoad={true}
+									autoFocusOnLoad={false}
 									// code={""}
 									codeInputFieldStyle={{
 										height: 50,
@@ -164,7 +182,7 @@ const OTP = ({ navigation, route }) => {
 
 
 	return (
-		<RootView style={{ paddingTop: 100 }}>
+		<RootView style={{ paddingTop: 0 }}>
 			<Flex flex={1} >
 				<MyKeyboardAvoidingView>
 					<Flex  >

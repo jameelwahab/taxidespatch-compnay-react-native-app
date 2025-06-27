@@ -7,7 +7,7 @@ import { colors, icons } from "../../utils"
 import { IconButton, MyButton } from "../../components/Buttons"
 import routes from "../../navigations/routes"
 import MyKeyboardAvoidingView from "../../components/MyKeyboardAvoidingView"
-import {  RESET_PASSWORD } from "../../DAL"
+import { RESET_PASSWORD } from "../../DAL"
 import { object, ref, string } from 'yup'
 import { useState } from "react"
 
@@ -26,11 +26,16 @@ const ResetPass = ({ navigation, route }) => {
 		validationSchema: scheme,
 		onSubmit: async (val) => {
 			setLoading(true)
-			const res = await RESET_PASSWORD({ data: { ...val, email } })
-			setLoading(false)
-			if (!!res && res.code == 200) {
-				navigation.navigate(routes.login)
+			try {
+				const res = await RESET_PASSWORD({ data: { ...val, email } })
+				if (!!res && res.code == 200) {
+					navigation.navigate(routes.login)
+				}
 			}
+			catch (e) {
+				console.log(e, "rest")
+			}
+			setLoading(false)
 		},
 	})
 
@@ -68,7 +73,7 @@ const ResetPass = ({ navigation, route }) => {
 							showError={!!errors.password && touched.password}
 							errorMessage={errors.password}
 						/>
-						
+
 						<MyInputs
 							label="Confirm Password"
 							placeholder=""
@@ -80,7 +85,7 @@ const ResetPass = ({ navigation, route }) => {
 							showError={!!errors.confirm_password && touched.confirm_password}
 							errorMessage={errors.confirm_password}
 						/>
-						
+
 
 						<MyButton
 							handlePress={handleSubmit}
