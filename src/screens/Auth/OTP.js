@@ -17,6 +17,7 @@ const OTP = ({ navigation, route }) => {
 	const [countDown, setCountDown] = useState(30);
 	const [error, setError] = useState("")
 	const [loading, setLoading] = useState(false)
+	const otpInputRef = useRef(null)
 
 
 	useEffect(() => {
@@ -31,6 +32,13 @@ const OTP = ({ navigation, route }) => {
 	}, [countDown]);
 
 
+	useEffect(() => {
+		const timeout = setTimeout(() => {
+			otpInputRef.current.focusField(0);
+		}, 300);
+
+		return () => clearTimeout(timeout);
+	}, []);
 
 
 	const topView = () => {
@@ -114,11 +122,12 @@ const OTP = ({ navigation, route }) => {
 										alignSelf: 'center',
 
 									}}
+									ref={otpInputRef}
 									pinCount={6}
 									placeholderCharacter=""
 									placeholderTextColor="#BABABA"
 									selectionColor="#353636"
-									// autoFocusOnLoad={true}
+									autoFocusOnLoad={false}
 									// code={""}
 									codeInputFieldStyle={{
 										height: 50,
