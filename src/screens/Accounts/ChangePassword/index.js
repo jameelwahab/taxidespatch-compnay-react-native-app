@@ -11,25 +11,32 @@ import { CHANGE_PASSWORD } from "../../../DAL"
 import { string, object, ref } from "yup"
 import { Regular } from "../../../components/Typography"
 import { colors, icons } from "../../../utils"
+import { showSuccessToast } from "../../../functions/showToast"
+import { useState } from "react"
 
 const scheme = object().shape({
 	old_password: string().required("Please enter your old password"),
-	new_password: string()
-		.notOneOf([ref("old_password")], "New password should not be same as old one")
-		.required("Please enter your new password"),
-	confirm_password: string()
-		.oneOf([ref("new_password")], "Password and confirm password is not matching")
-		.required("Please enter the confirm password"),
+	new_password: string().min(6, 'Password must be at least 6 characters')
+		.max(25, 'Password must be less than 25 characters')
+		.required('Password is required'),
+	confirm_password: string().min(6, 'Password must be at least 6 characters')
+		.max(25, 'Password must be less than 25 characters')
+		.required('Password is required')
 })
 
 const ChangePassword = ({ navigation }) => {
+
+	const [loader, setLoader] = useState(false)
+
 	const { values, handleChange, handleSubmit, handleBlur, touched, errors } = useFormik({
 		initialValues: { old_password: "", new_password: "", confirm_password: "" },
 		onSubmit: async (val) => {
+			setLoader(true)
 			const res = await CHANGE_PASSWORD({ data: { ...val, logout_from: "all" } })
+			setLoader(false)
 			if (!!res && res.code == 200) {
-				storage.delete("token")
-				navigation.navigate(routes.login)
+				showSuccessToast("Password changed successfully")
+navigation.goBack()
 			}
 		},
 		validationSchema: scheme,
@@ -92,6 +99,7 @@ const ChangePassword = ({ navigation }) => {
 						<MyButton
 							handlePress={handleSubmit}
 							title="Reset"
+							loading={loader}
 							style={{ marginTop: 30, }}
 							letterSpacing={3} />
 					</View>

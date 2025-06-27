@@ -34,7 +34,7 @@ const LocationAdd = ({navigation, route}) => {
   const index = route?.params?.index;
   const [loader, setLoader] = useState(false);
   const [addressList, setAddressList] = useState([]);
-
+// console.log(data,"data")
  
   const [type, setType] = useState(
     data?.purpose ? typeObj[data?.purpose] : typeObj.pickup,
@@ -58,8 +58,8 @@ const LocationAdd = ({navigation, route}) => {
 
   const onSubmitForm = async values => {
     let routeObj = {};
-    let resp = {status: "OK"  }
-    if(values?.placeId && !values?.lat && !values?.lng){
+    let resp = {status: "OK",  }
+    if(values?.placeId != data?.location?.placeId){
       setLoader(true);
       resp = await GET_LAT_LNG_FROM_PLACE_ID({placeId: values?.placeId});
       setLoader(false);
@@ -73,8 +73,8 @@ const LocationAdd = ({navigation, route}) => {
           purpose: type?.value,
           location: {
             address: values?.address,
-            lat: latLng?.lat,
-            lng: latLng?.lng,
+            lat: latLng?.lat || values?.lat,
+            lng: latLng?.lng || values?.lng,
             placeId: values?.placeId,
           },
           date: dayjs(values?.date, 'DD-MM-YYYY').format('YYYY-MM-DD'),
@@ -91,13 +91,15 @@ const LocationAdd = ({navigation, route}) => {
           purpose: type?.value,
           location: {
             address: values?.address,
-            lat: latLng?.lat,
-            lng: latLng?.lng,
+            lat: latLng?.lat || values?.lat,
+            lng: latLng?.lng || values?.lng,
             placeId: values?.placeId,
           },
           note: values?.notes,
         };
       }
+
+      console.log(routeObj,"routeObj")
 
       navigation.popTo(routes?.addJob, {
         ...route?.params?.defaultParams,
@@ -271,6 +273,8 @@ const LocationAdd = ({navigation, route}) => {
           <MyInputs
             label={'Notes'}
             multiline={true}
+            value={values?.notes}
+            handleChange={handleChange('notes')}
             errorMessage={errors.notes}
             showError={touched.notes && errors.notes}
           />

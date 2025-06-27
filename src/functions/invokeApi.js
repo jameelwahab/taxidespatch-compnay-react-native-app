@@ -77,6 +77,7 @@ const invokeApi = async ({
       }
       try {
         storage.delete('token');
+        storage.delete('user');
       } catch (error) {
         console.log(error);
       }

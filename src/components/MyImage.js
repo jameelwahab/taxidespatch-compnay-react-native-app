@@ -4,4 +4,3 @@ import { colors } from '../utils';
 const MyImage = createImageProgress(FastImage);
 MyImage.defaultProps.indicatorProps = { color: colors.secondary }
 export default MyImage;
-

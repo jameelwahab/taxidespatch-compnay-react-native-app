@@ -7,8 +7,9 @@ import { colors, icons } from "../../utils"
 import { IconButton, MyButton } from "../../components/Buttons"
 import routes from "../../navigations/routes"
 import MyKeyboardAvoidingView from "../../components/MyKeyboardAvoidingView"
-import { CHANGE_PASSWORD } from "../../DAL"
+import {  RESET_PASSWORD } from "../../DAL"
 import { object, ref, string } from 'yup'
+import { useState } from "react"
 
 const scheme = object().shape({
 	password: string().required("Please enter the password"),
@@ -17,14 +18,16 @@ const scheme = object().shape({
 		.required("Please enter the confirm password"),
 })
 
-const ChangePass = ({ navigation, route }) => {
+const ResetPass = ({ navigation, route }) => {
 	const { email } = route.params;
-
+	const [loading, setLoading] = useState(false)
 	const { values, handleChange, handleSubmit, handleBlur, touched, errors } = useFormik({
 		initialValues: { password: "", confirm_password: "" },
 		validationSchema: scheme,
 		onSubmit: async (val) => {
-			const res = await CHANGE_PASSWORD({ data: { ...val, email } })
+			setLoading(true)
+			const res = await RESET_PASSWORD({ data: { ...val, email } })
+			setLoading(false)
 			if (!!res && res.code == 200) {
 				navigation.navigate(routes.login)
 			}
@@ -62,12 +65,10 @@ const ChangePass = ({ navigation, route }) => {
 							onBlur={handleBlur("password")}
 							style={{ width: "100%" }}
 							isPassword={true}
+							showError={!!errors.password && touched.password}
+							errorMessage={errors.password}
 						/>
-						{(!!errors.password && touched.password) &&
-							<Regular color={colors.tomato}>
-								{errors.password}
-							</Regular>
-						}
+						
 						<MyInputs
 							label="Confirm Password"
 							placeholder=""
@@ -76,15 +77,14 @@ const ChangePass = ({ navigation, route }) => {
 							onBlur={handleBlur("password")}
 							style={{ width: "100%" }}
 							isPassword={true}
+							showError={!!errors.confirm_password && touched.confirm_password}
+							errorMessage={errors.confirm_password}
 						/>
-						{(!!errors.confirm_password && touched.confirm_password) &&
-							<Regular color={colors.tomato}>
-								{errors.confirm_password}
-							</Regular>
-						}
+						
 
 						<MyButton
 							handlePress={handleSubmit}
+							loading={loading}
 							title="Reset"
 							style={{ marginTop: 30, }}
 							letterSpacing={3} />
@@ -101,4 +101,4 @@ const __styles = StyleSheet.create({
 	}
 })
 
-export default ChangePass
+export default ResetPass
