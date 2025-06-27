@@ -21,6 +21,7 @@ const userSlice = createSlice({
 			state.user = action.payload;
 		},
 		setSocket: (state, action) => {
+			console.log(action,"action")
 			state.socket = action.payload;
 		},
 		clearUserAndToken: (state) => {

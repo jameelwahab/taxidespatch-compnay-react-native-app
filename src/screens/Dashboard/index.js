@@ -16,7 +16,7 @@ import {
 } from '../../components/Typography';
 import MyHeader from '../../components/MyHeader';
 import { FlatList } from 'react-native-gesture-handler';
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import routes from '../../navigations/routes';
 import Divider from '../../UIComponents/Divider';
 import JobView from '../../MajorComponents/JobView';
@@ -35,7 +35,7 @@ import io from 'socket.io-client';
 
 const Dashboard = ({ navigation }) => {
 	const { socket } = useSelector(selectUser);
-	// console.log(socket,"socket")
+	console.log(socket,"socket")
 	const [jobtab, setJobTab] = useState(0);
 	const [data, setData] = useState(null);
 	const [loading, setLoading] = useState(false);
@@ -58,10 +58,10 @@ const Dashboard = ({ navigation }) => {
 				// console.log(socket,!socket, "before creatation")
 				if (!socket) {
 					console.log(socket, !socket, "before creatation")
-					let socket = io(
+					let socketObj = io(
 						socketUrl + '?user_id=' + res?.dashboard?.company?.user_id,
 					);
-					dispatch(setSocket(socket));
+					dispatch(setSocket(socketObj));
 				}
 			} catch (e) {
 				console.log(e, 'e');
@@ -81,7 +81,7 @@ const Dashboard = ({ navigation }) => {
 		useCallback(() => {
 			setLoading(true);
 			getDashboardData();
-		}, []),
+		}, [socket]),
 	);
 
 	const statsView = () => {
