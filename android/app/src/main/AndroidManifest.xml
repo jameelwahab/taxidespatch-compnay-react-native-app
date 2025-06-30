@@ -32,5 +32,9 @@
 
       <meta-data android:name="com.google.android.geo.API_KEY" android:value="AIzaSyCJG3tp-0y5oyqQfbarGQlW1GCVW6nM3Sw"/>
 
+			<meta-data
+					android:name="com.google.android.gms.wallet.api.enabled"
+					android:value="true" />
+
     </application>
 </manifest>

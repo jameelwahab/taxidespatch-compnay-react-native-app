@@ -23,6 +23,8 @@ export const icons = {
 
 	logout: (color = undefined, size = 20) => <Image source={require("../assets/icons/logout.png")} style={{ height: size, width: size, tintColor: color }} />,
 
+	subscriptions: (color = undefined, size = 20) => <Image source={require("../assets/icons/crown.png")} style={{ height: size, width: size, tintColor: color }} />,
+
 
 	lock: (color = colors.icon, size = 20) => <Feather name="lock" size={size} color={color} />,
 	lock2: (color = colors.icon, size = 20) => <Entypo name="lock" size={size} color={color} />,
@@ -105,5 +107,8 @@ export const icons = {
 	totalbags: (color = undefined, size = 20) => <Image source={require("../assets/icons/suitcase.png")} style={{ height: size, width: size, tintColor: color }} />,
 	emptyBox: (color = undefined, size = 20) => <Image source={require("../assets/icons/empty-box.png")} style={{ height: size, width: size, tintColor: color }} />,
 	pin: (color = undefined, size = 20) => <Image source={require("../assets/icons/pin.png")} style={{ height: size, width: size, tintColor: color }} />,
+
+
+	filter: (color = colors.icons, size = 20) => <Ionicons name="filter" color={color} size={size} />,
 
 }

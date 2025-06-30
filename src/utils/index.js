@@ -1,13 +1,13 @@
-export {colors} from './colors.js';
-export {fonts} from './fonts.js';
-export {icons} from './icons.js';
-export {statusColors} from './constant.js';
+export { colors } from './colors.js';
+export { fonts } from './fonts.js';
+export { icons } from './icons.js';
+export { statusColors } from './constant.js';
 
 export const defaultLocation = {
-   latitude: 55.3781, // center of UK
-   longitude: -3.4360,
-   latitudeDelta: 10.5,
-   longitudeDelta: 10,
+	latitude: 55.3781, // center of UK
+	longitude: -3.4360,
+	latitudeDelta: 10.5,
+	longitudeDelta: 10,
 
 }
 
@@ -17,3 +17,5 @@ export const domain = 'https://apicabbee.metadevzone.com/';
 export const bucketUrl = 'https://cabbee.lon1.digitaloceanspaces.com/';
 // export const socketUrl = "http://192.168.1.234:4001/"
 export const socketUrl = 'https://apicabbee.metadevzone.com';
+
+export const publish_key = "pk_test_51PFqj206MAIOMsZ4BBYucql9i8WQS9b02WmGsxM1TOZCSbPBzLgMhcfMfF3Pksv3MXW2eLHmqZxOfxDgfdSOWbKx00ExqcuvCp"

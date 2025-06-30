@@ -25,15 +25,16 @@ import { storage } from '../functions/mmkv.js';
 import { setUser } from '../redux/reducers/userSlice.js';
 import { useDispatch } from 'react-redux';
 import DriverTracking from '../screens/Job/DriverTracking/index.js';
+import Subscriptions from '../screens/Accounts/Subscriptions/index.js';
 
 const Stack = createNativeStackNavigator();
 
 const MainStack = () => {
-const dispatch = useDispatch()
+	const dispatch = useDispatch()
 
 	const init = async () => {
 		let token = storage.getString("token");
-		if(token){
+		if (token) {
 			dispatch(setUser(JSON.parse(storage.getString("user"))))
 		}
 	}
@@ -43,7 +44,7 @@ const dispatch = useDispatch()
 		setTimeout(() => {
 
 			hideSplash()
-		
+
 		}, 300);
 	}, [])
 
@@ -73,6 +74,7 @@ const dispatch = useDispatch()
 
 			<Stack.Screen name={routes.editProfile} component={EditProfile} />
 			<Stack.Screen name={routes.webView} component={WebViewScreen} />
+			<Stack.Screen name={routes.subscriptionsPlans} component={Subscriptions} />
 
 			<Stack.Screen name={routes.changePassword} component={ChangePassword} />
 			<Stack.Screen name={routes.addAddress} component={AddAdress} />
