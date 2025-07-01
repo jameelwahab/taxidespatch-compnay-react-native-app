@@ -3,7 +3,7 @@ import RootView from '../../../components/RootView'
 import { colors, icons, publish_key } from '../../../utils'
 import { IconButton, MyButton } from '../../../components/Buttons'
 import { useEffect, useState } from 'react';
-import { GET_PLANS_LIST, SUBSCRIBE_ONE_TIME_PLAN } from '../../../DAL';
+import { GET_PLANS_LIST, SUBSCRIBE_ONE_TIME_PLAN, SUBSCRIBE_PAYMENT_PLAN } from '../../../DAL';
 import MyLoader from '../../../components/MyLoader';
 import { Alert, FlatList, Touchable, TouchableOpacity, View } from "react-native"
 import { Description, Heading, Regular, Title } from '../../../components/Typography';
@@ -13,13 +13,21 @@ import { Flex, Row } from '../../../UIComponents/FlexViews';
 import Modal from "react-native-modal"
 import { showErrorToast, showSuccessToast } from '../../../functions/showToast';
 import MyRefreshControl from '../../../components/MyRefreshControl';
+import { useDispatch, useSelector } from 'react-redux';
+import { selectUser, setUser } from '../../../redux/reducers/userSlice';
+import moveArray from '../../../functions/moveArray';
+import EmptyView from '../../../components/EmptyView';
 
 const Subscriptions = ({ navigation }) => {
+	const { user } = useSelector(selectUser);
+	const dispatch = useDispatch()
 	const [list, setList] = useState([])
 	const [loading, setLoading] = useState(false)
 	const [refreshing, setRefreshing] = useState(false)
 	const [showModal, setShowModal] = useState({ isVisible: false, item: null })
 	const [cardDetails, setCardDetails] = useState(undefined)
+
+	const [currPlan, setCurrPlan] = useState(0)
 
 	const { confirmPayment, createToken } = useStripe()
 
@@ -27,7 +35,12 @@ const Subscriptions = ({ navigation }) => {
 		try {
 			const res = await GET_PLANS_LIST({ navigation })
 			if (!!res && res.code == 200) {
-				setList(res.payment_plans.filter(el => el.plan_access == "paid"))
+				let arr = res.payment_plans.filter(el => el.plan_access == "paid")
+				let currPlan = arr.findIndex(el => el?._id === user.current_plan._id)
+				arr = moveArray(arr, currPlan, 0)
+				setCurrPlan(0)
+				setList(arr)
+
 			}
 		}
 		catch (e) {
@@ -46,9 +59,8 @@ const Subscriptions = ({ navigation }) => {
 		}
 
 
-		console.log("here we go", showModal.item.plan_access_type)
 		if (showModal.item.plan_access_type == "one-time") {
-			clodeModal()
+			closeModal()
 			setLoading(true)
 			try {
 				const res = await SUBSCRIBE_ONE_TIME_PLAN({ navigation, id: showModal.item._id })
@@ -57,8 +69,6 @@ const Subscriptions = ({ navigation }) => {
 					console.log(res.payment.payment_intent.client_secret, "here")
 
 					const { error, paymentIntent } = await confirmPayment(res.payment.payment_intent.client_secret, { paymentMethodType: "Card" });
-					console.log(paymentIntent, "herer")
-					console.log(error)
 					if (error) {
 						Alert.alert(`Payment failed: ${error.localizedMessage}`);
 						showErrorToast("Something went wrong please contact support", "Payment Failed")
@@ -66,29 +76,47 @@ const Subscriptions = ({ navigation }) => {
 						showSuccessToast("You have purchased the subscription plan", "Payment Successfull")
 						getList()
 					}
-
 				}
-
-
-
 			}
 			catch (e) {
 				console.log(e, "here")
 			}
-
-
 		}
 		else if (showModal.item.plan_access_type == "recurring") {
-			console.log("kochi mo")
 			try {
+				setLoading(true)
+				closeModal()
 				const genTokken = await createToken({
 					type: "Card",
 				})
-				console.log(genTokken.token.id)
+
+				const res = await SUBSCRIBE_PAYMENT_PLAN({
+					navigation,
+					id: showModal.item._id,
+					token: genTokken.token.id,
+				})
+
+				if (!!res && res.code == 200) {
+					let newUser = {
+						...user,
+						current_plan: { ...showModal.item }
+					}
+					dispatch(setUser(newUser));
+					setLoading(false)
+				}
+
+				else {
+					setLoading(false)
+				}
+
 			}
 			catch (e) {
 				console.log(e, "error")
+				setLoading(false)
+				closeModal()
+				showErrorToast("Somethings went wrong, please contact support")
 			}
+
 		}
 
 
@@ -98,8 +126,13 @@ const Subscriptions = ({ navigation }) => {
 		getList()
 	}, [])
 
+	useEffect(() => console.log(user.current_plan), [user])
+
 
 	const __renderItems = ({ item, index }) => {
+
+		// console.log(currPlan, 'from here')
+
 		const isFree = item.plan_access != "paid"
 		const isRecurr = item.plan_access_type == "recurring";
 		function handlePress() {
@@ -113,8 +146,9 @@ const Subscriptions = ({ navigation }) => {
 		}
 		return (
 			<TouchableOpacity
+				disabled={item._id == user.current_plan._id}
 				onPress={handlePress}
-				style={{ backgroundColor: colors.white, padding: 10, borderRadius: 10, marginTop: 10 }}>
+				style={{ backgroundColor: colors.white, padding: 10, borderRadius: 10, marginTop: 10, }}>
 				<Row alignItems="flex-end" justifyContent="space-between">
 					<View>
 						{!isFree && <Row alignItems="center">
@@ -128,9 +162,13 @@ const Subscriptions = ({ navigation }) => {
 						</Row>}
 						<Title numberOfLines={1} fontFamily="b">{item.plan_title}</Title>
 					</View>
-					<View style={{ padding: 7, borderRadius: 5, backgroundColor: colors.secondary + '22' }}>
-						<Regular fontFamily="b" color={colors.secondary}>{item.plan_access.toUpperCase()}</Regular>
-					</View>
+
+					{item._id == user.current_plan._id &&
+						<View style={{ padding: 7, borderRadius: 5, backgroundColor: colors.secondary + '22' }}>
+							<Regular fontFamily="b" color={colors.secondary}>Current</Regular>
+						</View>
+					}
+
 				</Row>
 
 				{isRecurr &&
@@ -196,14 +234,14 @@ const Subscriptions = ({ navigation }) => {
 	}
 
 
-	function clodeModal() { setShowModal({ isVisible: false, item: null }) }
+	function closeModal() { setShowModal({ isVisible: false, item: null }) }
 
 	const paymentModel = () => {
 		return (
 			<Modal
 				isVisible={showModal.isVisible}
-				onBackButtonPress={clodeModal}
-				onBackdropPress={clodeModal}
+				onBackButtonPress={closeModal}
+				onBackdropPress={closeModal}
 				useNativeDriverForBackdrop={true}
 				style={{}}>
 				<View style={{
@@ -215,7 +253,7 @@ const Subscriptions = ({ navigation }) => {
 						<Title>Enter your card Details</Title>
 						<IconButton
 							icon={icons.cross} color={colors.primaryLight}
-							handlePress={clodeModal}
+							handlePress={closeModal}
 						/>
 					</Row>
 					<CardForm
@@ -271,7 +309,9 @@ const Subscriptions = ({ navigation }) => {
 				/>
 				<FlatList
 					data={list}
+					showsVerticalScrollIndicator={false}
 					KeyExtractor={(_, index) => index.toString()}
+					ListEmptyComponent={!loading && <EmptyView label="No subscriptions plan found" />}
 					refreshControl={
 						<MyRefreshControl
 							refreshing={refreshing}

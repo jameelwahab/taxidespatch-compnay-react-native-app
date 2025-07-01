@@ -35,7 +35,7 @@ import io from 'socket.io-client';
 
 const Dashboard = ({ navigation }) => {
 	const { socket } = useSelector(selectUser);
-	console.log(socket,"socket")
+	console.log(socket, "socket")
 	const [jobtab, setJobTab] = useState(0);
 	const [data, setData] = useState(null);
 	const [loading, setLoading] = useState(false);
@@ -46,7 +46,7 @@ const Dashboard = ({ navigation }) => {
 		let res = await DASHBOARD({ navigation });
 		if (res.code == 200) {
 			setData(res?.dashboard);
-			storage.set('user', JSON.stringify(res?.dashboard?.company));
+			// storage.set('user', JSON.stringify(res?.dashboard?.company));
 			dispatch(setUser(res?.dashboard?.company));
 			dispatch(
 				setSettings({
@@ -55,7 +55,6 @@ const Dashboard = ({ navigation }) => {
 				}),
 			);
 			try {
-				// console.log(socket,!socket, "before creatation")
 				if (!socket) {
 					console.log(socket, !socket, "before creatation")
 					let socketObj = io(
