@@ -37,7 +37,9 @@ const Subscriptions = ({ navigation }) => {
 			if (!!res && res.code == 200) {
 				let arr = res.payment_plans.filter(el => el.plan_access == "paid")
 				let currPlan = arr.findIndex(el => el?._id === user.current_plan._id)
-				arr = moveArray(arr, currPlan, 0)
+				console.log(currPlan, "currentPlan")
+				// arr = currPlan > 0 ? list : moveArray(arr, currPlan, 0)
+				if (currPlan > 0) arr = moveArray(arr, currPlan, 0)
 				setCurrPlan(0)
 				setList(arr)
 
@@ -123,6 +125,7 @@ const Subscriptions = ({ navigation }) => {
 	};
 
 	useEffect(() => {
+		setLoading(true)
 		getList()
 	}, [])
 
@@ -305,7 +308,6 @@ const Subscriptions = ({ navigation }) => {
 		>
 			<RootView>
 				<MyHeader title="Subscription Plans"
-					rightIcon={() => <IconButton icon={() => icons.filter(colors.white)} color={colors.secondary} />}
 				/>
 				<FlatList
 					data={list}
