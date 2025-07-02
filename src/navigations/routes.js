@@ -26,13 +26,13 @@ const routes = {
 	jobDetail: "JOB_DETAIL_SCREEN",
 
 	editProfile: "EDIT_PROFILE_SCREEN",
+	subscriptionsPlans: "ACCOUNT_SUBSCRIPTION_SCREEN",
 	webView: "WEB_VIEW_SCREEN",
 
 	addAddress: "ADD_ADDRESS_SCREEN",
 	mapScreen: "MAP_SCREEN",
-	tracking:"TRACKING_SCREEN",
-	driverTracking:"DRIVER_TRACKING_SCREEN"
-
+	tracking: "TRACKING_SCREEN",
+	driverTracking: "DRIVER_TRACKING_SCREEN"
 
 }
 
