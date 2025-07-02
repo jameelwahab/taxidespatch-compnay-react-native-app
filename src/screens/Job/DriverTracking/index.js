@@ -56,6 +56,7 @@ const DriverTracking = ({ navigation, route }) => {
 			console.log('location_updated');
 			socket.on('location_updated', data => {
 				console.log(data, '--> location_updated data socket', jobId);
+				console.log(data?.job_id, jobId)
 				if (data?.job_id === jobId) {
 					console.log(data?.location, "here")
 					setDriverLocation(data?.location);
@@ -71,6 +72,7 @@ const DriverTracking = ({ navigation, route }) => {
 	};
 
 	useEffect(() => {
+		console.log(jobId)
 		socketEvents();
 	}, []);
 
