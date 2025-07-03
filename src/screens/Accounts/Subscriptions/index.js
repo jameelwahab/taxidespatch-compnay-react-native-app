@@ -42,7 +42,6 @@ const Subscriptions = ({ navigation }) => {
 				if (currPlan > 0) arr = moveArray(arr, currPlan, 0)
 				setCurrPlan(0)
 				setList(arr)
-
 			}
 		}
 		catch (e) {
@@ -69,7 +68,6 @@ const Subscriptions = ({ navigation }) => {
 
 				if (!!res && res.code == 200) {
 					console.log(res.payment.payment_intent.client_secret, "here")
-
 					const { error, paymentIntent } = await confirmPayment(res.payment.payment_intent.client_secret, { paymentMethodType: "Card" });
 					if (error) {
 						Alert.alert(`Payment failed: ${error.localizedMessage}`);

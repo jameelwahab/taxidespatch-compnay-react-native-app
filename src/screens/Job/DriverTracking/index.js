@@ -76,15 +76,8 @@ const DriverTracking = ({ navigation, route }) => {
 		socketEvents();
 	}, []);
 
-	useEffect(() => {
-		setKey(key)
-		if (isObject(driverLocation)) {
-			console.log(driverLocation)
-		}
-	}, [driverLocation])
-
 	return (
-		<RootView paddingHorizontal={0} key={key}>
+		<RootView paddingHorizontal={0}>
 			<Flex ph={10}>
 				<MyHeader title="Driver Tracking" />
 			</Flex>
