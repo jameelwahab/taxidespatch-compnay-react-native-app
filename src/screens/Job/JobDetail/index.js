@@ -477,7 +477,7 @@ const JobDetail = ({ navigation, route }) => {
 											latitude: job?.driver_current_location?.lat,
 											longitude: job?.driver_current_location?.lng,
 										}}
-										image={require('../../../assets/icons/carpin.png')}
+										// image={require('../../../assets/icons/carpin.png')}
 									/>
 								)}
 							</MapView>
