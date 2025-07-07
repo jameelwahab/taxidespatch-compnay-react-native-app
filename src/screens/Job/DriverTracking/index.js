@@ -9,6 +9,7 @@ import MyHeader from '../../../components/MyHeader';
 import RootView from '../../../components/RootView';
 import {Flex} from '../../../UIComponents/FlexViews';
 
+
 const DriverTracking = ({navigation, route}) => {
   const {jobId, location} = route.params;
   const [driverLocation, setDriverLocation] = useState(
@@ -18,6 +19,7 @@ const DriverTracking = ({navigation, route}) => {
   const mapRef = useRef(null);
 
   const socketEvents = () => {
+    console.log(socket,"socket")
     if (socket?.connected) {
       enableSocket?.();
     }
@@ -55,11 +57,12 @@ const DriverTracking = ({navigation, route}) => {
     if (socket) {
       console.log('location_updated');
       socket.on('location_updated', data => {
-        console.log(data, '--> location_updated data socket', jobId);
+        // console.log(data, '--> location_updated data socket', jobId);
         console.log(data?.job_id, jobId);
         if (data?.job_id == jobId) {
-          console.log(data?.location, 'here');
+          console.log(data?.location, setDriverLocation,'here');
           setDriverLocation(data?.location);
+          console.log(mapRef.current,"mapRef.current")
           mapRef.current?.animateToRegion({
             latitude: data?.location?.lat,
             longitude: data?.location?.lng,
@@ -108,7 +111,20 @@ const DriverTracking = ({navigation, route}) => {
                 latitude: driverLocation?.lat,
                 longitude: driverLocation?.lng,
               }}
-            />
+ anchor={{ x: 0.5, y: 1 }}
+               image={require('../../../assets/icons/carpin.png')}
+             />
+              // {/* <Image
+              //   source={require('../../../assets/icons/carpin.png')}
+              //   style={{
+              //     width: 40,
+              //     height: 40,
+              //     resizeMode: 'contain',
+              //     transform:[{rotate: '5deg'}]
+              //   }}
+              //   resizeMode="contain"
+              // />
+              // </Marker> */}
           )}
         </MapView>
       </Flex>
