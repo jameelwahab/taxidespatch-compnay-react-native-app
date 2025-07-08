@@ -1,5 +1,5 @@
 import invokeApi from '../functions/invokeApi';
-import {googleApiKey} from '../utils/constant';
+import { googleApiKey } from '../utils';
 
 export const GET_AUTOCOMPLETE_PLACES = ({searchText}) =>
   invokeApi({

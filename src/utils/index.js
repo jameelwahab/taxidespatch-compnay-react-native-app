@@ -11,6 +11,8 @@ export const defaultLocation = {
 
 }
 
+export const googleApiKey = "AIzaSyBBlK5WpQDj0nIiXkkDsOoKP3sshlGUfiw"
+
 // export const domain = "http://192.168.1.234:4001/"
 export const API_SECRET_KEY = '3ZGErMDCyxTOZYFr56HGD';
 // export const API_SECRET_KEY ='AIzaSyCJG3tp-0y5oyqQfbarGQlW1GCVW6nM3Sw'

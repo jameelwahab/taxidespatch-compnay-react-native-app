@@ -242,7 +242,7 @@ const Dashboard = ({ navigation }) => {
 
 	const jobsListing = () => {
 		return (
-			<View style={{}}>
+			<View style={{flex:1}}>
 				<FlatList
 					refreshControl={
 						<MyRefreshControl onRefresh={onRefresh} refreshing={refreshing} />
