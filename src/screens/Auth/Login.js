@@ -73,7 +73,7 @@ const Login = ({ navigation }) => {
 
 					<View style={{ alignItems: 'center', paddingTop: "25%" }}>
 						<Heading fontSize={25} >
-							Welcome To CabBee
+							Welcome To Cabi
 						</Heading>
 					</View>
 
@@ -82,17 +82,18 @@ const Login = ({ navigation }) => {
 							label="Email"
 							value={values.email}
 							handleChange={handleChange('email')}
-							placeholder="Johnsmith@gmail.com"
+							placeholder=""
 							style={{ width: "100%" }}
 							showError={!!errors.email && touched.email}
 							errorMessage={errors.email}
+							isEmail={true}
 						/>
 
 
 
 						<MyInputs
 							label="Password"
-							placeholder="*******"
+							placeholder=""
 							value={values?.password}
 							handleChange={handleChange("password")}
 							onBlur={handleBlur("password")}

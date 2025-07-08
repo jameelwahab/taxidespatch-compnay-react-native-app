@@ -21,8 +21,8 @@
 		8247941EF4E34AAF9349A11E /* Nunito-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3A7761116BA74BB1A6F8D500 /* Nunito-MediumItalic.ttf */; };
 		8CF2142139594028BF4F0475 /* Nunito-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 20FEA188CAA14835BF87CD7B /* Nunito-SemiBold.ttf */; };
 		96A6FC7D6CEF4AFC9F04C5FE /* Nunito-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D0252C0E5F9E4BADA8614DDF /* Nunito-Light.ttf */; };
+		A04AB6EB2E1D1DF9000EEC4F /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = A04AB6EA2E1D1DF9000EEC4F /* GoogleService-Info.plist */; };
 		B5C95A72E688D85F2CD46D7A /* Pods_taxi_operator_app.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B652A66A647C8EBBCF94FA7A /* Pods_taxi_operator_app.framework */; };
-		FB54F07C2E167EEF0003CD16 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = FB54F07B2E167EEF0003CD16 /* GoogleService-Info.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -40,13 +40,13 @@
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = taxi_operator_app/AppDelegate.swift; sourceTree = "<group>"; };
 		8127F2EC001544E59E5415F8 /* Nunito-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-Regular.ttf"; path = "../src/assets/fonts/Nunito-Regular.ttf"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = taxi_operator_app/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		A04AB6EA2E1D1DF9000EEC4F /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		B652A66A647C8EBBCF94FA7A /* Pods_taxi_operator_app.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_taxi_operator_app.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		D0252C0E5F9E4BADA8614DDF /* Nunito-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-Light.ttf"; path = "../src/assets/fonts/Nunito-Light.ttf"; sourceTree = "<group>"; };
 		D26E7B195ACD481AB60C1C1F /* Nunito-SemiBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-SemiBoldItalic.ttf"; path = "../src/assets/fonts/Nunito-SemiBoldItalic.ttf"; sourceTree = "<group>"; };
 		E1F2AB2D74384B38A2EF6464 /* Nunito-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-Medium.ttf"; path = "../src/assets/fonts/Nunito-Medium.ttf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		FB1B5CD834184EDC8C022796 /* Nunito-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-Italic.ttf"; path = "../src/assets/fonts/Nunito-Italic.ttf"; sourceTree = "<group>"; };
-		FB54F07B2E167EEF0003CD16 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -65,9 +65,9 @@
 			isa = PBXGroup;
 			children = (
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
-				FB54F07B2E167EEF0003CD16 /* GoogleService-Info.plist */,
 				761780EC2CA45674006654EE /* AppDelegate.swift */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
+				A04AB6EA2E1D1DF9000EEC4F /* GoogleService-Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
 			);
@@ -214,7 +214,7 @@
 				75FB2B0237084653852A6FBD /* Nunito-LightItalic.ttf in Resources */,
 				8247941EF4E34AAF9349A11E /* Nunito-MediumItalic.ttf in Resources */,
 				5CCF61FA6C5D4A0CB0184500 /* Nunito-SemiBoldItalic.ttf in Resources */,
-				FB54F07C2E167EEF0003CD16 /* GoogleService-Info.plist in Resources */,
+				A04AB6EB2E1D1DF9000EEC4F /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -356,7 +356,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.cabbee.app;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cabi.app;
 				PRODUCT_NAME = taxi_operator_app;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -385,7 +385,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.cabbee.app;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cabi.app;
 				PRODUCT_NAME = taxi_operator_app;
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";

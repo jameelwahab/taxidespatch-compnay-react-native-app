@@ -1,4 +1,4 @@
-package com.cabbee.app
+package com.cabi.app
 
 import android.app.Application
 import com.facebook.react.PackageList

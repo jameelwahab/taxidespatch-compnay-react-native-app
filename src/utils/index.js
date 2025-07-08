@@ -13,6 +13,7 @@ export const defaultLocation = {
 
 // export const domain = "http://192.168.1.234:4001/"
 export const API_SECRET_KEY = '3ZGErMDCyxTOZYFr56HGD';
+// export const API_SECRET_KEY ='AIzaSyCJG3tp-0y5oyqQfbarGQlW1GCVW6nM3Sw'
 export const domain = 'https://apicabbee.metadevzone.com/';
 export const bucketUrl = 'https://cabbee.lon1.digitaloceanspaces.com/';
 // export const socketUrl = "http://192.168.1.234:4001/"
