@@ -33,11 +33,11 @@ const Accounts = ({ navigation }) => {
 			icon: icons.person,
 			action: () => navigation.navigate(routes.editProfile),
 		},
-		{
-			title: "Subscription Plans",
-			icon: icons.subscriptions,
-			action: () => navigation.navigate(routes.subscriptionsPlans),
-		},
+		// {
+		// 	title: "Subscription Plans",
+		// 	icon: icons.subscriptions,
+		// 	action: () => navigation.navigate(routes.subscriptionsPlans),
+		// },
 		{
 			title: "Change Password",
 			icon: icons.lock2,

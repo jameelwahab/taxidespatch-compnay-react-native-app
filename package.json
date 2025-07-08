@@ -9,6 +9,7 @@
     "start": "react-native start",
     "test": "jest",
     "apk": " cd android && ./gradlew assembleRelease && cd ..",
+  "abb": " cd android && ./gradlew bundleRelease && cd ..",
     "pod": "cd ios && pod install --repo-update && cd ..",
     "postinstall": "patch-package"
   },
