@@ -479,7 +479,6 @@ const JobDetail = ({ navigation, route }) => {
 										}}
 									image={require('../../../assets/icons/carpin.png')}
 									/>
-										
 								)}
 							</MapView>
 						</Pressable>
