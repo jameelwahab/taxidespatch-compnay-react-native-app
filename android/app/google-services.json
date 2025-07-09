@@ -7,9 +7,28 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:458821968182:android:34d287a12d92a5be8f9397",
+        "mobilesdk_app_id": "1:458821968182:android:0e237ac57a12ec9a8f9397",
         "android_client_info": {
-          "package_name": "com.cabi.app"
+          "package_name": "com.cabi.company.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDh1Mo9DMKnMbLQDxrG1te-npP4K4ywcEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:458821968182:android:39b5a8d0bb4d1eb08f9397",
+        "android_client_info": {
+          "package_name": "com.cabi.driver"
         }
       },
       "oauth_client": [],

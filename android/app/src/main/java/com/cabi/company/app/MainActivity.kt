@@ -1,4 +1,4 @@
-package com.cabi.app
+package com.cabi.company.app
 
 import android.os.Bundle
 import com.facebook.react.ReactActivity
