@@ -60,7 +60,10 @@ const Accounts = ({ navigation }) => {
 				LOGOUT();
 				storage.delete("token")
 				storage.delete("user")
-				navigation.popTo(routes.login)
+				navigation.reset({
+					index: 0,
+					routes: [{ name: routes.login }]
+				})
 			}
 		}
 	]
