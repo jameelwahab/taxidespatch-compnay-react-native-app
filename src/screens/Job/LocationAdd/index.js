@@ -25,7 +25,6 @@ import routes from '../../../navigations/routes';
 import * as Yup from 'yup';
 import GooglePlacesSDK, { PLACE_FIELDS } from 'react-native-google-places-sdk';
 import Collapsible from 'react-native-collapsible';
-import { GET_LAT_LNG_FROM_PLACE_ID } from '../../../DAL';
 import { __styles } from './__styles';
 import validatePhoneNumber from '../../../functions/validatePhoneNumber';
 import isArray from '../../../functions/isArray';
