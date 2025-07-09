@@ -28,6 +28,7 @@ const invokeApi = async ({
 			headers: {
 				...headers,
 				"x-sh-key": API_SECRET_KEY,
+				   'X-Android-Package':"com.cabi.company.app",
 			},
 		};
 

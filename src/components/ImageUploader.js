@@ -32,7 +32,7 @@ const ImageUploader = ({
 
 
 	const removeImage = (index) => {
-		if (img.length == 0) {
+		if (img.length == 1) {
 			setImg(null)
 			onImageSelected?.(null)
 		} else {

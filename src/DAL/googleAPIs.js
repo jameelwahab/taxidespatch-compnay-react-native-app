@@ -4,7 +4,11 @@ import { googleApiKey } from '../utils';
 export const GET_AUTOCOMPLETE_PLACES = ({searchText}) =>
   invokeApi({
     path: `https://maps.googleapis.com/maps/api/place/autocomplete/json?input=${searchText}&key=${googleApiKey}`,
+// path:`https://places.googleapis.com/v1/places:autocomplete&key=${googleApiKey}`,
     method: 'GET',
+    // postData:{
+    //   input: searchText,
+    // },
     withOutDomain: true,
   });
 
