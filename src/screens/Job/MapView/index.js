@@ -20,7 +20,6 @@ import RootView from '../../../components/RootView';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import MapView, {Marker, PROVIDER_GOOGLE} from 'react-native-maps';
 import getCurrentLocation from '../../../functions/getCurrentLocation';
-import { GET_ADDRESS_DETAILS_FROM_LAT_LNG, GET_AUTOCOMPLETE_PLACES } from '../../../DAL';
 
 const MapViewScreen = ({navigation}) => {
   const mapRef = useRef(null);
@@ -49,8 +48,7 @@ const MapViewScreen = ({navigation}) => {
   const onRegionChangeComplete =async newRegion => {
     console.log(newRegion, 'newRegion');
     setRegion(newRegion);
-    const res = await GET_ADDRESS_DETAILS_FROM_LAT_LNG({lat: newRegion.latitude, lng: newRegion.longitude});
-    console.log(res, 'res');
+
   };
 
   const moveToCurrentLocation = async () => {
@@ -69,8 +67,7 @@ const MapViewScreen = ({navigation}) => {
   };
 
   const onSubmitEditing = async () => {
-    const location = await GET_AUTOCOMPLETE_PLACES({searchText: searchText});
-   console.log(location, 'location');
+
   };
 
     return (

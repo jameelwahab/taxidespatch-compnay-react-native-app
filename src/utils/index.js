@@ -13,7 +13,11 @@ export const defaultLocation = {
 
 // export const googleApiKey = "AIzaSyBBlK5WpQDj0nIiXkkDsOoKP3sshlGUfiw"
 //  export const googleApiKey = 'AIzaSyCtUHsoi68e2BxUaObGg7fcNAX5IuRHR4E'  // ios key
- export const googleApiKey = 'AIzaSyCJG3tp-0y5oyqQfbarGQlW1GCVW6nM3Sw' // android key
+//  export const googleApiKey = 'AIzaSyCJG3tp-0y5oyqQfbarGQlW1GCVW6nM3Sw' // android key
+export const googleApiKey = Platform.select({
+	ios: 'AIzaSyCtUHsoi68e2BxUaObGg7fcNAX5IuRHR4E', // ios key
+	android: 'AIzaSyCJG3tp-0y5oyqQfbarGQlW1GCVW6nM3Sw', // android key
+});	
  
 // export const domain = "http://192.168.1.234:4001/"
 export const API_SECRET_KEY = '3ZGErMDCyxTOZYFr56HGD';

@@ -525,7 +525,7 @@ const JobAdd = ({navigation, route}) => {
                           </Row>
                         )}
 
-                        {item?.number_of_handbags && (
+                        {!!item?.number_of_handbags && (
                           <Row style={{marginLeft: 10}} alignItems="center">
                             <CircleIconView
                               icon={() => icons.handBag(colors.dropPointer, 10)}

@@ -1,12 +1,12 @@
-import {View, Text, ScrollView, TouchableOpacity} from 'react-native';
-import React, {useRef, useState} from 'react';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
+import React, { useRef, useState } from 'react';
 import RootView from '../../../components/RootView';
 import MyHeader from '../../../components/MyHeader';
-import {Flex, Row} from '../../../UIComponents/FlexViews';
+import { Flex, Row } from '../../../UIComponents/FlexViews';
 import MyInputs from '../../../components/MyInputs';
 import SelectionView from '../../../components/SelectionView';
-import {colors, icons} from '../../../utils';
-import {MyButton} from '../../../components/Buttons';
+import { colors, icons } from '../../../utils';
+import { MyButton } from '../../../components/Buttons';
 import {
   Description,
   Label,
@@ -17,25 +17,27 @@ import PhoneInput from '../../../components/PhoneInput';
 import MyCheckBox from '../../../components/MyCheckBox';
 import MyKeyboardAvoidingView from '../../../components/MyKeyboardAvoidingView';
 import CounterView from '../../../components/CounterView';
-import {useFormik} from 'formik';
+import { isObject, useFormik } from 'formik';
 import MyCalender from '../../../components/MyCalender';
 import dayjs from 'dayjs';
 import MyDateTimePicker from '../../../components/MyDateTimePicker';
 import routes from '../../../navigations/routes';
 import * as Yup from 'yup';
-
+import GooglePlacesSDK, { PLACE_FIELDS } from 'react-native-google-places-sdk';
 import Collapsible from 'react-native-collapsible';
-import {GET_AUTOCOMPLETE_PLACES, GET_LAT_LNG_FROM_PLACE_ID} from '../../../DAL';
-import {__styles} from './__styles';
+import { GET_LAT_LNG_FROM_PLACE_ID } from '../../../DAL';
+import { __styles } from './__styles';
 import validatePhoneNumber from '../../../functions/validatePhoneNumber';
+import isArray from '../../../functions/isArray';
+import { showErrorToast } from '../../../functions/showToast';
 
-const LocationAdd = ({navigation, route}) => {
+const LocationAdd = ({ navigation, route }) => {
   const data = route?.params?.data;
   const index = route?.params?.index;
   const [loader, setLoader] = useState(false);
   const [addressList, setAddressList] = useState([]);
-// console.log(data,"data")
- 
+  // console.log(data,"data")
+
   const [type, setType] = useState(
     data?.purpose ? typeObj[data?.purpose] : typeObj.pickup,
   );
@@ -45,71 +47,81 @@ const LocationAdd = ({navigation, route}) => {
     time: '',
   });
 
-  const closeTimePicker = () => setDateTime({isVisible: false});
+  const closeTimePicker = () => setDateTime({ isVisible: false });
 
   const getPlacesFromGoogle = async text => {
-    const res = await GET_AUTOCOMPLETE_PLACES({navigation, searchText: text});
-    if (res.status == 'OK') {
-      setAddressList(res?.predictions);
-    } else {
-      setAddressList([]);
+    const res = await GooglePlacesSDK.fetchPredictions(text)
+    if (isArray(res)) {
+      setAddressList(res);
     }
   };
 
   const onSubmitForm = async values => {
     let routeObj = {};
-    let resp = {status: "OK",  }
-    if(values?.placeId != data?.location?.placeId){
-      setLoader(true);
-      resp = await GET_LAT_LNG_FROM_PLACE_ID({placeId: values?.placeId});
-      setLoader(false);
-    }
-    
-    if (resp?.status == 'OK') {
-      let latLng = resp?.result?.geometry?.location;
-
-      if (type?.value == 'pickup') {
-        routeObj = {
-          purpose: type?.value,
-          location: {
-            address: values?.address,
-            lat: latLng?.lat || values?.lat,
-            lng: latLng?.lng || values?.lng,
-            placeId: values?.placeId,
-          },
-          date: dayjs(values?.date, 'DD-MM-YYYY').format('YYYY-MM-DD'),
-          time: values?.time,
-          number_of_adults: values?.adults,
-          number_of_children: values?.childs,
-          number_of_handbags: values?.handsBags,
-          number_of_big_bags: values?.bigBags,
-          contact_number:values?.numnber ? values?.countryCode + values?.numnber : "",
-          note: values?.notes,
-        };
-      } else {
-        routeObj = {
-          purpose: type?.value,
-          location: {
-            address: values?.address,
-            lat: latLng?.lat || values?.lat,
-            lng: latLng?.lng || values?.lng,
-            placeId: values?.placeId,
-          },
-          note: values?.notes,
-        };
+    let resp = { status: "OK", }
+    try {
+      if (values?.placeId != data?.location?.placeId) {
+        setLoader(true);
+        resp = await GooglePlacesSDK.fetchPlaceByID(values?.placeId, [PLACE_FIELDS.COORDINATE]);
+        resp = {
+          ...resp,
+          status: "OK",
+        }
+        setLoader(false);
       }
 
-      console.log(routeObj,"routeObj")
+      if (resp.status == "OK") {
+        let latLng = {
+          lat: resp?.coordinate?.latitude,
+          lng: resp?.coordinate?.longitude,
+        };
 
-      navigation.popTo(routes?.addJob, {
-        ...route?.params?.defaultParams,
-        route: routeObj,
-        index: index,
-      });
+        if (type?.value == 'pickup') {
+          routeObj = {
+            purpose: type?.value,
+            location: {
+              address: values?.address,
+              lat: latLng?.lat || values?.lat,
+              lng: latLng?.lng || values?.lng,
+              placeId: values?.placeId,
+            },
+            date: dayjs(values?.date, 'DD-MM-YYYY').format('YYYY-MM-DD'),
+            time: values?.time,
+            number_of_adults: values?.adults,
+            number_of_children: values?.childs,
+            number_of_handbags: values?.handsBags,
+            number_of_big_bags: values?.bigBags,
+            contact_number: values?.numnber ? values?.countryCode + values?.numnber : "",
+            note: values?.notes,
+          };
+        } else {
+          routeObj = {
+            purpose: type?.value,
+            location: {
+              address: values?.address,
+              lat: latLng?.lat || values?.lat,
+              lng: latLng?.lng || values?.lng,
+              placeId: values?.placeId,
+            },
+            note: values?.notes,
+          };
+        }
+
+        console.log(routeObj, "routeObj")
+
+        navigation.popTo(routes?.addJob, {
+          ...route?.params?.defaultParams,
+          route: routeObj,
+          index: index,
+        });
+      }
+    } catch (error) {
+      showErrorToast(error?.message || "Something went wrong");
+      setLoader(false);
     }
   };
 
-  const {handleSubmit, values, handleChange, errors, touched, setFieldValue} =
+  const { handleSubmit, values, handleChange, errors, touched, setFieldValue } =
     useFormik({
       initialValues: {
         address: data?.location?.address || '',
@@ -173,14 +185,14 @@ const LocationAdd = ({navigation, route}) => {
                   key={index}
                   onPress={() => {
                     setFieldValue('address', item.description);
-                    setFieldValue('placeId', item.place_id);
+                    setFieldValue('placeId', item.placeID);
                     setFieldValue('lat', "");
                     setFieldValue('lng', "");
                     setAddressList([]);
                   }}>
                   <Row alignItems="center">
                     {icons.location(undefined, 15)}
-                    <View style={{width: 5}} />
+                    <View style={{ width: 5 }} />
                     <Flex flex={1}>
                       <Description>{item.description}</Description>
                     </Flex>
@@ -210,7 +222,7 @@ const LocationAdd = ({navigation, route}) => {
                 <MyInputs
                   label="Time"
                   value={values.time}
-                  onPress={() => setDateTime({isVisible: true})}
+                  onPress={() => setDateTime({ isVisible: true })}
                   // style={{textTransform: 'uppercase'}}
                   placeholder="HH:MM AM/PM"
                   rightIcon={() => icons.clock(colors.primary)}
@@ -222,15 +234,15 @@ const LocationAdd = ({navigation, route}) => {
           ) : null}
 
           {type?.value == 'pickup' && (
-            <View style={{marginTop: 5}}>
+            <View style={{ marginTop: 5 }}>
               <Label>Pessengers</Label>
-              <View style={{height: 5}} />
+              <View style={{ height: 5 }} />
               <CounterView
                 label="Adults"
                 val={values?.adults}
                 onValChange={val => setFieldValue('adults', val)}
               />
-              <View style={{height: 10}} />
+              <View style={{ height: 10 }} />
               <CounterView
                 label="Childs"
                 val={values?.childs}
@@ -240,15 +252,15 @@ const LocationAdd = ({navigation, route}) => {
           )}
 
           {type?.value == 'pickup' && (
-            <View style={{marginTop: 5}}>
+            <View style={{ marginTop: 5 }}>
               <Label>Luggages</Label>
-              <View style={{height: 5}} />
+              <View style={{ height: 5 }} />
               <CounterView
                 label="Hand Bags"
                 val={values?.handsBags}
                 onValChange={val => setFieldValue('handsBags', val)}
               />
-              <View style={{height: 10}} />
+              <View style={{ height: 10 }} />
               <CounterView
                 label="Big Bags"
                 val={values?.bigBags}
@@ -281,7 +293,7 @@ const LocationAdd = ({navigation, route}) => {
 
           <Flex mt={10}>
             <MyButton title="Add"
-            loading={loader} handlePress={handleSubmit} />
+              loading={loader} handlePress={handleSubmit} />
           </Flex>
         </MyKeyboardAvoidingView>
 
@@ -297,7 +309,7 @@ const LocationAdd = ({navigation, route}) => {
           onCancel={closeTimePicker}
           onConfirm={date => {
             setFieldValue('time', dayjs(date).format('h:mm a'));
-            setDateTime({isVisible: false});
+            setDateTime({ isVisible: false });
           }}
           mode="time"
         />

@@ -8,11 +8,12 @@ import Toast, {
 	ErrorToast,
 	SuccessToast,
 } from 'react-native-toast-message';
-import { colors, fonts } from './src/utils';
+import { colors, fonts, googleApiKey } from './src/utils';
 import { useEffect } from 'react';
 import dayjs from 'dayjs';
 import customParseFormat from "dayjs/plugin/customParseFormat";
 import { KeyboardProvider } from "react-native-keyboard-controller";
+import GooglePlacesSDK from 'react-native-google-places-sdk';
 
 
 const toastConfig = {
@@ -36,7 +37,7 @@ const toastConfig = {
 
 
 const App = () => {
-
+GooglePlacesSDK.initialize(googleApiKey);
 	useEffect(() => {
 		dayjs.extend(customParseFormat);
 	}, [])
