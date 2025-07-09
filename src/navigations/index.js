@@ -26,17 +26,36 @@ import { setUser } from '../redux/reducers/userSlice.js';
 import { useDispatch } from 'react-redux';
 import DriverTracking from '../screens/Job/DriverTracking/index.js';
 import Subscriptions from '../screens/Accounts/Subscriptions/index.js';
+import { INIT_WITHOUT_TOKEN } from '../DAL/init.js';
+import { setSettings } from '../redux/reducers/settingSlice.js';
 
 const Stack = createNativeStackNavigator();
 
 const MainStack = () => {
 	const dispatch = useDispatch()
 
+
 	const init = async () => {
+		try {
+			let res = await INIT_WITHOUT_TOKEN();
+			if (res.code == 200) {
+				dispatch(setSettings({
+					privacyURL: res?.dashboard?.privacy_policy,
+					termsURL: res?.dashboard?.terms_and_conditions,
+				}))
+			}
+		} catch (error) {
+			console.log("Error in init without token", error);
+		}
 		let token = storage.getString("token");
 		if (token) {
 			dispatch(setUser(JSON.parse(storage.getString("user"))))
 		}
+
+
+
+
+
 	}
 
 	useEffect(() => {

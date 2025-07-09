@@ -27,7 +27,7 @@ const ForgotPass = ({ navigation }) => {
 	const [serverErro, setServerError] = useState(undefined)
 	const [loading, setLoading] = useState(false)
 	return (
-		<RootView barStyle="light-content">
+		<RootView  backgroundColor={colors.lightBG} statusColor={colors.lightBG} barStyle="dark-content">
 			<MyKeyboardAvoidingView>
 				<View style={__styles.container}>
 
