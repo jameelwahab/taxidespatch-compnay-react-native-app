@@ -36,7 +36,14 @@ const MainStack = () => {
 
 
 	const init = async () => {
+
 		try {
+
+			let token = storage.getString("token");
+			if (token) {
+				dispatch(setUser(JSON.parse(storage.getString("user"))))
+			}
+
 			let res = await INIT_WITHOUT_TOKEN();
 			if (res.code == 200) {
 				dispatch(setSettings({
@@ -47,10 +54,8 @@ const MainStack = () => {
 		} catch (error) {
 			console.log("Error in init without token", error);
 		}
-		let token = storage.getString("token");
-		if (token) {
-			dispatch(setUser(JSON.parse(storage.getString("user"))))
-		}
+
+
 
 
 

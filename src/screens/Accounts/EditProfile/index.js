@@ -36,21 +36,21 @@ const schema = object().shape({
 			return isValidEmail(value);
 		},
 	),
-	contact_number: string().test(
-		'is-valid-phone-number',
-		'Please enter a valid phone number',
-		(value, param) => {
-			if (!value) return false;
-			return validatePhoneNumber(value, param?.parent?.countryCode);
-		},
-	),
+	// contact_number: string().test(
+	// 	'is-valid-phone-number',
+	// 	'Please enter a valid phone number',
+	// 	(value, param) => {
+	// 		if (!value) return false;
+	// 		return validatePhoneNumber(value, param?.parent?.countryCode);
+	// 	},
+	// ),
 	address: string().required('Please enter the company address'),
 });
 
 const EditProfile = ({ navigation }) => {
 	const [showCameraModel, setShowCameraModel] = useState(false);
 	const [loading, setLoading] = useState(false);
-	const {user} = useSelector(selectUser)
+	const { user } = useSelector(selectUser)
 	const dispatch = useDispatch()
 
 	const {
@@ -89,8 +89,8 @@ const EditProfile = ({ navigation }) => {
 				if (!!res && res.code == 200) {
 					showSuccessToast("Profile updated successfully")
 					storage.set('user', JSON.stringify(res.company));
-					dispatch(setUserAndToken({user:res.company,token:res.token}	))
-navigation.goBack()
+					dispatch(setUserAndToken({ user: res.company, token: res.token }))
+					navigation.goBack()
 				}
 			}
 
@@ -109,7 +109,7 @@ navigation.goBack()
 	useEffect(() => {
 		for (const [key, value] of Object.entries(user)) {
 			if (key == 'contact_number') {
-				let { phone, country } = getPhoneNumberAnditsCounrtyCode(value);
+				let { phone, country } = getPhoneNumberAnditsCounrtyCode(value);;
 				setFieldValue('contact_number', phone);
 				setFieldValue('countryCode', country?.dial_code);
 			} else {

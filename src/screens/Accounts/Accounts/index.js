@@ -16,7 +16,6 @@ import { selectSettings } from '../../../redux/reducers/settingSlice'
 const Accounts = ({ navigation }) => {
 	const { user } = useSelector(selectUser)
 	const { privacyURL, termsURL } = useSelector(selectSettings)
-	console.log(privacyURL, termsURL)
 	const headerView = () => {
 		return (
 			<View style={{ alignItems: "center", justifyContent: "center", marginTop: 15, zIndex: 1 }}>

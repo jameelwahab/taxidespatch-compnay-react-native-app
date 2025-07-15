@@ -42,6 +42,7 @@ const Login = ({ navigation }) => {
 				const res = await LOGIN({ data: { type: 1, email: val.email.toLowerCase(), password: val.password } });
 				if (!!res && res?.code == 200) {
 					storage.set("token", res.token)
+					storage.set("user", JSON.stringify(res.user))
 					dispatch(setUserAndToken({ user: res.user, token: res.token }))
 					navigation.reset({
 						routes: [{ name: routes.drawer }],

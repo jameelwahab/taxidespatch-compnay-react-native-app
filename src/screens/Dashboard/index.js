@@ -46,7 +46,7 @@ const Dashboard = ({ navigation }) => {
 		let res = await DASHBOARD({ navigation });
 		if (res.code == 200) {
 			setData(res?.dashboard);
-			// storage.set('user', JSON.stringify(res?.dashboard?.company));
+			storage.set('user', JSON.stringify(res?.dashboard?.company));
 			dispatch(setUser(res?.dashboard?.company));
 			dispatch(
 				setSettings({
