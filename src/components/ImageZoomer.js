@@ -31,7 +31,8 @@ const ImageZoomer = ({
 
 
 	return (
-
+		<>
+{/* <View style={{marginTop:100}} /> */}
 		<ImageView
 			images={images}
 			keyExtractor={(item, index) => "zoomImage" + index.toString()}
@@ -45,6 +46,7 @@ const ImageZoomer = ({
 					<Title fontSize={18} color={colors.lightBG} >{(imageIndex + 1) + "/" + list.length}</Title>
 				</View>)}
 		/>
+		</>
 
 	)
 };
