@@ -31,7 +31,6 @@ import breakReference from '../../../functions/breakReference';
 
 const JobAdd = ({navigation, route}) => {
   const job = route?.params?.job;
-  console.log(job,"job")
   const ref_options = useRef();
   const width = useWindowDimensions().width;
   const ref_car_selection = useRef(null);
@@ -180,7 +179,6 @@ const JobAdd = ({navigation, route}) => {
 
   const onSelect = (item, selectedItem) => {
     const {value} = item;
-    console.log(item, selectedItem, "item selectedItem");
     ref_options?.current?.closeModal();
     setTimeout(() => {
       if (value == 'edit') {
@@ -401,7 +399,6 @@ const JobAdd = ({navigation, route}) => {
     return (
       <Row paddingHorizontal={10}>
         {routeView(item, index)}
-        {console.log(item,"item")}
         <Flex flex={1}>
           <Pressable style={[__styles.taskView, {padding: 10}]}>
             <Row>
