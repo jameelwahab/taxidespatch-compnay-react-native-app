@@ -118,9 +118,7 @@ const JobDetail = ({ navigation, route }) => {
 		'Z',
 	];
 
-	const cancelCallback = jobId => {
-		console.log(jobId, 'jobId');
-	};
+	
 
 	const deleteJob = async () => {
 		setLoader(true);
@@ -477,7 +475,7 @@ const JobDetail = ({ navigation, route }) => {
 											latitude: job?.driver_current_location?.lat,
 											longitude: job?.driver_current_location?.lng,
 										}}
-									image={require('../../../assets/icons/carpin.png')}
+										image={require('../../../assets/icons/carpin.png')}
 									/>
 								)}
 							</MapView>
@@ -831,7 +829,7 @@ const JobDetail = ({ navigation, route }) => {
 			</Flex>
 
 			<OptionModal onSelect={onSelect} ref={ref_options} />
-			<CancelModal ref={ref_cancelModal} callback={cancelCallback} />
+			<CancelModal ref={ref_cancelModal} callback={callbackForThisScreen} />
 			<ImageZoomer
 				visible={selectedImg.isVisible}
 				list={selectedImg.img}
