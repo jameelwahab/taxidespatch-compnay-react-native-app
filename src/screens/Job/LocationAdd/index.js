@@ -33,6 +33,7 @@ import { showErrorToast } from '../../../functions/showToast';
 const LocationAdd = ({ navigation, route }) => {
   const data = route?.params?.data;
   const index = route?.params?.index;
+  console.log(data, "data in LocationAdd");
   const [loader, setLoader] = useState(false);
   const [addressList, setAddressList] = useState([]);
   // console.log(data,"data")
@@ -56,6 +57,7 @@ const LocationAdd = ({ navigation, route }) => {
   };
 
   const onSubmitForm = async values => {
+    console.log(values,data, "values data");
     let routeObj = {};
     let resp = { status: "OK", }
     try {

@@ -27,9 +27,11 @@ import {ADD_JOB, CAR_CATEGORIES, UPDATE_JOB} from '../../../DAL';
 import {showSuccessToast} from '../../../functions/showToast';
 import MyLoader from '../../../components/MyLoader';
 import isArray from '../../../functions/isArray';
+import breakReference from '../../../functions/breakReference';
 
 const JobAdd = ({navigation, route}) => {
   const job = route?.params?.job;
+  console.log(job,"job")
   const ref_options = useRef();
   const width = useWindowDimensions().width;
   const ref_car_selection = useRef(null);
@@ -105,6 +107,9 @@ const JobAdd = ({navigation, route}) => {
             purpose: item?.purpose,
             location: {
               address: item?.location?.address,
+              lat: item?.location?.lat,
+              lng: item?.location?.lng, 
+              placeId: item?.location?.placeId || "",
             },
             date:dayjs(item?.date).format('YYYY-MM-DD'),
             time: item?.time,
@@ -120,6 +125,9 @@ const JobAdd = ({navigation, route}) => {
             purpose: item?.purpose,
             location: {
               address: item?.location?.address,
+              lat: item?.location?.lat,
+              lng: item?.location?.lng, 
+              placeId: item?.location?.placeId || "",
             },
             note: item?.note || "",
           }
@@ -172,6 +180,7 @@ const JobAdd = ({navigation, route}) => {
 
   const onSelect = (item, selectedItem) => {
     const {value} = item;
+    console.log(item, selectedItem, "item selectedItem");
     ref_options?.current?.closeModal();
     setTimeout(() => {
       if (value == 'edit') {
@@ -392,6 +401,7 @@ const JobAdd = ({navigation, route}) => {
     return (
       <Row paddingHorizontal={10}>
         {routeView(item, index)}
+        {console.log(item,"item")}
         <Flex flex={1}>
           <Pressable style={[__styles.taskView, {padding: 10}]}>
             <Row>
@@ -408,7 +418,6 @@ const JobAdd = ({navigation, route}) => {
                       <Regular color={colors.secondary} fontFamily="B">
                         {dayjs(item?.date, 'YYYY-MM-DD').format('MMM DD, YYYY') +' '}
                       </Regular>
-                      )
                       <Flex ml={5}>
                         <Regular
                           style={{textTransform: 'uppercase'}}
@@ -424,7 +433,7 @@ const JobAdd = ({navigation, route}) => {
                     onPress={() =>
                       ref_options?.current?.openModal(optionList, {
                         index: index,
-                        item: item,
+                        item: breakReference(item),
                       })
                     }
                     hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}
