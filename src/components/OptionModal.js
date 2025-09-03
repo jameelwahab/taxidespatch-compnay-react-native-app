@@ -1,4 +1,4 @@
-import React, { forwardRef, useImperativeHandle, useState } from 'react';
+import React, {forwardRef, useImperativeHandle, useState} from 'react';
 import {
   View,
   StyleSheet,
@@ -8,91 +8,111 @@ import {
   TouchableHighlight,
 } from 'react-native';
 import Modal from 'react-native-modal';
-import { colors } from '../utils';
-import { Regular } from './Typography';
+import {colors} from '../utils';
+import {Regular} from './Typography';
 
+export default OptionModal = forwardRef(
+  ({noIcon = false, renderItem, onSelect, titleKey}, ref) => {
+    const [isVisible, setIsVisible] = useState(false);
+    const [list, setList] = useState([]);
+    const [selectedItem, setSelectedItem] = useState(null);
 
+    const closeModal = () => {
+      setIsVisible(false);
+      setSelectedItem(null);
+    };
 
-export default OptionModal = forwardRef(({noIcon=false, renderItem, onSelect, titleKey }, ref) => {
-  const [isVisible, setIsVisible] = useState(false);
-  const [list, setList] = useState([])
-  const [selectedItem, setSelectedItem] = useState(null)
+    const openModal = (items, selectedItem) => {
+      setList(items);
+      if (selectedItem) {
+        setSelectedItem(selectedItem);
+      }
+      setIsVisible(true);
+    };
 
-  const closeModal = () => {
-    setIsVisible(false);
-    setSelectedItem(null)
-  }
+    useImperativeHandle(
+      ref,
+      () => {
+        return {
+          openModal,
+          closeModal,
+        };
+      },
+      [],
+    );
 
-
-  const openModal = (items,selectedItem) => {
-    setList(items)
-    if(selectedItem){
-      setSelectedItem(selectedItem)
-    }
-    setIsVisible(true);
-  }
-
-  useImperativeHandle(ref, () => {
-    return {
-      openModal,
-      closeModal
-    }
-  }, [])
-
-
-
-  const __renderItem = ({ item, index }) => {
+    const __renderItem = ({item, index}) => {
+      return (
+        <TouchableHighlight
+          onPress={() => {
+            onSelect(item, selectedItem);
+          }}
+          underlayColor={colors.primaryLight}>
+          <View
+            style={{
+              paddingVertical: 12,
+              flexDirection: 'row',
+              alignItems: 'center',
+              paddingLeft: 20,
+            }}>
+            {!!item.icon && noIcon == false && (
+              <View
+                style={{
+                  height: 25,
+                  width: 25,
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                }}>
+                {item.icon()}
+              </View>
+            )}
+            <View style={{marginLeft: 10}}>
+              {
+                <Regular fontSize={16}>
+                  {!!titleKey ? item[titleKey] : item.title}
+                </Regular>
+              }
+            </View>
+          </View>
+        </TouchableHighlight>
+      );
+    };
     return (
-      <TouchableHighlight
-        onPress={() => {
-          onSelect(item,selectedItem)
-        }}
-        underlayColor={colors.primaryLight} >
-        <View style={{ paddingVertical: 12, flexDirection: "row", alignItems: "center", paddingLeft: 20 }}>
-          {!!item.icon && noIcon == false &&
-            <View style={{ height: 25, width: 25, justifyContent: "center", alignItems: "center" }}>
-              {item.icon()}
-            </View>}
-          <View style={{ marginLeft: 10 }}>
-            {
-              <Regular fontSize={16} >{!!titleKey ? item[titleKey] : item.title}</Regular>
-            }
+      <Modal
+        isVisible={isVisible}
+        onBackButtonPress={closeModal}
+        onBackdropPress={closeModal}
+        useNativeDriverForBackdrop={true}
+        style={{margin: 0}}
+        animationInTiming={300}
+        animationOutTiming={300}>
+        <SafeAreaView
+          style={{
+            borderTopLeftRadius: 10,
+            borderTopRightRadius: 10,
+            marginTop: 'auto',
+            backgroundColor: colors.white,
+          }}>
+          <View style={ModalStyle.container}>
+            <View style={{maxHeight: 700}}>
+              <FlatList
+                showsVerticalScrollIndicator={false}
+                data={list}
+                maxToRenderPerBatch={50}
+                keyboardShouldPersistTaps="handled"
+                keyExtractor={(item, index) => {
+                  return 'Options' + index.toString();
+                }}
+                // contentContainerStyle={{ paddingBottom: 30 }}
+                renderItem={renderItem || __renderItem}
+              />
+            </View>
           </View>
-        </View>
-      </TouchableHighlight>
-    )
-  }
-  return (
-    <Modal
-      isVisible={isVisible}
-      onBackButtonPress={closeModal}
-      onBackdropPress={closeModal}
-      useNativeDriverForBackdrop={true}
-      style={{ margin: 0 }}
-      animationInTiming={300}
-      animationOutTiming={300}
-    >
-      <SafeAreaView style={{ borderTopLeftRadius: 10, borderTopRightRadius: 10, marginTop: "auto", backgroundColor: colors.white }}>
-
-        <View style={ModalStyle.container}>
-          <View style={{ maxHeight: 700 }}>
-            <FlatList
-              showsVerticalScrollIndicator={false}
-              data={list}
-              maxToRenderPerBatch={50}
-              keyboardShouldPersistTaps="handled"
-              keyExtractor={(item, index) => {
-                return "Options" + index.toString();
-              }}
-              // contentContainerStyle={{ paddingBottom: 30 }}
-              renderItem={renderItem||__renderItem}
-            />
-          </View>
-        </View>
-      </SafeAreaView>
-    </Modal>
-  );
-})
+        </SafeAreaView>
+      </Modal>
+    );
+  },
+);
 
 const ModalStyle = StyleSheet.create({
   title: {
@@ -115,7 +135,7 @@ const ModalStyle = StyleSheet.create({
     paddingBottom: 10,
     paddingVertical: 10,
     borderTopLeftRadius: 10,
-    borderTopRightRadius: 10
+    borderTopRightRadius: 10,
   },
   searchView: {
     flexDirection: 'row',
@@ -126,7 +146,7 @@ const ModalStyle = StyleSheet.create({
     marginHorizontal: 10,
     marginTop: 10,
     marginBottom: 10,
-    flex: 1
+    flex: 1,
   },
   flatlistItemText: {
     fontSize: 16,

@@ -1,39 +1,41 @@
 const routes = {
-	drawer: "DRAWER_TAB",
+  drawer: 'DRAWER_TAB',
 
-	login: "LOGIN_SCREEN",
-	forgotPass: "FORGOT_PASSWORD_SCREEN",
-	OTP: "OTP_CODE_SCREEN",
-	resetPass: "RESET_PASSWORD_SCREEN",
+  login: 'LOGIN_SCREEN',
+  forgotPass: 'FORGOT_PASSWORD_SCREEN',
+  OTP: 'OTP_CODE_SCREEN',
+  resetPass: 'RESET_PASSWORD_SCREEN',
 
-	changePassword: "CHANGE_PASSWORD_SCREEN",
+  changePassword: 'CHANGE_PASSWORD_SCREEN',
 
+  dashboard: 'DASHBOARD_SCREEN',
 
-	dashboard: "DASHBOARD_SCREEN",
+  drawerDriver: 'DRAWER_DRIVER_SCREEN',
+  driverDetail: 'DRIVER_DETAILS_SCREEN',
+  addEditDriver: 'ADD_EDIT_DRIVER_SCREEN',
 
-	drawerDriver: "DRAWER_DRIVER_SCREEN",
-	driverDetail: "DRIVER_DETAILS_SCREEN",
-	addEditDriver: "ADD_EDIT_DRIVER_SCREEN",
+  joblist: 'JOB_LIST_SCREEN',
+  addJob: 'ADD_JOB_SCREEN',
+  addLocation: 'ADD_LOCATION_SCREEN',
+  accounts: 'ACCOUNTS_SCREEN',
+  selectDriver: 'SELECT_DRIVER_SCREEN',
 
-	joblist: "JOB_LIST_SCREEN",
-	addJob: "ADD_JOB_SCREEN",
-	addLocation: "ADD_LOCATION_SCREEN",
-	accounts: "ACCOUNTS_SCREEN",
-	selectDriver: "SELECT_DRIVER_SCREEN",
+  notification: 'NOTIFICATIONS_SCREEN',
+  chats: 'CHAT_DETAILS_SCREEN',
+  jobDetail: 'JOB_DETAIL_SCREEN',
 
-	notification: "NOTIFICATIONS_SCREEN",
-	chats: "CHAT_DETAILS_SCREEN",
-	jobDetail: "JOB_DETAIL_SCREEN",
+  editProfile: 'EDIT_PROFILE_SCREEN',
+  subscriptionsPlans: 'ACCOUNT_SUBSCRIPTION_SCREEN',
+  webView: 'WEB_VIEW_SCREEN',
 
-	editProfile: "EDIT_PROFILE_SCREEN",
-	subscriptionsPlans: "ACCOUNT_SUBSCRIPTION_SCREEN",
-	webView: "WEB_VIEW_SCREEN",
+  addAddress: 'ADD_ADDRESS_SCREEN',
+  mapScreen: 'MAP_SCREEN',
+  tracking: 'TRACKING_SCREEN',
+  driverTracking: 'DRIVER_TRACKING_SCREEN',
 
-	addAddress: "ADD_ADDRESS_SCREEN",
-	mapScreen: "MAP_SCREEN",
-	tracking: "TRACKING_SCREEN",
-	driverTracking: "DRIVER_TRACKING_SCREEN"
+  addExternalDriver: 'ADD_EXTERNAL_DRIVER_SCREEN',
+  jobFilter: 'JOB_FILTER_SCREEN',
+  jobHistory: 'JOB_HISTORY_SCREEN',
+};
 
-}
-
-export default routes
+export default routes;

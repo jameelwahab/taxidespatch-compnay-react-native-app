@@ -30,6 +30,7 @@ const MyInputs = ({
   errorMessage = '',
   showError = false,
   numberOfLines = 1,
+  lableSporter,
 }) => {
   const [showPassword, setShowPassword] = useState(false);
 
@@ -39,9 +40,12 @@ const MyInputs = ({
       <View style={[{marginTop: 10}, style]}>
         {label && (
           // <MyText text={label} color={colors.black} fontSize={12} type="Bold" style={{ marginVertical: 5 }} />}
-          <Regular fontFamily="B" style={{marginVertical: 5}}>
+          <Regular fontFamily="B" style={{marginVertical: !lableSporter && 5}}>
             {label}
           </Regular>
+        )}
+        {lableSporter && (
+          <Description style={{marginBottom: 5}}>{lableSporter}</Description>
         )}
         <View
           style={[
@@ -64,6 +68,7 @@ const MyInputs = ({
               autoCorrect={false}
               placeholderTextColor={colors.inputPlaceholder}
               placeholder={placeholder}
+              allowFontScaling={false}
               autoFocus={autoFocus}
               onChangeText={handleChange}
               textAlignVertical={multiline ? 'top' : undefined}
@@ -119,13 +124,13 @@ export default MyInputs;
 
 const __styles = StyleSheet.create({
   text_input_view: {
-    borderWidth: Platform.OS == 'android' ? 0.2 : 0.2,
-    borderColor: colors.primary + '99',
-    // borderColor: colors.border,
+    // borderWidth: Platform.OS == 'android' ? 0.3 : 0.3,
+    borderWidth: 0.3,
+    // borderColor: colors.primary + '99',
+    borderColor: colors.inputBorder,
     backgroundColor: colors.inputView,
     height: 45,
     paddingHorizontal: 10,
-
     // paddingHorizontal: 10,
     // paddingVertical: 7,
     borderRadius: 10,

@@ -1,11 +1,10 @@
-import { RefreshControl } from 'react-native'
-import React from 'react'
-import { colors } from '../utils'
-
+import {RefreshControl} from 'react-native';
+import React from 'react';
+import {colors} from '../utils';
 
 const MyRefreshControl = ({
   refreshing = false,
-  onRefresh = () => { },
+  onRefresh = () => {},
   ...props
 }) => {
   return (
@@ -15,9 +14,8 @@ const MyRefreshControl = ({
       colors={[colors.secondary]}
       tintColor={colors.secondary}
       {...props}
-
     />
-  )
-}
+  );
+};
 
-export default MyRefreshControl
+export default MyRefreshControl;

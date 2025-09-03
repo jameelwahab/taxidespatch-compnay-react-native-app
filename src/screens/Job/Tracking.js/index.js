@@ -8,18 +8,20 @@ import {colors, icons} from '../../../utils';
 import {GET_JOB_TRACKING_HISTORY} from '../../../DAL';
 import dayjs from 'dayjs';
 import MyLoader from '../../../components/MyLoader';
-import { status } from '../../../utils/constant';
+import {status} from '../../../utils/constant';
 
 const Tracking = ({navigation, route}) => {
   const {jobId} = route?.params;
   const [list, setList] = useState([]);
   const [loader, setLoader] = useState(false);
+  console.log('LIST', list);
 
   const getJobTrackingHistory = async () => {
     setLoader(true);
     const res = await GET_JOB_TRACKING_HISTORY({navigation, jobId: jobId});
     if (res.code == 200) {
       setList(res?.jobs);
+      // setList(res?.jobs?.slice().reverse());
     }
     setLoader(false);
   };
@@ -126,5 +128,3 @@ const Tracking = ({navigation, route}) => {
 };
 
 export default Tracking;
-
-

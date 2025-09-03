@@ -1,12 +1,12 @@
-import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
-import React, { useRef, useState } from 'react';
+import {View, Text, ScrollView, TouchableOpacity} from 'react-native';
+import React, {useRef, useState} from 'react';
 import RootView from '../../../components/RootView';
 import MyHeader from '../../../components/MyHeader';
-import { Flex, Row } from '../../../UIComponents/FlexViews';
+import {Flex, Row} from '../../../UIComponents/FlexViews';
 import MyInputs from '../../../components/MyInputs';
 import SelectionView from '../../../components/SelectionView';
-import { colors, icons } from '../../../utils';
-import { MyButton } from '../../../components/Buttons';
+import {colors, icons} from '../../../utils';
+import {MyButton} from '../../../components/Buttons';
 import {
   Description,
   Label,
@@ -17,20 +17,20 @@ import PhoneInput from '../../../components/PhoneInput';
 import MyCheckBox from '../../../components/MyCheckBox';
 import MyKeyboardAvoidingView from '../../../components/MyKeyboardAvoidingView';
 import CounterView from '../../../components/CounterView';
-import { isObject, useFormik } from 'formik';
+import {isObject, useFormik} from 'formik';
 import MyCalender from '../../../components/MyCalender';
 import dayjs from 'dayjs';
 import MyDateTimePicker from '../../../components/MyDateTimePicker';
 import routes from '../../../navigations/routes';
 import * as Yup from 'yup';
-import GooglePlacesSDK, { PLACE_FIELDS } from 'react-native-google-places-sdk';
+import GooglePlacesSDK, {PLACE_FIELDS} from 'react-native-google-places-sdk';
 import Collapsible from 'react-native-collapsible';
-import { __styles } from './__styles';
+import {__styles} from './__styles';
 import validatePhoneNumber from '../../../functions/validatePhoneNumber';
 import isArray from '../../../functions/isArray';
-import { showErrorToast } from '../../../functions/showToast';
+import {showErrorToast} from '../../../functions/showToast';
 
-const LocationAdd = ({ navigation, route }) => {
+const LocationAdd = ({navigation, route}) => {
   const data = route?.params?.data;
   const index = route?.params?.index;
   const [loader, setLoader] = useState(false);
@@ -45,10 +45,10 @@ const LocationAdd = ({ navigation, route }) => {
     time: '',
   });
 
-  const closeTimePicker = () => setDateTime({ isVisible: false });
+  const closeTimePicker = () => setDateTime({isVisible: false});
 
   const getPlacesFromGoogle = async text => {
-    const res = await GooglePlacesSDK.fetchPredictions(text)
+    const res = await GooglePlacesSDK.fetchPredictions(text);
     if (isArray(res)) {
       setAddressList(res);
     }
@@ -56,19 +56,21 @@ const LocationAdd = ({ navigation, route }) => {
 
   const onSubmitForm = async values => {
     let routeObj = {};
-    let resp = { status: "OK", }
+    let resp = {status: 'OK'};
     try {
       if (values?.placeId != data?.location?.placeId) {
         setLoader(true);
-        resp = await GooglePlacesSDK.fetchPlaceByID(values?.placeId, [PLACE_FIELDS.COORDINATE]);
+        resp = await GooglePlacesSDK.fetchPlaceByID(values?.placeId, [
+          PLACE_FIELDS.COORDINATE,
+        ]);
         resp = {
           ...resp,
-          status: "OK",
-        }
+          status: 'OK',
+        };
         setLoader(false);
       }
 
-      if (resp.status == "OK") {
+      if (resp.status == 'OK') {
         let latLng = {
           lat: resp?.coordinate?.latitude,
           lng: resp?.coordinate?.longitude,
@@ -89,7 +91,9 @@ const LocationAdd = ({ navigation, route }) => {
             number_of_children: values?.childs,
             number_of_handbags: values?.handsBags,
             number_of_big_bags: values?.bigBags,
-            contact_number: values?.numnber ? values?.countryCode + values?.numnber : "",
+            contact_number: values?.numnber
+              ? values?.countryCode + values?.numnber
+              : '',
             note: values?.notes,
           };
         } else {
@@ -105,7 +109,6 @@ const LocationAdd = ({ navigation, route }) => {
           };
         }
 
-
         navigation.popTo(routes?.addJob, {
           ...route?.params?.defaultParams,
           route: routeObj,
@@ -113,12 +116,12 @@ const LocationAdd = ({ navigation, route }) => {
         });
       }
     } catch (error) {
-      showErrorToast(error?.message || "Something went wrong");
+      showErrorToast(error?.message || 'Something went wrong');
       setLoader(false);
     }
   };
 
-  const { handleSubmit, values, handleChange, errors, touched, setFieldValue } =
+  const {handleSubmit, values, handleChange, errors, touched, setFieldValue} =
     useFormik({
       initialValues: {
         address: data?.location?.address || '',
@@ -157,7 +160,12 @@ const LocationAdd = ({ navigation, route }) => {
           <MyInputs
             style={addressList.length > 0 ? __styles.addressField : undefined}
             label={
-              type?.value == 'pickup' ? 'Pickup Address' : 'Drop off Address'
+              type?.value == 'pickup' ? 'Pickup Address*' : 'Drop off Address*'
+            }
+            placeholder={
+              type?.value == 'pickup'
+                ? 'Enter pickup address'
+                : 'Enter drop off address'
             }
             value={values.address}
             handleChange={text => {
@@ -183,17 +191,17 @@ const LocationAdd = ({ navigation, route }) => {
                   onPress={() => {
                     setFieldValue('address', item.description);
                     setFieldValue('placeId', item.placeID);
-                    setFieldValue('lat', "");
-                    setFieldValue('lng', "");
+                    setFieldValue('lat', '');
+                    setFieldValue('lng', '');
                     setAddressList([]);
                   }}>
                   <Row alignItems="center">
                     {icons.location(undefined, 15)}
-                    <View style={{ width: 5 }} />
+                    <View style={{width: 5}} />
                     <Flex flex={1}>
                       <Description>{item.description}</Description>
                     </Flex>
-                    Â
+                    {/* Â */}
                   </Row>
                 </TouchableOpacity>
               ))}
@@ -204,7 +212,7 @@ const LocationAdd = ({ navigation, route }) => {
             <Row>
               <Flex flex={1}>
                 <MyInputs
-                  label="Date"
+                  label="Date*"
                   value={values.date}
                   onPress={() =>
                     ref_calender.current.openModal(undefined, 'date')
@@ -217,9 +225,9 @@ const LocationAdd = ({ navigation, route }) => {
               </Flex>
               <Flex flex={1} ml={10}>
                 <MyInputs
-                  label="Time"
+                  label="Time*"
                   value={values.time}
-                  onPress={() => setDateTime({ isVisible: true })}
+                  onPress={() => setDateTime({isVisible: true})}
                   // style={{textTransform: 'uppercase'}}
                   placeholder="HH:MM AM/PM"
                   rightIcon={() => icons.clock(colors.primary)}
@@ -231,15 +239,15 @@ const LocationAdd = ({ navigation, route }) => {
           ) : null}
 
           {type?.value == 'pickup' && (
-            <View style={{ marginTop: 5 }}>
+            <View style={{marginTop: 5}}>
               <Label>Pessengers</Label>
-              <View style={{ height: 5 }} />
+              <View style={{height: 5}} />
               <CounterView
                 label="Adults"
                 val={values?.adults}
                 onValChange={val => setFieldValue('adults', val)}
               />
-              <View style={{ height: 10 }} />
+              <View style={{height: 10}} />
               <CounterView
                 label="Childs"
                 val={values?.childs}
@@ -249,15 +257,15 @@ const LocationAdd = ({ navigation, route }) => {
           )}
 
           {type?.value == 'pickup' && (
-            <View style={{ marginTop: 5 }}>
+            <View style={{marginTop: 5}}>
               <Label>Luggages</Label>
-              <View style={{ height: 5 }} />
+              <View style={{height: 5}} />
               <CounterView
                 label="Hand Bags"
                 val={values?.handsBags}
                 onValChange={val => setFieldValue('handsBags', val)}
               />
-              <View style={{ height: 10 }} />
+              <View style={{height: 10}} />
               <CounterView
                 label="Big Bags"
                 val={values?.bigBags}
@@ -286,11 +294,11 @@ const LocationAdd = ({ navigation, route }) => {
             handleChange={handleChange('notes')}
             errorMessage={errors.notes}
             showError={touched.notes && errors.notes}
+            placeholder="Enter your notes"
           />
 
           <Flex mt={10}>
-            <MyButton title="Add"
-              loading={loader} handlePress={handleSubmit} />
+            <MyButton title="Add" loading={loader} handlePress={handleSubmit} />
           </Flex>
         </MyKeyboardAvoidingView>
 
@@ -306,7 +314,7 @@ const LocationAdd = ({ navigation, route }) => {
           onCancel={closeTimePicker}
           onConfirm={date => {
             setFieldValue('time', dayjs(date).format('h:mm a'));
-            setDateTime({ isVisible: false });
+            setDateTime({isVisible: false});
           }}
           mode="time"
         />

@@ -52,7 +52,7 @@ const PhoneInput = ({
 
   useEffect(() => {
     if (defaultCountryCode) {
-      console.log(defaultCountryCode,"defaultCountryCode")
+      console.log(defaultCountryCode, 'defaultCountryCode');
       let country = countriesList.find(
         country => country.dial_code == defaultCountryCode,
       );
@@ -103,7 +103,8 @@ const PhoneInput = ({
               autoComplete="off"
               autoCapitalize="none"
               autoCorrect={false}
-              placeholderTextColor={colors.black3}
+              placeholderTextColor={colors.inputPlaceholder}
+              allowFontScaling={false}
               placeholder={'Contact Number'}
               onChangeText={text => handleChange(text)}
               keyboardType={'phone-pad'}
@@ -138,8 +139,10 @@ export default PhoneInput;
 
 const __styles = StyleSheet.create({
   text_input_view: {
-    borderWidth: Platform.OS == 'android' ? 0.2 : 0.2,
-    borderColor: colors.primary + '99',
+    // borderWidth: Platform.OS == 'android' ? 0.2 : 0.2,
+    borderWidth: 0.3,
+    // borderColor: colors.primary + '99',
+    borderColor: colors.inputBorder,
     backgroundColor: colors.inputView,
     height: 45,
     paddingHorizontal: 5,
@@ -155,7 +158,7 @@ const __styles = StyleSheet.create({
     flex: 1,
     // paddingLeft: 10,
     fontFamily: fonts.medium,
-    color: colors.black2,
+    color: colors.black,
   },
 
   countryView: {

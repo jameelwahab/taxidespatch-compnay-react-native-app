@@ -1,36 +1,37 @@
+import dayjs from 'dayjs';
+import {useFormik} from 'formik';
+import React, {useEffect, useRef, useState} from 'react';
 import {
-  View,
-  ScrollView,
-  useWindowDimensions,
+  Alert,
   FlatList,
   Pressable,
   TouchableOpacity,
-  Alert,
+  useWindowDimensions,
+  View,
 } from 'react-native';
-import React, {useEffect, useRef, useState} from 'react';
-import RootView from '../../../components/RootView';
-import MyHeader from '../../../components/MyHeader';
-import {Flex, Row} from '../../../UIComponents/FlexViews';
-import MyInputs from '../../../components/MyInputs';
+import * as Yup from 'yup';
 import {MyButton} from '../../../components/Buttons';
-import {colors, icons} from '../../../utils';
-import {Description, Regular, Title} from '../../../components/Typography';
-import {__styles} from './__styles';
-import routes from '../../../navigations/routes';
+import CircleIconView from '../../../components/CircleIconView';
+import MyHeader from '../../../components/MyHeader';
+import MyInputs from '../../../components/MyInputs';
+import MyLoader from '../../../components/MyLoader';
 import MyModalList from '../../../components/MyModalList';
 import OptionModal from '../../../components/OptionModal';
-import CircleIconView from '../../../components/CircleIconView';
-import * as Yup from 'yup';
-import dayjs from 'dayjs';
-import {useFormik} from 'formik';
+import RootView from '../../../components/RootView';
+import {Description, Regular, Title} from '../../../components/Typography';
 import {ADD_JOB, CAR_CATEGORIES, UPDATE_JOB} from '../../../DAL';
-import {showSuccessToast} from '../../../functions/showToast';
-import MyLoader from '../../../components/MyLoader';
-import isArray from '../../../functions/isArray';
 import breakReference from '../../../functions/breakReference';
+import isArray from '../../../functions/isArray';
+import {showSuccessToast} from '../../../functions/showToast';
+import routes from '../../../navigations/routes';
+import {Flex, Row} from '../../../UIComponents/FlexViews';
+import {colors, icons} from '../../../utils';
+import {__styles} from './__styles';
 
 const JobAdd = ({navigation, route}) => {
   const job = route?.params?.job;
+  const {callback} = route?.params;
+  console.log('call back', callback);
   const ref_options = useRef();
   const width = useWindowDimensions().width;
   const ref_car_selection = useRef(null);
@@ -50,6 +51,7 @@ const JobAdd = ({navigation, route}) => {
 
   const updateJobToServer = async body => {
     let res = await UPDATE_JOB({navigation, body, jobId: job?._id});
+    console.log(res);
     if (res.code == 200) {
       route?.params?.callback?.(res?.job?._id, res?.job);
       showSuccessToast(res?.message);
@@ -63,7 +65,11 @@ const JobAdd = ({navigation, route}) => {
   const addJobToServer = async body => {
     let res = await ADD_JOB({navigation, body});
     if (res.code == 200) {
-      route?.params?.callback?.(null, res?.job);
+      console.log('res', res);
+      // route?.params?.callback?.(null, res?.job);
+      if (callback) {
+        callback(null, res?.job);
+      }
       showSuccessToast(res?.message);
       navigation.goBack();
       setLoading(false);
@@ -71,7 +77,6 @@ const JobAdd = ({navigation, route}) => {
       setLoading(false);
     }
   };
-
 
   const onSubmitForm = values => {
     setLoading(true);
@@ -100,38 +105,40 @@ const JobAdd = ({navigation, route}) => {
         jobFare: job?.job_fare.toString() || '',
         driverFare: job?.driver_fare.toString() || '',
         paymentOption: job?.payment_method || 'cash',
-        routes: isArray(job?.job_routes)? job?.job_routes.map(item => {
-          if(item?.purpose == 'pickup'){
-          return {
-            purpose: item?.purpose,
-            location: {
-              address: item?.location?.address,
-              lat: item?.location?.lat,
-              lng: item?.location?.lng, 
-              placeId: item?.location?.placeId || "",
-            },
-            date:dayjs(item?.date).format('YYYY-MM-DD'),
-            time: item?.time,
-            number_of_adults: item?.number_of_adults,
-            number_of_children: item?.number_of_children,
-            number_of_handbags: item?.number_of_handbags,
-            number_of_big_bags: item?.number_of_big_bags,
-            contact_number: item?.contact_number,
-            note: item?.note || "",
-          }
-        }else{
-          return {
-            purpose: item?.purpose,
-            location: {
-              address: item?.location?.address,
-              lat: item?.location?.lat,
-              lng: item?.location?.lng, 
-              placeId: item?.location?.placeId || "",
-            },
-            note: item?.note || "",
-          }
-        }
-        }) : [],
+        routes: isArray(job?.job_routes)
+          ? job?.job_routes.map(item => {
+              if (item?.purpose == 'pickup') {
+                return {
+                  purpose: item?.purpose,
+                  location: {
+                    address: item?.location?.address,
+                    lat: item?.location?.lat,
+                    lng: item?.location?.lng,
+                    placeId: item?.location?.placeId || '',
+                  },
+                  date: dayjs(item?.date).format('YYYY-MM-DD'),
+                  time: item?.time,
+                  number_of_adults: item?.number_of_adults,
+                  number_of_children: item?.number_of_children,
+                  number_of_handbags: item?.number_of_handbags,
+                  number_of_big_bags: item?.number_of_big_bags,
+                  contact_number: item?.contact_number,
+                  note: item?.note || '',
+                };
+              } else {
+                return {
+                  purpose: item?.purpose,
+                  location: {
+                    address: item?.location?.address,
+                    lat: item?.location?.lat,
+                    lng: item?.location?.lng,
+                    placeId: item?.location?.placeId || '',
+                  },
+                  note: item?.note || '',
+                };
+              }
+            })
+          : [],
       },
       validationSchema: validationSchema,
       onSubmit: onSubmitForm,
@@ -210,15 +217,6 @@ const JobAdd = ({navigation, route}) => {
     return (
       <View style={{width, paddingHorizontal: 10}}>
         <MyInputs
-          label="Reference"
-          placeholder="Add a reference name for this booking"
-          value={values?.referenceName}
-          handleChange={handleChange('referenceName')}
-          errorMessage={errors?.referenceName}
-          showError={touched?.referenceName && errors?.referenceName}
-        />
-
-        <MyInputs
           label="Detail"
           placeholder="Any instruction or detail about job"
           value={values?.detail}
@@ -263,7 +261,14 @@ const JobAdd = ({navigation, route}) => {
             />
           </Flex>
         </Row>
-
+        <MyInputs
+          label="Reference"
+          placeholder="Add a reference name for this booking"
+          value={values?.referenceName}
+          handleChange={handleChange('referenceName')}
+          errorMessage={errors?.referenceName}
+          showError={touched?.referenceName && errors?.referenceName}
+        />
         <View style={{marginTop: 10}}>
           <Regular fontFamily="B">Payment option</Regular>
 
@@ -298,7 +303,7 @@ const JobAdd = ({navigation, route}) => {
             <Flex flex={1}>
               <Pressable
                 hitSlop={{left: 10, right: 10, top: 10, bottom: 10}}
-                onPress={() => setFieldValue('paymentOption', 'bank')}
+                onPress={() => setFieldValue('paymentOption', 'account')}
                 style={{marginTop: 10, alignSelf: 'flex-start'}}>
                 <Row alignItems="center">
                   <View
@@ -309,14 +314,41 @@ const JobAdd = ({navigation, route}) => {
                       backgroundColor: colors.white,
                       borderWidth: 5,
                       borderColor:
-                        values?.paymentOption == 'bank'
+                        values?.paymentOption == 'account'
                           ? colors.primary
                           : colors.border + '70',
                       borderRadius: 50,
                     }}
                   />
                   <Regular fontSize={15} style={{marginLeft: 5}}>
-                    Bank
+                    Account
+                  </Regular>
+                </Row>
+              </Pressable>
+            </Flex>
+
+            <Flex flex={1}>
+              <Pressable
+                hitSlop={{left: 10, right: 10, top: 10, bottom: 10}}
+                onPress={() => setFieldValue('paymentOption', 'card')}
+                style={{marginTop: 10, alignSelf: 'flex-start'}}>
+                <Row alignItems="center">
+                  <View
+                    style={{
+                      width: 5,
+                      height: 5,
+                      padding: 4,
+                      backgroundColor: colors.white,
+                      borderWidth: 5,
+                      borderColor:
+                        values?.paymentOption == 'card'
+                          ? colors.primary
+                          : colors.border + '70',
+                      borderRadius: 50,
+                    }}
+                  />
+                  <Regular fontSize={15} style={{marginLeft: 5}}>
+                    Card
                   </Regular>
                 </Row>
               </Pressable>
@@ -413,7 +445,9 @@ const JobAdd = ({navigation, route}) => {
                   {item?.purpose != 'dropoff' && (
                     <>
                       <Regular color={colors.secondary} fontFamily="B">
-                        {dayjs(item?.date, 'YYYY-MM-DD').format('MMM DD, YYYY') +' '}
+                        {dayjs(item?.date, 'YYYY-MM-DD').format(
+                          'MMM DD, YYYY',
+                        ) + ' '}
                       </Regular>
                       <Flex ml={5}>
                         <Regular
@@ -447,7 +481,7 @@ const JobAdd = ({navigation, route}) => {
                   </TouchableOpacity>
                 </Row>
 
-                <Flex mt={2}>
+                <Flex mt={2} style={{paddingRight: 10}}>
                   <Row>
                     <View style={{marginTop: 2}}>
                       {icons.location(
@@ -626,7 +660,7 @@ const JobAdd = ({navigation, route}) => {
 export default JobAdd;
 
 const validationSchema = Yup.object().shape({
-  referenceName: Yup.string().required('Reference is required'),
+  referenceName: Yup.string().optional(),
   detail: Yup.string().optional(),
   carType: Yup.object()
     .nullable(false)
@@ -635,8 +669,64 @@ const validationSchema = Yup.object().shape({
       name: Yup.string().required('Car type is required'),
       _id: Yup.string().required('Car type is required'),
     }),
-  jobFare: Yup.number().required('Job fare is required'),
-  driverFare: Yup.number().required('Driver fare is required'),
+  // jobFare: Yup.number().required('Job fare is required'),
+  // driverFare: Yup.number()
+  //   .required('Driver fare is required')
+  //   .test(
+  //     'is-less-than-jobFare',
+  //     // 'Driver fare must be less than Job fare',
+  //     'Must be less than Job fare',
+  //     function (value) {
+  //       const {jobFare} = this.parent;
+  //       if (!value || !jobFare) return true;
+  //       return value < jobFare;
+  //     },
+  //   ),
+  // jobFare: Yup.number()
+  //   .typeError('Job fare must be a number')
+  //   .required('Job fare is required')
+  //   .test('no-dot-semicolon', 'Dots and semicolons are not allowed', value => {
+  //     if (value === undefined || value === null) return true;
+  //     return !/[.;]/.test(value.toString());
+  //   }),
+  jobFare: Yup.string()
+    .required('Job fare is required')
+    .matches(/^\d+(\.\d+)?$/, 'Enter a valid number')
+    .test('not-only-dot-or-semicolon', 'Invalid value', value => {
+      if (!value) return false;
+      return !(value === '.' || value === ';');
+    }),
+
+  // driverFare: Yup.number()
+  //   .typeError('Driver fare must be a number')
+  //   .required('Driver fare is required')
+  //   .test('no-dot-semicolon', 'Dots and semicolons are not allowed', value => {
+  //     if (value === undefined || value === null) return true;
+  //     return !/[.;]/.test(value.toString());
+  //   })
+  driverFare: Yup.string()
+    .required('Driver fare is required')
+    .matches(/^\d+(\.\d+)?$/, 'Enter a valid number')
+    .test('not-only-dot-or-semicolon', 'Invalid value', value => {
+      if (!value) return false;
+      return !(value === '.' || value === ';');
+    })
+    .test(
+      'is-less-than-jobFare',
+      'Must be less than Job fare',
+      function (value) {
+        const {jobFare} = this.parent;
+        if (!value || !jobFare) return true;
+
+        const driverFareNum = parseFloat(value);
+        const jobFareNum = parseFloat(jobFare);
+
+        if (isNaN(driverFareNum) || isNaN(jobFareNum)) return false;
+
+        return driverFareNum < jobFareNum;
+      },
+    ),
+
   paymentOption: Yup.string().required('Payment option is required'),
   routes: Yup.array()
     .of(

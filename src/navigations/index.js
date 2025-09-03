@@ -1,9 +1,9 @@
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import routes from './routes';
 import Login from '../screens/Auth/Login.js';
 import EditAddDriver from '../screens/Driver/EditAddDriver';
-import { useEffect } from 'react';
-import { hideSplash } from 'react-native-splash-view';
+import {useEffect} from 'react';
+import {hideSplash} from 'react-native-splash-view';
 import JobAdd from '../screens/Job/JobAdd';
 import LocationAdd from '../screens/Job/LocationAdd';
 import MyBottomTabs from './MyBottomTabs';
@@ -21,92 +21,99 @@ import ChangePassword from '../screens/Accounts/ChangePassword';
 import AddAdress from '../screens/Job/AddAdress';
 import MapViewScreen from '../screens/Job/MapView';
 import Tracking from '../screens/Job/Tracking.js';
-import { storage } from '../functions/mmkv.js';
-import { setUser } from '../redux/reducers/userSlice.js';
-import { useDispatch } from 'react-redux';
+import {storage} from '../functions/mmkv.js';
+import {setUser} from '../redux/reducers/userSlice.js';
+import {useDispatch} from 'react-redux';
 import DriverTracking from '../screens/Job/DriverTracking/index.js';
 import Subscriptions from '../screens/Accounts/Subscriptions/index.js';
-import { INIT_WITHOUT_TOKEN } from '../DAL/init.js';
-import { setSettings } from '../redux/reducers/settingSlice.js';
+import {INIT_WITHOUT_TOKEN} from '../DAL/init.js';
+import {setSettings} from '../redux/reducers/settingSlice.js';
+import ExternalDriver from '../screens/Job/DriversList/externalDriver.js';
+import JobFilter from '../screens/Job/jobFilter/index.js';
+import JobHistory from '../screens/Accounts/JobHistory/index.js';
 
 const Stack = createNativeStackNavigator();
 
 const MainStack = () => {
-	const dispatch = useDispatch()
+  const dispatch = useDispatch();
 
+  const init = async () => {
+    try {
+      let token = storage.getString('token');
+      if (token) {
+        dispatch(setUser(JSON.parse(storage.getString('user'))));
+      }
 
-	const init = async () => {
+      let res = await INIT_WITHOUT_TOKEN();
+      if (res.code == 200) {
+        dispatch(
+          setSettings({
+            privacyURL: res?.dashboard?.privacy_policy,
+            termsURL: res?.dashboard?.terms_and_conditions,
+          }),
+        );
+      }
+    } catch (error) {
+      console.log('Error in init without token', error);
+    }
+  };
 
-		try {
+  useEffect(() => {
+    init();
+    setTimeout(() => {
+      hideSplash();
+    }, 300);
+  }, []);
 
-			let token = storage.getString("token");
-			if (token) {
-				dispatch(setUser(JSON.parse(storage.getString("user"))))
-			}
+  return (
+    <Stack.Navigator
+      initialRouteName={
+        storage.getString('token') ? routes.drawer : routes.login
+      }
+      // initialRouteName={routes.mapScreen}
+      screenOptions={{headerShown: false}}>
+      <Stack.Screen name={routes.login} component={Login} />
 
-			let res = await INIT_WITHOUT_TOKEN();
-			if (res.code == 200) {
-				dispatch(setSettings({
-					privacyURL: res?.dashboard?.privacy_policy,
-					termsURL: res?.dashboard?.terms_and_conditions,
-				}))
-			}
-		} catch (error) {
-			console.log("Error in init without token", error);
-		}
+      <Stack.Screen name={routes.forgotPass} component={ForgotPass} />
+      <Stack.Screen name={routes.OTP} component={OTP} />
+      <Stack.Screen name={routes.resetPass} component={ResetPass} />
 
+      <Stack.Screen name={routes.drawer} component={MyBottomTabs} />
+      <Stack.Screen name={routes.driverDetail} component={DriverDetails} />
+      <Stack.Screen name={routes.addEditDriver} component={EditAddDriver} />
+      <Stack.Screen name={routes.addJob} component={JobAdd} />
+      <Stack.Screen name={routes.addLocation} component={LocationAdd} />
 
+      <Stack.Screen name={routes.notification} component={Notification} />
+      <Stack.Screen name={routes.chats} component={Chats} />
 
+      <Stack.Screen name={routes.jobDetail} component={JobDetail} />
+      <Stack.Screen
+        name={routes.selectDriver}
+        component={DriversList}
+        options={{animation: 'none'}}
+      />
 
+      <Stack.Screen name={routes.editProfile} component={EditProfile} />
+      <Stack.Screen name={routes.webView} component={WebViewScreen} />
+      <Stack.Screen
+        name={routes.subscriptionsPlans}
+        component={Subscriptions}
+      />
 
+      <Stack.Screen name={routes.changePassword} component={ChangePassword} />
+      <Stack.Screen name={routes.addAddress} component={AddAdress} />
+      <Stack.Screen name={routes.mapScreen} component={MapViewScreen} />
+      <Stack.Screen name={routes.tracking} component={Tracking} />
+      <Stack.Screen name={routes.driverTracking} component={DriverTracking} />
+      <Stack.Screen
+        name={routes.addExternalDriver}
+        component={ExternalDriver}
+      />
+      <Stack.Screen name={routes.jobFilter} component={JobFilter} />
+      <Stack.Screen name={routes.jobHistory} component={JobHistory} />
+    </Stack.Navigator>
+  );
+};
 
-
-	}
-
-	useEffect(() => {
-		init()
-		setTimeout(() => {
-
-			hideSplash()
-
-		}, 300);
-	}, [])
-
-	return (
-		<Stack.Navigator
-			initialRouteName={storage.getString("token") ? routes.drawer : routes.login}
-			// initialRouteName={routes.mapScreen}
-			screenOptions={{ headerShown: false }}>
-			<Stack.Screen name={routes.login} component={Login} />
-
-			<Stack.Screen name={routes.forgotPass} component={ForgotPass} />
-			<Stack.Screen name={routes.OTP} component={OTP} />
-			<Stack.Screen name={routes.resetPass} component={ResetPass} />
-
-			<Stack.Screen name={routes.drawer} component={MyBottomTabs} />
-			<Stack.Screen name={routes.driverDetail} component={DriverDetails} />
-			<Stack.Screen name={routes.addEditDriver} component={EditAddDriver} />
-			<Stack.Screen name={routes.addJob} component={JobAdd} />
-			<Stack.Screen name={routes.addLocation} component={LocationAdd} />
-
-			<Stack.Screen name={routes.notification} component={Notification} />
-			<Stack.Screen name={routes.chats} component={Chats} />
-
-			<Stack.Screen name={routes.jobDetail} component={JobDetail} />
-			<Stack.Screen name={routes.selectDriver} component={DriversList}
-				options={{ animation: "none", }} />
-
-			<Stack.Screen name={routes.editProfile} component={EditProfile} />
-			<Stack.Screen name={routes.webView} component={WebViewScreen} />
-			<Stack.Screen name={routes.subscriptionsPlans} component={Subscriptions} />
-
-			<Stack.Screen name={routes.changePassword} component={ChangePassword} />
-			<Stack.Screen name={routes.addAddress} component={AddAdress} />
-			<Stack.Screen name={routes.mapScreen} component={MapViewScreen} />
-			<Stack.Screen name={routes.tracking} component={Tracking} />
-			<Stack.Screen name={routes.driverTracking} component={DriverTracking} />
-		</Stack.Navigator>
-	);
-}
-
-export default MainStack
+export default MainStack;

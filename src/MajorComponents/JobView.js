@@ -1,19 +1,23 @@
-import {View, Text, TouchableOpacity} from 'react-native';
-import React from 'react';
+import {View, Text, TouchableOpacity, Image, Alert} from 'react-native';
+import React, {useState} from 'react';
 import {useNavigation, useRoute} from '@react-navigation/native';
-import {bucketUrl, colors, icons, statusColors} from '../utils';
+import {bucketUrl, colors, fonts, icons, statusColors} from '../utils';
 import {Row, Flex} from '../UIComponents/FlexViews';
 import CircaleIconView from '../components/CircleIconView';
-import {Regular, Title, Description} from '../components/Typography';
+import {Regular, Title, Description, Heading} from '../components/Typography';
 import clipName from '../functions/clipName';
 import routes from '../navigations/routes';
 import dayjs from 'dayjs';
 import MyImage from '../components/MyImage';
 import UserImage from '../components/UserImage';
+import moreIcon from '../assets/icons/more.png';
+import {Menu, MenuDivider, MenuItem} from 'react-native-material-menu';
 
-const JobView = ({item, index, type, callback}) => {
+const JobView = ({item, index, type, callback, modalOpen}) => {
   const navigation = useNavigation();
+  const [selecteVisibleMenuId, setSelectedVisibleMenuId] = useState(null);
   const route = useRoute();
+  // console.log('ITEM', item);
 
   const divider = () => (
     <View
@@ -27,33 +31,109 @@ const JobView = ({item, index, type, callback}) => {
   );
 
   const firstPickup = item?.job_routes.find(x => x?.purpose == 'pickup');
+  const isMenuVisible = selecteVisibleMenuId == item._id;
 
+  const completedJobAlert = jobId => {
+    console.log('JOB ID', jobId);
+    Alert.alert('Completed', 'Are you sure you want to complete the job?', [
+      {text: 'Ok'},
+      {text: 'Yes'},
+    ]);
+  };
   const driverView = () => {
     return (
-      <View style={{
-        backgroundColor: colors.primaryLight,
-        padding: 10,
-        borderRadius: 10,
-        borderWidth: 1,
-        borderColor: colors.primary + '22',
-        marginTop: 10,
-      }}>
+      <View
+        style={{
+          backgroundColor: colors.primaryLight,
+          padding: 10,
+          borderRadius: 10,
+          borderWidth: 1,
+          borderColor: colors.primary + '22',
+          marginTop: 10,
+        }}>
         <Row alignItems="center">
-          <UserImage
-            image={item?.driver_info?.image}
-            name={item?.driver_info?.first_name }
-            size={30}
-            borderWidth={0}
-            borderColor={colors.primary}
-          />
+          {item?.driver_info && (
+            <UserImage
+              image={item?.driver_info?.image}
+              name={item?.driver_info?.first_name}
+              size={30}
+              borderWidth={0}
+              borderColor={colors.primary}
+            />
+          )}
 
           <Flex flex={1} ml={10}>
             <View>
-              <Regular color={colors.primary}>{item?.driver_info?.first_name + ' ' + item?.driver_info?.last_name }</Regular>
-              <Row alignItems="center">
-                <Regular fontFamily="S">{item?.vehicle_info?.make + " "  + item?.vehicle_info?.variant + " " + item?.vehicle_info?.model}</Regular>
-                <Description>({item?.vehicle_category_info?.name})</Description>
-              </Row>
+              {item?.is_manual ? (
+                <>
+                  <Title>Driver</Title>
+                  <Row alignItems="center" justifyContent="space-between">
+                    <View>
+                      <Regular color={colors.primary}>
+                        {item?.external_driver_info.name}
+                      </Regular>
+                      <Regular>
+                        {item?.external_driver_info.vehical_number}
+                      </Regular>
+                      {/* <Description>
+                        {item?.external_driver_info.address}
+                      </Description> */}
+                    </View>
+                    <View
+                      style={{
+                        paddingVertical: 3,
+                        paddingHorizontal: 5,
+                        borderRadius: 8,
+                        backgroundColor: '#FFFFFF',
+                      }}>
+                      <Regular style={colors.primary} fontFamily="S">
+                        {'External Driver'}
+                      </Regular>
+                    </View>
+                  </Row>
+                </>
+              ) : (
+                <>
+                  <Title>Driver</Title>
+                  <Regular color={colors.primary}>
+                    {item?.driver_info?.first_name +
+                      ' ' +
+                      item?.driver_info?.last_name}
+                  </Regular>
+                  <Row alignItems="center">
+                    <Regular fontFamily="S">
+                      {item?.vehicle_info?.make +
+                        ' ' +
+                        item?.vehicle_info?.variant +
+                        ' ' +
+                        item?.vehicle_info?.model}
+                    </Regular>
+                    <Description>
+                      ({item?.vehicle_category_info?.name})
+                    </Description>
+                  </Row>
+
+                  {/* {item?.action_info?.action_by == '1' &&
+                    // item?.job_status != 'live' &&
+                    type != 0 && (
+                      <Flex mt={12}>
+                        <View
+                          style={{
+                            width: 200,
+                            height: 25,
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            borderRadius: 8,
+                            backgroundColor: colors.white,
+                          }}>
+                          <Regular color={colors.black} fontFamily="S">
+                            Status {item?.job_status} by company
+                          </Regular>
+                        </View>
+                      </Flex>
+                    )} */}
+                </>
+              )}
             </View>
           </Flex>
 
@@ -75,7 +155,6 @@ const JobView = ({item, index, type, callback}) => {
       </View>
     );
   };
-
   return (
     <TouchableOpacity
       activeOpacity={0.8}
@@ -93,23 +172,128 @@ const JobView = ({item, index, type, callback}) => {
         borderRadius: 10,
         marginTop: 10,
       }}>
+      {/*=======manager update job status=======*/}
+      {(item?.job_status === 'live' ||
+        item?.job_status === 'assigned' ||
+        item?.job_status === 'pending' ||
+        item?.job_status === 'cancelled') && (
+        <View style={{position: 'absolute', right: 0}}>
+          <Menu
+            visible={isMenuVisible}
+            onRequestClose={() => setSelectedVisibleMenuId(null)}
+            anchor={
+              <TouchableOpacity
+                style={{
+                  width: 35,
+                  height: 40,
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                }}
+                onPress={() => setSelectedVisibleMenuId(item._id)}>
+                <Image
+                  source={require('../assets/icons/more.png')}
+                  style={{width: 20, height: 20}}
+                />
+              </TouchableOpacity>
+            }>
+            {item?.job_status !== 'assigned' &&
+              item?.job_status !== 'cancelled' &&
+              item?.job_status !== 'pending' && (
+                <MenuItem
+                  onPress={() => {
+                    {
+                      setSelectedVisibleMenuId(null);
+                      modalOpen(item._id, 'completed');
+                    }
+                  }}>
+                  <Regular fontSize={16}>Complete</Regular>
+                </MenuItem>
+              )}
+            <MenuDivider />
+            {item?.job_status !== 'pending' && item?.job_status !== 'live' && (
+              <MenuItem
+                onPress={() => {
+                  setSelectedVisibleMenuId(null);
+                  modalOpen(item._id, 'pending');
+                }}>
+                <Regular fontSize={16}>Pending</Regular>
+              </MenuItem>
+            )}
+
+            <MenuDivider />
+            {item?.job_status !== 'cancelled' && (
+              <MenuItem
+                onPress={() => {
+                  {
+                    setSelectedVisibleMenuId(null);
+                    modalOpen(item._id, 'cancelled');
+                  }
+                }}>
+                <Regular fontSize={16}>Cancel</Regular>
+              </MenuItem>
+            )}
+          </Menu>
+        </View>
+      )}
       {type == 0 && (
-        <Row justifyContent="center">
+        <Row justifyContent="center" style={{position: 'relative'}}>
           <View
             style={{
               backgroundColor: statusColors[item?.job_status]?.bg,
-              width: 100,
-              height: 20,
+              width: 120,
+              // height: 20,
               alignItems: 'center',
               borderBottomEndRadius: 5,
               borderBottomLeftRadius: 5,
+              paddingVertical: 2,
             }}>
             <Regular
+              fontFamily="S"
               color={statusColors[item?.job_status]?.text}
               style={{textTransform: 'capitalize'}}>
-              {item?.job_status}
+              {item?.job_status === 'waiting'
+                ? 'Waiting Approval'
+                : item?.job_status}
             </Regular>
+            {item?.action_info?.action_by == '1' && (
+              <Description style={{fontStyle: 'italic'}} color="#FFFFFF">
+                By Self
+              </Description>
+            )}
           </View>
+
+          {/*=======manager update job status, manual driver=======*/}
+
+          {/* {item?.is_manual && item?.job_status == 'assigned' && (
+            <View style={{position: 'absolute', right: 0}}>
+              <Menu
+                visible={isMenuVisible}
+                onRequestClose={() => setSelectedVisibleMenuId(null)}
+                anchor={
+                  <TouchableOpacity
+                    style={{
+                      width: 25,
+                      height: 30,
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                    }}
+                    onPress={() => setSelectedVisibleMenuId(item._id)}>
+                    <Image
+                      source={require('../assets/icons/more.png')}
+                      style={{width: 23, height: 23}}
+                    />
+                  </TouchableOpacity>
+                }>
+                <MenuItem
+                  onPress={() => {
+                    setSelectedVisibleMenuId(null);
+                    modalOpen(item._id);
+                  }}>
+                  Finish Job
+                </MenuItem>
+              </Menu>
+            </View>
+          )} */}
         </Row>
       )}
 
@@ -283,8 +467,8 @@ const JobView = ({item, index, type, callback}) => {
         ))}
       </View>
 
-
-      {item?.driver_info && driverView()}
+      {/* {item?.driver_info && driverView()} */}
+      {(item?.driver_info || item?.external_driver_info) && driverView()}
     </TouchableOpacity>
   );
 };
