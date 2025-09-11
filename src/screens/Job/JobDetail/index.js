@@ -325,19 +325,13 @@ const JobDetail = ({navigation, route}) => {
     }
   }
 
-  const pdfShareAlert = action => {
-    Alert.alert('Alert', `Are you sure you want to ${action} the PDF?`, [
+  const pdfShareAlert = () => {
+    Alert.alert('Alert', `Are you sure you want to download the PDF?`, [
       {text: 'No'},
       {text: 'Yes', onPress: createAndSharePDF},
     ]);
   };
-  const createAndSharePDF = async () => {
-    setLoader(true);
-    try {
-      // Initialize base64 icons before generating PDF
-      // await initializeBase64Icons();
-      const pdfHtml = `
-<!DOCTYPE html>
+  const pdfHtml = `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -380,11 +374,11 @@ const JobDetail = ({navigation, route}) => {
         font-weight: 700;
         margin: 0;
       }
-      h2 {
-        font-size: 14px;
-        font-weight: 600;
-        margin-bottom: 12px;
+      .card-heading {
+        font-size: 12px; /* Mobile-friendly font size */
+        font-weight: 700; /* Extra bold */
         color: #2c3e50;
+        margin-bottom: 12px;
         border-bottom: 1px solid #f0f0f0;
         padding-bottom: 6px;
       }
@@ -398,8 +392,30 @@ const JobDetail = ({navigation, route}) => {
         flex: 1;
         padding: 18px;
         border-radius: 10px;
-        
       }
+      
+      /* --- New Two-Column Grid Styles --- */
+      .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 20px;
+        margin-bottom: 10px;
+      }
+      .info-item h2 {
+        font-size: 7px; /* Smaller font size for headings */
+        font-weight: 600; /* Less bold font weight */
+        margin-bottom: 2px;
+        color: #2c3e50;
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .info-item p {
+        margin: 0;
+        font-size: 6px; /* Adjusted font size for data to be larger */
+        
+        color: #444;
+      }
+
       p {
         margin: 8px 0;
         font-size: 10px; /* Adjusted paragraph font size */
@@ -407,8 +423,8 @@ const JobDetail = ({navigation, route}) => {
       }
       .highlight {
         font-size: 11px;
-        font-weight: 600;
-        color: #2c3e50;
+        font-weight: 500;
+        color: #000;
       }
       /* --- IMPROVED FOOTER STYLES --- */
       .footer {
@@ -554,65 +570,135 @@ const JobDetail = ({navigation, route}) => {
       
       <div class="details-section">
         <div class="details-card">
-          <h2>Job Details</h2>
+          <div class="card-heading">Job Details</div>
+          <div class="info-grid">
           ${
             !!job?.name
-              ? `<p><span class="highlight">Job Name:</span> ${job?.name}</p>`
+              ? `<div class="info-item">
+              <h2>Job Fare (£)</h2>
+              <p>${job?.name}</p>
+            </div>`
               : ''
           }
-          <p><span class="highlight">Job Fare:</span> ${job?.job_fare}</p>
-          <p><span class="highlight">Driver Fare:</span> ${job?.driver_fare}</p>
-          <p><span class="highlight">Payment Method:</span> ${
-            job?.payment_method
-          }</p>
-          <p><span class="highlight">Status:</span> ${job?.job_status}</p>
-          ${
-            !!job?.description
-              ? `<p><span class="highlight">Detail:</span> ${job?.description}</p>`
-              : ''
-          }
+            <div class="info-item">
+              <h2>Job Fare (£)</h2>
+              <p>${job?.job_fare}</p>
+            </div>
+            <div class="info-item">
+              <h2>Driver's Fare (£)</h2>
+              <p>${job?.driver_fare}</p>
+            </div>
+            <div class="info-item">
+              <h2>Payment Type</h2>
+              <p>${
+                job?.payment_method
+                  ? job?.payment_method.charAt(0).toUpperCase() +
+                    job.payment_method.slice(1)
+                  : ''
+              }</p>
+            </div>
+            <div class="info-item">
+              <h2>Status</h2>
+              <p>${
+                job?.job_status == 'passenger_not_available'
+                  ? `No Show`
+                  : `${
+                      job?.job_status
+                        ? job.job_status.charAt(0).toUpperCase() +
+                          job.job_status.slice(1)
+                        : ''
+                    }`
+              }</p>
+            </div>
+            ${
+              !!job?.description
+                ? `<div class="info-item">
+              <h2>Description</h2>
+              <p${job?.description}</p>
+            </div>`
+                : ''
+            }
+            
+             <div class="info-item">
+              <h2>Date</h2>
+              <p>${dayjs(job?.createdAt).format('MMM DD, YYYY')}</p>
+
+            </div>
+          </div>
+          
         </div>
         
         ${
           job?.is_manual
             ? `
               <div class="details-card">
-                <h2>Driver Details</h2>
-                <p><span class="highlight">Name:</span> ${
-                  job?.external_driver_info?.name || ''
-                }</p>
-                <p><span class="highlight">Phone:</span> ${
-                  job?.external_driver_info?.contact_number || ''
-                }</p>
-                <p><span class="highlight">Vehicle Number:</span> ${
-                  job?.external_driver_info?.vehical_number || ''
-                }</p>
-                <p><span class="highlight">Address:</span> ${
-                  job?.external_driver_info?.address || ''
-                }</p>
+                <div class="card-heading">Driver Details</div>
+                <div class="info-grid">
+                  <div class="info-item">
+                    <h2>Name</h2>
+                    <p>${job?.external_driver_info?.name || ''}</p>
+                  </div>
+                  <div class="info-item">
+                    <h2>Phone</h2>
+                    <p>${job?.external_driver_info?.contact_number || ''}</p>
+                  </div>
+                  <div class="info-item">
+                    <h2>Vehicle</h2>
+                    <p>${job?.external_driver_info?.vehical_number || ''}</p>
+                  </div>
+                  <div class="info-item">
+                    <h2>Address</h2>
+                    <p>${job?.external_driver_info?.address || ''}</p>
+                  </div>
+                  <div class="info-item">
+                    <h2>Address</h2>
+                    <p>${job?.external_driver_info?.address || ''}</p>
+                  </div>
+                </div>
               </div>
             `
             : job?.driver_info && Object.keys(job?.driver_info).length > 0
             ? `
               <div class="details-card">
-                <h2>Driver Details</h2>
-                <p><span class="highlight">Name:</span> ${
-                  job?.driver_info?.first_name || ''
-                } ${job?.driver_info?.last_name || ''}</p>
-                ${
-                  !!job?.driver_info?.contact_number
-                    ? `<p><span class="highlight">Phone:</span> ${
-                        job?.driver_info?.contact_number || ''
-                      }</p>`
-                    : ''
-                }
-                ${
-                  !!job?.vehicle_category_info?.name
-                    ? `<p><span class="highlight">Car:</span> ${
-                        job?.vehicle_category_info?.name || ''
-                      }</p>`
-                    : ''
-                }
+                <div class="card-heading">Driver Details</div>
+                <div class="info-grid">
+                  <div class="info-item">
+                    <h2>Name</h2>
+                    <p>${job?.driver_info?.first_name || ''} ${
+                job?.driver_info?.last_name || ''
+              }</p>
+                  </div>
+                  ${
+                    !!job?.driver_info?.contact_number
+                      ? `
+                        <div class="info-item">
+                          <h2>Phone</h2>
+                          <p>${job?.driver_info?.contact_number || ''}</p>
+                        </div>
+                      `
+                      : ''
+                  }
+                  ${
+                    !!job?.vehicle_category_info?.name
+                      ? `
+                        <div class="info-item">
+                          <h2>Car</h2>
+                          <p>${job?.vehicle_category_info?.name || ''}</p>
+                        </div>
+                      `
+                      : ''
+                  }
+                </div>
+                  <div class="info-grid">
+                <div class="info-item">
+                    <h2>Email</h2>
+                    <p>${job?.driver_info?.email || ''}</p>
+                  </div>
+                  <div class="info-item">
+                    <h2>Address</h2>
+                    <p>${job?.driver_info?.address || ''}</p>
+                  </div>
+                  </div>
               </div>
             `
             : ''
@@ -703,13 +789,15 @@ const JobDetail = ({navigation, route}) => {
       <div class="footer">
         <p>Generated on ${dayjs().format('MMM DD, YYYY [at] h:mm A')}</p>
         <p>© ${new Date().getFullYear()} <span class="footer-company-name">${
-        job?.company_info?.name
-      }</span>. All rights reserved.</p>
+    job?.company_info?.name
+  }</span>. All rights reserved.</p>
       </div>
     </div>
   </body>
-</html>
-    `;
+</html>`;
+  const createAndSharePDF = async () => {
+    setLoader(true);
+    try {
       let options = {
         html: pdfHtml,
         fileName: 'Statement',
@@ -717,13 +805,14 @@ const JobDetail = ({navigation, route}) => {
       };
 
       let file = await RNHTMLtoPDF.convert(options);
+      console.log(file, 'file');
       if (Platform.OS === 'android') {
         try {
           let res = await ReactNativeBlobUtil.MediaCollection.copyToMediaStore(
             {
-              name: options.fileName + '.pdf', // name of the file
+              name: options.fileName + '.pdf',
               parentFolder: '',
-              mimeType: 'application/pdf', // MIME type of the file
+              mimeType: 'application/pdf',
             },
             'Download', // Media Collection to store the file in ("Audio" | "Image" | "Video" | "Download")
             file.filePath, // Path to the file being copied in the apps own storage
@@ -747,15 +836,11 @@ const JobDetail = ({navigation, route}) => {
         } catch (e) {
           console.log(e, 'android error copy');
         }
-      }
-      if (Platform.OS == 'ios') {
+      } else if (Platform.OS == 'ios') {
         console.log('ios______');
         try {
           const shareOptions = {
-            title: 'Share PDF',
-            message: 'Here is my statement PDF',
             url: `file://${file.filePath}`,
-            social: share.Social.WHATSAPP,
           };
           await share.open(shareOptions);
 
@@ -1311,19 +1396,33 @@ const JobDetail = ({navigation, route}) => {
                     </Regular>
                   </Flex>
                 </Row>
-                <TouchableOpacity
-                  onPress={() =>
-                    pdfShareAlert(Platform.OS === 'ios' ? 'share' : 'download')
-                  }
+                {/* <TouchableOpacity
                   style={{
                     height: 25,
                     justifyContent: 'center',
                     alignItems: 'center',
                   }}>
                   <Regular color={colors.primary} fontFamily="B" underlined>
-                    Download Pdf
+                    PDF
                   </Regular>
-                </TouchableOpacity>
+                  <Row style={{gap: 10}} alignItems="center">
+                    <TouchableOpacity
+                      style={__styles.btn_wrapper}
+                      onPress={() =>
+                        navigation.navigate(routes.prereviewPdf, {
+                          title: 'PDF Prereview',
+                          url: pdfHtml,
+                        })
+                      }>
+                      {icons.eyeOpen(colors.icon, 16)}
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={__styles.btn_wrapper}
+                      onPress={() => pdfShareAlert()}>
+                      {icons.download(colors.icon, 16)}
+                    </TouchableOpacity>
+                  </Row>
+                </TouchableOpacity> */}
               </Row>
 
               {cancelReasonView()}
@@ -1355,6 +1454,47 @@ const JobDetail = ({navigation, route}) => {
               {!!job?.description &&
                 detailView(icons.pound, 'Detail', job?.description, false)}
               {/* {detailView(icons.pound, 'Detail', job?.description, false)} */}
+
+              <Flex mt={10}>
+                {/* <Row marginTop={10} alignItems="center"> */}
+
+                <Regular fontSize={12} fontFamily="B">
+                  Pdf
+                </Regular>
+
+                <Row marginTop={5} style={{gap: 10}} alignItems="center">
+                  <TouchableOpacity
+                    style={__styles.btn_wrapper}
+                    onPress={() =>
+                      navigation.navigate(routes.prereviewPdf, {
+                        title: 'PDF Preview',
+                        url: pdfHtml,
+                      })
+                    }>
+                    <Row alignItems="center">
+                      {icons.eyeOpen(colors.secondary, 14)}
+                      <Flex ml={5}>
+                        <Description fontFamily="B" color={colors.secondary}>
+                          Preview
+                        </Description>
+                      </Flex>
+                    </Row>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={[__styles.btn_wrapper, {marginLeft: 10}]}
+                    onPress={() => pdfShareAlert()}>
+                    <Row alignItems="center">
+                      {icons.download(colors.secondary, 14)}
+                      <Flex ml={2}>
+                        <Description fontFamily="B" color={colors.secondary}>
+                          Download
+                        </Description>
+                      </Flex>
+                    </Row>
+                  </TouchableOpacity>
+                </Row>
+                {/* </Row> */}
+              </Flex>
             </View>
 
             <Row marginTop={15}>
@@ -1602,8 +1742,6 @@ const JobDetail = ({navigation, route}) => {
   );
 };
 
-export default JobDetail;
-
 const optionList = () => [
   {
     title: 'Cancel',
@@ -1621,4 +1759,15 @@ const optionList = () => [
     icon: () => icons.trashFilled(colors.icon),
     value: 'delete',
   },
+  {
+    title: 'Preview Pdf',
+    icon: () => icons.eyeOpen(colors.icon),
+    value: 'preview',
+  },
+  {
+    title: 'Download Pdf',
+    icon: () => icons.download(colors.icon),
+    value: 'download',
+  },
 ];
+export default JobDetail;

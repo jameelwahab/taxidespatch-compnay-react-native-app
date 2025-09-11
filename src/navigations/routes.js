@@ -37,6 +37,7 @@ const routes = {
   jobFilter: 'JOB_FILTER_SCREEN',
   jobHistory: 'JOB_HISTORY_SCREEN',
   companySetting: 'COMPANY_SETTING_SCREEN',
+  prereviewPdf: 'PREREVIEW_PDF_SCREEN',
 };
 
 export default routes;

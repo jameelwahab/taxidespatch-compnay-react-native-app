@@ -58,8 +58,8 @@ const CompanySetting = ({navigation}) => {
           console.log(val, 'Value_____');
           const company_settings = {
             radius: Number(val.radius),
-            waitingTime: Number(val.waitingTime) * 60,
-            no_show_remarks_time: Number(val.remarksTime) * 60,
+            waitingTime: Number(val.waitingTime),
+            no_show_remarks_time: Number(val.remarksTime),
           };
           console.log(company_settings, 'compant settings_____');
 
@@ -84,19 +84,17 @@ const CompanySetting = ({navigation}) => {
         console.log(settings, 'setting______');
 
         if (settings) {
-          const waitingMinutes = settings.waitingTime
-            ? Math.floor(settings.waitingTime / 60)
-            : 60;
-
-          const noShowRemarksTime = settings.no_show_remarks_time
-            ? Math.floor(settings.no_show_remarks_time / 60)
-            : 60;
-
-          console.log(waitingMinutes, noShowRemarksTime, '_________');
-
-          setFieldValue('waitingTime', waitingMinutes.toString());
+          setFieldValue(
+            'waitingTime',
+            settings.waitingTime ? settings.waitingTime.toString() : '60',
+          );
           setFieldValue('radius', (settings.radius || 100).toString());
-          setFieldValue('remarksTime', noShowRemarksTime.toString());
+          setFieldValue(
+            'remarksTime',
+            settings.no_show_remarks_time
+              ? settings.no_show_remarks_time.toString()
+              : '60',
+          );
         }
       }
     } finally {

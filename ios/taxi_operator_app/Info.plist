@@ -103,6 +103,8 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
   <key>UIFileSharingEnabled</key>
-    <true/>
+  <true/>
+  <key>LSSupportsOpeningDocumentsInPlace</key>
+  <true/>
 </dict>
 </plist>

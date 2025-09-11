@@ -72,6 +72,13 @@ export const icons = {
     />
   ),
 
+  download: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/download.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
+
   lock: (color = colors.icon, size = 20) => (
     <Feather name="lock" size={size} color={color} />
   ),
