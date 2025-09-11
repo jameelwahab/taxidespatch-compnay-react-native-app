@@ -577,7 +577,7 @@ const JobDetail = ({navigation, route}) => {
                ${
                  !!job?.description
                    ? `<div class="info-item">
-                <h2>Description</h2>
+                <h2>Detail</h2>
                 <p>${job?.description}</p>
               </div>`
                    : ''
