@@ -253,6 +253,8 @@ const JobView = ({item, index, type, callback, modalOpen}) => {
               style={{textTransform: 'capitalize'}}>
               {item?.job_status === 'waiting'
                 ? 'Waiting Approval'
+                : item?.job_status == 'passenger_not_available'
+                ? 'No Show'
                 : item?.job_status}
             </Regular>
             {item?.action_info?.action_by == '1' && (
@@ -311,7 +313,7 @@ const JobView = ({item, index, type, callback, modalOpen}) => {
           <Row style={{}} alignItems="center" justifyContent="space-between">
             <Flex flex={1}>
               {/* <View style={{ backgroundColor: colors.lightBG, borderRadius: 10, padding: 5, }}> */}
-              <Regular fontFamily="B">Price</Regular>
+              <Regular fontFamily="B">Pay Type</Regular>
               <Row marginTop={5} alignItems="center">
                 <CircaleIconView
                   icon={() => icons.money(colors.primary, 8)}
@@ -332,7 +334,7 @@ const JobView = ({item, index, type, callback, modalOpen}) => {
             {divider()}
 
             <Flex flex={1} ml={10}>
-              <Regular fontFamily="b">Fare</Regular>
+              <Regular fontFamily="b">Job Fare</Regular>
               <Row marginTop={5} alignItems="center">
                 <CircaleIconView
                   icon={() => icons.pound(colors.primary, 10)}
@@ -405,29 +407,42 @@ const JobView = ({item, index, type, callback, modalOpen}) => {
                 <Regular fontFamily="b">Luggage</Regular>
               </Row>
               <Row marginTop={5}>
-                <Row style={{paddingRight: 15}}>
+                <Row style={{paddingRight: 5}}>
                   <CircaleIconView
                     icon={() => icons.handBag(colors.dropPointer, 8)}
                     color={colors.dropPointer}
                     size={15}
                   />
-                  <Description style={{marginLeft: 5}}>
+                  <Description style={{marginLeft: 2}}>
+                    {item?.job_routes.reduce(
+                      (total, item) => total + item?.number_of_handbags,
+                      0,
+                    )}
+                  </Description>
+                </Row>
+
+                <Row style={{paddingRight: 5}}>
+                  <CircaleIconView
+                    icon={() => icons.travelBag(colors.dropPointer, 8)}
+                    color={colors.dropPointer}
+                    size={15}
+                  />
+                  <Description style={{marginLeft: 2}}>
                     {item?.job_routes.reduce(
                       (total, item) => total + item?.number_of_big_bags,
                       0,
                     )}
                   </Description>
                 </Row>
-
                 <Row>
                   <CircaleIconView
                     icon={() => icons.luggage(colors.dropPointer, 8)}
                     color={colors.dropPointer}
                     size={15}
                   />
-                  <Description style={{marginLeft: 5}}>
+                  <Description style={{marginLeft: 2}}>
                     {item?.job_routes.reduce(
-                      (total, item) => total + item?.number_of_handbags,
+                      (total, item) => total + item?.number_of_xl_bags || 0,
                       0,
                     )}
                   </Description>

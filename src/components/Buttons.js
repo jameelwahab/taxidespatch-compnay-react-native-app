@@ -138,7 +138,11 @@ export const IconsBtnWithTitle = ({
       <Row alignItems="center">
         {icon()}
         {!!title && (
-          <Regular color={colors.white} fontFamily="b" style={{marginLeft: 5}}>
+          <Regular
+            color={colors.white}
+            fontSize={12}
+            fontFamily="b"
+            style={{marginLeft: 5}}>
             {title}
           </Regular>
         )}

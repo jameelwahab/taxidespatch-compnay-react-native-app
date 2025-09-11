@@ -32,6 +32,7 @@ import {showErrorToast} from '../../../functions/showToast';
 
 const LocationAdd = ({navigation, route}) => {
   const data = route?.params?.data;
+  console.log('data_____', data);
   const index = route?.params?.index;
   const [loader, setLoader] = useState(false);
   const [addressList, setAddressList] = useState([]);
@@ -91,6 +92,7 @@ const LocationAdd = ({navigation, route}) => {
             number_of_children: values?.childs,
             number_of_handbags: values?.handsBags,
             number_of_big_bags: values?.bigBags,
+            number_of_xl_bags: values?.extraLargeBags,
             contact_number: values?.numnber
               ? values?.countryCode + values?.numnber
               : '',
@@ -136,6 +138,7 @@ const LocationAdd = ({navigation, route}) => {
         childs: data?.number_of_children || 0,
         handsBags: data?.number_of_handbags || 0,
         bigBags: data?.number_of_big_bags || 0,
+        extraLargeBags: data?.number_of_xl_bags || 0,
         numnber: data?.contact_number || '',
         notes: data?.note || '',
         countryCode: '',
@@ -267,9 +270,15 @@ const LocationAdd = ({navigation, route}) => {
               />
               <View style={{height: 10}} />
               <CounterView
-                label="Big Bags"
+                label="Large Bags"
                 val={values?.bigBags}
                 onValChange={val => setFieldValue('bigBags', val)}
+              />
+              <View style={{height: 10}} />
+              <CounterView
+                label="Extra Large Bags"
+                val={values?.extraLargeBags}
+                onValChange={val => setFieldValue('extraLargeBags', val)}
               />
             </View>
           )}
@@ -303,6 +312,7 @@ const LocationAdd = ({navigation, route}) => {
         </MyKeyboardAvoidingView>
 
         <MyCalender
+          minimum={true}
           ref={ref_calender}
           onDateSelected={(date, type) =>
             setFieldValue(type, dayjs(date).format('DD-MM-YYYY'))
@@ -328,7 +338,19 @@ export default LocationAdd;
 const pickupValidationSchema = Yup.object().shape({
   address: Yup.string().required('Pickup address is required'),
   date: Yup.string().required('Date is required'),
-  time: Yup.string().required('Time is required'),
+  // time: Yup.string().required('Time is required'),
+  time: Yup.string()
+    .required('Time is required')
+    .test('is-future-time', 'Past time is not allowed', function (value) {
+      const {date} = this.parent;
+      if (!value || !date) return true;
+
+      const selectedDateTime = dayjs(`${date} ${value}`, 'DD-MM-YYYY h:mm a');
+      const now = dayjs();
+
+      return selectedDateTime.isSame(now) || selectedDateTime.isAfter(now);
+    }),
+
   adults: Yup.number().required('Adults is required'),
   childs: Yup.number().required('Childs is required'),
   handsBags: Yup.number().required('Hands Bags is required'),

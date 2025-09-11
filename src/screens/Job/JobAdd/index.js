@@ -31,7 +31,7 @@ import {__styles} from './__styles';
 const JobAdd = ({navigation, route}) => {
   const job = route?.params?.job;
   const {callback} = route?.params;
-  console.log('call back', callback);
+  console.log('job____', job);
   const ref_options = useRef();
   const width = useWindowDimensions().width;
   const ref_car_selection = useRef(null);
@@ -72,6 +72,7 @@ const JobAdd = ({navigation, route}) => {
       }
       showSuccessToast(res?.message);
       navigation.goBack();
+      // navigation.navigate(routes.jobDetail, {jobId: res?.job?._id});
       setLoading(false);
     } else {
       setLoading(false);
@@ -122,6 +123,7 @@ const JobAdd = ({navigation, route}) => {
                   number_of_children: item?.number_of_children,
                   number_of_handbags: item?.number_of_handbags,
                   number_of_big_bags: item?.number_of_big_bags,
+                  number_of_xl_bags: item?.number_of_xl_bags,
                   contact_number: item?.contact_number,
                   note: item?.note || '',
                 };
@@ -146,6 +148,7 @@ const JobAdd = ({navigation, route}) => {
 
   useEffect(() => {
     if (route?.params?.route) {
+      console.log('data______', route?.params?.route);
       if (route?.params?.index || route?.params?.index == 0) {
         values?.routes?.splice(route?.params?.index, 1, route?.params?.route);
         setFieldValue('routes', values?.routes);
@@ -549,11 +552,27 @@ const JobAdd = ({navigation, route}) => {
                             </Flex>
                           </Row>
                         )}
+                        {!!item?.number_of_handbags && (
+                          <Row style={{marginLeft: 10}} alignItems="center">
+                            <CircleIconView
+                              icon={() => icons.handBag(colors.dropPointer, 10)}
+                              color={colors.dropPointer}
+                              size={18}
+                            />
+                            <Flex ml={2}>
+                              <Regular fontFamily="M" color={colors.primary}>
+                                {item?.number_of_handbags}
+                              </Regular>
+                            </Flex>
+                          </Row>
+                        )}
 
                         {!!item?.number_of_big_bags && (
                           <Row style={{marginLeft: 10}} alignItems="center">
                             <CircleIconView
-                              icon={() => icons.luggage(colors.dropPointer, 10)}
+                              icon={() =>
+                                icons.travelBag(colors.dropPointer, 10)
+                              }
                               color={colors.dropPointer}
                               size={18}
                             />
@@ -565,16 +584,16 @@ const JobAdd = ({navigation, route}) => {
                           </Row>
                         )}
 
-                        {!!item?.number_of_handbags && (
+                        {!!item?.number_of_xl_bags && (
                           <Row style={{marginLeft: 10}} alignItems="center">
                             <CircleIconView
-                              icon={() => icons.handBag(colors.dropPointer, 10)}
+                              icon={() => icons.luggage(colors.dropPointer, 10)}
                               color={colors.dropPointer}
                               size={18}
                             />
                             <Flex ml={2}>
                               <Regular fontFamily="M" color={colors.primary}>
-                                {item?.number_of_handbags}
+                                {item?.number_of_xl_bags}
                               </Regular>
                             </Flex>
                           </Row>

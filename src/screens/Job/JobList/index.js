@@ -53,6 +53,7 @@ const JobList = ({navigation, route}) => {
     {title: 'Waiting Approval', type: 'waiting'},
     {title: 'Live', type: 'live'},
     {title: 'Completed', type: 'completed'},
+    {title: 'No Show', type: 'passenger_not_available'},
     {title: 'Cancelled', type: 'cancelled'},
   ]);
   const [loaders, setLoaders] = useState({
@@ -366,7 +367,7 @@ const JobList = ({navigation, route}) => {
               </Regular>
 
               <Description color={active ? colors.white : 'gray'}>
-                {item?.count}
+                {item?.count || '0'}
               </Description>
             </Pressable>
           );

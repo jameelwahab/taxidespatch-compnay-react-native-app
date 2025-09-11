@@ -36,6 +36,7 @@ const routes = {
   addExternalDriver: 'ADD_EXTERNAL_DRIVER_SCREEN',
   jobFilter: 'JOB_FILTER_SCREEN',
   jobHistory: 'JOB_HISTORY_SCREEN',
+  companySetting: 'COMPANY_SETTING_SCREEN',
 };
 
 export default routes;

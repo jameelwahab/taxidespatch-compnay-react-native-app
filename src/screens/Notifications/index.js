@@ -42,8 +42,6 @@ const Notification = ({navigation}) => {
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [pagination, setPagination] = useState(false);
-  const [pressed, setPressed] = useState(false);
-  console.log(user);
 
   //   render notification list
   const __notificationlist = ({item}) => {

@@ -55,6 +55,11 @@ const Accounts = ({navigation}) => {
       action: () => navigation.navigate(routes.jobHistory),
     },
     {
+      title: 'Company Settings',
+      icon: icons.setting,
+      action: () => navigation.navigate(routes.companySetting),
+    },
+    {
       title: 'Term of Use',
       icon: icons.shield,
       action: () =>

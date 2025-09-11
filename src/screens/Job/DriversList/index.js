@@ -21,21 +21,28 @@ import MyImage from '../../../components/MyImage';
 import avatar from '../../../assets/icons/avatar.png';
 import {useFocusEffect} from '@react-navigation/native';
 import MyRefreshControl from '../../../components/MyRefreshControl';
+import EmptyView from '../../../components/EmptyView';
+import {SlideInRight} from 'react-native-reanimated';
 
 const Driver = ({navigation, route}) => {
-  const {jobId} = route?.params;
-  console.log('job id', jobId);
+  const {jobId, catId, driverId} = route?.params;
+  console.log('driver__', driverId);
   const [selectedDriver, setSelectedDriver] = useState(null);
   const [drivers, setDrivers] = useState([]);
   const [loader, setLoader] = useState(false);
+  console.log(selectedDriver, 'selectedDriver_____');
 
   const getDrivers = async refresh => {
     if (!refresh) {
       setLoader(true);
     }
-    const res = await FETCH_ACTIVE_DRIVERS_FOR_JOB({navigation});
+    const res = await FETCH_ACTIVE_DRIVERS_FOR_JOB({navigation, cetId: catId});
     if (res?.code == 200) {
       setDrivers(res?.drivers);
+      if (!!driverId) {
+        const assignedDriver = res.drivers.find(el => el.user_id == driverId);
+        setSelectedDriver(assignedDriver);
+      }
     }
     setLoader(false);
   };
@@ -81,6 +88,7 @@ const Driver = ({navigation, route}) => {
             <MyRefreshControl onRefresh={() => getDrivers(true)} />
           }
           ItemSeparatorComponent={<View style={{height: 10}} />}
+          ListEmptyComponent={!loader && <EmptyView />}
           numColumns={2}
           style={{paddingTop: 10}}
           showsVerticalScrollIndicator={false}

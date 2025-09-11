@@ -58,6 +58,12 @@ export const icons = {
       style={{width: size, height: size, tintColor: color}}
     />
   ),
+  setting: (color = colors.icon, size = 20) => (
+    <Image
+      source={require('../assets/icons/setting.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
 
   notification: (color = colors.white, size = 20) => (
     <Image
@@ -272,9 +278,21 @@ export const icons = {
       style={{height: size, width: size, tintColor: color}}
     />
   ),
+  travelBag: (color = colors.icons, size = 20) => (
+    <Image
+      source={require('../assets/icons/travel-bag.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
 
   seat: (color = colors.icons, size = 20) => (
     <MaterialCommunityIcons name="car-seat" color={color} size={size} />
+  ),
+  category: (color = colors.icons, size = 20) => (
+    <Image
+      source={require('../assets/icons/vehicle-inspection.png')}
+      style={{tintColor: color, width: size, height: size}}
+    />
   ),
   loading: (color = colors.icons, size = 20) => (
     <MaterialCommunityIcons name="loading" color={color} size={size} />

@@ -10,6 +10,8 @@ import {
   ImageBackground,
   Linking,
   Dimensions,
+  Share,
+  Platform,
 } from 'react-native';
 import React, {useEffect, useRef, useState} from 'react';
 import RootView from '../../../components/RootView';
@@ -47,12 +49,146 @@ import {showSuccessToast} from '../../../functions/showToast';
 import MyImage from '../../../components/MyImage';
 import {status} from '../../../utils/constant';
 import MapView, {Marker} from 'react-native-maps';
-import Modal from 'react-native-modal';
 import CancelModal from './CancelModal';
 import isArray from '../../../functions/isArray';
 import ImageZoomer from '../../../components/ImageZoomer';
 import {SEND_JOB_REQUEST} from '../../../DAL/jobs';
 import UserAvatar from '../../../components/UserAvatar';
+import RNHTMLtoPDF from 'react-native-html-to-pdf';
+import share from 'react-native-share';
+import ReactNativeBlobUtil from 'react-native-blob-util';
+import {viewDocument} from '@react-native-documents/viewer';
+import RNFS from 'react-native-fs';
+
+const {logo} = require('../../../assets/base64/logo');
+const {menIcon} = require('../../../assets/base64/menIcon');
+const {boyIcon} = require('../../../assets/base64/boyIcon');
+const {bagIcon} = require('../../../assets/base64/bagIcon');
+const {smLuggageIcon} = require('../../../assets/base64/smLuggageIcon');
+const {lgLuggageIcon} = require('../../../assets/base64/lgLuggageIcon');
+import adult from '../../../assets/icons/man.png';
+import handBag from '../../../assets/icons/handbag.png';
+import travelBag from '../../../assets/icons/luggage2.png';
+import luggage from '../../../assets/icons/luggage1.png';
+import child from '../../../assets/icons/boy.png';
+
+// Convert images to base64 for PDF generation (robust for Android/iOS)
+const getBase64FromAsset = async asset => {
+  try {
+    const assetSource = Image.resolveAssetSource(asset);
+    const uri = assetSource?.uri;
+
+    if (!uri) {
+      console.log('Asset URI is not available.');
+      return '';
+    }
+
+    // Android: Use readFileRes as it's designed for resource URIs
+    if (Platform.OS === 'android') {
+      // Get the resource name (e.g., 'logo' from 'logo.png')
+      const resourceName = assetSource.uri.split('/').pop().split('.')[0];
+      console.log(resourceName, 'resourceName');
+      try {
+        const base64 = await RNFS.readFileRes(resourceName, 'base64');
+        const mimeType = resourceName.toLowerCase().endsWith('png')
+          ? 'image/png'
+          : 'image/jpeg';
+        return `data:${mimeType};base64,${base64}`;
+      } catch (e) {
+        console.log('RNFS.readFileRes failed:', e);
+      }
+    }
+
+    // iOS & other cases: Try to read from the resolved URI directly
+    if (uri.startsWith('file://')) {
+      const base64 = await RNFS.readFile(uri.replace('file://', ''), 'base64');
+      const mimeType = uri.toLowerCase().endsWith('png')
+        ? 'image/png'
+        : 'image/jpeg';
+      return `data:${mimeType};base64,${base64}`;
+    }
+
+    // Fallback for network or other URIs
+    console.log('Falling back to direct URI:', uri);
+    return uri;
+  } catch (error) {
+    console.log('Error converting asset to base64:', error);
+    return Image.resolveAssetSource(asset)?.uri;
+  }
+
+  // try {
+  //   const assetSource = Image.resolveAssetSource(asset);
+  //   const uri = assetSource?.uri || '';
+  //   // console.log('Converting asset to base64:', uri);
+
+  //   const isPng = uri.toLowerCase().includes('.png');
+  //   const mimeType = isPng ? 'image/png' : 'image/jpeg';
+
+  //   // iOS and some Android builds provide a file:// URI which can be read directly
+  //   if (uri.startsWith('file://')) {
+  //     const base64 = await RNFS.readFile(uri.replace('file://', ''), 'base64');
+  //     return `data:${mimeType};base64,${base64}`;
+  //   }
+
+  //   // Android drawable resource URI (res:/ or android.resource://)
+  //   // Try RNFS.readFileRes with the resource name when possible
+  //   if (uri.startsWith('res:/') || uri.startsWith('android.resource://')) {
+  //     // Derive a plausible resource name (without extension) from the last path segment
+  //     const last = uri.split('/').pop() || '';
+  //     const resourceCandidate = last.replace(/\.[a-zA-Z0-9]+$/, '');
+  //     try {
+  //       const base64 = await RNFS.readFileRes(resourceCandidate);
+  //       return `data:${mimeType};base64,${base64}`;
+  //     } catch (e) {
+  //       console.log('readFileRes fallback failed for', resourceCandidate, e);
+  //     }
+  //   }
+
+  //   // Some Android builds return asset:/ URIs; try reading via BlobUtil as a last resort
+  //   try {
+  //     const base64 = await ReactNativeBlobUtil.fs.readFile(uri, 'base64');
+  //     return `data:${mimeType};base64,${base64}`;
+  //   } catch (e2) {
+  //     console.log('BlobUtil read fallback failed for', uri, e2);
+  //   }
+
+  //   // Final fallback: return the resolved URI (RNHTMLtoPDF may handle on iOS)
+  //   return uri;
+  // } catch (error) {
+  //   console.log('Error converting asset to base64:', error);
+  //   return Image.resolveAssetSource(asset).uri;
+  // }
+};
+
+// Initialize base64 URIs
+let logoUri, childUri, adultUri, handBagUri, travelBagUri, luggageUri;
+
+// Convert all icons to base64
+const initializeBase64Icons = async () => {
+  try {
+    console.log('Initializing base64 icons for PDF generation...');
+    logoUri = logo;
+    childUri = await getBase64FromAsset(child);
+    adultUri = await getBase64FromAsset(adult);
+    handBagUri = await getBase64FromAsset(handBag);
+    travelBagUri = await getBase64FromAsset(travelBag);
+    luggageUri = await getBase64FromAsset(luggage);
+
+    console.log('Base64 icons initialized successfully');
+    console.log('Logo URI type:', logoUri?.substring(0, 20));
+    console.log('Child URI type:', childUri?.substring(0, 20));
+  } catch (error) {
+    console.log('Error initializing base64 icons:', error);
+    // Fallback to original URIs if base64 conversion fails
+    // logoUri = Image.resolveAssetSource(logo).uri;
+    // childUri = Image.resolveAssetSource(child).uri;
+    // adultUri = Image.resolveAssetSource(adult).uri;
+    // handBagUri = Image.resolveAssetSource(handBag).uri;
+    // travelBagUri = Image.resolveAssetSource(travelBag).uri;
+    // luggageUri = Image.resolveAssetSource(luggage).uri;
+    console.log('Using fallback URIs for icons');
+  }
+};
 
 const imageSize = (Dimensions.get('window').width - 55) / 4;
 const JobDetail = ({navigation, route}) => {
@@ -174,6 +310,468 @@ const JobDetail = ({navigation, route}) => {
     }, 400);
   };
 
+  async function fileToBase64(filePath) {
+    try {
+      // filePath must be absolute path e.g. "file:///storage/emulated/0/Download/myfile.pdf"
+      const base64Data = await ReactNativeBlobUtil.fs.readFile(
+        filePath,
+        'base64',
+      );
+      console.log(base64Data);
+      return base64Data;
+    } catch (err) {
+      console.log('Error converting file to base64:', err);
+      return null;
+    }
+  }
+
+  const pdfShareAlert = action => {
+    Alert.alert('Alert', `Are you sure you want to ${action} the PDF?`, [
+      {text: 'No'},
+      {text: 'Yes', onPress: createAndSharePDF},
+    ]);
+  };
+  const createAndSharePDF = async () => {
+    setLoader(true);
+    try {
+      // Initialize base64 icons before generating PDF
+      // await initializeBase64Icons();
+      const pdfHtml = `
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cabi Manager - Job Receipt</title>
+    <style>
+      body {
+        font-family: 'Roboto', 'Arial', sans-serif;
+        background-color: #f8f8f8; /* Softer background */
+        margin: 0;
+        padding: 0;
+        color: #444; /* Dark gray for main text */
+      }
+      .container {
+        width: 95%;
+        max-width: 900px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Subtle shadow for depth */
+      }
+      /* --- IMPROVED HEADER STYLES --- */
+      .header-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 25px; /* More space below header */
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e0e0e0;
+      }
+      .header-content img {
+        margin-right: 15px;
+        width: 32px;
+        height: 32px;
+      }
+      h1 {
+        color: #202F62;
+        font-size: 26px; /* Slightly larger for impact */
+        font-weight: 700;
+        margin: 0;
+      }
+      h2 {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: #2c3e50;
+        border-bottom: 1px solid #f0f0f0;
+        padding-bottom: 6px;
+      }
+      .details-section {
+        display: flex;
+        justify-content: space-between;
+        gap: 25px; /* More space between columns */
+        margin-bottom: 30px;
+      }
+      .details-card {
+        flex: 1;
+        padding: 18px;
+        border-radius: 10px;
+        
+      }
+      p {
+        margin: 8px 0;
+        font-size: 10px; /* Adjusted paragraph font size */
+        line-height: 1.5; /* Improved line spacing */
+      }
+      .highlight {
+        font-size: 11px;
+        font-weight: 600;
+        color: #2c3e50;
+      }
+      /* --- IMPROVED FOOTER STYLES --- */
+      .footer {
+        text-align: center;
+        margin-top: 40px;
+        padding-top: 15px;
+        border-top: 1px solid #e0e0e0;
+        font-size: 9px;
+        color: #999;
+      }
+      .footer-company-name {
+        font-weight: 600;
+        color: #555;
+      }
+      /* --- Route Section Styles --- */
+      .routes-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 20px;
+      }
+      .route-item {
+        display: flex;
+        align-items: stretch;
+        position: relative;
+      }
+      .route-item:not(:last-child)::before {
+        content: '';
+        position: absolute;
+        left: 9px;
+        top: 25px;
+        height: calc(100% - 25px);
+        width: 2px;
+        background-color: #ddd;
+      }
+      .route-timeline {
+        position: relative;
+        width: 20px;
+        margin-right: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .route-icon-circle {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 10px;
+        color: #fff;
+        z-index: 2;
+      }
+      .icon-a {
+        background: #4CAF50; /* Green */
+      }
+      .icon-b {
+        background: #F44336; /* Red */
+      }
+      .route-card {
+        flex: 1;
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 25px;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .route-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 5px;
+      }
+      .route-title {
+        font-weight: 600;
+        color: #2c3e50;
+        font-size: 12px;
+      }
+      .route-datetime {
+        color: #666; /* Subtler color */
+        font-size: 11px;
+        font-weight: 400;
+        white-space: nowrap;
+      }
+      .route-address {
+        font-size: 12px;
+        color: #333;
+        font-weight: 500;
+        margin-top: 7px;
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .route-contact, .route-note {
+        font-size: 11px;
+        color: #555;
+        margin-top: 5px;
+      }
+      .icon-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 15px;
+      }
+      .icon-item {
+        display: flex;
+        align-items: center;
+        font-size: 12px;
+        color: #555;
+      }
+      .icon-item img {
+        width: 15px;
+        height: 15px;
+        margin-right: 8px; /* Increased space */
+      }
+      .icon-item span {
+        font-weight: bold; /* Make the numbers bold */
+      }
+      @media print {
+        * {
+          -webkit-print-color-adjust: exact !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header-content">
+        <img src="${logo}" />
+        <h1>${job?.company_info?.name}</h1>
+      </div>
+      
+      <div class="details-section">
+        <div class="details-card">
+          <h2>Job Details</h2>
+          ${
+            !!job?.name
+              ? `<p><span class="highlight">Job Name:</span> ${job?.name}</p>`
+              : ''
+          }
+          <p><span class="highlight">Job Fare:</span> ${job?.job_fare}</p>
+          <p><span class="highlight">Driver Fare:</span> ${job?.driver_fare}</p>
+          <p><span class="highlight">Payment Method:</span> ${
+            job?.payment_method
+          }</p>
+          <p><span class="highlight">Status:</span> ${job?.job_status}</p>
+          ${
+            !!job?.description
+              ? `<p><span class="highlight">Detail:</span> ${job?.description}</p>`
+              : ''
+          }
+        </div>
+        
+        ${
+          job?.is_manual
+            ? `
+              <div class="details-card">
+                <h2>Driver Details</h2>
+                <p><span class="highlight">Name:</span> ${
+                  job?.external_driver_info?.name || ''
+                }</p>
+                <p><span class="highlight">Phone:</span> ${
+                  job?.external_driver_info?.contact_number || ''
+                }</p>
+                <p><span class="highlight">Vehicle Number:</span> ${
+                  job?.external_driver_info?.vehical_number || ''
+                }</p>
+                <p><span class="highlight">Address:</span> ${
+                  job?.external_driver_info?.address || ''
+                }</p>
+              </div>
+            `
+            : job?.driver_info && Object.keys(job?.driver_info).length > 0
+            ? `
+              <div class="details-card">
+                <h2>Driver Details</h2>
+                <p><span class="highlight">Name:</span> ${
+                  job?.driver_info?.first_name || ''
+                } ${job?.driver_info?.last_name || ''}</p>
+                ${
+                  !!job?.driver_info?.contact_number
+                    ? `<p><span class="highlight">Phone:</span> ${
+                        job?.driver_info?.contact_number || ''
+                      }</p>`
+                    : ''
+                }
+                ${
+                  !!job?.vehicle_category_info?.name
+                    ? `<p><span class="highlight">Car:</span> ${
+                        job?.vehicle_category_info?.name || ''
+                      }</p>`
+                    : ''
+                }
+              </div>
+            `
+            : ''
+        }
+      </div>
+
+      <div>
+        <div class="routes-header">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          Routes
+        </div>
+        ${job?.job_routes
+          ?.map(
+            (item, index) => `
+          <div class="route-item">
+            <div class="route-timeline">
+              <div class="route-icon-circle ${
+                item.purpose === 'pickup' ? 'icon-a' : 'icon-b'
+              }">
+                ${alphabets[index]}
+              </div>
+            </div>
+            <div class="route-card">
+              <div class="route-content">
+                <div class="route-header-row">
+                  <div class="route-title">${
+                    item.purpose === 'pickup'
+                      ? 'Pickup Location'
+                      : 'Drop-off Location'
+                  }</div>
+                  ${
+                    item.purpose === 'pickup'
+                      ? `<div class="route-datetime">${dayjs(item.date).format(
+                          'MMM DD, YYYY',
+                        )}, ${item.time}</div>`
+                      : ''
+                  }
+                </div>
+                <div class="route-address">
+                  <span>📍 ${item.location?.address || 'N/A'}</span>
+                </div>
+                ${
+                  item.contact_number
+                    ? `<div class="route-contact">Contact: ${item.contact_number}</div>`
+                    : ''
+                }
+                ${
+                  item.note
+                    ? `<div class="route-note">Note: ${item.note}</div>`
+                    : ''
+                }
+                ${
+                  item.purpose == 'pickup'
+                    ? `<div class="icon-group">
+                      <div class="icon-item">
+                        <img src="${menIcon}" /> 
+                        <span>${item?.number_of_adults}</span>
+                      </div>
+                      <div class="icon-item">
+                        <img src="${boyIcon}" />
+                        <span>${item?.number_of_children}</span>
+                      </div>
+                      <div class="icon-item">
+                        <img src="${bagIcon}" />
+                        <span>${item?.number_of_handbags}</span>
+                      </div>
+                      <div class="icon-item">
+                        <img src="${smLuggageIcon}" />
+                        <span>${item?.number_of_big_bags}</span>
+                      </div>
+                      <div class="icon-item">
+                        <img src="${lgLuggageIcon}" />
+                        <span>${item?.number_of_xl_bags}</span>
+                      </div>
+                    </div>`
+                    : ''
+                }
+              </div>
+            </div>
+          </div>
+        `,
+          )
+          .join('')}
+      </div>
+      <div class="footer">
+        <p>Generated on ${dayjs().format('MMM DD, YYYY [at] h:mm A')}</p>
+        <p>© ${new Date().getFullYear()} <span class="footer-company-name">${
+        job?.company_info?.name
+      }</span>. All rights reserved.</p>
+      </div>
+    </div>
+  </body>
+</html>
+    `;
+      let options = {
+        html: pdfHtml,
+        fileName: 'Statement',
+        directory: 'Documents',
+      };
+
+      let file = await RNHTMLtoPDF.convert(options);
+      if (Platform.OS === 'android') {
+        try {
+          let res = await ReactNativeBlobUtil.MediaCollection.copyToMediaStore(
+            {
+              name: options.fileName + '.pdf', // name of the file
+              parentFolder: '',
+              mimeType: 'application/pdf', // MIME type of the file
+            },
+            'Download', // Media Collection to store the file in ("Audio" | "Image" | "Video" | "Download")
+            file.filePath, // Path to the file being copied in the apps own storage
+          );
+          console.log(res, 'android success copy');
+          if (res) {
+            showSuccessToast('PDF download successfully!', 'Success');
+            const resolvedUri =
+              typeof res === 'string' ? res : res?.uri || res?.path;
+            if (resolvedUri) {
+              await viewDocument({
+                uri: resolvedUri,
+                mimeType: 'application/pdf',
+                headerTitle: options.fileName + '.pdf',
+                grantPermissions: 'read',
+              });
+            } else {
+              console.log('Could not resolve URI for viewer');
+            }
+          }
+        } catch (e) {
+          console.log(e, 'android error copy');
+        }
+      }
+      if (Platform.OS == 'ios') {
+        console.log('ios______');
+        try {
+          const shareOptions = {
+            title: 'Share PDF',
+            message: 'Here is my statement PDF',
+            url: `file://${file.filePath}`,
+            social: share.Social.WHATSAPP,
+          };
+          await share.open(shareOptions);
+
+          console.log('PDF shared successfully:', file.filePath);
+        } catch (error) {
+          console.log('Error while sharing:', error);
+        }
+      }
+    } catch (error) {
+      console.log('Error generating PDF:', error);
+      setLoader(false);
+    } finally {
+      setLoader(false);
+    }
+  };
+
   const detailView = (icon, title, value, isCapitalize = true) => {
     return (
       <Row marginTop={10} alignItems="center">
@@ -265,7 +863,7 @@ const JobDetail = ({navigation, route}) => {
                   job?.driver_info?.last_name}
               </Title>
               <Row alignItems="center">
-                <Regular fontSize={12} fontFamily="S">
+                <Regular fontSize={10} fontFamily="S" style={{}}>
                   {job?.vehicle_info?.make +
                     ' ' +
                     job?.vehicle_info?.variant +
@@ -273,7 +871,9 @@ const JobDetail = ({navigation, route}) => {
                     job?.vehicle_info?.model +
                     ' '}
                 </Regular>
-                <Description>({job?.vehicle_category_info?.name})</Description>
+                <Description fontSize={10}>
+                  ({job?.vehicle_category_info?.name})
+                </Description>
               </Row>
             </TouchableOpacity>
           </Flex>
@@ -293,9 +893,10 @@ const JobDetail = ({navigation, route}) => {
                 icon={() => icons.change(colors.white, 15)}
                 handlePress={() =>
                   navigation.navigate(routes?.selectDriver, {
-                    driver,
+                    driverId: job?.driver_info?._id,
                     onDriverSelect,
                     jobId,
+                    catId: job?.vehicle_category_info?._id,
                   })
                 }
                 title={'Change'}
@@ -346,6 +947,7 @@ const JobDetail = ({navigation, route}) => {
                     driver,
                     onDriverSelect,
                     jobId,
+                    catId: job?.vehicle_category_info?._id,
                   })
                 }
                 title={'Change'}
@@ -428,10 +1030,15 @@ const JobDetail = ({navigation, route}) => {
             style={{textTransform: 'capitalize'}}
             fontFamily="B"
             color={statusColors[job?.job_status]?.text}>
-            {job?.job_status == 'waiting'
+            {/* {job?.job_status == 'waiting'
               ? 'Waiting Approval'
-              : job?.job_status}
+              : job?.job_status} */}
             {/* {job?.job_status} */}
+            {job?.job_status === 'waiting'
+              ? 'Waiting Approval'
+              : job?.job_status == 'passenger_not_available'
+              ? 'No Show'
+              : job?.job_status}
           </Description>
           {job?.action_info?.action_by == '1' && (
             <Description
@@ -500,7 +1107,8 @@ const JobDetail = ({navigation, route}) => {
           </TouchableOpacity>
         </Flex>
 
-        {job?.job_status == 'completed' &&
+        {(job?.job_status == 'completed' ||
+          job?.job_status == 'passenger_not_available') &&
           (!!job?.feedback?.note || isArray(job?.feedback?.images)) &&
           jobCompletedView()}
 
@@ -611,7 +1219,9 @@ const JobDetail = ({navigation, route}) => {
         {isObject(job) ? (
           <ScrollView showsVerticalScrollIndicator={false}>
             {isObject(job?.driver_info) &&
-              (job?.job_status == 'live' || job?.job_status == 'completed') &&
+              (job?.job_status == 'live' ||
+                job?.job_status == 'completed' ||
+                job?.job_status == 'passenger_not_available') &&
               trackView()}
 
             {(isObject(job?.driver_info) ||
@@ -665,6 +1275,7 @@ const JobDetail = ({navigation, route}) => {
                       navigation.navigate(routes?.selectDriver, {
                         onDriverSelect,
                         jobId,
+                        catId: job?.vehicle_category_info?._id,
                       })
                     }
                     style={__styles.addView}>
@@ -682,8 +1293,12 @@ const JobDetail = ({navigation, route}) => {
             </Flex>
 
             <View style={__styles.taskView}>
-              <Title fontSize={20}>{job?.name}</Title>
-              <Row marginTop={5} alignItems="center">
+              {!!job?.name && <Title fontSize={20}>{job?.name}</Title>}
+
+              <Row
+                marginTop={5}
+                alignItems="center"
+                justifyContent="space-between">
                 <Row alignItems="center">
                   {icons.clock(colors.secondary, 15)}
                   <Flex ml={3}>
@@ -696,6 +1311,19 @@ const JobDetail = ({navigation, route}) => {
                     </Regular>
                   </Flex>
                 </Row>
+                <TouchableOpacity
+                  onPress={() =>
+                    pdfShareAlert(Platform.OS === 'ios' ? 'share' : 'download')
+                  }
+                  style={{
+                    height: 25,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                  }}>
+                  <Regular color={colors.primary} fontFamily="B" underlined>
+                    Download Pdf
+                  </Regular>
+                </TouchableOpacity>
               </Row>
 
               {cancelReasonView()}
@@ -724,7 +1352,9 @@ const JobDetail = ({navigation, route}) => {
               </Row>
 
               {detailView(icons.pound, 'Payment Type', job?.payment_method)}
-              {detailView(icons.pound, 'Detail', job?.description, false)}
+              {!!job?.description &&
+                detailView(icons.pound, 'Detail', job?.description, false)}
+              {/* {detailView(icons.pound, 'Detail', job?.description, false)} */}
             </View>
 
             <Row marginTop={15}>
@@ -856,30 +1486,6 @@ const JobDetail = ({navigation, route}) => {
                                       </Row>
                                     )}
 
-                                    {!!item?.number_of_big_bags && (
-                                      <Row
-                                        style={{marginLeft: 10}}
-                                        alignItems="center">
-                                        <CircleIconView
-                                          icon={() =>
-                                            icons.luggage(
-                                              colors.dropPointer,
-                                              10,
-                                            )
-                                          }
-                                          color={colors.dropPointer}
-                                          size={18}
-                                        />
-                                        <Flex ml={2}>
-                                          <Regular
-                                            fontFamily="M"
-                                            color={colors.primary}>
-                                            {item?.number_of_big_bags}
-                                          </Regular>
-                                        </Flex>
-                                      </Row>
-                                    )}
-
                                     {!!item?.number_of_handbags && (
                                       <Row
                                         style={{marginLeft: 10}}
@@ -899,6 +1505,54 @@ const JobDetail = ({navigation, route}) => {
                                             fontFamily="M"
                                             color={colors.primary}>
                                             {item?.number_of_handbags}
+                                          </Regular>
+                                        </Flex>
+                                      </Row>
+                                    )}
+
+                                    {!!item?.number_of_big_bags && (
+                                      <Row
+                                        style={{marginLeft: 10}}
+                                        alignItems="center">
+                                        <CircleIconView
+                                          icon={() =>
+                                            icons.travelBag(
+                                              colors.dropPointer,
+                                              10,
+                                            )
+                                          }
+                                          color={colors.dropPointer}
+                                          size={18}
+                                        />
+                                        <Flex ml={2}>
+                                          <Regular
+                                            fontFamily="M"
+                                            color={colors.primary}>
+                                            {item?.number_of_big_bags}
+                                          </Regular>
+                                        </Flex>
+                                      </Row>
+                                    )}
+
+                                    {!!item?.number_of_xl_bags && (
+                                      <Row
+                                        style={{marginLeft: 10}}
+                                        alignItems="center">
+                                        <CircleIconView
+                                          icon={() =>
+                                            icons.luggage(
+                                              colors.dropPointer,
+                                              10,
+                                            )
+                                          }
+                                          color={colors.dropPointer}
+                                          size={18}
+                                        />
+                                        <Flex ml={2}>
+                                          <Regular
+                                            fontFamily="M"
+                                            color={colors.primary}>
+                                            {item?.number_of_xl_bags}
                                           </Regular>
                                         </Flex>
                                       </Row>
@@ -928,6 +1582,7 @@ const JobDetail = ({navigation, route}) => {
                 );
               })}
             </Flex>
+            {/* <MyButton title="Sahre Bdf" style={{marginBottom: 20}} /> */}
           </ScrollView>
         ) : (
           !loader && <EmptyView />

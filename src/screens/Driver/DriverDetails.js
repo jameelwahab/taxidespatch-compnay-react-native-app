@@ -156,7 +156,7 @@ const DriverDetails = ({navigation, route}) => {
               <IconButton
                 handlePress={() =>
                   Linking.openURL(
-                    `whatsapp://send?text=&phone=${driver?.contact_number}`,
+                    `whatsapp://send?phone=${driver?.contact_number}`,
                   )
                 }
                 icon={() => icons.whatsapp(colors.white)}
@@ -240,6 +240,9 @@ const DriverDetails = ({navigation, route}) => {
           : item?.innerValueKey
           ? driver[item?.valueKey][item?.innerValueKey]
           : driver[item?.valueKey];
+
+        if (item?.innerValueKey == 'vehicle_category_info_name')
+          value = driver?.vehicle_id?.vehicle_category_info?.name;
         return (
           <View>
             <Row alignItems="center" justifyContent="space-between">
@@ -624,6 +627,13 @@ const carInfo = [
     valueKey: 'vehicle_id',
     innerValueKey: 'number_of_seats',
     icon: icons.seat,
+  },
+  {
+    title: 'Vehicle Category',
+    key: 'vehicle_id.vehicle_category_info',
+    valueKey: 'vehicle_id',
+    innerValueKey: 'vehicle_category_info_name',
+    icon: icons.category,
   },
   {
     type: 'imgs',

@@ -31,6 +31,7 @@ import {setSettings} from '../redux/reducers/settingSlice.js';
 import ExternalDriver from '../screens/Job/DriversList/externalDriver.js';
 import JobFilter from '../screens/Job/jobFilter/index.js';
 import JobHistory from '../screens/Accounts/JobHistory/index.js';
+import CompanySetting from '../screens/Accounts/CompanySettings/index.js';
 
 const Stack = createNativeStackNavigator();
 
@@ -112,6 +113,7 @@ const MainStack = () => {
       />
       <Stack.Screen name={routes.jobFilter} component={JobFilter} />
       <Stack.Screen name={routes.jobHistory} component={JobHistory} />
+      <Stack.Screen name={routes.companySetting} component={CompanySetting} />
     </Stack.Navigator>
   );
 };

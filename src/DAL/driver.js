@@ -62,9 +62,9 @@ export const CHECK_DRIVER_EXIST = ({navigation, data}) =>
     postData: data,
   });
 
-export const FETCH_ACTIVE_DRIVERS_FOR_JOB = ({navigation}) =>
+export const FETCH_ACTIVE_DRIVERS_FOR_JOB = ({navigation, cetId}) =>
   invokeApi({
-    path: `api/driver/fetch_active_drivers`,
+    path: `api/driver/fetch_active_drivers?category=${cetId}`,
     method: 'GET',
     navigation: navigation,
   });
