@@ -73,7 +73,9 @@ const Notification = ({navigation}) => {
             <Flex style={{flex: 1}}>
               <Title>{item?.title}</Title>
               <Description>{item?.description} </Description>
-              <Description style={{marginTop: 10, fontWeight: '600'}}>
+              <Description
+                fontFamily=""
+                style={{marginTop: 10, fontWeight: '600'}}>
                 {dayjs(item.createdAt).format('YYYY-MM-DD  hh:mm A')}
               </Description>
             </Flex>
