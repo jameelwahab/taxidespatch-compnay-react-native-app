@@ -43,6 +43,6 @@ export const LOGOUT = () =>
   invokeApi({
     path: 'api/app_api/logout',
     headers: {
-      logout_from: 'all',
+      logout_from: 'this',
     },
   });

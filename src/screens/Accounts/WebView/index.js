@@ -4,7 +4,6 @@ import WebView from 'react-native-webview';
 import {View} from 'react-native';
 import {colors} from '../../../utils/colors.js';
 
-
 const WebViewScreen = ({navigation, route}) => {
   const {title, data, url} = route.params;
 

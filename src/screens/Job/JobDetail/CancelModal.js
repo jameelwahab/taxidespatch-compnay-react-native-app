@@ -1,29 +1,29 @@
-import { View, Text, StyleSheet, TouchableOpacity, Platform } from 'react-native';
-import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import {View, Text, StyleSheet, TouchableOpacity, Platform} from 'react-native';
+import React, {forwardRef, useImperativeHandle, useRef, useState} from 'react';
+import {SafeAreaView, useSafeAreaInsets} from 'react-native-safe-area-context';
 import Modal from 'react-native-modal';
-import { Title } from '../../../components/Typography';
-import { Flex, Row } from '../../../UIComponents/FlexViews';
-import { colors, icons } from '../../../utils';
-import { useFormik } from 'formik';
+import {Title} from '../../../components/Typography';
+import {Flex, Row} from '../../../UIComponents/FlexViews';
+import {colors, icons} from '../../../utils';
+import {useFormik} from 'formik';
 import * as Yup from 'yup';
 import MyInputs from '../../../components/MyInputs';
-import { MyButton } from '../../../components/Buttons';
-import { showSuccessToast } from '../../../functions/showToast';
-import { CANCEL_JOB } from '../../../DAL';
-import { useNavigation } from '@react-navigation/native';
+import {MyButton} from '../../../components/Buttons';
+import {showSuccessToast} from '../../../functions/showToast';
+import {CANCEL_JOB} from '../../../DAL';
+import {useNavigation} from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
-import { KeyboardStickyView } from 'react-native-keyboard-controller';
+import {KeyboardStickyView} from 'react-native-keyboard-controller';
 
-const CancelModal = forwardRef(({ callback }, ref) => {
-  const navigation = useNavigation()
-  const jobId = useRef({ value: '' });
-  const { bottom } = useSafeAreaInsets();
-  console.log(bottom, "bottom")
+const CancelModal = forwardRef(({callback}, ref) => {
+  const navigation = useNavigation();
+  const jobId = useRef({value: ''});
+  const {bottom} = useSafeAreaInsets();
+  console.log(bottom, 'bottom');
   const [isVisible, setIsVisible] = useState(false);
   const [loader, setLoader] = useState(false);
 
-   const openModal = job_id => {
+  const openModal = job_id => {
     jobId.current.value = job_id;
     setIsVisible(true);
     setLoader(false);
@@ -31,42 +31,44 @@ const CancelModal = forwardRef(({ callback }, ref) => {
 
   const closeModal = () => {
     if (loader) {
-      return
+      return;
     }
-    resetForm?.()
+    resetForm?.();
     setIsVisible(false);
   };
 
-
   const submit = async values => {
-    console.log(values, "values")
+    console.log(values, 'values');
     setLoader(true);
-    let res = await CANCEL_JOB({ navigation, jobId: jobId.current.value, reason: values?.reason });
-    console.log(res,"res")
+    let res = await CANCEL_JOB({
+      navigation,
+      jobId: jobId.current.value,
+      reason: values?.reason,
+    });
+    console.log(res, 'res');
     setLoader(false);
     if (res.code == 200) {
-      console.log(jobId,"jobId")
-      callback(res?.job?._id,res?.job);
+      console.log(jobId, 'jobId');
+      callback(res?.job?._id, res?.job);
       closeModal();
-      showSuccessToast("Job cancelled successfully");
+      showSuccessToast('Job cancelled successfully');
       jobId.current.value = '';
     }
   };
 
-  const { values, errors, touched, handleChange, handleSubmit, resetForm } = useFormik({
-    initialValues: { reason: '' },
-    validationSchema: Yup.object().shape({
-      reason: Yup.string().optional(),
-    }),
-    onSubmit: submit,
-  });
+  const {values, errors, touched, handleChange, handleSubmit, resetForm} =
+    useFormik({
+      initialValues: {reason: ''},
+      validationSchema: Yup.object().shape({
+        reason: Yup.string().optional(),
+      }),
+      onSubmit: submit,
+    });
 
- 
   useImperativeHandle(ref, () => ({
     openModal,
     closeModal,
   }));
-
 
   return (
     <Modal
@@ -74,20 +76,17 @@ const CancelModal = forwardRef(({ callback }, ref) => {
       onBackButtonPress={closeModal}
       onBackdropPress={isVisible ? closeModal : undefined}
       useNativeDriverForBackdrop={true}
-      // useNativeDriver={true}
       hideModalContentWhileAnimating={true}
       statusBarTranslucent={true}
-      style={{ margin: 0, justifyContent: "flex-end" }}
+      style={{margin: 0, justifyContent: 'flex-end'}}
       backdropTransitionOutTiming={0}
       animationInTiming={300}
-      // avoidKeyboard={true}
-      animationOutTiming={300}
-    >
+      animationOutTiming={300}>
       <KeyboardStickyView style={{}}>
         <View style={__modalStyle.root}>
-          <SafeAreaView style={[__modalStyle.innerView,{paddingBottom:20}]}>
-            <View >
-              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <SafeAreaView style={[__modalStyle.innerView, {paddingBottom: 20}]}>
+            <View>
+              <View style={{flexDirection: 'row', alignItems: 'center'}}>
                 <Row alignItems="center" justifyContent="space-between">
                   <Flex flex={1}>
                     <Title fontSize={18}>Cancel Job</Title>
@@ -116,7 +115,11 @@ const CancelModal = forwardRef(({ callback }, ref) => {
                 multiline={true}
               />
 
-              <MyButton loading={loader} title="Submit" handlePress={handleSubmit} />
+              <MyButton
+                loading={loader}
+                title="Submit"
+                handlePress={handleSubmit}
+              />
             </View>
           </SafeAreaView>
         </View>
@@ -129,7 +132,6 @@ const CancelModal = forwardRef(({ callback }, ref) => {
 export default CancelModal;
 const __modalStyle = StyleSheet.create({
   root: {
-
     // backgroundColor:"pink"
   },
   innerView: {

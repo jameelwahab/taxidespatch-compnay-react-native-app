@@ -26,7 +26,14 @@ export const UPDATE_JOB = ({navigation, jobId, body}) =>
     postData: body,
   });
 
-export const JOBS_LIST = ({navigation, page, jobType, searchText}) =>
+export const JOBS_LIST = ({
+  navigation,
+  page,
+  jobType,
+  searchText,
+  start_date,
+  end_date,
+}) =>
   invokeApi({
     path: `api/jobs/list_job?page=${page}&limit=10`,
     navigation: navigation,
@@ -35,6 +42,8 @@ export const JOBS_LIST = ({navigation, page, jobType, searchText}) =>
     postData: {
       search: searchText,
       job_status: jobType,
+      start_date: start_date,
+      end_date: end_date,
     },
   });
 
@@ -46,9 +55,18 @@ export const JOB_DETAIL = ({navigation, jobId}) =>
     hasToken: true,
   });
 
-export const ASSIGN_DRIVER_TO_JOB = ({navigation, jobId, driverId}) =>
+// export const ASSIGN_DRIVER_TO_JOB = ({navigation, jobId, driverId}) =>
+//   invokeApi({
+//     path: `api/jobs/update_job_driver`,
+//     navigation: navigation,
+//     method: 'POST',
+//     hasToken: true,
+//     postData: {driver_id: driverId, job_id: jobId},
+//   });
+
+export const SEND_JOB_REQUEST = ({navigation, jobId, driverId}) =>
   invokeApi({
-    path: `api/jobs/update_job_driver`,
+    path: `api/jobs/send_job_request`,
     navigation: navigation,
     method: 'POST',
     hasToken: true,
@@ -70,4 +88,11 @@ export const CANCEL_JOB = ({navigation, jobId, reason}) =>
     method: 'POST',
     postData: {job_id: jobId, job_status: 'cancelled', note: reason},
     hasToken: true,
+  });
+
+export const UPDATE_JOB_STATUS = ({navigation, data}) =>
+  invokeApi({
+    path: `api/jobs/update_job_status`,
+    method: 'POST',
+    postData: data,
   });
