@@ -42,6 +42,7 @@ export default OptionModal = forwardRef(
     );
 
     const __renderItem = ({item, index}) => {
+      console.log(item, 'item__');
       return (
         <TouchableHighlight
           onPress={() => {
