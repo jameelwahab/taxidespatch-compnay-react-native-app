@@ -177,7 +177,6 @@ const JobHistory = ({navigation, route}) => {
     });
     if (res.code == 200) {
       setCount(res?.count);
-      console.log('List', res);
       setJobsList(
         pagingRef.current.page == 0 ? res?.jobs : [...jobsList, ...res.jobs],
       );

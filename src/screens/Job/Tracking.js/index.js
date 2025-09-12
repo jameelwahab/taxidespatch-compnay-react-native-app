@@ -14,7 +14,6 @@ const Tracking = ({navigation, route}) => {
   const {jobId} = route?.params;
   const [list, setList] = useState([]);
   const [loader, setLoader] = useState(false);
-  console.log('LIST', list);
 
   const getJobTrackingHistory = async () => {
     setLoader(true);

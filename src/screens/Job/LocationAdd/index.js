@@ -34,7 +34,6 @@ import { SimpleLoader } from '../../../components/MyLoader';
 
 const LocationAdd = ({ navigation, route }) => {
   const data = route?.params?.data;
-  console.log('data_____', data);
   const index = route?.params?.index;
   const [loader, setLoader] = useState(false);
   const [addressList, setAddressList] = useState([]);
@@ -106,6 +105,7 @@ const LocationAdd = ({ navigation, route }) => {
               ? values?.countryCode + values?.numnber
               : '',
             note: values?.notes,
+            passenger_name: values?.passengerName || "",
           };
         } else {
           routeObj = {
@@ -151,7 +151,7 @@ const LocationAdd = ({ navigation, route }) => {
         numnber: data?.contact_number || '',
         notes: data?.note || '',
         countryCode: '',
-        passengerName: "",
+        passengerName: data?.passenger_name || "",
       },
       validationSchema:
         type?.value == 'pickup' ? pickupValidationSchema : dropValidationSchema,
@@ -257,6 +257,7 @@ const LocationAdd = ({ navigation, route }) => {
             </Row>
           ) : null}
 
+{type?.value == 'pickup' &&
           <MyInputs
             label={'Passenger Name'}
             value={values?.passengerName}
@@ -264,7 +265,7 @@ const LocationAdd = ({ navigation, route }) => {
             errorMessage={errors.passengerName}
             showError={touched.passengerName && errors.passengerName}
             placeholder="Enter passenger name"
-          />
+          />}
 
           {type?.value == 'pickup' && (
             <View style={{ marginTop: 10 }}>

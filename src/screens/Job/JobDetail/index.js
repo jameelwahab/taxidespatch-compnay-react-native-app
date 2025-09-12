@@ -13,7 +13,7 @@ import {
   Share,
   Platform,
 } from 'react-native';
-import React, {useEffect, useRef, useState} from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import RootView from '../../../components/RootView';
 import {
   Description,
@@ -22,9 +22,9 @@ import {
   Title,
 } from '../../../components/Typography';
 import MyHeader from '../../../components/MyHeader';
-import {Flex, Row} from '../../../UIComponents/FlexViews';
+import { Flex, Row } from '../../../UIComponents/FlexViews';
 import StatView from '../../../components/StatView';
-import {__styles} from './__styles';
+import { __styles } from './__styles';
 import {
   bucketUrl,
   colors,
@@ -40,32 +40,32 @@ import {
 import OptionModal from '../../../components/OptionModal';
 import routes from '../../../navigations/routes';
 import CircleIconView from '../../../components/CircleIconView';
-import {ASSIGN_DRIVER_TO_JOB, DELETE_JOB, JOB_DETAIL} from '../../../DAL';
+import { ASSIGN_DRIVER_TO_JOB, DELETE_JOB, JOB_DETAIL } from '../../../DAL';
 import MyLoader from '../../../components/MyLoader';
 import isObject from '../../../functions/isObject';
 import EmptyView from '../../../components/EmptyView';
 import dayjs from 'dayjs';
-import {showSuccessToast} from '../../../functions/showToast';
+import { showSuccessToast } from '../../../functions/showToast';
 import MyImage from '../../../components/MyImage';
-import {status} from '../../../utils/constant';
-import MapView, {Marker} from 'react-native-maps';
+import { status } from '../../../utils/constant';
+import MapView, { Marker } from 'react-native-maps';
 import CancelModal from './CancelModal';
 import isArray from '../../../functions/isArray';
 import ImageZoomer from '../../../components/ImageZoomer';
-import {SEND_JOB_REQUEST} from '../../../DAL/jobs';
+import { SEND_JOB_REQUEST } from '../../../DAL/jobs';
 import UserAvatar from '../../../components/UserAvatar';
 import RNHTMLtoPDF from 'react-native-html-to-pdf';
 import share from 'react-native-share';
 import ReactNativeBlobUtil from 'react-native-blob-util';
-import {viewDocument} from '@react-native-documents/viewer';
+import { viewDocument } from '@react-native-documents/viewer';
 import RNFS from 'react-native-fs';
 
-const {logo} = require('../../../assets/base64/logo');
-const {menIcon} = require('../../../assets/base64/menIcon');
-const {boyIcon} = require('../../../assets/base64/boyIcon');
-const {bagIcon} = require('../../../assets/base64/bagIcon');
-const {smLuggageIcon} = require('../../../assets/base64/smLuggageIcon');
-const {lgLuggageIcon} = require('../../../assets/base64/lgLuggageIcon');
+const { logo } = require('../../../assets/base64/logo');
+const { menIcon } = require('../../../assets/base64/menIcon');
+const { boyIcon } = require('../../../assets/base64/boyIcon');
+const { bagIcon } = require('../../../assets/base64/bagIcon');
+const { smLuggageIcon } = require('../../../assets/base64/smLuggageIcon');
+const { lgLuggageIcon } = require('../../../assets/base64/lgLuggageIcon');
 import adult from '../../../assets/icons/man.png';
 import handBag from '../../../assets/icons/handbag.png';
 import travelBag from '../../../assets/icons/luggage2.png';
@@ -192,8 +192,8 @@ const initializeBase64Icons = async () => {
 };
 
 const imageSize = (Dimensions.get('window').width - 55) / 4;
-const JobDetail = ({navigation, route}) => {
-  const {jobId, callback} = route?.params;
+const JobDetail = ({ navigation, route }) => {
+  const { jobId, callback } = route?.params;
   const ref_options = useRef();
   const ref_cancelModal = useRef();
   const [driver, setDriver] = useState(undefined);
@@ -259,7 +259,7 @@ const JobDetail = ({navigation, route}) => {
 
   const deleteJob = async () => {
     setLoader(true);
-    const res = await DELETE_JOB({navigation, jobId: jobId});
+    const res = await DELETE_JOB({ navigation, jobId: jobId });
     if (res.code == 200) {
       showSuccessToast(res?.message);
       setLoader(false);
@@ -293,8 +293,8 @@ const JobDetail = ({navigation, route}) => {
 
   function pdfShareAlert() {
     Alert.alert('Alert', `Are you sure you want to download the PDF?`, [
-      {text: 'No'},
-      {text: 'Yes', onPress: createAndSharePDF},
+      { text: 'No' },
+      { text: 'Yes', onPress: createAndSharePDF },
     ]);
   }
 
@@ -541,14 +541,13 @@ const JobDetail = ({navigation, route}) => {
           <div class="details-card">
             <div class="card-heading">Job Details</div>
             <div class="info-grid">
-            ${
-              !!job?.name
-                ? `<div class="info-item">
+            ${!!job?.name
+      ? `<div class="info-item">
                 <h2>Reference</h2>
                 <p>${job?.name}</p>
               </div>`
-                : ''
-            }
+      : ''
+    }
               <div class="info-item">
                 <h2>Job Fare (£)</h2>
                 <p>${job?.job_fare}</p>
@@ -559,12 +558,11 @@ const JobDetail = ({navigation, route}) => {
               </div>
               <div class="info-item">
                 <h2>Payment</h2>
-                <p>${
-                  job?.payment_method
-                    ? job?.payment_method.charAt(0).toUpperCase() +
-                      job.payment_method.slice(1)
-                    : ''
-                }</p>
+                <p>${job?.payment_method
+      ? job?.payment_method.charAt(0).toUpperCase() +
+      job.payment_method.slice(1)
+      : ''
+    }</p>
               </div>
               <div class="info-item">
                <h2>Date</h2>
@@ -574,20 +572,18 @@ const JobDetail = ({navigation, route}) => {
 
                
             </div>
-               ${
-                 !!job?.description
-                   ? `<div class="info-item">
+               ${!!job?.description
+      ? `<div class="info-item">
                 <h2>Detail</h2>
                 <p>${job?.description}</p>
               </div>`
-                   : ''
-               }
+      : ''
+    }
 
           </div>
 
-          ${
-            job?.is_manual
-              ? `
+          ${job?.is_manual
+      ? `
                 <div class="details-card">
                   <div class="card-heading">Driver Details</div>
                   <div class="info-grid">
@@ -614,27 +610,25 @@ const JobDetail = ({navigation, route}) => {
                   </div>
                 </div>
               `
-              : job?.driver_info && Object.keys(job?.driver_info).length > 0
-              ? `
+      : job?.driver_info && Object.keys(job?.driver_info).length > 0
+        ? `
                 <div class="details-card">
                   <div class="card-heading">Driver Details</div>
                   <div class="info-grid">
                     <div class="info-item">
                       <h2>Name</h2>
-                      <p>${job?.driver_info?.first_name || ''} ${
-                  job?.driver_info?.last_name || ''
-                }</p>
+                      <p>${job?.driver_info?.first_name || ''} ${job?.driver_info?.last_name || ''
+        }</p>
                     </div>
-                    ${
-                      !!job?.driver_info?.contact_number
-                        ? `
+                    ${!!job?.driver_info?.contact_number
+          ? `
                           <div class="info-item">
                             <h2>Phone</h2>
                             <p>${job?.driver_info?.contact_number || ''}</p>
                           </div>
                         `
-                        : ''
-                    }
+          : ''
+        }
                 
                   </div>
                     <div class="info-grid">
@@ -653,8 +647,8 @@ const JobDetail = ({navigation, route}) => {
                     </div>
                 </div>
               `
-              : ''
-          }
+        : ''
+    }
         </div>
 
         <div>
@@ -666,48 +660,42 @@ const JobDetail = ({navigation, route}) => {
             Routes
           </div>
           ${job?.job_routes
-            ?.map(
-              (item, index) => `
+      ?.map(
+        (item, index) => `
             <div class="route-item">
               <div class="route-timeline">
-                <div class="route-icon-circle ${
-                  item.purpose === 'pickup' ? 'icon-a' : 'icon-b'
-                }">
+                <div class="route-icon-circle ${item.purpose === 'pickup' ? 'icon-a' : 'icon-b'
+          }">
                   ${alphabets[index]}
                 </div>
               </div>
               <div class="route-card">
                 <div class="route-content">
                   <div class="route-header-row">
-                    <div class="route-title">${
-                      item.purpose === 'pickup'
-                        ? 'Pickup Location'
-                        : 'Drop-off Location'
-                    }</div>
-                    ${
-                      item.purpose === 'pickup'
-                        ? `<div class="route-datetime">${dayjs(
-                            item.date,
-                          ).format('MMM DD, YYYY')}, ${item.time}</div>`
-                        : ''
-                    }
+                    <div class="route-title">${item.purpose === 'pickup'
+            ? 'Pickup Location'
+            : 'Drop-off Location'
+          }</div>
+                    ${item.purpose === 'pickup'
+            ? `<div class="route-datetime">${dayjs(
+              item.date,
+            ).format('MMM DD, YYYY')}, ${item.time}</div>`
+            : ''
+          }
                   </div>
                   <div class="route-address">
                     <span>📍 ${item.location?.address || 'N/A'}</span>
                   </div>
-                  ${
-                    item.contact_number
-                      ? `<div class="route-contact">Contact: ${item.contact_number}</div>`
-                      : ''
-                  }
-                  ${
-                    item.note
-                      ? `<div class="route-note">Note: ${item.note}</div>`
-                      : ''
-                  }
-                  ${
-                    item.purpose == 'pickup'
-                      ? `<div class="icon-group">
+                  ${item.contact_number
+            ? `<div class="route-contact">Contact: ${item.contact_number}</div>`
+            : ''
+          }
+                  ${item.note
+            ? `<div class="route-note">Note: ${item.note}</div>`
+            : ''
+          }
+                  ${item.purpose == 'pickup'
+            ? `<div class="icon-group">
                         <div class="icon-item">
                           <img src="${menIcon}" />
                           <span>${item?.number_of_adults}</span>
@@ -729,20 +717,19 @@ const JobDetail = ({navigation, route}) => {
                           <span>${item?.number_of_xl_bags}</span>
                         </div>
                       </div>`
-                      : ''
-                  }
+            : ''
+          }
                 </div>
               </div>
             </div>
           `,
-            )
-            .join('')}
+      )
+      .join('')}
         </div>
         <div class="footer">
           <p>Generated on ${dayjs().format('MMM DD, YYYY [at] h:mm A')}</p>
-          <p>© ${new Date().getFullYear()} <span class="footer-company-name">${
-    job?.company_info?.name
-  }</span>. All rights reserved.</p>
+          <p>© ${new Date().getFullYear()} <span class="footer-company-name">${job?.company_info?.name
+    }</span>. All rights reserved.</p>
         </div>
       </div>
     </body>
@@ -811,7 +798,7 @@ const JobDetail = ({navigation, route}) => {
   }
 
   const onSelect = item => {
-    const {value} = item;
+    const { value } = item;
     ref_options?.current?.closeModal();
     setTimeout(() => {
       if (value == 'edit') {
@@ -821,8 +808,8 @@ const JobDetail = ({navigation, route}) => {
         });
       } else if (value == 'delete') {
         Alert.alert('Delete', 'Are you sure you want to delete this job', [
-          {text: 'No'},
-          {text: 'Yes', onPress: deleteJob},
+          { text: 'No' },
+          { text: 'Yes', onPress: deleteJob },
         ]);
       } else if (value == 'cancel') {
         ref_cancelModal?.current?.openModal(jobId);
@@ -848,7 +835,7 @@ const JobDetail = ({navigation, route}) => {
             {title}
           </Regular>
           <Description
-            style={{textTransform: isCapitalize ? 'capitalize' : 'none'}}
+            style={{ textTransform: isCapitalize ? 'capitalize' : 'none' }}
             fontSize={12}>
             {value}
           </Description>
@@ -859,7 +846,7 @@ const JobDetail = ({navigation, route}) => {
 
   const routeView = (item, index) => {
     return (
-      <View style={{width: 20, marginRight: 5, alignItems: 'center'}}>
+      <View style={{ width: 20, marginRight: 5, alignItems: 'center' }}>
         <View
           style={{
             borderLeftWidth: 1,
@@ -900,9 +887,9 @@ const JobDetail = ({navigation, route}) => {
         <Row alignItems="center">
           {job?.driver_info?.image != null ? (
             <MyImage
-              source={{uri: bucketUrl + job?.driver_info?.image}}
-              style={{width: 40, height: 40}}
-              imageStyle={{borderRadius: 40 / 2}}
+              source={{ uri: bucketUrl + job?.driver_info?.image }}
+              style={{ width: 40, height: 40 }}
+              imageStyle={{ borderRadius: 40 / 2 }}
             />
           ) : (
             <UserAvatar
@@ -946,28 +933,28 @@ const JobDetail = ({navigation, route}) => {
           {(job?.job_status == 'assigned' ||
             job?.job_status == 'pending' ||
             job?.job_status == 'waiting') && (
-            <View style={{justifyContent: 'center'}}>
-              <IconsBtnWithTitle
-                style={{
-                  marginTop: 0,
-                  paddingVertical: 8,
-                  paddingHorizontal: 10,
-                }}
-                noShadow
-                nofloating
-                icon={() => icons.change(colors.white, 15)}
-                handlePress={() =>
-                  navigation.navigate(routes?.selectDriver, {
-                    driverId: job?.driver_info?._id,
-                    onDriverSelect,
-                    jobId,
-                    catId: job?.vehicle_category_info?._id,
-                  })
-                }
-                title={'Change'}
-              />
-            </View>
-          )}
+              <View style={{ justifyContent: 'center' }}>
+                <IconsBtnWithTitle
+                  style={{
+                    marginTop: 0,
+                    paddingVertical: 8,
+                    paddingHorizontal: 10,
+                  }}
+                  noShadow
+                  nofloating
+                  icon={() => icons.change(colors.white, 15)}
+                  handlePress={() =>
+                    navigation.navigate(routes?.selectDriver, {
+                      driverId: job?.driver_info?._id,
+                      onDriverSelect,
+                      jobId,
+                      catId: job?.vehicle_category_info?._id,
+                    })
+                  }
+                  title={'Change'}
+                />
+              </View>
+            )}
         </Row>
       </View>
     );
@@ -997,7 +984,7 @@ const JobDetail = ({navigation, route}) => {
             </View>
           </Flex>
           {job?.job_status == 'assigned' && (
-            <View style={{justifyContent: 'center'}}>
+            <View style={{ justifyContent: 'center' }}>
               <IconsBtnWithTitle
                 style={{
                   marginTop: 0,
@@ -1030,7 +1017,7 @@ const JobDetail = ({navigation, route}) => {
         <Row alignItems="center" justifyContent="space-between">
           <Title>{`Driver Remarks`}</Title>
         </Row>
-        <View style={[__styles.profile_container, {marginTop: 5}]}>
+        <View style={[__styles.profile_container, { marginTop: 5 }]}>
           <Title fontSize={12} fontFamily="B">
             Notes
           </Title>
@@ -1064,8 +1051,8 @@ const JobDetail = ({navigation, route}) => {
                     }}>
                     <MyImage
                       key={index}
-                      source={{uri: bucketUrl + item}}
-                      style={{width: '100%', height: '100%'}}
+                      source={{ uri: bucketUrl + item }}
+                      style={{ width: '100%', height: '100%' }}
                     />
                   </Pressable>
                 ))}
@@ -1092,7 +1079,7 @@ const JobDetail = ({navigation, route}) => {
             borderRadius: 10,
           }}>
           <Description
-            style={{textTransform: 'capitalize'}}
+            style={{ textTransform: 'capitalize' }}
             fontFamily="B"
             color={statusColors[job?.job_status]?.text}>
             {/* {job?.job_status == 'waiting'
@@ -1102,8 +1089,8 @@ const JobDetail = ({navigation, route}) => {
             {job?.job_status === 'waiting'
               ? 'Waiting Approval'
               : job?.job_status == 'passenger_not_available'
-              ? 'No Show'
-              : job?.job_status}
+                ? 'No Show'
+                : job?.job_status}
           </Description>
           {job?.action_info?.action_by == '1' && (
             <Description
@@ -1130,7 +1117,7 @@ const JobDetail = ({navigation, route}) => {
           <Title>{'Driver Status'}</Title>
         </Row>
 
-        <View style={[__styles.profile_container, {marginTop: 5}]}>
+        <View style={[__styles.profile_container, { marginTop: 5 }]}>
           <Row>
             <Flex flex={0.3}>
               <Regular fontFamily="B">
@@ -1145,12 +1132,12 @@ const JobDetail = ({navigation, route}) => {
                 <Flex flex={1}>
                   <Regular fontFamily="B">
                     {job?.job_tracking?.route_status == 'heading_toward' ||
-                    job?.job_tracking?.route_status == 'reached'
+                      job?.job_tracking?.route_status == 'reached'
                       ? status[
-                          job?.job_tracking?.route_status +
-                            '_' +
-                            job?.job_tracking?.route?.purpose
-                        ]
+                      job?.job_tracking?.route_status +
+                      '_' +
+                      job?.job_tracking?.route?.purpose
+                      ]
                       : status[job?.job_tracking?.route_status]}
                   </Regular>
                   <Regular>{job?.job_tracking?.location?.address}</Regular>
@@ -1163,9 +1150,9 @@ const JobDetail = ({navigation, route}) => {
         <Flex alignItems="flex-end">
           <TouchableOpacity
             onPress={() =>
-              navigation.navigate(routes?.tracking, {jobId: jobId})
+              navigation.navigate(routes?.tracking, { jobId: jobId })
             }
-            style={{padding: 5}}>
+            style={{ padding: 5 }}>
             <Regular color={colors.primary} fontFamily="B" underlined>
               View all history
             </Regular>
@@ -1194,7 +1181,7 @@ const JobDetail = ({navigation, route}) => {
                   callback: (location, jobId) => {
                     console.log(location, jobId, 'callback ƒlocation');
                     if (jobId == job?._id) {
-                      setJob({...job, driver_current_location: location});
+                      setJob({ ...job, driver_current_location: location });
                     }
                   },
                 })
@@ -1212,11 +1199,11 @@ const JobDetail = ({navigation, route}) => {
                 region={
                   isObject(job?.driver_current_location)
                     ? {
-                        latitude: job?.driver_current_location?.lat,
-                        longitude: job?.driver_current_location?.lng,
-                        latitudeDelta: 0.01,
-                        longitudeDelta: 0.01,
-                      }
+                      latitude: job?.driver_current_location?.lat,
+                      longitude: job?.driver_current_location?.lng,
+                      latitudeDelta: 0.01,
+                      longitudeDelta: 0.01,
+                    }
                     : defaultLocation
                 }>
                 {isObject(job?.driver_current_location) && (
@@ -1254,7 +1241,7 @@ const JobDetail = ({navigation, route}) => {
               {'Cancel Reason'}
             </Regular>
             <Description
-              style={{fontStyle: 'italic'}}
+              style={{ fontStyle: 'italic' }}
               color={colors.dropPointer}
               fontSize={12}>
               {job?.note}
@@ -1298,18 +1285,18 @@ const JobDetail = ({navigation, route}) => {
               job?.job_status == 'completed' ||
               job?.job_status == 'cancelled' ||
               job?.job_status == 'assigned') && (
-              <Flex mt={15}>
-                <Row alignItems="center" justifyContent="space-between">
-                  <Title
-                    style={{marginBottom: isObject(job?.driver_info) ? 5 : 0}}>
-                    {isObject(job?.driver_info) ||
-                    isObject(job?.external_driver_info)
-                      ? 'Assigned Driver'
-                      : 'Assign Driver'}
-                  </Title>
-                </Row>
-              </Flex>
-            )}
+                <Flex mt={15}>
+                  <Row alignItems="center" justifyContent="space-between">
+                    <Title
+                      style={{ marginBottom: isObject(job?.driver_info) ? 5 : 0 }}>
+                      {isObject(job?.driver_info) ||
+                        isObject(job?.external_driver_info)
+                        ? 'Assigned Driver'
+                        : 'Assign Driver'}
+                    </Title>
+                  </Row>
+                </Flex>
+              )}
 
             {/* {isObject(job?.driver_info) ? (
               driverView()
@@ -1338,7 +1325,7 @@ const JobDetail = ({navigation, route}) => {
             ) : job?.job_status == 'pending' ||
               job?.job_status == 'assigned' ? (
               <Flex>
-                <View style={{paddingHorizontal: 10}}>
+                <View style={{ paddingHorizontal: 10 }}>
                   <Pressable
                     onPress={() =>
                       navigation.navigate(routes?.selectDriver, {
@@ -1489,14 +1476,14 @@ const JobDetail = ({navigation, route}) => {
                   <Row key={index}>
                     {routeView(item, index)}
                     <Flex flex={1}>
-                      <Pressable style={[__styles.taskView, {padding: 10}]}>
+                      <Pressable style={[__styles.taskView, { padding: 10 }]}>
                         <Row>
                           <Flex flex={3} style={__styles.rightBox}>
                             <Row>
                               <Flex flex={1}>
                                 <Title
                                   fontFamily="B"
-                                  style={{textTransform: 'capitalize'}}>
+                                  style={{ textTransform: 'capitalize' }}>
                                   {item?.purpose}
                                 </Title>
                               </Flex>
@@ -1523,7 +1510,7 @@ const JobDetail = ({navigation, route}) => {
 
                             <Flex mt={5}>
                               <Row>
-                                <View style={{marginTop: 2}}>
+                                <View style={{ marginTop: 2 }}>
                                   {icons.location(
                                     item.purpose == 'pickup'
                                       ? colors.pickerPointer
@@ -1531,19 +1518,19 @@ const JobDetail = ({navigation, route}) => {
                                     14,
                                   )}
                                 </View>
-                                <Regular fontSize={14} style={{marginLeft: 2}}>
+                                <Regular fontSize={14} style={{ marginLeft: 2 }}>
                                   {item?.location?.address}
                                 </Regular>
                               </Row>
                             </Flex>
 
-                            <View style={{marginTop: 5}}>
+                            <View style={{ marginTop: 5 }}>
                               <Row>
                                 <Flex flex={1}>
                                   {item?.contact_number && (
                                     <Flex mt={2}>
                                       <Row
-                                        style={{marginRight: 10}}
+                                        style={{ marginRight: 10 }}
                                         alignItems="center">
                                         <CircleIconView
                                           icon={() =>
@@ -1560,6 +1547,23 @@ const JobDetail = ({navigation, route}) => {
                                             fontFamily="M"
                                             color={colors.primary}>
                                             {item?.contact_number}
+                                          </Regular>
+                                        </Flex>
+                                      </Row>
+                                    </Flex>
+                                  )}
+
+                                  {!!item?.passenger_name && (
+                                    <Flex mt={!!item?.contact_number ? 5 : 0}>
+                                      <Row style={{ marginRight: 10 }} alignItems="center">
+                                        <CircleIconView
+                                          icon={() => icons.person(colors.primary, 10)}
+                                          color={colors.primary}
+                                          size={18}
+                                        />
+                                        <Flex ml={5}>
+                                          <Regular fontFamily="M" color={colors.primary}>
+                                            {item?.passenger_name}
                                           </Regular>
                                         </Flex>
                                       </Row>
@@ -1590,7 +1594,7 @@ const JobDetail = ({navigation, route}) => {
 
                                     {!!item?.person && (
                                       <Row
-                                        style={{marginLeft: 10}}
+                                        style={{ marginLeft: 10 }}
                                         alignItems="center">
                                         <CircleIconView
                                           icon={() =>
@@ -1611,7 +1615,7 @@ const JobDetail = ({navigation, route}) => {
 
                                     {!!item?.number_of_handbags && (
                                       <Row
-                                        style={{marginLeft: 10}}
+                                        style={{ marginLeft: 10 }}
                                         alignItems="center">
                                         <CircleIconView
                                           icon={() =>
@@ -1635,7 +1639,7 @@ const JobDetail = ({navigation, route}) => {
 
                                     {!!item?.number_of_big_bags && (
                                       <Row
-                                        style={{marginLeft: 10}}
+                                        style={{ marginLeft: 10 }}
                                         alignItems="center">
                                         <CircleIconView
                                           icon={() =>
@@ -1659,7 +1663,7 @@ const JobDetail = ({navigation, route}) => {
 
                                     {!!item?.number_of_xl_bags && (
                                       <Row
-                                        style={{marginLeft: 10}}
+                                        style={{ marginLeft: 10 }}
                                         alignItems="center">
                                         <CircleIconView
                                           icon={() =>
@@ -1686,7 +1690,7 @@ const JobDetail = ({navigation, route}) => {
                             </View>
 
                             {item?.note && (
-                              <View style={{marginTop: 5}}>
+                              <View style={{ marginTop: 5 }}>
                                 <Regular>
                                   <Regular
                                     fontFamily="B"
@@ -1719,7 +1723,7 @@ const JobDetail = ({navigation, route}) => {
       <ImageZoomer
         visible={selectedImg.isVisible}
         list={selectedImg.img}
-        closeModal={() => setSelectedImg({isVisible: false, img: []})}
+        closeModal={() => setSelectedImg({ isVisible: false, img: [] })}
       />
     </RootView>
   );
