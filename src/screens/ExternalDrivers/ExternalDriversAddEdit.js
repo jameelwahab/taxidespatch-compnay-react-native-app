@@ -15,7 +15,7 @@ import { Flex, Row } from '../../UIComponents/FlexViews';
 
 
 const ExternalDriversAddEdit = ({ navigation, route }) => {
-  const { jobId, callback, } = route?.params;
+  const callback = route?.params?.callback;
   const driver = route?.params?.item;
   const [loading, setLoading] = useState(false);
   const schema = object().shape({
@@ -37,7 +37,6 @@ const ExternalDriversAddEdit = ({ navigation, route }) => {
   const addDriverToServer = async (payload) => {
     const res = await ADD_EXTERNAL_DRIVER({
       navigation,
-      jobId,
       data: payload,
     });
     if (res.code == 200) {

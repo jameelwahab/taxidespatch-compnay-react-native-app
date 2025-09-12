@@ -8,7 +8,7 @@ import invokeApi from '../functions/invokeApi';
 //     navigation: navigation,
 //   });
 
-export const ADD_EXTERNAL_DRIVER = ({ navigation, jobId, data }) =>
+export const ADD_EXTERNAL_DRIVER = ({ navigation,  data }) =>
   invokeApi({
     path: `api/driver/add_external_driver`,
     method: 'POST',

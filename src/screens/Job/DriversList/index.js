@@ -11,30 +11,36 @@ import {
 } from 'react-native';
 import { Regular, Title } from '../../../components/Typography';
 import { Flex, Row } from '../../../UIComponents/FlexViews';
-import { IconsBtnWithTitle, MyButton } from '../../../components/Buttons';
+import { IconButton, IconsBtnWithTitle, MyButton } from '../../../components/Buttons';
 import { Description } from '../../../components/Typography';
 import routes from '../../../navigations/routes';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { FETCH_ACTIVE_DRIVERS_FOR_JOB } from '../../../DAL';
-import MyLoader from '../../../components/MyLoader';
+import MyLoader, { SimpleLoader } from '../../../components/MyLoader';
 import MyImage from '../../../components/MyImage';
 import avatar from '../../../assets/icons/avatar.png';
 import { useFocusEffect } from '@react-navigation/native';
 import MyRefreshControl from '../../../components/MyRefreshControl';
 import EmptyView from '../../../components/EmptyView';
 import { SlideInRight } from 'react-native-reanimated';
+import MyInputs from '../../../components/MyInputs';
+import TabView from '../../../components/TabView';
+import debounce from '../../../functions/debounce';
 
 const Driver = ({ navigation, route }) => {
+  const isFirstRender = useRef(true);
   const { jobId, catId, driverId } = route?.params;
   const [selectedDriver, setSelectedDriver] = useState(null);
   const [drivers, setDrivers] = useState([]);
   const [loader, setLoader] = useState(false);
+  const [searching, setSearching] = useState(false)
+  const [searchText, setSearchText] = useState("")
+  const [tab, setTab] = useState(0);
+  const [refreshing, setRefreshing] = useState(false)
 
-  const getDrivers = async refresh => {
-    if (!refresh) {
-      setLoader(true);
-    }
-    const res = await FETCH_ACTIVE_DRIVERS_FOR_JOB({ navigation, cetId: catId });
+  const getDrivers = async () => {
+
+    const res = await FETCH_ACTIVE_DRIVERS_FOR_JOB({ navigation, type: tab == 0 ? "internal" : "external", search: searchText });
     if (res?.code == 200) {
       setDrivers(res?.drivers);
       if (!!driverId) {
@@ -43,6 +49,8 @@ const Driver = ({ navigation, route }) => {
       }
     }
     setLoader(false);
+    setRefreshing(false);
+    setSearching(false);
   };
 
   // useFocusEffect(() => {
@@ -51,14 +59,85 @@ const Driver = ({ navigation, route }) => {
 
   useFocusEffect(
     useCallback(() => {
+      setDrivers([]);
+      setLoader(true);
       getDrivers();
     }, []),
   );
 
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    if (searchText?.length > 0) {
+      setSearching(true)
+    } else {
+      setLoader(true)
+    }
+    debounce(() => getDrivers(), 300);
+  }, [tab, searchText]);
+
+  const __header = () => {
+    return (
+      <Flex pb={10} ph={10} style={{ backgroundColor: colors.lightBG }} >
+        <MyInputs
+          leftIcon={() => icons.search(colors.icon, 20)}
+          value={searchText}
+          handleChange={setSearchText}
+          placeholder={"Search Drivers..."}
+          rightIcon={() => {
+            if (searching) {
+              return (
+                <IconButton
+                  size={22}
+                  icon={() => (<SimpleLoader size={22} />)}
+                />
+              )
+            }
+            else if (searchText?.length > 0) {
+              return (<TouchableOpacity onPress={() => setSearchText("")}>
+                {icons.cross()}
+              </TouchableOpacity>)
+            } else return null
+          }}
+        />
+        <TabView list={['Internal Drivers', 'External Drivers']} selected={tab} setSelected={setTab} />
+      </Flex>
+    )
+  }
+
+  const rightView = () => {
+    if (tab == 1) {
+      return (
+        <TouchableOpacity
+          onPress={() => navigation.navigate(routes.addExternalDriver)}
+          style={{
+            backgroundColor: colors.secondary,
+            borderRadius: 5,
+            paddingHorizontal: 15,
+            height: 30,
+            justifyContent: 'center',
+            // paddingVertical: 5,
+          }}>
+          <Row alignItems="center">
+            {icons.plus(colors.white, 18)}
+            <Regular fontFamily="B" color={colors.white}>
+              Add Driver
+            </Regular>
+          </Row>
+        </TouchableOpacity>
+      );
+    } else return null
+  };
+
+
   return (
     <RootView paddingHorizontal={0}>
       <Flex ph={10}>
-        <MyHeader title="Select Driver" />
+        <MyHeader title="Select Driver"
+          rightView={rightView}
+        />
       </Flex>
       {/*=====external driver====*/}
       <Flex ph={10}>
@@ -67,7 +146,7 @@ const Driver = ({ navigation, route }) => {
           letterSpacing={1}
           handlePress={() => navigation.navigate(routes.addExternalDriver)}
         /> */}
-        <Flex>
+        {/* <Flex>
           <View style={{ marginVertical: 10 }}>
             <Pressable
               style={__styles.btnView}
@@ -77,18 +156,26 @@ const Driver = ({ navigation, route }) => {
               <Title color={colors.white}>{'Select External Driver'}</Title>
             </Pressable>
           </View>
-        </Flex>
+        </Flex> */}
       </Flex>
       <Flex flex={1}>
         <FlatList
           data={drivers}
+          ListHeaderComponent={__header()}
+          stickyHeaderIndices={[0]}
+          stickyHeaderHiddenOnScroll={true}
           refreshControl={
-            <MyRefreshControl onRefresh={() => getDrivers(true)} />
+            <MyRefreshControl
+              refreshing={refreshing}
+              onRefresh={() => {
+                setRefreshing(true)
+                getDrivers()
+              }} />
           }
           ItemSeparatorComponent={<View style={{ height: 10 }} />}
           ListEmptyComponent={!loader && <EmptyView />}
           numColumns={2}
-          style={{ paddingTop: 10 }}
+          // style={{ paddingTop: 10 }}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingBottom: 60 }}
           KeyExtractor={(_, index) => index.toString()}
@@ -177,6 +264,8 @@ const Driver = ({ navigation, route }) => {
           />
         </Flex>
       )}
+
+
     </RootView>
   );
 };
@@ -184,7 +273,8 @@ const Driver = ({ navigation, route }) => {
 const __styles = StyleSheet.create({
   profile_container: {
     // backgroundColor: "#F3DD69",
-    backgroundColor: colors.lightBG,
+    // backgroundColor: colors.lightBG,
+    backgroundColor: colors.white,
     paddingVertical: 10,
     borderWidth: 1,
     borderColor: colors.primary + '22',
