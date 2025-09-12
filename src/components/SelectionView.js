@@ -5,7 +5,6 @@ import {colors} from '../utils';
 import {Flex, Row} from '../UIComponents/FlexViews';
 
 const SelectionView = ({label, list, onPress, value}) => {
-  console.log('list', list);
   return (
     <Row alignItems="center" marginTop={15}>
       <Flex flex={1}>

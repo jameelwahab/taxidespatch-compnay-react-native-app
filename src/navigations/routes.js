@@ -38,6 +38,7 @@ const routes = {
   jobHistory: 'JOB_HISTORY_SCREEN',
   companySetting: 'COMPANY_SETTING_SCREEN',
   prereviewPdf: 'PREREVIEW_PDF_SCREEN',
+  externalDriverDetail: 'EXTERNAL_DRIVER_DETAIL_SCREEN',
 };
 
 export default routes;

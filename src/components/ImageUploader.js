@@ -29,7 +29,6 @@ const ImageUploader = ({
   const [img, setImg] = useState(defaultImg);
   const [showCameraModel, setShowCameraModel] = useState(false);
   const [selectImg, setSelectImg] = useState({img: [], index: 0});
-  console.log('DEFAULT IMG', img);
 
   const closeModal = () => setShowCameraModel(false);
 

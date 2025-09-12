@@ -1,22 +1,23 @@
-import {StyleSheet, Text, View} from 'react-native';
-import React, {useEffect, useState} from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
 import RootView from '../../../components/RootView';
 import MyHeader from '../../../components/MyHeader';
 import MyKeyboardAvoidingView from '../../../components/MyKeyboardAvoidingView';
-import {Flex} from '../../../UIComponents/FlexViews';
+import { Flex } from '../../../UIComponents/FlexViews';
 import MyInputs from '../../../components/MyInputs';
-import {colors, icons} from '../../../utils';
+import { colors, icons } from '../../../utils';
 import MyDateTimePicker from '../../../components/MyDateTimePicker';
-import {useFormik} from 'formik';
-import {MyButton} from '../../../components/Buttons';
+import { useFormik } from 'formik';
+import { IconButton, MyButton } from '../../../components/Buttons';
 import * as Yup from 'yup';
 import {
   COMPANY_SETTINGS_DETAIL,
   UPDATE_COMPANY_SETTINGS,
 } from '../../../DAL/company';
 import MyLoader from '../../../components/MyLoader';
+import { Title } from '../../../components/Typography';
 
-const CompanySetting = ({navigation}) => {
+const CompanySetting = ({ navigation }) => {
   const [loading, setLoading] = useState(false);
   const [loader, setLoader] = useState(false);
   const [dateTime, setDateTime] = useState({
@@ -44,7 +45,7 @@ const CompanySetting = ({navigation}) => {
       .max(60, 'Maximum waiting time is 60 minutes'),
   });
 
-  const {values, handleChange, handleSubmit, setFieldValue, touched, errors} =
+  const { values, handleChange, handleSubmit, setFieldValue, touched, errors } =
     useFormik({
       initialValues: {
         radius: '',
@@ -64,7 +65,7 @@ const CompanySetting = ({navigation}) => {
 
           let res = await UPDATE_COMPANY_SETTINGS({
             navigation,
-            data: {company_settings},
+            data: { company_settings },
           });
           if (res.code == 200) navigation.goBack();
         } finally {
@@ -105,47 +106,56 @@ const CompanySetting = ({navigation}) => {
     getCompanySettings();
   }, []);
 
-  const closeTimePicker = () => setDateTime({isVisible: false});
+  const closeTimePicker = () => setDateTime({ isVisible: false });
   return (
     <RootView isInBottomTab>
       <MyHeader title="Company Settings" />
       {!loader && (
         <MyKeyboardAvoidingView noScrollView>
-          <Flex flex={1} mt={20}>
+          <Flex flex={1} mt={10} >
             <MyInputs
-              label="Radius"
-              lableSporter="Driver can update status only when within this radius of passenger pickup point."
+              label="Pickup Radius (Meters)"
+              lableSporter="Driver can update the job status only when within the specified radius (in meters) of the passenger pickup point."
               placeholder="Enter radius in meters"
               isNumber={true}
               value={values.radius}
               handleChange={handleChange('radius')}
               showError={!!errors.radius && touched.radius}
               errorMessage={errors.radius}
+              rightIcon={() => (
+                <IconButton
+                  size={20}
+                  icon={() => <Title>m</Title>}
+                />)}
             />
-            <MyInputs
-              label="Waiting Time"
-              lableSporter="Time (in minutes) driver should wait at passenger’s location before status update."
-              // lableSporter="Driver’s waiting time (in minutes) before status update."
-              placeholder="Enter waiting time in minutes"
-              rightIcon={() => icons.clock(colors.primary)}
-              isNumber={true}
-              value={values.waitingTime}
-              handleChange={handleChange('waitingTime')}
-              showError={!!errors.waitingTime && touched.waitingTime}
-              errorMessage={errors.waitingTime}
-            />
-            <MyInputs
-              label="Remarks Time"
-              // lableSporter="Driver should wait at passenger’s location before status update."
-              lableSporter="Driver can update remarks within the allowed time limit (in minutes)."
-              placeholder="Enter remarks time"
-              rightIcon={() => icons.clock(colors.primary)}
-              isNumber={true}
-              value={values.remarksTime}
-              handleChange={handleChange('remarksTime')}
-              showError={!!errors.remarksTime && touched.remarksTime}
-              errorMessage={errors.remarksTime}
-            />
+            <Flex mt={5}>
+              <MyInputs
+                label='Wait Time Before "Passenger No Show"'
+                lableSporter="Enter the time (in minutes) the driver should wait at the passenger’s location before the ride status becomes available to change to Passenger No Show."
+                // lableSporter="Driver’s waiting time (in minutes) before status update."
+                placeholder="Enter waiting time in minutes"
+                rightIcon={() => icons.clock(colors.primary)}
+                isNumber={true}
+                value={values.waitingTime}
+                handleChange={handleChange('waitingTime')}
+                showError={!!errors.waitingTime && touched.waitingTime}
+                errorMessage={errors.waitingTime}
+              />
+            </Flex>
+            <Flex mt={5}>
+              <MyInputs
+                label={'Remarks Time (in minutes)*'}
+                // lableSporter="Driver should wait at passenger’s location before status update."
+                lableSporter="Driver can update remarks within the allowed time limit (in minutes) before moving the status to Passenger No Show.."
+                placeholder="Enter remarks time"
+                rightIcon={() => icons.clock(colors.primary)}
+                isNumber={true}
+                value={values.remarksTime}
+                handleChange={handleChange('remarksTime')}
+                showError={!!errors.remarksTime && touched.remarksTime}
+                errorMessage={errors.remarksTime}
+              />
+            </Flex>
             <MyButton
               title="Save"
               loading={loading}

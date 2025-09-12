@@ -19,7 +19,7 @@ const CounterView = ({label = '', val = 2, onValChange}) => {
           <Pressable
             opacity={value > 0 ? 1 : 0.5}
             onPress={() => value > 0 && setValue(value - 1)}>
-            {icons.minuFill(value > 0 ? colors.secondary : colors.border, 25)}
+            {icons.minuFill(value > 0 ? colors.tomato : colors.tomato+"99", 25)}
           </Pressable>
           <Regular style={{marginHorizontal: 10}}>{value}</Regular>
           <Pressable onPress={() => setValue(value + 1)}>
