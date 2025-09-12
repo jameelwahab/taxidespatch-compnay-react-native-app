@@ -7,8 +7,8 @@ import {
   Button,
 } from 'react-native';
 import RootView from '../../components/RootView';
-import {colors, icons, socketUrl} from '../../utils';
-import {Flex, Row} from '../../UIComponents/FlexViews';
+import { colors, icons, socketUrl } from '../../utils';
+import { Flex, Row } from '../../UIComponents/FlexViews';
 import {
   Description,
   Heading,
@@ -16,35 +16,36 @@ import {
   Title,
 } from '../../components/Typography';
 import MyHeader from '../../components/MyHeader';
-import {FlatList} from 'react-native-gesture-handler';
-import {useState, useCallback, useEffect} from 'react';
+import { FlatList } from 'react-native-gesture-handler';
+import { useState, useCallback, useEffect } from 'react';
 import routes from '../../navigations/routes';
 import Divider from '../../UIComponents/Divider';
 import JobView from '../../MajorComponents/JobView';
-import {COMPANY_DETAILS, DASHBOARD} from '../../DAL';
+import { COMPANY_DETAILS, DASHBOARD } from '../../DAL';
 import MyLoader from '../../components/MyLoader';
-import {isObject, useFormik} from 'formik';
+import { isObject, useFormik } from 'formik';
 import EmptyView from '../../components/EmptyView';
 import MyRefreshControl from '../../components/MyRefreshControl';
-import {useFocusEffect} from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
 import CircleIconView from '../../components/CircleIconView';
-import {setSettings} from '../../redux/reducers/settingSlice';
-import {useDispatch, useSelector} from 'react-redux';
-import {setUser, selectUser, setSocket} from '../../redux/reducers/userSlice';
-import {storage} from '../../functions/mmkv';
+import { setSettings } from '../../redux/reducers/settingSlice';
+import { useDispatch, useSelector } from 'react-redux';
+import { setUser, selectUser, setSocket } from '../../redux/reducers/userSlice';
+import { storage } from '../../functions/mmkv';
 import io from 'socket.io-client';
 import Modal from 'react-native-modal';
 import * as Yup from 'yup';
-import {KeyboardStickyView} from 'react-native-keyboard-controller';
-import {SafeAreaView} from 'react-native-safe-area-context';
+import { KeyboardStickyView } from 'react-native-keyboard-controller';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import MyInputs from '../../components/MyInputs';
-import {MyButton} from '../../components/Buttons';
-import {UPDATE_JOB_STATUS} from '../../DAL/jobs';
-import {showSuccessToast} from '../../functions/showToast';
-import PushNotification, {Importance} from 'react-native-push-notification';
+import { MyButton } from '../../components/Buttons';
+import { UPDATE_JOB_STATUS } from '../../DAL/jobs';
+import { showSuccessToast } from '../../functions/showToast';
+import PushNotification, { Importance } from 'react-native-push-notification';
+import LinearGradient from 'react-native-linear-gradient';
 
-const Dashboard = ({navigation}) => {
-  const {socket, user} = useSelector(selectUser);
+const Dashboard = ({ navigation }) => {
+  const { socket, user } = useSelector(selectUser);
   const [jobtab, setJobTab] = useState(0);
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -56,7 +57,7 @@ const Dashboard = ({navigation}) => {
   const [buttonLoading, setButtonLoading] = useState(false);
 
   const getDashboardData = async () => {
-    let res = await DASHBOARD({navigation});
+    let res = await DASHBOARD({ navigation });
     if (res.code == 200) {
       setData(res?.dashboard);
       storage.set('user', JSON.stringify(res?.dashboard?.company));
@@ -100,9 +101,9 @@ const Dashboard = ({navigation}) => {
     resetForm?.();
     setFeedbackModalVisible(false);
   };
-  const {values, errors, touched, handleChange, handleSubmit, resetForm} =
+  const { values, errors, touched, handleChange, handleSubmit, resetForm } =
     useFormik({
-      initialValues: {note: ''},
+      initialValues: { note: '' },
       validationSchema: Yup.object().shape({
         note: Yup.string().required('Feedback is required'),
       }),
@@ -115,7 +116,7 @@ const Dashboard = ({navigation}) => {
         console.log('DATA', data);
         setButtonLoading(true);
 
-        const res = await UPDATE_JOB_STATUS({navigation, data});
+        const res = await UPDATE_JOB_STATUS({ navigation, data });
         if (res?.code == 200) {
           onRefresh();
           closeModal();
@@ -151,49 +152,147 @@ const Dashboard = ({navigation}) => {
   const statsView = () => {
     const jobs = [
       {
-        title: 'Live Jobs',
+        title: 'Jobs',
         icon: icons.job,
         valueKey: 'live_jobs_count',
       },
       {
-        title: 'Completed Jobs',
+        title: 'Payments',
         icon: icons.checkfill,
         valueKey: 'completed_jobs_count',
       },
     ];
 
     return (
-      <View style={{paddingBottom: 10}}>
-        <View style={{marginTop: 10}}>
+      <View style={{ paddingBottom: 10 }}>
+        <View style={{ marginTop: 10 }}>
           <Row alignItems="center" justifyContent="space-between">
-            {jobs.map((el, index) => (
-              <View
-                key={index}
-                style={{
-                  flex: 1,
-                  backgroundColor: colors.white,
-                  marginRight: index != 0 ? 5 : 0,
-                  marginLeft: index != 0 ? 5 : 0,
-                  borderRadius: 10,
-                  padding: 10,
-                }}>
-                <Title color={colors.primary}>{el.title}</Title>
-                <Row alignItems="center" style={{}}>
-                  {/* <Heading fontSize={30} color={colors.icons}>£</Heading> */}
-                  <CircleIconView
-                    icon={() => icons.job(colors.primary, 15)}
-                    color={colors.secondary}
-                    size={30}
-                  />
-                  {/* {icons.pound(colors.black, 25)} */}
-                  <Heading
-                    style={{marginLeft: 10}}
-                    fontSize={30}
-                    color={colors.black}>
-                    {data[el?.valueKey]}
-                  </Heading>
-                </Row>
-                {/* 
+            {jobs.map(
+              (el, index) => {
+                return (
+                  <View
+                    style={{
+                      marginRight: index != 0 ? 5 : 0,
+                      marginLeft: index != 0 ? 5 : 0,
+                      flex: 1,
+                    }}
+                  >
+                    <LinearGradient
+                      colors={
+                        index === 0
+                          ? ['#c0e3ff', '#e2f1fd']
+                          : ['#c8e6c9', '#ecf6e5']
+                      }
+                      start={{ x: 0, y: 0 }}
+                      end={{ x: 1, y: 1 }}
+                      key={index}
+                      style={{
+                        flex: 1,
+                        borderRadius: 10,
+                      }}>
+                      {/* <Image
+                      source={
+                        index == 0
+                          ? require('../../assets/icons/travel.png')
+                          : require('../../assets/images/car.png')
+                      }
+                      style={[
+                        // StyleSheet.absoluteFillObject,
+                        {
+                          width: 40,
+                          height: 40,
+                          position: 'absolute',
+                          resizeMode: 'contain',
+                          opacity: 0.1,
+                          right: 10,
+                          top: 50,
+                        },
+                      ]}
+                    /> */}
+
+                      <View style={{ padding: 10, }}>
+                        <Title fontSize={16} color={colors.primary}>
+                          {el.title}
+                        </Title>
+                        <Row
+                          alignItems="center"
+                          style={{}}
+                          marginTop={9}
+                          justifyContent="space-between">
+                          <Heading fontSize={12}>
+                            {index == 0 ? 'Total Jobs' : 'Job Fares '}
+                          </Heading>
+                          {/* {icons.pound(colors.black, 25)} */}
+                          <Regular
+                            style={{ marginLeft: 10 }}
+                            color={colors.black}
+                            fontSize={10}>
+                            {index == 0
+                              ? data.total_jobs_count
+                              : `£ ${Math.round(
+                                data?.company_totals?.total_job_fare,
+                              )} `}
+                          </Regular>
+                        </Row>
+
+                        <Row
+                          alignItems="center"
+                          style={{}}
+                          marginTop={5}
+                          justifyContent="space-between">
+                          <Heading fontSize={12}>
+                            {index == 0 ? 'Live Jobs' : 'Drivers Payout '}
+                          </Heading>
+                          {/* {icons.pound(colors.black, 25)} */}
+                          <Regular
+                            style={{ marginLeft: 10 }}
+                            color={colors.black}
+                            fontSize={10}>
+                            {index == 0
+                              ? data.live_jobs_count
+                              : `£ ${Math.round(
+                                data?.company_totals?.total_driver_fare,
+                              )}`}
+                          </Regular>
+                        </Row>
+
+                        <Row
+                          alignItems="center"
+                          style={{}}
+                          marginTop={5}
+                          justifyContent="space-between">
+                          <Heading fontSize={12}>
+                            {index == 0 ? 'Completed Jobs' : 'Company Revenue'}
+                          </Heading>
+                          {/* {icons.pound(colors.black, 25)} */}
+                          <Regular
+                            style={{ marginLeft: 10 }}
+                            color={colors.black}
+                            fontSize={10}>
+                            {index == 0
+                              ? data.completed_jobs_count
+                              : `£ ${Math.round(data?.company_totals?.revenue)}`}
+                          </Regular>
+                        </Row>
+
+                        <Row
+                          alignItems="center"
+                          style={{}}
+                          marginTop={5}
+                          justifyContent="space-between">
+                          <Heading fontSize={12}>
+                            {index == 0 && 'Waiting Jobs'}
+                          </Heading>
+                          {/* {icons.pound(colors.black, 25)} */}
+                          <Regular
+                            style={{ marginLeft: 10 }}
+                            color={colors.black}
+                            fontSize={10}>
+                            {index == 0 && data.completed_jobs_count}
+                          </Regular>
+                        </Row>
+
+                        {/* 
                 <View
                   style={{
                     backgroundColor: colors.white,
@@ -204,7 +303,12 @@ const Dashboard = ({navigation}) => {
                     Since last month
                   </Description>
                 </View> */}
-              </View>
+                      </View>
+                    </LinearGradient>
+                  </View>
+                );
+              },
+
               // <View
               //   key={index}
               //   style={[
@@ -249,7 +353,7 @@ const Dashboard = ({navigation}) => {
               //     </Regular>
               //   </View>
               // </View>
-            ))}
+            )}
           </Row>
         </View>
       </View>
@@ -296,29 +400,29 @@ const Dashboard = ({navigation}) => {
     return (
       <View style={{}}>
         {statsView()}
-        <Heading color={colors.black} style={{marginBottom: 5}}>
+        <Heading color={colors.black} style={{ marginBottom: 5 }}>
           {'Jobs'}
         </Heading>
         {tabView(['Live Jobs', 'Pending'], jobtab, val => setJobTab(val))}
-        <View style={{marginBottom: 5}} />
+        <View style={{ marginBottom: 5 }} />
       </View>
     );
   };
 
   const jobsListing = () => {
     return (
-      <View style={{flex: 1}}>
+      <View style={{ flex: 1 }}>
         <FlatList
           refreshControl={
             <MyRefreshControl onRefresh={onRefresh} refreshing={refreshing} />
           }
-          contentContainerStyle={{paddingBottom: 10}}
+          contentContainerStyle={{ paddingBottom: 10 }}
           ListHeaderComponent={listHeaderComponent()}
           showsVerticalScrollIndicator={false}
           data={data ? (jobtab == 0 ? data.live_jobs : data.pending_jobs) : []}
           KeyExtractor={item => item._id}
           ListEmptyComponent={!loading && <EmptyView />}
-          renderItem={({item, index}) => (
+          renderItem={({ item, index }) => (
             <JobView
               item={item}
               index={index}
@@ -353,7 +457,7 @@ const Dashboard = ({navigation}) => {
         useNativeDriverForBackdrop={true}
         hideModalContentWhileAnimating={true}
         statusBarTranslucent={true}
-        style={{margin: 0, justifyContent: 'flex-end'}}
+        style={{ margin: 0, justifyContent: 'flex-end' }}
         backdropTransitionOutTiming={0}
         animationInTiming={300}
         animationOutTiming={300}>
@@ -368,7 +472,7 @@ const Dashboard = ({navigation}) => {
                 borderTopLeftRadius: 8,
               }}>
               <View>
-                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                   <Row alignItems="center" justifyContent="space-between">
                     <Flex flex={1}>
                       <Title fontSize={18}>Feedback</Title>
