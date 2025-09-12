@@ -271,7 +271,7 @@ const JobDetail = ({ navigation, route }) => {
   };
 
   const assignDriverToJob = async driver => {
-console.log(driver,"driver to assign")
+    console.log(driver, "driver to assign")
     setLoader(true);
     const res = await SEND_JOB_REQUEST({
       navigation,
@@ -279,23 +279,9 @@ console.log(driver,"driver to assign")
       driverId: driver?.driver_type == "external" ? driver?._id : driver?.user_id,
     });
     if (res.code == 200) {
-      if (driver?.driver_type == "external") {
-        let njob = {
-          ...job,
-          external_driver_info: {
-            name: driver?.first_name + " " + driver?.last_name,
-            vehical_number: driver?.vehicle_id?.plate_number,
-            contact_number: driver?.contact_number,
-            address: driver?.address,
-            _id: driver?._id
-          }
-        }
-        callback?.(jobId, job);
-        setJob(njob);
-      } else {
-        callback?.(jobId, res?.job);
-        navigation.goBack()
-      }
+      callback?.(jobId, res?.job);
+      setJob(res?.job);
+
       showSuccessToast(res?.message);
       setLoader(false);
     } else {

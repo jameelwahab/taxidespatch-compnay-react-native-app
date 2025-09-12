@@ -121,27 +121,27 @@ const Driver = ({ navigation, route }) => {
   }
 
   const rightView = () => {
-    if (tab == 1) {
-      return (
-        <TouchableOpacity
-          onPress={() => navigation.navigate(routes.addExternalDriver)}
-          style={{
-            backgroundColor: colors.secondary,
-            borderRadius: 5,
-            paddingHorizontal: 15,
-            height: 30,
-            justifyContent: 'center',
-            // paddingVertical: 5,
-          }}>
-          <Row alignItems="center">
-            {icons.plus(colors.white, 18)}
-            <Regular fontFamily="B" color={colors.white}>
-              Add Driver
-            </Regular>
-          </Row>
-        </TouchableOpacity>
-      );
-    } else return null
+
+    return (
+      <TouchableOpacity
+        onPress={() => navigation.navigate(tab == 1 ? routes.addExternalDriver : routes.addEditDriver, { callback: () => { } })}
+        style={{
+          backgroundColor: colors.secondary,
+          borderRadius: 5,
+          paddingHorizontal: 15,
+          height: 30,
+          justifyContent: 'center',
+          // paddingVertical: 5,
+        }}>
+        <Row alignItems="center">
+          {icons.plus(colors.white, 18)}
+          <Regular fontFamily="B" color={colors.white}>
+            Add Driver
+          </Regular>
+        </Row>
+      </TouchableOpacity>
+    );
+
   };
 
 
