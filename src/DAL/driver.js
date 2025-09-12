@@ -65,7 +65,7 @@ export const CHECK_DRIVER_EXIST = ({ navigation, data }) =>
 
 export const FETCH_ACTIVE_DRIVERS_FOR_JOB = ({ navigation, type, search }) =>
   invokeApi({
-    path: `api/driver/fetch_active_drivers?type=${type}&search=${search}`,
+    path: `api/driver/fetch_active_drivers?driver_type=${type}&search=${search}`,
     method: 'GET',
     navigation: navigation,
   });

@@ -38,23 +38,23 @@ const Driver = ({ navigation }) => {
 
   const ammenList = (Id, newdriver) => {
     try {
-      
-   
-    console.log(Id, newdriver);
-    let index = drivers.findIndex(el => el._id == Id);
-    if (index != -1) {
-      if (newdriver) {
-        drivers.splice(index, 1, newdriver);
+
+
+      console.log(Id, newdriver);
+      let index = drivers.findIndex(el => el._id == Id);
+      if (index != -1) {
+        if (newdriver) {
+          drivers.splice(index, 1, newdriver);
+        } else {
+          drivers.splice(index, 1);
+        }
+        // console.log(drivers,"drivers")
+        setDrivers([...drivers]);
       } else {
-        drivers.splice(index, 1);
+        setDrivers([newdriver, ...drivers]);
       }
-      // console.log(drivers,"drivers")
-      setDrivers([...drivers]);
-    } else {
-      setDrivers([newdriver, ...drivers]);
-    }
-     } catch (error) {
-     console.log(error,"ammenList error") 
+    } catch (error) {
+      console.log(error, "ammenList error")
     }
   };
 
@@ -175,15 +175,20 @@ const Driver = ({ navigation }) => {
               <Regular fontFamily="B" color={colors.primary}>
                 {item?.first_name + ' ' + item?.last_name}
               </Regular>
-              <Description>{item?.contact_number}</Description>
+              {/* <Description>{item?.contact_number}</Description> */}
               {item?.driver_type != "external" &&
-                <Description numberOfLines={1} fontFamily="b">
-                  {item?.vehicle_id?.make +
-                    ' ' +
-                    item?.vehicle_id?.model +
-                    ' ' +
-                    item?.vehicle_id?.variant}
-                </Description>}
+                <>
+                  <Description numberOfLines={1} fontFamily="b">
+                    {item?.vehicle_id?.make +
+                      ' ' +
+                      item?.vehicle_id?.model +
+                      ' ' +
+                      item?.vehicle_id?.variant}
+                  </Description>
+                  <Description>
+                    ({item.vehicle_id?.vehicle_category_info?.name})
+                  </Description>
+                </>}
             </Flex>
           </Flex>
           {/* <Flex mt={10} alignItems="flex-end" >
