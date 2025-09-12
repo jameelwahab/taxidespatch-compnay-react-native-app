@@ -313,7 +313,7 @@ const JobView = ({item, index, type, callback, modalOpen}) => {
           <Row style={{}} alignItems="center" justifyContent="space-between">
             <Flex flex={1}>
               {/* <View style={{ backgroundColor: colors.lightBG, borderRadius: 10, padding: 5, }}> */}
-              <Regular fontFamily="B">Pay Type</Regular>
+              <Regular fontFamily="B">Payment</Regular>
               <Row marginTop={5} alignItems="center">
                 <CircaleIconView
                   icon={() => icons.money(colors.primary, 8)}

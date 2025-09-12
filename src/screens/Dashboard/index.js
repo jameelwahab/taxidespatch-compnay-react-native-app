@@ -45,7 +45,6 @@ import PushNotification, {Importance} from 'react-native-push-notification';
 
 const Dashboard = ({navigation}) => {
   const {socket, user} = useSelector(selectUser);
-  console.log(socket, user, 'socket');
   const [jobtab, setJobTab] = useState(0);
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);

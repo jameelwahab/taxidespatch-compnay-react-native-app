@@ -19,7 +19,6 @@ yesterday.setDate(today.getDate() - 1);
 
 const MyCalender = forwardRef(
   ({onDateSelected, minimum, maximun, typeDateOfBirth}, ref) => {
-    console.log('Min date', minimum);
     const [isVisible, setIsVisible] = useState(false);
     const [date, setDate] = useState(dayjs().format('YYYY-MM-DD'));
     const [type, setType] = useState('');

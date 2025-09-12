@@ -6,10 +6,10 @@ import {
   Pressable,
   Platform,
 } from 'react-native';
-import React, {useState} from 'react';
-import {colors, fonts, icons} from '../utils';
-import {Flex} from '../UIComponents/FlexViews';
-import {Description, Regular, Title} from './Typography';
+import React, { useState } from 'react';
+import { colors, fonts, icons } from '../utils';
+import { Flex } from '../UIComponents/FlexViews';
+import { Description, Regular, Title } from './Typography';
 
 const MyInputs = ({
   rightIcon,
@@ -37,22 +37,22 @@ const MyInputs = ({
   // console.log(label,value)
   const textInputView = () => {
     return (
-      <View style={[{marginTop: 10}, style]}>
+      <View style={[{ marginTop: 10 }, style]}>
         {label && (
-          // <MyText text={label} color={colors.black} fontSize={12} type="Bold" style={{ marginVertical: 5 }} />}
-          <Regular fontFamily="B" style={{marginVertical: !lableSporter && 5}}>
+          <Regular fontFamily="B" style={{ marginVertical: !lableSporter && 5 }}>
             {label}
           </Regular>
         )}
         {lableSporter && (
-          <Description style={{marginBottom: 5}}>{lableSporter}</Description>
+          <Description style={{ marginBottom: 5 }}>{lableSporter}</Description>
         )}
         <View
           style={[
             __styles.text_input_view,
-            multiline ? {height: 100} : {height: 45},
+            multiline ? { height: 100 } : { height: 45 },
             style,
           ]}>
+          {leftIcon?.()}
           <Flex flex={1}>
             <TextInput
               style={__styles.text_input}
@@ -78,15 +78,15 @@ const MyInputs = ({
               secureTextEntry={isPassword ? !showPassword : false}
               numberOfLines={numberOfLines}
               multiline={multiline}
-              // render={innerProps => (
-              // 	<NativeTextInput {...innerProps}
-              // 		style={[{ paddingHorizontal: 12, height: HP('2'), },]} />)}
+            // render={innerProps => (
+            // 	<NativeTextInput {...innerProps}
+            // 		style={[{ paddingHorizontal: 12, height: HP('2'), },]} />)}
             />
           </Flex>
           {isPassword ? (
             <TouchableOpacity
               onPress={() => setShowPassword(val => !val)}
-              hitSlop={{left: 10, bottom: 10, top: 10, right: 10}}
+              hitSlop={{ left: 10, bottom: 10, top: 10, right: 10 }}
               style={__styles.eyeButton}>
               {showPassword
                 ? icons.eyeOpen(colors.icon, 18)
@@ -99,7 +99,7 @@ const MyInputs = ({
         {showError && (
           <Description
             fontSize={12}
-            style={{marginTop: 3, marginLeft: 3}}
+            style={{ marginTop: 3, marginLeft: 3 }}
             fontFamily="R"
             color={colors.danger}>
             {errorMessage}

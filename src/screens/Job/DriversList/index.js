@@ -1,6 +1,6 @@
 import RootView from '../../../components/RootView';
 import MyHeader from '../../../components/MyHeader';
-import {bucketUrl, colors, icons} from '../../../utils';
+import { bucketUrl, colors, icons } from '../../../utils';
 import {
   FlatList,
   StyleSheet,
@@ -9,34 +9,32 @@ import {
   Image,
   Pressable,
 } from 'react-native';
-import {Regular, Title} from '../../../components/Typography';
-import {Flex, Row} from '../../../UIComponents/FlexViews';
-import {IconsBtnWithTitle, MyButton} from '../../../components/Buttons';
-import {Description} from '../../../components/Typography';
+import { Regular, Title } from '../../../components/Typography';
+import { Flex, Row } from '../../../UIComponents/FlexViews';
+import { IconsBtnWithTitle, MyButton } from '../../../components/Buttons';
+import { Description } from '../../../components/Typography';
 import routes from '../../../navigations/routes';
-import {useCallback, useEffect, useState} from 'react';
-import {FETCH_ACTIVE_DRIVERS_FOR_JOB} from '../../../DAL';
+import { useCallback, useEffect, useState } from 'react';
+import { FETCH_ACTIVE_DRIVERS_FOR_JOB } from '../../../DAL';
 import MyLoader from '../../../components/MyLoader';
 import MyImage from '../../../components/MyImage';
 import avatar from '../../../assets/icons/avatar.png';
-import {useFocusEffect} from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
 import MyRefreshControl from '../../../components/MyRefreshControl';
 import EmptyView from '../../../components/EmptyView';
-import {SlideInRight} from 'react-native-reanimated';
+import { SlideInRight } from 'react-native-reanimated';
 
-const Driver = ({navigation, route}) => {
-  const {jobId, catId, driverId} = route?.params;
-  console.log('driver__', driverId);
+const Driver = ({ navigation, route }) => {
+  const { jobId, catId, driverId } = route?.params;
   const [selectedDriver, setSelectedDriver] = useState(null);
   const [drivers, setDrivers] = useState([]);
   const [loader, setLoader] = useState(false);
-  console.log(selectedDriver, 'selectedDriver_____');
 
   const getDrivers = async refresh => {
     if (!refresh) {
       setLoader(true);
     }
-    const res = await FETCH_ACTIVE_DRIVERS_FOR_JOB({navigation, cetId: catId});
+    const res = await FETCH_ACTIVE_DRIVERS_FOR_JOB({ navigation, cetId: catId });
     if (res?.code == 200) {
       setDrivers(res?.drivers);
       if (!!driverId) {
@@ -70,11 +68,11 @@ const Driver = ({navigation, route}) => {
           handlePress={() => navigation.navigate(routes.addExternalDriver)}
         /> */}
         <Flex>
-          <View style={{marginVertical: 10}}>
+          <View style={{ marginVertical: 10 }}>
             <Pressable
               style={__styles.btnView}
               onPress={() =>
-                navigation.navigate(routes.addExternalDriver, {jobId})
+                navigation.navigate(routes.addExternalDriver, { jobId })
               }>
               <Title color={colors.white}>{'Select External Driver'}</Title>
             </Pressable>
@@ -87,15 +85,15 @@ const Driver = ({navigation, route}) => {
           refreshControl={
             <MyRefreshControl onRefresh={() => getDrivers(true)} />
           }
-          ItemSeparatorComponent={<View style={{height: 10}} />}
+          ItemSeparatorComponent={<View style={{ height: 10 }} />}
           ListEmptyComponent={!loader && <EmptyView />}
           numColumns={2}
-          style={{paddingTop: 10}}
+          style={{ paddingTop: 10 }}
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={{paddingBottom: 60}}
+          contentContainerStyle={{ paddingBottom: 60 }}
           KeyExtractor={(_, index) => index.toString()}
-          renderItem={({item, index}) => (
-            <View style={{flex: 1 / 2}}>
+          renderItem={({ item, index }) => (
+            <View style={{ flex: 1 / 2 }}>
               <TouchableOpacity
                 onPress={() => setSelectedDriver(item)}
                 // onPress={() => navigation.navigate(routes.driverDetail, { item })}
@@ -106,10 +104,10 @@ const Driver = ({navigation, route}) => {
                     marginRight: index % 2 != 0 ? 10 : 5,
                   },
                 ]}>
-                <View style={{position: 'absolute', left: 10, top: 10}}>
+                <View style={{ position: 'absolute', left: 10, top: 10 }}>
                   <Flex alignItems="flex-end">
                     <TouchableOpacity
-                      hitSlop={{left: 20, right: 20, top: 20, bottom: 20}}
+                      hitSlop={{ left: 20, right: 20, top: 20, bottom: 20 }}
                       onPress={() => setSelectedDriver(item)}>
                       {selectedDriver?._id == item._id
                         ? icons.circleSelected(colors.primary)
@@ -125,10 +123,10 @@ const Driver = ({navigation, route}) => {
                   <View>
                     <MyImage
                       source={
-                        item?.image ? {uri: bucketUrl + item?.image} : avatar
+                        item?.image ? { uri: bucketUrl + item?.image } : avatar
                       }
-                      style={{width: 50, height: 50}}
-                      imageStyle={{borderRadius: 50 / 2}}
+                      style={{ width: 50, height: 50 }}
+                      imageStyle={{ borderRadius: 50 / 2 }}
                     />
                   </View>
                   <Flex alignItems="center" mt={10}>
@@ -137,8 +135,8 @@ const Driver = ({navigation, route}) => {
                         {item.first_name} {item.last_name}
                       </Regular>
                       <TouchableOpacity
-                        hitSlop={{top: 20, left: 20, right: 20, bottom: 20}}
-                        style={{marginLeft: 5}}
+                        hitSlop={{ top: 20, left: 20, right: 20, bottom: 20 }}
+                        style={{ marginLeft: 5 }}
                         onPress={() =>
                           navigation.navigate(routes?.driverDetail, {
                             driverId: item?._id,

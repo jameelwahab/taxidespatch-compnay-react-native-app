@@ -28,11 +28,12 @@ import DriverTracking from '../screens/Job/DriverTracking/index.js';
 import Subscriptions from '../screens/Accounts/Subscriptions/index.js';
 import {INIT_WITHOUT_TOKEN} from '../DAL/init.js';
 import {setSettings} from '../redux/reducers/settingSlice.js';
-import ExternalDriver from '../screens/Job/DriversList/externalDriver.js';
 import JobFilter from '../screens/Job/jobFilter/index.js';
 import JobHistory from '../screens/Accounts/JobHistory/index.js';
 import CompanySetting from '../screens/Accounts/CompanySettings/index.js';
 import PreviewPDF from '../screens/Job/JobDetail/Preview.js';
+import ExternalDriversAddEdit from '../screens/ExternalDrivers/ExternalDriversAddEdit.js';
+import ExternalDriverDetail from '../screens/ExternalDrivers/ExternalDriverDetail.js';
 
 const Stack = createNativeStackNavigator();
 
@@ -108,10 +109,8 @@ const MainStack = () => {
       <Stack.Screen name={routes.mapScreen} component={MapViewScreen} />
       <Stack.Screen name={routes.tracking} component={Tracking} />
       <Stack.Screen name={routes.driverTracking} component={DriverTracking} />
-      <Stack.Screen
-        name={routes.addExternalDriver}
-        component={ExternalDriver}
-      />
+      <Stack.Screen name={routes.externalDriverDetail}  component={ExternalDriverDetail} />
+      <Stack.Screen name={routes.addExternalDriver}  component={ExternalDriversAddEdit} />
       <Stack.Screen name={routes.jobFilter} component={JobFilter} />
       <Stack.Screen name={routes.jobHistory} component={JobHistory} />
       <Stack.Screen name={routes.companySetting} component={CompanySetting} />

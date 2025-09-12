@@ -1,6 +1,6 @@
 import invokeApi from '../functions/invokeApi';
 
-export const DRIVERS_LIST = ({navigation, page, searchText}) =>
+export const DRIVERS_LIST = ({navigation, page, searchText,type}) =>
   invokeApi({
     path: `api/driver/list_driver?page=${page}&limit=10`,
     navigation: navigation,
@@ -8,6 +8,7 @@ export const DRIVERS_LIST = ({navigation, page, searchText}) =>
     hasToken: true,
     postData: {
       search: searchText,
+      type
     },
   });
 

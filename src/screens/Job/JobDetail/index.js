@@ -558,7 +558,7 @@ const JobDetail = ({navigation, route}) => {
                 <p>${job?.driver_fare}</p>
               </div>
               <div class="info-item">
-                <h2>Payment Type</h2>
+                <h2>Payment</h2>
                 <p>${
                   job?.payment_method
                     ? job?.payment_method.charAt(0).toUpperCase() +
@@ -1434,7 +1434,7 @@ const JobDetail = ({navigation, route}) => {
                 <Flex flex={1}>{jobStatus()}</Flex>
               </Row>
 
-              {detailView(icons.pound, 'Payment Type', job?.payment_method)}
+              {detailView(icons.pound, 'Payment', job?.payment_method)}
               {!!job?.description &&
                 detailView(icons.pound, 'Detail', job?.description, false)}
               {/* {detailView(icons.pound, 'Detail', job?.description, false)} */}
