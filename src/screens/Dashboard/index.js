@@ -42,6 +42,7 @@ import {MyButton} from '../../components/Buttons';
 import {UPDATE_JOB_STATUS} from '../../DAL/jobs';
 import {showSuccessToast} from '../../functions/showToast';
 import PushNotification, {Importance} from 'react-native-push-notification';
+import LinearGradient from 'react-native-linear-gradient';
 
 const Dashboard = ({navigation}) => {
   const {socket, user} = useSelector(selectUser);
@@ -151,12 +152,12 @@ const Dashboard = ({navigation}) => {
   const statsView = () => {
     const jobs = [
       {
-        title: 'Live Jobs',
+        title: 'Jobs',
         icon: icons.job,
         valueKey: 'live_jobs_count',
       },
       {
-        title: 'Completed Jobs',
+        title: 'Payments',
         icon: icons.checkfill,
         valueKey: 'completed_jobs_count',
       },
@@ -166,34 +167,135 @@ const Dashboard = ({navigation}) => {
       <View style={{paddingBottom: 10}}>
         <View style={{marginTop: 10}}>
           <Row alignItems="center" justifyContent="space-between">
-            {jobs.map((el, index) => (
-              <View
-                key={index}
-                style={{
-                  flex: 1,
-                  backgroundColor: colors.white,
-                  marginRight: index != 0 ? 5 : 0,
-                  marginLeft: index != 0 ? 5 : 0,
-                  borderRadius: 10,
-                  padding: 10,
-                }}>
-                <Title color={colors.primary}>{el.title}</Title>
-                <Row alignItems="center" style={{}}>
-                  {/* <Heading fontSize={30} color={colors.icons}>£</Heading> */}
-                  <CircleIconView
+            {jobs.map(
+              (el, index) => {
+                return (
+                  <LinearGradient
+                    colors={
+                      index === 0
+                        ? ['#c0e3ff', '#e2f1fd']
+                        : ['#c8e6c9', '#ecf6e5']
+                    }
+                    start={{x: 0, y: 0}}
+                    end={{x: 1, y: 1}}
+                    key={index}
+                    style={{
+                      flex: 1,
+                      marginRight: index != 0 ? 5 : 0,
+                      marginLeft: index != 0 ? 5 : 0,
+                      borderRadius: 10,
+                      padding: 10,
+                      overflow: 'hidden',
+                    }}>
+                    {/* <Image
+                      source={
+                        index == 0
+                          ? require('../../assets/icons/travel.png')
+                          : require('../../assets/images/car.png')
+                      }
+                      style={[
+                        // StyleSheet.absoluteFillObject,
+                        {
+                          width: 40,
+                          height: 40,
+                          position: 'absolute',
+                          resizeMode: 'contain',
+                          opacity: 0.1,
+                          right: 10,
+                          top: 50,
+                        },
+                      ]}
+                    /> */}
+
+                    <View style={{}}>
+                      <Title fontSize={16} color={colors.primary}>
+                        {el.title}
+                      </Title>
+                      <Row
+                        alignItems="center"
+                        style={{}}
+                        marginTop={9}
+                        justifyContent="space-between">
+                        {/* <Heading fontSize={30} color={colors.icons}>£</Heading> */}
+                        {/* <CircleIconView
                     icon={() => icons.job(colors.primary, 15)}
                     color={colors.secondary}
                     size={30}
-                  />
-                  {/* {icons.pound(colors.black, 25)} */}
-                  <Heading
-                    style={{marginLeft: 10}}
-                    fontSize={30}
-                    color={colors.black}>
-                    {data[el?.valueKey]}
-                  </Heading>
-                </Row>
-                {/* 
+                  /> */}
+                        <Heading fontSize={12}>
+                          {index == 0 ? 'Total Jobs' : 'Job Fares '}
+                        </Heading>
+                        {/* {icons.pound(colors.black, 25)} */}
+                        <Regular
+                          style={{marginLeft: 10}}
+                          color={colors.black}
+                          fontSize={10}>
+                          {index == 0
+                            ? data.total_jobs_count
+                            : `£ ${Math.round(
+                                data?.company_totals?.total_job_fare,
+                              )} `}
+                        </Regular>
+                      </Row>
+
+                      <Row
+                        alignItems="center"
+                        style={{}}
+                        marginTop={5}
+                        justifyContent="space-between">
+                        <Heading fontSize={12}>
+                          {index == 0 ? 'Live Jobs' : 'Drivers Payout '}
+                        </Heading>
+                        {/* {icons.pound(colors.black, 25)} */}
+                        <Regular
+                          style={{marginLeft: 10}}
+                          color={colors.black}
+                          fontSize={10}>
+                          {index == 0
+                            ? data.live_jobs_count
+                            : `£ ${Math.round(
+                                data?.company_totals?.total_driver_fare,
+                              )}`}
+                        </Regular>
+                      </Row>
+
+                      <Row
+                        alignItems="center"
+                        style={{}}
+                        marginTop={5}
+                        justifyContent="space-between">
+                        <Heading fontSize={12}>
+                          {index == 0 ? 'Completed Jobs' : 'Company Revenue'}
+                        </Heading>
+                        {/* {icons.pound(colors.black, 25)} */}
+                        <Regular
+                          style={{marginLeft: 10}}
+                          color={colors.black}
+                          fontSize={10}>
+                          {index == 0
+                            ? data.completed_jobs_count
+                            : `£ ${Math.round(data?.company_totals?.revenue)}`}
+                        </Regular>
+                      </Row>
+
+                      <Row
+                        alignItems="center"
+                        style={{}}
+                        marginTop={5}
+                        justifyContent="space-between">
+                        <Heading fontSize={12}>
+                          {index == 0 && 'Waiting Jobs'}
+                        </Heading>
+                        {/* {icons.pound(colors.black, 25)} */}
+                        <Regular
+                          style={{marginLeft: 10}}
+                          color={colors.black}
+                          fontSize={10}>
+                          {index == 0 && data.completed_jobs_count}
+                        </Regular>
+                      </Row>
+
+                      {/* 
                 <View
                   style={{
                     backgroundColor: colors.white,
@@ -204,7 +306,11 @@ const Dashboard = ({navigation}) => {
                     Since last month
                   </Description>
                 </View> */}
-              </View>
+                    </View>
+                  </LinearGradient>
+                );
+              },
+
               // <View
               //   key={index}
               //   style={[
@@ -249,7 +355,7 @@ const Dashboard = ({navigation}) => {
               //     </Regular>
               //   </View>
               // </View>
-            ))}
+            )}
           </Row>
         </View>
       </View>
