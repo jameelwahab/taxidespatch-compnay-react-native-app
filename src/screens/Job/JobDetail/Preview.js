@@ -11,7 +11,7 @@ import RNHTMLtoPDF from 'react-native-html-to-pdf';
 import {viewDocument} from '@react-native-documents/viewer';
 import {showSuccessToast} from '../../../functions/showToast.js';
 
-const prereviewPdf = ({navigation, route}) => {
+const PreviewPDF = ({navigation, route}) => {
   const {title, data, url} = route.params;
   const [loader, setLoader] = useState(false);
 
@@ -86,6 +86,6 @@ const prereviewPdf = ({navigation, route}) => {
   );
 };
 
-export default prereviewPdf;
+export default PreviewPDF;
 
 const styles = StyleSheet.create({});

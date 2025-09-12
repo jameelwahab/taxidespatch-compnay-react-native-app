@@ -55,13 +55,12 @@ const CompanySetting = ({navigation}) => {
       onSubmit: async val => {
         try {
           setLoading(true);
-          console.log(val, 'Value_____');
+
           const company_settings = {
             radius: Number(val.radius),
             waitingTime: Number(val.waitingTime),
             no_show_remarks_time: Number(val.remarksTime),
           };
-          console.log(company_settings, 'compant settings_____');
 
           let res = await UPDATE_COMPANY_SETTINGS({
             navigation,
@@ -78,10 +77,9 @@ const CompanySetting = ({navigation}) => {
   const getCompanySettings = async () => {
     try {
       let res = await COMPANY_SETTINGS_DETAIL({});
-      console.log(res, 'res_________');
+
       if (res?.code === 200) {
         const settings = res.company_settings?.company_settings;
-        console.log(settings, 'setting______');
 
         if (settings) {
           setFieldValue(

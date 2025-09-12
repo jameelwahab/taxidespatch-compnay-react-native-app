@@ -29,6 +29,8 @@ import {__styles} from './__styles';
 import validatePhoneNumber from '../../../functions/validatePhoneNumber';
 import isArray from '../../../functions/isArray';
 import {showErrorToast} from '../../../functions/showToast';
+import debounce from '../../../functions/debounce';
+import {SimpleLoader} from '../../../components/MyLoader';
 
 const LocationAdd = ({navigation, route}) => {
   const data = route?.params?.data;
@@ -36,6 +38,7 @@ const LocationAdd = ({navigation, route}) => {
   const index = route?.params?.index;
   const [loader, setLoader] = useState(false);
   const [addressList, setAddressList] = useState([]);
+  const [isLocating, setIsLocating] = useState(false);
 
   const [type, setType] = useState(
     data?.purpose ? typeObj[data?.purpose] : typeObj.pickup,
@@ -49,9 +52,15 @@ const LocationAdd = ({navigation, route}) => {
   const closeTimePicker = () => setDateTime({isVisible: false});
 
   const getPlacesFromGoogle = async text => {
+    console.log(text, 'fetchPredictions');
+    setIsLocating(true);
     const res = await GooglePlacesSDK.fetchPredictions(text);
+    setIsLocating(false);
+    console.log(res, 'GooglePlaces');
     if (isArray(res)) {
       setAddressList(res);
+    } else {
+      setAddressList([]);
     }
   };
 
@@ -173,10 +182,16 @@ const LocationAdd = ({navigation, route}) => {
             value={values.address}
             handleChange={text => {
               handleChange('address')(text);
-              getPlacesFromGoogle(text);
+              debounce(() => getPlacesFromGoogle(text), 350);
             }}
             // onPress={()=>navigation.navigate(routes?.mapScreen)}
-            rightIcon={() => icons.location(colors.primary)}
+            rightIcon={() => {
+              if (isLocating) {
+                return <SimpleLoader size={20} />;
+              } else {
+                return icons.location(colors.primary);
+              }
+            }}
             errorMessage={errors.address}
             showError={touched.address && errors.address}
           />
