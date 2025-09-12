@@ -95,16 +95,7 @@ const ConfirmationModal = forwardRef(({header}: Props, ref) => {
         <SafeAreaView>
           <View style={{marginVertical: 20}}>
             <View style={__style.headingView}>
-              <Pressable
-                hitSlop={{top: 10, left: 10, right: 10, bottom: 10}}
-                style={{
-                  marginTop: !!header ? undefined : 5,
-                  marginBottom: 10,
-                }}
-                onPress={hide}>
-                {icons.cross(15, colors.white)}
-                {/* <Image source={ic_cross} style={{ height: 20, width: 20 }} /> */}
-              </Pressable>
+
             </View>
             <View style={__style.rootView}>
               {!!other?.icon ? (
@@ -114,7 +105,6 @@ const ConfirmationModal = forwardRef(({header}: Props, ref) => {
               )}
               <ScrollView showsVerticalScrollIndicator={false}>
                 <View style={{paddingVertical: 10, paddingHorizontal: 10}}>
-                  {/* <Title>{text}</Title> */}
                   <Heading style={{textAlign:"center"}}>{text}</Heading>
                   {!!subText && (
                     <View style={{marginTop: 5}}>
@@ -127,16 +117,13 @@ const ConfirmationModal = forwardRef(({header}: Props, ref) => {
               <Row alignItems="center" justifyContent="center" marginTop={-10}>
                   <MyButton
                   style={{width: 100,}}
-                  // fontColor={colors.primary}
-                  // color={colors.primaryLight}
                   handlePress={hide}
-                  // shadow
                   title={'No'}
                 />
 
                 <View style={{width: 20}} />
                 <MyButton
-                
+
                   style={{width: 100,}}
                   handlePress={onOkPress}
                   title={'Yes'}

@@ -52,7 +52,7 @@ const JobView = ({ item, index, type, callback, modalOpen, onOptionPress }) => {
           marginTop: 10,
         }}>
         <Row alignItems="center">
-          {item?.driver_info && (
+          {!!item?.driver_info && !item?.is_manual && (
             <UserImage
               image={item?.driver_info?.image}
               name={item?.driver_info?.first_name}
@@ -70,10 +70,10 @@ const JobView = ({ item, index, type, callback, modalOpen, onOptionPress }) => {
                   <Row alignItems="center" justifyContent="space-between">
                     <View>
                       <Regular color={colors.primary}>
-                        {item?.external_driver_info.name}
+                        {item?.external_driver_info?.name}
                       </Regular>
                       <Regular>
-                        {item?.external_driver_info.vehical_number}
+                        {item?.external_driver_info?.vehical_number}
                       </Regular>
                       {/* <Description>
                         {item?.external_driver_info.address}

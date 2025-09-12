@@ -73,6 +73,7 @@ const JobList = ({ navigation, route }) => {
   const [buttonLoading, setButtonLoading] = useState(false);
 
   const callback = (jobId, job) => {
+    console.log(job,"job from callback")
     if (jobId) {
       let index = jobsList.findIndex(x => x?._id == jobId);
       if (index > -1) {

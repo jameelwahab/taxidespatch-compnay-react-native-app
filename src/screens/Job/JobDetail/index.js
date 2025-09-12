@@ -279,7 +279,7 @@ const JobDetail = ({ navigation, route }) => {
       driverId: driver?.driver_type == "external" ? driver?._id : driver?.user_id,
     });
     if (res.code == 200) {
-      callback?.(jobId, job);
+      callback?.(jobId, res?.job);
       setJob(res?.job);
 
       showSuccessToast(res?.message);
@@ -887,7 +887,7 @@ const JobDetail = ({ navigation, route }) => {
     return (
       <View style={__styles.profile_container}>
         <Row alignItems="center">
-          {job?.driver_info?.image != null ? (
+          {!!job?.driver_info?.image ? (
             <MyImage
               source={{ uri: bucketUrl + job?.driver_info?.image }}
               style={{ width: 40, height: 40 }}
@@ -917,7 +917,7 @@ const JobDetail = ({ navigation, route }) => {
                   job?.driver_info?.last_name}
               </Title>
               <Row alignItems="center">
-                <Regular fontSize={10} fontFamily="S" style={{}}>
+                <Regular fontSize={10} fontFamily="s">
                   {job?.vehicle_info?.make +
                     ' ' +
                     job?.vehicle_info?.variant +

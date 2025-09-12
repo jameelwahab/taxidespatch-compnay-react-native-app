@@ -253,20 +253,20 @@ const Driver = ({ navigation, route }) => {
                       </TouchableOpacity>
                     </Row>
                     {item?.driver_type != "external" &&
-                      <>
-                        <Regular fontFamily="S">
+                      <Flex alignItems='center' ph={5}>
+                        <Regular style={{textAlign: 'center'}}  numberOfLines={1} fontFamily="S">
                           {item.vehicle_id?.make +
                             ' ' +
                             item.vehicle_id?.variant +
                             ' ' +
                             item.vehicle_id?.model}
                         </Regular>
-                        <Description>
+                        <Description style={{textAlign: 'center'}}>
                           ({item.vehicle_id?.vehicle_category_info?.name})
                         </Description>
-                      </>}
+                      </Flex>}
                     {item?.driver_type == "external" && item?.contact_number &&
-                      <Regular fontFamily="S">
+                      <Regular   fontFamily="S">
                         {item?.contact_number}
                       </Regular>
                     }
