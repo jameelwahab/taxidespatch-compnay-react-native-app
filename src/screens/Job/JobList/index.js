@@ -1,4 +1,4 @@
-import React, {act, useEffect, useRef, useState} from 'react';
+import React, { act, useEffect, useRef, useState } from 'react';
 import {
   FlatList,
   Image,
@@ -9,52 +9,56 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import {IconsBtnWithTitle, MyButton} from '../../../components/Buttons';
+import { IconsBtnWithTitle, MyButton } from '../../../components/Buttons';
 import EmptyView from '../../../components/EmptyView';
 import MyHeader from '../../../components/MyHeader';
 import MyLoader from '../../../components/MyLoader';
 import MyRefreshControl from '../../../components/MyRefreshControl';
 import RootView from '../../../components/RootView';
-import {Description, Regular, Title} from '../../../components/Typography';
-import {JOBS_LIST} from '../../../DAL';
+import { Description, Regular, Title } from '../../../components/Typography';
+import { JOBS_LIST } from '../../../DAL';
 import JobView from '../../../MajorComponents/JobView';
 import routes from '../../../navigations/routes';
-import {Flex, Row} from '../../../UIComponents/FlexViews';
-import {colors, icons} from '../../../utils';
-import {__styles} from './__styles';
+import { Flex, Row } from '../../../UIComponents/FlexViews';
+import { colors, icons } from '../../../utils';
+import { __styles } from './__styles';
 import * as Yup from 'yup';
 import Modal from 'react-native-modal';
-import {KeyboardStickyView} from 'react-native-keyboard-controller';
-import {SafeAreaView} from 'react-native-safe-area-context';
+import { KeyboardStickyView } from 'react-native-keyboard-controller';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import MyInputs from '../../../components/MyInputs';
-import {useFormik} from 'formik';
-import {UPDATE_JOB_STATUS} from '../../../DAL/jobs';
-import {showSuccessToast} from '../../../functions/showToast';
+import { useFormik } from 'formik';
+import { UPDATE_JOB_STATUS } from '../../../DAL/jobs';
+import { showSuccessToast } from '../../../functions/showToast';
 import CircleIconView from '../../../components/CircleIconView';
 import dayjs from 'dayjs';
-import {useDispatch, useSelector} from 'react-redux';
-import {selectUser} from '../../../redux/reducers/userSlice';
+import { useDispatch, useSelector } from 'react-redux';
+import { selectUser } from '../../../redux/reducers/userSlice';
+import OptionModal from '../../../components/OptionModal';
+import isObject from '../../../functions/isObject';
+import CreatePdf from '../../../functions/CreatePdf';
 // import { __styles } from './__styles';
 
-const JobList = ({navigation, route}) => {
+const JobList = ({ navigation, route }) => {
   const dispatch = useDispatch();
-  const {user} = useSelector(selectUser);
+  const ref_options = useRef();
+  const { user } = useSelector(selectUser);
   const [selectedTab, setSelectedTab] = useState(0);
   const tab_ref = useRef(null);
   const [jobsList, setJobsList] = useState([]);
   const [feedbackModalVisible, setFeedbackModalVisible] = useState(false);
   const [jobId, setJobId] = useState(null);
-  const pagingRef = useRef({canLoadMore: true, page: 0});
+  const pagingRef = useRef({ canLoadMore: true, page: 0 });
   const [jobStatus, setJobStatus] = useState('');
   const [tabs, setTabs] = useState([
-    {title: 'All', type: undefined},
-    {title: 'Pending', type: 'pending'},
-    {title: 'Assigned', type: 'assigned'},
-    {title: 'Waiting Approval', type: 'waiting'},
-    {title: 'Live', type: 'live'},
-    {title: 'Completed', type: 'completed'},
-    {title: 'No Show', type: 'passenger_not_available'},
-    {title: 'Cancelled', type: 'cancelled'},
+    { title: 'All', type: undefined },
+    { title: 'Pending', type: 'pending' },
+    { title: 'Assigned', type: 'assigned' },
+    { title: 'Waiting Approval', type: 'waiting' },
+    { title: 'Live', type: 'live' },
+    { title: 'Completed', type: 'completed' },
+    { title: 'No Show', type: 'passenger_not_available' },
+    { title: 'Cancelled', type: 'cancelled' },
   ]);
   const [loaders, setLoaders] = useState({
     overall: false,
@@ -83,7 +87,7 @@ const JobList = ({navigation, route}) => {
       // setJobsList([job, ...jobsList]);
       pagingRef.current.page = 0;
       pagingRef.current.canLoadMore = false;
-      setLoaders({overall: true, pagination: false, refresh: false});
+      setLoaders({ overall: true, pagination: false, refresh: false });
       setJobsList([]);
       getJobsList();
     }
@@ -99,9 +103,9 @@ const JobList = ({navigation, route}) => {
     resetForm?.();
     setFeedbackModalVisible(false);
   };
-  const {values, errors, touched, handleChange, handleSubmit, resetForm} =
+  const { values, errors, touched, handleChange, handleSubmit, resetForm } =
     useFormik({
-      initialValues: {note: ''},
+      initialValues: { note: '' },
       validationSchema: Yup.object().shape({
         note: Yup.string().required('Feedback is required'),
       }),
@@ -114,7 +118,7 @@ const JobList = ({navigation, route}) => {
         console.log('DATA', data);
         setButtonLoading(true);
 
-        const res = await UPDATE_JOB_STATUS({navigation, data});
+        const res = await UPDATE_JOB_STATUS({ navigation, data });
         if (res?.code == 200) {
           onRefresh();
           closeModal();
@@ -131,7 +135,7 @@ const JobList = ({navigation, route}) => {
     });
     setSelectedTab(selectedTab);
     setFilterView(filterView);
-    setLoaders({overall: true, pagination: false, refresh: false});
+    setLoaders({ overall: true, pagination: false, refresh: false });
     pagingRef.current.page = 0;
     pagingRef.current.canLoadMore = false;
     setJobsList([]);
@@ -146,7 +150,7 @@ const JobList = ({navigation, route}) => {
     setFilterView(false);
     pagingRef.current.page = 0;
     pagingRef.current.canLoadMore = false;
-    setLoaders({overall: true, pagination: false, refresh: false});
+    setLoaders({ overall: true, pagination: false, refresh: false });
     setJobsList([]);
     getJobsList(true);
   };
@@ -155,19 +159,19 @@ const JobList = ({navigation, route}) => {
     console.log('FROM USEEFFECT');
     pagingRef.current.page = 0;
     pagingRef.current.canLoadMore = false;
-    setLoaders({overall: true, pagination: false, refresh: false});
+    setLoaders({ overall: true, pagination: false, refresh: false });
     setJobsList([]);
     getJobsList();
   }, [selectedTab]);
 
   const disableLoader = () => {
-    setLoaders({overall: false, pagination: false, refresh: false});
+    setLoaders({ overall: false, pagination: false, refresh: false });
   };
 
   const onRefresh = () => {
     pagingRef.current.page = 0;
     pagingRef.current.canLoadMore = false;
-    setLoaders({overall: false, pagination: false, refresh: true});
+    setLoaders({ overall: false, pagination: false, refresh: true });
     console.log('on refresh triggered');
     getJobsList();
   };
@@ -175,10 +179,53 @@ const JobList = ({navigation, route}) => {
   const onEndReached = () => {
     if (pagingRef.current.canLoadMore) {
       pagingRef.current.canLoadMore = false;
-      setLoaders({overall: false, pagination: true, refresh: false});
+      setLoaders({ overall: false, pagination: true, refresh: false });
       getJobsList();
     }
   };
+
+  const previewThePdf = async () => {
+    const resp = await CreatePdf(item, true);
+    console.log(resp, "resp from create pdf")
+    if (resp?.html) {
+      navigation.navigate(routes.prereviewPdf, {
+        title: 'PDF Preview',
+        url: resp.html,
+      });
+    }
+  }
+
+  const downloadThePdf = () => {
+
+  }
+
+  const handleOptionSelect = async (opt, item) => {
+    const { value } = item;
+    ref_options?.current?.closeModal();
+
+    setTimeout(() => {
+      if (opt?.value == "preview") {
+        previewThePdf()
+      } else if (opt == "download") {
+        downloadThePdf()
+      }
+    }, 500);
+
+  }
+
+
+
+
+  const filterTheOptions = (job) => {
+    let nlist = [...optionList];
+    nlist = nlist.filter(x => x?.onShow?.includes(job?.job_status));
+    return nlist;
+  };
+
+  const onOptionPress = (item, index) => {
+    console.log(item, index, "item,index")
+    ref_options?.current?.openModal(filterTheOptions(item), item)
+  }
 
   const getJobsList = async (hideFilter, date, tab) => {
     let start_date = undefined;
@@ -240,8 +287,8 @@ const JobList = ({navigation, route}) => {
       <View style={__styles.profile_container}>
         <Row alignItems="center">
           <Image
-            source={{uri: driver.profile}}
-            style={{width: 30, height: 30, borderRadius: 30 / 2}}
+            source={{ uri: driver.profile }}
+            style={{ width: 30, height: 30, borderRadius: 30 / 2 }}
           />
 
           <Flex flex={1} ml={10}>
@@ -335,9 +382,9 @@ const JobList = ({navigation, route}) => {
         ref={tab_ref}
         KeyExtractor={(_, index) => _?.value}
         horizontal
-        contentContainerStyle={{paddingHorizontal: 5}}
+        contentContainerStyle={{ paddingHorizontal: 5 }}
         showsHorizontalScrollIndicator={false}
-        renderItem={({item, index}) => {
+        renderItem={({ item, index }) => {
           const active = index == selectedTab;
           return (
             <Pressable
@@ -382,7 +429,7 @@ const JobList = ({navigation, route}) => {
         showDrawer
         hideBackButton
         onFilterPress={() => {
-          navigation.navigate(routes?.jobFilter, {callBackFilter, selectedTab});
+          navigation.navigate(routes?.jobFilter, { callBackFilter, selectedTab });
         }}
         rightIconOnPress={() => navigation.navigate(routes.notification)}
         filterView={true}
@@ -404,8 +451,9 @@ const JobList = ({navigation, route}) => {
             ListEmptyComponent={!loaders?.overall ? <EmptyView /> : null}
             onEndReached={onEndReached}
             data={jobsList}
-            renderItem={({item, index}) => (
+            renderItem={({ item, index }) => (
               <JobView
+                onOptionPress={onOptionPress}
                 item={item}
                 index={index}
                 type={selectedTab}
@@ -414,14 +462,14 @@ const JobList = ({navigation, route}) => {
               />
             )}
             showsVerticalScrollIndicator={false}
-            contentContainerStyle={{paddingBottom: 50}}
+            contentContainerStyle={{ paddingBottom: 50 }}
           />
         </Flex>
 
         <MyLoader enable={loaders?.overall} />
         <IconsBtnWithTitle
           handlePress={() =>
-            navigation.navigate(routes?.addJob, {callback, type: 'add'})
+            navigation.navigate(routes?.addJob, { callback, type: 'add' })
           }
           icon={() => icons.plus(colors.white)}
           title="Add Job"
@@ -433,7 +481,7 @@ const JobList = ({navigation, route}) => {
         useNativeDriverForBackdrop={true}
         hideModalContentWhileAnimating={true}
         statusBarTranslucent={true}
-        style={{margin: 0, justifyContent: 'flex-end'}}
+        style={{ margin: 0, justifyContent: 'flex-end' }}
         backdropTransitionOutTiming={0}
         animationInTiming={300}
         animationOutTiming={300}>
@@ -442,10 +490,10 @@ const JobList = ({navigation, route}) => {
             <SafeAreaView
               style={[
                 style.innerView,
-                {paddingBottom: 20, backgroundColor: '#FFFFFF'},
+                { paddingBottom: 20, backgroundColor: '#FFFFFF' },
               ]}>
               <View>
-                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                   <Row alignItems="center" justifyContent="space-between">
                     <Flex flex={1}>
                       <Title fontSize={18}>Feedback</Title>
@@ -485,11 +533,18 @@ const JobList = ({navigation, route}) => {
           </View>
         </KeyboardStickyView>
       </Modal>
+
+      {/* <OptionModal
+        ref={ref_options}
+        onSelect={handleOptionSelect}
+      /> */}
     </RootView>
   );
 };
 
+
 export default JobList;
+
 const style = StyleSheet.create({
   innerView: {
     padding: 10,
@@ -497,3 +552,50 @@ const style = StyleSheet.create({
     borderTopLeftRadius: 8,
   },
 });
+
+const optionList = [
+  {
+    title: 'Cancel',
+    icon: () => icons.cross(colors.icon, 25),
+    value: 'cancel',
+    onShow: ['live', 'assigned', 'pending',]
+  },
+
+  {
+    title: 'Pending',
+    icon: () => icons.clock_outlined(colors.icon),
+    value: 'pending',
+    onShow: ['assigned', 'cancelled']
+  },
+  {
+    title: 'Complete',
+    icon: () => icons.check(colors.icon),
+    value: 'Complete',
+    onShow: ['live',]
+  },
+  {
+    title: 'Edit',
+    icon: () => icons.edit2(colors.icon),
+    value: 'edit',
+    onShow: ["waiting", "pending", "waiting", "assigned"]
+  },
+
+  {
+    title: 'Delete',
+    icon: () => icons.trashFilled(colors.icon),
+    value: 'delete',
+    onShow: ["waiting", "pending", "assigned"]
+  },
+  {
+    title: 'Preview Pdf',
+    icon: () => icons.eyeOpen(colors.icon),
+    value: 'preview',
+    onShow: ["waiting", "pending", "waiting", "assigned", "live", "completed", "cancelled", "passenger_not_available"]
+  },
+  {
+    title: 'Download Pdf',
+    icon: () => icons.download(colors.icon),
+    value: 'download',
+    onShow: ["waiting", "pending", "waiting", "assigned", "live", "completed", "cancelled", "passenger_not_available"]
+  },
+];

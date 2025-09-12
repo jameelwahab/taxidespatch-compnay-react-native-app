@@ -279,7 +279,7 @@ const JobDetail = ({ navigation, route }) => {
       driverId: driver?.driver_type == "external" ? driver?._id : driver?.user_id,
     });
     if (res.code == 200) {
-      callback?.(jobId, res?.job);
+      callback?.(jobId, job);
       setJob(res?.job);
 
       showSuccessToast(res?.message);
@@ -300,7 +300,7 @@ const JobDetail = ({ navigation, route }) => {
     ]);
   }
 
-  console.log(job, 'job');
+
 
   const pdfHtml = `<!DOCTYPE html>
   <html lang="en">

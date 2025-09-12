@@ -1,5 +1,5 @@
-import {colors} from '.';
-import {Image} from 'react-native';
+import { colors } from '.';
+import { Image } from 'react-native';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import EvilIcons from 'react-native-vector-icons/EvilIcons';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
@@ -29,53 +29,53 @@ export const icons = {
   logo: (color = undefined, size = 20) => (
     <Image
       source={require('../assets/images/car.png')}
-      style={{height: size, width: size, tintColor: color}}
+      style={{ height: size, width: size, tintColor: color }}
     />
   ),
   profile: (size = 20) => (
     <Image
       source={require('../assets/temp/user.jpg')}
-      style={{height: size, width: size}}
+      style={{ height: size, width: size }}
     />
   ),
 
   logout: (color = undefined, size = 20) => (
     <Image
       source={require('../assets/icons/logout.png')}
-      style={{height: size, width: size, tintColor: color}}
+      style={{ height: size, width: size, tintColor: color }}
     />
   ),
 
   subscriptions: (color = undefined, size = 20) => (
     <Image
       source={require('../assets/icons/crown.png')}
-      style={{height: size, width: size, tintColor: color}}
+      style={{ height: size, width: size, tintColor: color }}
     />
   ),
   history: (color = colors.icon, size = 20) => (
     <Image
       source={require('../assets/icons/list.png')}
-      style={{width: size, height: size, tintColor: color}}
+      style={{ width: size, height: size, tintColor: color }}
     />
   ),
   setting: (color = colors.icon, size = 20) => (
     <Image
       source={require('../assets/icons/setting.png')}
-      style={{width: size, height: size, tintColor: color}}
+      style={{ width: size, height: size, tintColor: color }}
     />
   ),
 
   notification: (color = colors.white, size = 20) => (
     <Image
       source={require('../assets/icons/notification.png')}
-      style={{width: size, height: size, tintColor: color}}
+      style={{ width: size, height: size, tintColor: color }}
     />
   ),
 
   download: (color = undefined, size = 20) => (
     <Image
       source={require('../assets/icons/download.png')}
-      style={{width: size, height: size, tintColor: color}}
+      style={{ width: size, height: size, tintColor: color }}
     />
   ),
 
@@ -207,7 +207,7 @@ export const icons = {
   edit2: (color = colors.icons, size = 20) => (
     <Image
       source={require('../assets/icons/edit.png')}
-      style={{height: size, width: size, tintColor: color}}
+      style={{ height: size, width: size, tintColor: color }}
     />
   ),
   doubleArrow: (color = colors.icons, size = 20) => (
@@ -225,7 +225,7 @@ export const icons = {
   edit2: (color = colors.icons, size = 20) => (
     <Image
       source={require('../assets/icons/edit.png')}
-      style={{height: size, width: size, tintColor: color}}
+      style={{ height: size, width: size, tintColor: color }}
     />
   ),
   doubleArrow: (color = colors.icons, size = 20) => (
@@ -270,7 +270,7 @@ export const icons = {
   babyseat: (color = colors.icons, size = 20) => (
     <Image
       source={require('../assets/icons/baby.png')}
-      style={{height: size, width: size, tintColor: color}}
+      style={{ height: size, width: size, tintColor: color }}
     />
   ),
   wheelChair: (color = colors.icons, size = 20) => (
@@ -282,13 +282,13 @@ export const icons = {
   luggage: (color = colors.icons, size = 20) => (
     <Image
       source={require('../assets/icons/luggage.png')}
-      style={{height: size, width: size, tintColor: color}}
+      style={{ height: size, width: size, tintColor: color }}
     />
   ),
   travelBag: (color = colors.icons, size = 20) => (
     <Image
       source={require('../assets/icons/travel-bag.png')}
-      style={{width: size, height: size, tintColor: color}}
+      style={{ width: size, height: size, tintColor: color }}
     />
   ),
 
@@ -298,7 +298,7 @@ export const icons = {
   category: (color = colors.icons, size = 20) => (
     <Image
       source={require('../assets/icons/vehicle-inspection.png')}
-      style={{tintColor: color, width: size, height: size}}
+      style={{ tintColor: color, width: size, height: size }}
     />
   ),
   loading: (color = colors.icons, size = 20) => (
@@ -329,25 +329,25 @@ export const icons = {
   personWithChild: (color = undefined, size = 20) => (
     <Image
       source={require('../assets/icons/withChild.png')}
-      style={{height: size, width: size, tintColor: color}}
+      style={{ height: size, width: size, tintColor: color }}
     />
   ),
   totalbags: (color = undefined, size = 20) => (
     <Image
       source={require('../assets/icons/suitcase.png')}
-      style={{height: size, width: size, tintColor: color}}
+      style={{ height: size, width: size, tintColor: color }}
     />
   ),
   emptyBox: (color = undefined, size = 20) => (
     <Image
       source={require('../assets/icons/empty-box.png')}
-      style={{height: size, width: size, tintColor: color}}
+      style={{ height: size, width: size, tintColor: color }}
     />
   ),
   pin: (color = undefined, size = 20) => (
     <Image
       source={require('../assets/icons/pin.png')}
-      style={{height: size, width: size, tintColor: color}}
+      style={{ height: size, width: size, tintColor: color }}
     />
   ),
 
@@ -357,7 +357,10 @@ export const icons = {
   markAllAsRead: (color = undefined, size = 20) => (
     <Image
       source={require('../assets/icons/mark.png')}
-      style={{width: size, height: size, tintColor: color}}
+      style={{ width: size, height: size, tintColor: color }}
     />
   ),
+  clock_outlined: (color = colors.icon, size = 20) => {
+    return <Feather name="clock" color={color} size={size} />;
+  },
 };
