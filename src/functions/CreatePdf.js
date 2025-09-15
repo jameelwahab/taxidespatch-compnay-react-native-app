@@ -2,6 +2,7 @@ import { View, Text } from 'react-native'
 import React from 'react'
 import dayjs from 'dayjs';
 import RNHTMLtoPDF from 'react-native-html-to-pdf';
+import { bucketUrl } from '../utils';
 
 const { logo } = require('../assets/base64/logo');
 const { menIcon } = require('../assets/base64/menIcon');
@@ -12,7 +13,7 @@ const { lgLuggageIcon } = require('../assets/base64/lgLuggageIcon');
 
 const CreatePdf = async (job, onlyHtml = false) => {
 
-
+  console.log(job, "job")
   try {
     const alphabets = [
       'A',
@@ -42,6 +43,7 @@ const CreatePdf = async (job, onlyHtml = false) => {
       'Y',
       'Z',
     ];
+
 
     const pdfHtml = `<!DOCTYPE html>
     <html lang="en">
@@ -276,7 +278,7 @@ const CreatePdf = async (job, onlyHtml = false) => {
       <body>
         <div class="container">
           <div class="header-content">
-            <img src="${logo}" />
+            <img src="${!!job?.company_info?.logo ? bucketUrl + job?.company_info?.logo : logo}" />
             <h1>${job?.company_info?.name}</h1>
           </div>
   
@@ -478,7 +480,7 @@ const CreatePdf = async (job, onlyHtml = false) => {
       </body>
     </html>`;
 
-    
+
     if (onlyHtml) {
       return { html: pdfHtml };
     } else {

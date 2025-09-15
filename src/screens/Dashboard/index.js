@@ -150,11 +150,12 @@ const Dashboard = ({ navigation }) => {
     })
   }
 
-  const assignDriverToJob = async (driver, forJob) => {
+  const assignDriverToJob = async (driver, forJobId) => {
+
     setLoading(true);
     const res = await SEND_JOB_REQUEST({
       navigation,
-      jobId: forJob?._id,
+      jobId: forJobId,
       driverId: driver?.driver_type == "external" ? driver?._id : driver?.user_id,
     });
     if (res.code == 200) {

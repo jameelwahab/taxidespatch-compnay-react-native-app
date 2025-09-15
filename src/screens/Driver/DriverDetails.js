@@ -376,7 +376,7 @@ const DriverDetails = ({navigation, route}) => {
               marginBottom={10}
               alignItems="center"
               justifyContent="space-between">
-              <Heading color={colors.black}>{'Car Info'}</Heading>
+              <Heading color={colors.black}>{'Vehicle Info'}</Heading>
               {edit != false && (
                 <TouchableOpacity
                   style={{padding: 5}}
@@ -407,7 +407,7 @@ const DriverDetails = ({navigation, route}) => {
               alignItems="center"
               justifyContent="space-between">
               <Heading color={colors.black} fontSize={15}>
-                {'Car Insurance Info'}
+                {'Vehicle Insurance Info'}
               </Heading>
               {edit != false && (
                 <TouchableOpacity
@@ -439,7 +439,7 @@ const DriverDetails = ({navigation, route}) => {
               alignItems="center"
               justifyContent="space-between">
               <Heading color={colors.black} fontSize={15}>
-                {'Car MOT Info'}
+                {'Vehicle MOT Info'}
               </Heading>
               {edit != false && (
                 <TouchableOpacity
@@ -594,7 +594,7 @@ const licence = [
 
 const carInfo = [
   {
-    title: 'Car Brand',
+    title: 'Vehicle Brand',
     key: 'vehicle_id.make',
     valueKey: 'vehicle_id',
     innerValueKey: 'make',

@@ -70,10 +70,9 @@ const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect })
               nofloating
               icon={() => icons.plus(colors.white, 15)}
               handlePress={() => {
-                console.log(item, "job")
                 navigation.navigate(routes?.selectDriver, {
                   driverId: item?.driver_info?._id,
-                  onDriverSelect: (driver) => onDriverSelect(driver, item),
+                  onDriverSelect: (driver, jobId) => onDriverSelect(driver, jobId),
                   jobId: item?._id,
                   vehicalCatId: item?.vehicle_category_info,
                 })
