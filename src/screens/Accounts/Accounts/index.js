@@ -13,11 +13,13 @@ import { useSelector } from 'react-redux';
 import { selectUser } from '../../../redux/reducers/userSlice';
 import { selectSettings } from '../../../redux/reducers/settingSlice';
 import ImageZoomer from '../../../components/ImageZoomer';
+import ConfirmationModal from '../../../components/ConfirmationModal';
 
 const Accounts = ({ navigation }) => {
   const { user } = useSelector(selectUser);
   const { privacyURL, termsURL } = useSelector(selectSettings);
   const [imageZoomerVisible, setImageZoomerVisible] = useState(false);
+  const ref_confirm = React.useRef()
   const headerView = () => {
     return (
       <View
@@ -151,10 +153,12 @@ const Accounts = ({ navigation }) => {
   };
 
   const logoutAlert = () => {
-    Alert.alert('Alert', 'Are you sure you want to logout?', [
-      { text: 'No' },
-      { text: 'Yes', onPress: logOut, style: 'destructive' },
-    ]);
+    ref_confirm?.current?.show({
+      title: 'Logout?',
+      desc: 'Are you sure you want to logout?',
+      onAgree: logOut,
+    })
+
   };
 
   const logOut = () => {
@@ -185,6 +189,7 @@ const Accounts = ({ navigation }) => {
         url={user?.logo}
         closeModal={() => setImageZoomerVisible(false)}
       />
+      <ConfirmationModal ref={ref_confirm} />
     </RootView>
   );
 };

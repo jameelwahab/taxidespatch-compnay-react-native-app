@@ -193,22 +193,22 @@ const EditAddDriver = ({navigation, route}) => {
     brand: Yup.string().required('Brand is required'),
     modelname: Yup.string().required('Model name is required'),
     modelyear: Yup.string().required('Model year is required'),
-    carnumber: Yup.string().required('Car registration number is required'),
+    carnumber: Yup.string().required('Vehicle registration number is required'),
     seats: Yup.number()
       .typeError('Seats must be a number')
       .required('Seats is required'),
     carType: Yup.object()
       .nullable(false)
-      .required('Car type is required')
+      .required('Vehicle type is required')
       .shape({
-        name: Yup.string().required('Car type is required'),
-        _id: Yup.string().required('Car type is required'),
+        name: Yup.string().required('Vehicle type is required'),
+        _id: Yup.string().required('Vehicle type is required'),
       }),
     carImages: Yup.array()
       .of(
         Yup.mixed().test(
           'image-format',
-          'Each car image must be a string or an object with a valid uri',
+          'Each Vehicle image must be a string or an object with a valid uri',
           value => {
             if (typeof value === 'string') {
               return !!value.trim();
@@ -1096,13 +1096,13 @@ const EditAddDriver = ({navigation, route}) => {
                 <View style={{marginTop: 0}}>
                   {(!isEdit || (editType === 'carInfo' && isEdit)) && (
                     <>
-                      <Title>Car information</Title>
-                      <Description>{`Please fill the car detail of the driver. It's would be nice to see if car is alright or not.`}</Description>
+                      <Title>Vehicle information</Title>
+                      <Description>{`Please fill the vehicle detail of the driver. It's would be nice to see if vehicle is alright or not.`}</Description>
 
                       <Row>
                         <Flex flex={1}>
                           <MyInputs
-                            label="Car Brand"
+                            label="Vehicle Brand"
                             value={values.brand}
                             placeholder="Toyota"
                             handleChange={handleChange('brand')}
@@ -1113,7 +1113,7 @@ const EditAddDriver = ({navigation, route}) => {
                         </Flex>
                         <Flex flex={1} ml={10}>
                           <MyInputs
-                            label="Car Model"
+                            label="Vehicle Model"
                             value={values.modelname}
                             placeholder="Supra"
                             handleChange={handleChange('modelname')}
@@ -1147,7 +1147,7 @@ const EditAddDriver = ({navigation, route}) => {
 
                       <MyInputs
                         onPress={() => ref_car_selection.current.openModal()}
-                        label="Car type"
+                        label="Vehicle type"
                         enabled={false}
                         rightIcon={icons.down2}
                         value={values?.carType?.name || ''}
@@ -1174,14 +1174,14 @@ const EditAddDriver = ({navigation, route}) => {
 
                       <MyModalList
                         list={carCategoriesList}
-                        title="Please select the car type"
+                        title="Please select the vehicle type"
                         ref={ref_car_selection}
                         onSelected={data => setFieldValue('carType', data)}
                         showError={touched.carType && errors.carType}
                         errorMessage={
                           typeof errors.carType === 'string'
                             ? errors.carType
-                            : 'Car type is required'
+                            : 'Vehicle type is required'
                         }
                       />
 
@@ -1189,7 +1189,7 @@ const EditAddDriver = ({navigation, route}) => {
                         defaultImg={
                           isArray(values?.carImages) ? values?.carImages : null
                         }
-                        label="Car Images"
+                        label="Vehicle Images"
                         style={{marginVertical: 10}}
                         multiple={true}
                         onImageSelected={img => setFieldValue('carImages', img)}
@@ -1205,7 +1205,7 @@ const EditAddDriver = ({navigation, route}) => {
                         Insurance information
                       </Title>
                       <Description>
-                        Car Insurance information is required to make sure the
+                        Vehicle Insurance information is required to make sure the
                         vechicle is not illegal
                       </Description>
                       <MyInputs
@@ -1315,7 +1315,7 @@ const EditAddDriver = ({navigation, route}) => {
                       <Title style={{marginTop: 20}}>MOT information</Title>
                       <Description>
                         {
-                          'Car MOT is require to make sure your vehicle is alright and is ready for the customers'
+                          'Vehicle MOT is require to make sure your vehicle is alright and is ready for the customers'
                         }
                       </Description>
                       <MyInputs
@@ -1434,7 +1434,7 @@ const headerList = [
     icon: icons.shield,
   },
   {
-    title: 'Car Info',
+    title: 'Vehicle Info',
     icon: icons.car,
   },
 ];
