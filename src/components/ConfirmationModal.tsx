@@ -58,10 +58,14 @@ const ConfirmationModal = forwardRef(({header}: Props, ref) => {
   };
 
   const onOkPress = () => {
-    setTimeout(() => {
-      hide();
-    }, 300);
-    other?.func?.();
+    hide();
+
+    setTimeout(
+      () => {
+        other?.func?.();
+      },
+       400,
+    );
   };
 
   useImperativeHandle(
@@ -94,9 +98,7 @@ const ConfirmationModal = forwardRef(({header}: Props, ref) => {
         statusBarTranslucent={true}>
         <SafeAreaView>
           <View style={{marginVertical: 20}}>
-            <View style={__style.headingView}>
-
-            </View>
+            <View style={__style.headingView}></View>
             <View style={__style.rootView}>
               {!!other?.icon ? (
                 <Row justifyContent="center">{other.icon?.()}</Row>
@@ -105,31 +107,29 @@ const ConfirmationModal = forwardRef(({header}: Props, ref) => {
               )}
               <ScrollView showsVerticalScrollIndicator={false}>
                 <View style={{paddingVertical: 10, paddingHorizontal: 10}}>
-                  <Heading style={{textAlign:"center"}}>{text}</Heading>
+                  <Heading style={{textAlign: 'center'}}>{text}</Heading>
                   {!!subText && (
                     <View style={{marginTop: 5}}>
-                      <Regular style={{textAlign:"center"}}>{subText}</Regular>
+                      <Regular style={{textAlign: 'center'}}>{subText}</Regular>
                     </View>
                   )}
                 </View>
               </ScrollView>
 
               <Row alignItems="center" justifyContent="center" marginTop={-10}>
-                  <MyButton
-                  style={{width: 100,}}
+                <MyButton
+                  style={{width: 100}}
                   handlePress={hide}
                   title={'No'}
                 />
 
                 <View style={{width: 20}} />
-                <MyButton
 
-                  style={{width: 100,}}
+                <MyButton
+                  style={{width: 100}}
                   handlePress={onOkPress}
                   title={'Yes'}
                 />
-                
-              
               </Row>
             </View>
           </View>

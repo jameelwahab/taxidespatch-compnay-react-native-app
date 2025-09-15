@@ -19,7 +19,8 @@ export const colors = {
 
   danger: '#ff0505',
   tomato: '#EA453C',
-
+  warn: '#FF9500',
+  info : '#17A2B8',
   pickerPointer: '#428D4D',
   dropPointer: '#D73131',
 };

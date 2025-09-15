@@ -17,7 +17,7 @@ import {
 } from '../../components/Typography';
 import MyHeader from '../../components/MyHeader';
 import { FlatList } from 'react-native-gesture-handler';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import routes from '../../navigations/routes';
 import Divider from '../../UIComponents/Divider';
 import JobView from '../../MajorComponents/JobView';
@@ -39,22 +39,31 @@ import { KeyboardStickyView } from 'react-native-keyboard-controller';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import MyInputs from '../../components/MyInputs';
 import { MyButton } from '../../components/Buttons';
-import { UPDATE_JOB_STATUS } from '../../DAL/jobs';
+import { DELETE_JOB, SEND_JOB_REQUEST, UPDATE_JOB_STATUS } from '../../DAL/jobs';
 import { showSuccessToast } from '../../functions/showToast';
 import PushNotification, { Importance } from 'react-native-push-notification';
 import LinearGradient from 'react-native-linear-gradient';
+import OptionModal from '../../components/OptionModal';
+import ConfirmationModal from '../../components/ConfirmationModal';
+import CancelModal from '../Job/JobDetail/CancelModal';
+import CreatePdf from '../../functions/CreatePdf';
 
 const Dashboard = ({ navigation }) => {
+  const ref_options = useRef();
+  const ref_confirm = useRef();
+  const ref_cancel = useRef();
   const { socket, user } = useSelector(selectUser);
   const [jobtab, setJobTab] = useState(0);
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const dispatch = useDispatch();
-  const [feedbackModalVisible, setFeedbackModalVisible] = useState(false);
-  const [jobId, setJobId] = useState(null);
-  const [jobStatus, setJobStatus] = useState('');
-  const [buttonLoading, setButtonLoading] = useState(false);
+
+
+
+  const callback = (jobId, job) => {
+    getDashboardData();
+  };
 
   const getDashboardData = async () => {
     let res = await DASHBOARD({ navigation });
@@ -82,49 +91,124 @@ const Dashboard = ({ navigation }) => {
 
       setLoading(false);
       setRefreshing(false);
+    }else {
+      setLoading(false);
+      setRefreshing(false);
     }
   };
 
-  // modal handeling
-  const modalOpen = (jobid, jobStatus) => {
-    console.log('JOB ID', jobid);
-    console.log('JOB STATUS', jobStatus);
-
-    setJobId(jobid);
-    setJobStatus(jobStatus);
-    setTimeout(() => {
-      setFeedbackModalVisible(true);
-    }, 500);
+  const deleteJob = async (nJobId) => {
+    setLoading(true);
+    const res = await DELETE_JOB({ navigation, jobId: nJobId });
+    if (res.code == 200) {
+      getDashboardData();
+      showSuccessToast(res?.message);
+      setLoading(false);
+    } else {
+      setLoading(false);
+    }
   };
 
-  const closeModal = () => {
-    resetForm?.();
-    setFeedbackModalVisible(false);
-  };
-  const { values, errors, touched, handleChange, handleSubmit, resetForm } =
-    useFormik({
-      initialValues: { note: '' },
-      validationSchema: Yup.object().shape({
-        note: Yup.string().required('Feedback is required'),
-      }),
-      onSubmit: async val => {
-        const data = {
-          job_id: jobId,
-          note: val.note,
-          job_status: jobStatus,
-        };
-        console.log('DATA', data);
-        setButtonLoading(true);
 
-        const res = await UPDATE_JOB_STATUS({ navigation, data });
-        if (res?.code == 200) {
-          onRefresh();
-          closeModal();
-          showSuccessToast(`Job status updated successfully`);
-        }
-        setButtonLoading(false);
-      },
+
+  const previewThePdf = async (job) => {
+    try {
+      setLoading(true);
+      const resp = await CreatePdf(job, true);
+      if (resp?.html) {
+        navigation.navigate(routes.prereviewPdf, {
+          title: 'PDF Preview',
+          url: resp.html,
+        });
+      }
+    } catch (error) {
+      console.log(error, "error in previewThePdf")
+    }
+    setLoading(false);
+  }
+
+
+  const downloadThePdf = async (job) => {
+    try {
+      setLoading(true);
+      const resp = await CreatePdf(job, false);
+      if (resp?.filePath) {
+        downloadFile(resp);
+      }
+    } catch (error) {
+      console.log(error, "error in downloadThePdf")
+    }
+    setLoading(false);
+  }
+
+  const downloadThePdfConfimration = (job) => {
+    console.log(ref_confirm?.current)
+    ref_confirm?.current?.show({
+      title: "Download PDF",
+      desc: "Are you sure you want to download the PDF?",
+      onAgree: () => downloadThePdf(job),
+    })
+  }
+
+  const assignDriverToJob = async (driver, forJob) => {
+    setLoading(true);
+    const res = await SEND_JOB_REQUEST({
+      navigation,
+      jobId: forJob?._id,
+      driverId: driver?.driver_type == "external" ? driver?._id : driver?.user_id,
     });
+    if (res.code == 200) {
+      getDashboardData();
+      showSuccessToast(res?.message);
+      setLoading(false);
+    } else {
+      setLoading(false);
+    }
+  };
+
+
+  const handleOptionSelect = async (opt, item) => {
+    const { value } = opt;
+    ref_options?.current?.closeModal();
+    setTimeout(() => {
+      if (value == "preview") {
+        previewThePdf(item)
+      } else if (value == "download") {
+        downloadThePdfConfimration(item)
+      } else if (value == 'pending') {
+        ref_cancel?.current?.openModal(item._id, "pending");
+      } else if (value == 'complete') {
+        ref_cancel?.current?.openModal(item._id, "completed");
+      } else if (value == 'cancel') {
+        ref_cancel?.current?.openModal(item._id, "cancelled");
+      } else if (value == 'edit') {
+        navigation.navigate(routes?.addJob, {
+          job: item,
+          callback: callback,
+        });
+      } else if (value == 'delete') {
+        ref_confirm?.current?.show({
+          title: "Delete Job",
+          desc: "Are you sure you want to delete this job?",
+          onAgree: () => deleteJob(item._id),
+        });
+      }
+    }, 500);
+
+  }
+
+  const filterTheOptions = (job) => {
+    let nlist = [...optionList];
+    nlist = nlist.filter(x => x?.onShow?.includes(job?.job_status));
+    return nlist;
+  };
+
+  const onOptionPress = (item, index) => {
+    ref_options?.current?.openModal(filterTheOptions(item), item)
+  }
+
+
+
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -138,16 +222,9 @@ const Dashboard = ({ navigation }) => {
     }, [socket]),
   );
 
-  const notification = () => {
-    PushNotification.localNotification({
-      channelId: 'channel-id',
-      title: 'New Message',
-      message: 'You have a new notification!',
-      playSound: true,
-      soundName: 'default',
-      importance: Importance.HIGH,
-    });
-  };
+
+
+
 
   const statsView = () => {
     const jobs = [
@@ -427,7 +504,8 @@ const Dashboard = ({ navigation }) => {
               item={item}
               index={index}
               type="dashboard"
-              modalOpen={modalOpen}
+              onOptionPress={onOptionPress}
+              onDriverSelect={assignDriverToJob}
             />
           )}
         />
@@ -451,69 +529,63 @@ const Dashboard = ({ navigation }) => {
         <MyLoader enable={loading} />
       </Flex>
 
-      <Modal
-        onBackdropPress={closeModal}
-        isVisible={feedbackModalVisible}
-        useNativeDriverForBackdrop={true}
-        hideModalContentWhileAnimating={true}
-        statusBarTranslucent={true}
-        style={{ margin: 0, justifyContent: 'flex-end' }}
-        backdropTransitionOutTiming={0}
-        animationInTiming={300}
-        animationOutTiming={300}>
-        <KeyboardStickyView>
-          <View>
-            <SafeAreaView
-              style={{
-                paddingBottom: 20,
-                backgroundColor: '#FFFFFF',
-                padding: 10,
-                borderTopRightRadius: 8,
-                borderTopLeftRadius: 8,
-              }}>
-              <View>
-                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                  <Row alignItems="center" justifyContent="space-between">
-                    <Flex flex={1}>
-                      <Title fontSize={18}>Feedback</Title>
-                    </Flex>
-                    <TouchableOpacity
-                      onPress={closeModal}
-                      // disabled={loader}
-                      style={{
-                        padding: 5,
-                        backgroundColor: colors.divider,
-                        borderRadius: 50,
-                      }}>
-                      {icons.cross(colors.icon, 17)}
-                    </TouchableOpacity>
-                  </Row>
-                </View>
+      <OptionModal
+        ref={ref_options}
+        onSelect={handleOptionSelect}
+      />
 
-                <MyInputs
-                  label="Notes*"
-                  lableSporter={`Write notes for ${jobStatus} the job.`}
-                  name="note"
-                  placeholder="Enter notes"
-                  multiline={true}
-                  value={values.note}
-                  handleChange={handleChange('note')}
-                  errorMessage={errors.note}
-                  showError={touched?.note && errors?.note}
-                />
-
-                <MyButton
-                  title="Submit"
-                  handlePress={handleSubmit}
-                  loading={buttonLoading}
-                />
-              </View>
-            </SafeAreaView>
-          </View>
-        </KeyboardStickyView>
-      </Modal>
+      <ConfirmationModal ref={ref_confirm} />
+      <CancelModal callback={callback} ref={ref_cancel} />
     </RootView>
   );
 };
 
 export default Dashboard;
+
+
+const optionList = [
+  {
+    title: 'Cancel',
+    icon: () => icons.cross(colors.icon, 25),
+    value: 'cancel',
+    onShow: ['live', 'assigned', 'pending',]
+  },
+
+  {
+    title: 'Pending',
+    icon: () => icons.clock_outlined(colors.icon),
+    value: 'pending',
+    onShow: ['assigned', 'cancelled']
+  },
+  {
+    title: 'Complete',
+    icon: () => icons.check(colors.icon),
+    value: 'Complete',
+    onShow: ['live',]
+  },
+  {
+    title: 'Edit',
+    icon: () => icons.edit2(colors.icon),
+    value: 'edit',
+    onShow: ["waiting", "pending", "waiting", "assigned"]
+  },
+
+  {
+    title: 'Delete',
+    icon: () => icons.trashFilled(colors.icon),
+    value: 'delete',
+    onShow: ["waiting", "pending", "assigned"]
+  },
+  {
+    title: 'Preview Pdf',
+    icon: () => icons.eyeOpen(colors.icon),
+    value: 'preview',
+    onShow: ["waiting", "pending", "waiting", "assigned", "live", "completed", "cancelled", "passenger_not_available"]
+  },
+  {
+    title: 'Download Pdf',
+    icon: () => icons.download(colors.icon),
+    value: 'download',
+    onShow: ["waiting", "pending", "waiting", "assigned", "live", "completed", "cancelled", "passenger_not_available"]
+  },
+];

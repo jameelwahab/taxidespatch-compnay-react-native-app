@@ -29,6 +29,7 @@ import { colors, icons } from '../../../utils';
 import { __styles } from './__styles';
 import ConfirmationModal from '../../../components/ConfirmationModal';
 import useBackHandler from '../../../hooks/useBackHandler';
+import _ from 'lodash';
 
 const JobAdd = ({ navigation, route }) => {
   const job = route?.params?.job;
@@ -68,7 +69,6 @@ const JobAdd = ({ navigation, route }) => {
     let res = await ADD_JOB({ navigation, body });
     if (res.code == 200) {
       console.log('res', res);
-      // route?.params?.callback?.(null, res?.job);
       if (callback) {
         callback(null, res?.job);
       }
@@ -128,6 +128,7 @@ const JobAdd = ({ navigation, route }) => {
                 number_of_xl_bags: item?.number_of_xl_bags,
                 contact_number: item?.contact_number,
                 note: item?.note || '',
+                passenger_name: item?.passenger_name || '',
               };
             } else {
               return {
@@ -150,6 +151,7 @@ const JobAdd = ({ navigation, route }) => {
 
   useEffect(() => {
     if (route?.params?.route) {
+      console.log(route?.params, 'new route');
       if (route?.params?.index || route?.params?.index == 0) {
         values?.routes?.splice(route?.params?.index, 1, route?.params?.route);
         setFieldValue('routes', values?.routes);
@@ -199,7 +201,7 @@ const JobAdd = ({ navigation, route }) => {
           defaultParams: route?.params,
         });
       } else if (value == 'delete') {
-        Alert.alert('Delete', 'Are you sure you want to delete this job', [
+        Alert.alert('Delete', 'Are you sure you want to delete this route', [
           { text: 'No' },
           {
             text: 'Yes',
@@ -666,14 +668,60 @@ const JobAdd = ({ navigation, route }) => {
     );
   };
 
+  const isSameRoutes = (routes1, routes2) => {
+    if (routes1.length !== routes2.length) return false;
+
+    for (let i = 0; i < routes1.length; i++) {
+      const r1 = routes1[i];
+      const r2 = routes2[i];
+
+      if (r1.purpose != r2.purpose) return false
+      else if (r1.location?.placeId !== r2.location?.placeId) return false
+      else if (r1.note != r2.note) return false
+
+      if (r1.purpose === 'pickup') {
+        if (dayjs(r1.date).format('YYYY-MM-DD') !== dayjs(r2.date).format('YYYY-MM-DD')) return false
+        else if (r1.time !== r2.time) return false
+        else if (r1?.contact_number != r2?.contact_number) return false
+        else if (r1?.passenger_name != r2?.passenger_name) return false
+        else if (r1?.number_of_adults != r2?.number_of_adults) return false
+        else if (r1?.number_of_children != r2?.number_of_children) return false
+        else if (r1?.number_of_handbags != r2?.number_of_handbags) return false
+        else if (r1?.number_of_big_bags != r2?.number_of_big_bags) return false
+        else if (r1?.number_of_xl_bags != r2?.number_of_xl_bags) return false
+      }
+    }
+    return true;
+  }
+
   const onBackPress = () => {
-    if (!!values?.carType || !!values?.detail || !!values?.driverFare || !!values?.jobFare || !!values?.referenceName || (values?.routes?.length > 0)) {
+
+    if (!!job) {
+
+
+      if ((job?.vehicle_category_info?._id != values?.carType?._id) ||
+        (job?.description != values?.detail) ||
+        (job?.driver_fare != values?.driverFare) ||
+        (job?.job_fare != values?.jobFare) ||
+        (job?.name != values?.referenceName) ||
+        isSameRoutes(job?.job_routes, values?.routes) === false
+      ) {
+        ref_confirmation?.current?.show({
+          title: 'Discard changes?',
+          desc: 'Going back will lose data you have entered',
+          onAgree: () => navigation.goBack(),
+        });
+      } else {
+        navigation.goBack();
+      }
+    } else if (!!values?.carType || !!values?.detail || !!values?.driverFare || !!values?.jobFare || !!values?.referenceName || (values?.routes?.length > 0)) {
       ref_confirmation?.current?.show({
         title: 'Discard changes?',
         desc: 'Going back will lose data you have entered',
         onAgree: () => navigation.goBack(),
       });
-    } else {
+    }
+    else {
       navigation.goBack();
     }
     return true

@@ -1,55 +1,46 @@
-import React, { act, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   FlatList,
-  Image,
-  Platform,
   Pressable,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
-import { IconsBtnWithTitle, MyButton } from '../../../components/Buttons';
+import { IconsBtnWithTitle, } from '../../../components/Buttons';
 import EmptyView from '../../../components/EmptyView';
 import MyHeader from '../../../components/MyHeader';
 import MyLoader from '../../../components/MyLoader';
 import MyRefreshControl from '../../../components/MyRefreshControl';
 import RootView from '../../../components/RootView';
-import { Description, Regular, Title } from '../../../components/Typography';
+import { Description, Regular } from '../../../components/Typography';
 import { JOBS_LIST } from '../../../DAL';
 import JobView from '../../../MajorComponents/JobView';
 import routes from '../../../navigations/routes';
 import { Flex, Row } from '../../../UIComponents/FlexViews';
 import { colors, icons } from '../../../utils';
 import { __styles } from './__styles';
-import * as Yup from 'yup';
-import Modal from 'react-native-modal';
-import { KeyboardStickyView } from 'react-native-keyboard-controller';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import MyInputs from '../../../components/MyInputs';
-import { useFormik } from 'formik';
-import { UPDATE_JOB_STATUS } from '../../../DAL/jobs';
+import { DELETE_JOB, SEND_JOB_REQUEST } from '../../../DAL/jobs';
 import { showSuccessToast } from '../../../functions/showToast';
-import CircleIconView from '../../../components/CircleIconView';
 import dayjs from 'dayjs';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { selectUser } from '../../../redux/reducers/userSlice';
 import OptionModal from '../../../components/OptionModal';
-import isObject from '../../../functions/isObject';
 import CreatePdf from '../../../functions/CreatePdf';
-// import { __styles } from './__styles';
+import ConfirmationModal from '../../../components/ConfirmationModal';
+import downloadFile from '../../../functions/downloadFile';
+import CancelModal from '../JobDetail/CancelModal';
+import { useFocusEffect } from '@react-navigation/native';
+
 
 const JobList = ({ navigation, route }) => {
-  const dispatch = useDispatch();
   const ref_options = useRef();
+  const ref_confirm = useRef();
+  const ref_cancel = useRef();
   const { user } = useSelector(selectUser);
   const [selectedTab, setSelectedTab] = useState(0);
   const tab_ref = useRef(null);
   const [jobsList, setJobsList] = useState([]);
-  const [feedbackModalVisible, setFeedbackModalVisible] = useState(false);
-  const [jobId, setJobId] = useState(null);
   const pagingRef = useRef({ canLoadMore: true, page: 0 });
-  const [jobStatus, setJobStatus] = useState('');
   const [tabs, setTabs] = useState([
     { title: 'All', type: undefined },
     { title: 'Pending', type: 'pending' },
@@ -60,6 +51,7 @@ const JobList = ({ navigation, route }) => {
     { title: 'No Show', type: 'passenger_not_available' },
     { title: 'Cancelled', type: 'cancelled' },
   ]);
+
   const [loaders, setLoaders] = useState({
     overall: false,
     pagination: false,
@@ -70,11 +62,10 @@ const JobList = ({ navigation, route }) => {
     endDate: '',
   });
   const [filterView, setFilterView] = useState(false);
-  const [buttonLoading, setButtonLoading] = useState(false);
 
   const callback = (jobId, job) => {
-    console.log(job,"job from callback")
-    if (jobId) {
+    console.log(job?.job_status != tabs[selectedTab]?.type, 'jobId from callback');
+    if (jobId && job?.job_status == tabs[selectedTab]?.type) {
       let index = jobsList.findIndex(x => x?._id == jobId);
       if (index > -1) {
         if (job) {
@@ -85,7 +76,6 @@ const JobList = ({ navigation, route }) => {
       }
       setJobsList([...jobsList]);
     } else {
-      // setJobsList([job, ...jobsList]);
       pagingRef.current.page = 0;
       pagingRef.current.canLoadMore = false;
       setLoaders({ overall: true, pagination: false, refresh: false });
@@ -93,41 +83,39 @@ const JobList = ({ navigation, route }) => {
       getJobsList();
     }
   };
-  const modalOpen = (jobid, jobStatus) => {
-    setJobId(jobid);
-    setJobStatus(jobStatus);
-    setTimeout(() => {
-      setFeedbackModalVisible(true);
-    }, 500);
-  };
-  const closeModal = () => {
-    resetForm?.();
-    setFeedbackModalVisible(false);
-  };
-  const { values, errors, touched, handleChange, handleSubmit, resetForm } =
-    useFormik({
-      initialValues: { note: '' },
-      validationSchema: Yup.object().shape({
-        note: Yup.string().required('Feedback is required'),
-      }),
-      onSubmit: async val => {
-        const data = {
-          job_id: jobId,
-          note: val.note,
-          job_status: jobStatus,
-        };
-        console.log('DATA', data);
-        setButtonLoading(true);
 
-        const res = await UPDATE_JOB_STATUS({ navigation, data });
-        if (res?.code == 200) {
-          onRefresh();
-          closeModal();
-          showSuccessToast(`Job status updated successfully`);
-        }
-        setButtonLoading(false);
-      },
+
+
+
+
+  const assignDriverToJob = async (driver, forJob) => {
+    setLoaders({ overall: true, pagination: false, refresh: false });
+    const res = await SEND_JOB_REQUEST({
+      navigation,
+      jobId: forJob?._id,
+      driverId: driver?.driver_type == "external" ? driver?._id : driver?.user_id,
     });
+    if (res.code == 200) {
+      callback(res?.job?._id, res?.job);
+      showSuccessToast(res?.message);
+      disableLoader()
+    } else {
+      disableLoader()
+    }
+  };
+
+  const deleteJob = async (nJobId) => {
+    setLoaders({ overall: true, pagination: false, refresh: false });
+    const res = await DELETE_JOB({ navigation, jobId: nJobId });
+    if (res.code == 200) {
+      showSuccessToast(res?.message);
+      disableLoader()
+      callback(nJobId);
+    } else {
+      disableLoader()
+    }
+  };
+
 
   const callBackFilter = (value, selectedTab, filterView) => {
     setFilters({
@@ -165,6 +153,9 @@ const JobList = ({ navigation, route }) => {
     getJobsList();
   }, [selectedTab]);
 
+
+
+
   const disableLoader = () => {
     setLoaders({ overall: false, pagination: false, refresh: false });
   };
@@ -185,30 +176,71 @@ const JobList = ({ navigation, route }) => {
     }
   };
 
-  const previewThePdf = async () => {
-    const resp = await CreatePdf(item, true);
-    console.log(resp, "resp from create pdf")
-    if (resp?.html) {
-      navigation.navigate(routes.prereviewPdf, {
-        title: 'PDF Preview',
-        url: resp.html,
-      });
+  const previewThePdf = async (job) => {
+    try {
+      setLoaders({ overall: true, pagination: false, refresh: false });
+      const resp = await CreatePdf(job, true);
+      if (resp?.html) {
+        navigation.navigate(routes.prereviewPdf, {
+          title: 'PDF Preview',
+          url: resp.html,
+        });
+      }
+    } catch (error) {
+      console.log(error, "error in previewThePdf")
     }
+    disableLoader();
   }
 
-  const downloadThePdf = () => {
 
+  const downloadThePdf = async (job) => {
+    try {
+      setLoaders({ overall: true, pagination: false, refresh: false });
+      const resp = await CreatePdf(job, false);
+      if (resp?.filePath) {
+        downloadFile(resp);
+      }
+    } catch (error) {
+      console.log(error, "error in downloadThePdf")
+    }
+
+    disableLoader();
+  }
+
+  const downloadThePdfConfimration = (job) => {
+    console.log(ref_confirm?.current)
+    ref_confirm?.current?.show({
+      title: "Download PDF",
+      desc: "Are you sure you want to download the PDF?",
+      onAgree: () => downloadThePdf(job),
+    })
   }
 
   const handleOptionSelect = async (opt, item) => {
-    const { value } = item;
+    const { value } = opt;
     ref_options?.current?.closeModal();
-
     setTimeout(() => {
-      if (opt?.value == "preview") {
-        previewThePdf()
-      } else if (opt == "download") {
-        downloadThePdf()
+      if (value == "preview") {
+        previewThePdf(item)
+      } else if (value == "download") {
+        downloadThePdfConfimration(item)
+      } else if (value == 'pending') {
+        ref_cancel?.current?.openModal(item._id, "pending");
+      } else if (value == 'complete') {
+        ref_cancel?.current?.openModal(item._id, "completed");
+      } else if (value == 'cancel') {
+        ref_cancel?.current?.openModal(item._id, "cancelled");
+      } else if (value == 'edit') {
+        navigation.navigate(routes?.addJob, {
+          job: item,
+          callback: callback,
+        });
+      } else if (value == 'delete') {
+        ref_confirm?.current?.show({
+          title: "Delete Job",
+          desc: "Are you sure you want to delete this job?",
+          onAgree: () => deleteJob(item._id),
+        });
       }
     }, 500);
 
@@ -224,7 +256,6 @@ const JobList = ({ navigation, route }) => {
   };
 
   const onOptionPress = (item, index) => {
-    console.log(item, index, "item,index")
     ref_options?.current?.openModal(filterTheOptions(item), item)
   }
 
@@ -283,43 +314,22 @@ const JobList = ({ navigation, route }) => {
     }
   };
 
-  const driverView = driver => {
-    return (
-      <View style={__styles.profile_container}>
-        <Row alignItems="center">
-          <Image
-            source={{ uri: driver.profile }}
-            style={{ width: 30, height: 30, borderRadius: 30 / 2 }}
-          />
 
-          <Flex flex={1} ml={10}>
-            <View>
-              <Regular color={colors.primary}>{driver.name}</Regular>
-              <Row alignItems="center">
-                <Regular fontFamily="S">{driver.car + ' '}</Regular>
-                <Description>({driver.carType})</Description>
-              </Row>
-            </View>
-          </Flex>
+  React.useEffect(() => {
+    const unsubscribe = navigation.addListener('tabPress', (e) => {
+      // Prevent default behavior
+      // e.preventDefault();
+      console.log(e, "tab press")
 
-          <Row alignItems="center">
-            <View
-              style={{
-                marginRight: 5,
-                height: 10,
-                width: 10,
-                borderRadius: 10 / 2,
-                backgroundColor: driver?.stutusColor,
-              }}
-            />
-            <Regular color={colors.text} fontFamily="B">
-              {driver?.stutus}
-            </Regular>
-          </Row>
-        </Row>
-      </View>
-    );
-  };
+      pagingRef.current.page = 0;
+      pagingRef.current.canLoadMore = false;
+      setLoaders({ overall: true, pagination: false, refresh: false });
+      setJobsList([]);
+      getJobsList();
+    });
+
+    return unsubscribe;
+  }, [navigation]);
 
   const filteriew = () => {
     return (
@@ -364,6 +374,7 @@ const JobList = ({ navigation, route }) => {
       </Row>
     );
   };
+
   const tabsViews = () => {
     return (
       <FlatList
@@ -424,6 +435,8 @@ const JobList = ({ navigation, route }) => {
     );
   };
 
+
+
   return (
     <RootView isInBottomTab paddingHorizontal={0}>
       <MyHeader
@@ -459,7 +472,7 @@ const JobList = ({ navigation, route }) => {
                 index={index}
                 type={selectedTab}
                 callback={callback}
-                modalOpen={modalOpen}
+                onDriverSelect={assignDriverToJob}
               />
             )}
             showsVerticalScrollIndicator={false}
@@ -476,69 +489,11 @@ const JobList = ({ navigation, route }) => {
           title="Add Job"
         />
       </Flex>
-      <Modal
-        onBackdropPress={closeModal}
-        isVisible={feedbackModalVisible}
-        useNativeDriverForBackdrop={true}
-        hideModalContentWhileAnimating={true}
-        statusBarTranslucent={true}
-        style={{ margin: 0, justifyContent: 'flex-end' }}
-        backdropTransitionOutTiming={0}
-        animationInTiming={300}
-        animationOutTiming={300}>
-        <KeyboardStickyView>
-          <View>
-            <SafeAreaView
-              style={[
-                style.innerView,
-                { paddingBottom: 20, backgroundColor: '#FFFFFF' },
-              ]}>
-              <View>
-                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                  <Row alignItems="center" justifyContent="space-between">
-                    <Flex flex={1}>
-                      <Title fontSize={18}>Feedback</Title>
-                    </Flex>
-                    <TouchableOpacity
-                      onPress={closeModal}
-                      // disabled={loader}
-                      style={{
-                        padding: 5,
-                        backgroundColor: colors.divider,
-                        borderRadius: 50,
-                      }}>
-                      {icons.cross(colors.icon, 17)}
-                    </TouchableOpacity>
-                  </Row>
-                </View>
 
-                <MyInputs
-                  label="Notes*"
-                  lableSporter={`Write notes for ${jobStatus} the job.`}
-                  name="note"
-                  placeholder="Enter notes"
-                  multiline={true}
-                  value={values.note}
-                  handleChange={handleChange('note')}
-                  errorMessage={errors.note}
-                  showError={touched?.note && errors?.note}
-                />
 
-                <MyButton
-                  title="Submit"
-                  handlePress={handleSubmit}
-                  loading={buttonLoading}
-                />
-              </View>
-            </SafeAreaView>
-          </View>
-        </KeyboardStickyView>
-      </Modal>
-
-      {/* <OptionModal
-        ref={ref_options}
-        onSelect={handleOptionSelect}
-      /> */}
+      <OptionModal ref={ref_options} onSelect={handleOptionSelect} />
+      <ConfirmationModal ref={ref_confirm} />
+      <CancelModal callback={callback} ref={ref_cancel} />
     </RootView>
   );
 };
@@ -546,13 +501,7 @@ const JobList = ({ navigation, route }) => {
 
 export default JobList;
 
-const style = StyleSheet.create({
-  innerView: {
-    padding: 10,
-    borderTopRightRadius: 8,
-    borderTopLeftRadius: 8,
-  },
-});
+
 
 const optionList = [
   {

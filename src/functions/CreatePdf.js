@@ -477,17 +477,17 @@ const CreatePdf = async (job, onlyHtml = false) => {
         </div>
       </body>
     </html>`;
+
+    
     if (onlyHtml) {
       return { html: pdfHtml };
     } else {
       let options = {
         html: pdfHtml,
-        fileName: 'Statement',
+        fileName: job?.name || `job_${dayjs().format('YYYYMMDD_HHmmss')}`,
         directory: 'Documents',
       };
-
       let file = await RNHTMLtoPDF.convert(options);
-
       return file;
     }
   } catch (error) {

@@ -95,4 +95,5 @@ export const UPDATE_JOB_STATUS = ({navigation, data}) =>
     path: `api/jobs/update_job_status`,
     method: 'POST',
     postData: data,
+    navigation
   });

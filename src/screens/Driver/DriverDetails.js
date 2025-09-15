@@ -101,7 +101,7 @@ const DriverDetails = ({navigation, route}) => {
             marginVertical: 20,
           }}>
           <View style={{}}>
-            {driver?.image != null ? (
+            {!!driver?.image ? (
               <MyImage
                 source={{uri: bucketUrl + driver?.image}}
                 style={{width: 70, height: 70}}
