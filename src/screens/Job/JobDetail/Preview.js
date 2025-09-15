@@ -7,59 +7,25 @@ import WebView from 'react-native-webview';
 import { colors } from '../../../utils/colors.js';
 import { icons } from '../../../utils/icons.js';
 import MyLoader from '../../../components/MyLoader.js';
-import ReactNativeBlobUtil from 'react-native-blob-util';
-import RNHTMLtoPDF from 'react-native-html-to-pdf';
-import { viewDocument } from '@react-native-documents/viewer';
-import { showSuccessToast } from '../../../functions/showToast.js';
+import downloadFile from '../../../functions/downloadFile.js';
+import { makePdfFromHtml } from '../../../functions/CreatePdf.js';
 
 const PreviewPDF = ({ navigation, route }) => {
-  const { title, data, url } = route.params;
+  const { title, url, job } = route.params;
   const [loader, setLoader] = useState(false);
   const ref_confirmation = React.useRef();
 
   const createAndSharePDF = async () => {
-    setLoader(true);
     try {
-      let options = {
-        html: url,
-        fileName: 'Statement',
-        directory: 'Documents',
-      };
-
-      let file = await RNHTMLtoPDF.convert(options);
-      if (Platform.OS === 'android') {
-        try {
-          let res = await ReactNativeBlobUtil.MediaCollection.copyToMediaStore(
-            {
-              name: options.fileName + '.pdf',
-              parentFolder: '',
-              mimeType: 'application/pdf',
-            },
-            'Download',
-            file.filePath,
-          );
-          if (res) {
-            showSuccessToast('PDF download successfully!', 'Success');
-          }
-        } catch (e) {
-          console.log(e, 'android error copy');
-        }
-      } else if (Platform.OS == 'ios') {
-        try {
-          const shareOptions = {
-            url: `file://${file.filePath}`,
-          };
-          await share.open(shareOptions);
-        } catch (error) {
-          console.log('Error while sharing:', error);
-        }
+      setLoader(true);
+      let file = await makePdfFromHtml(url, job);
+      if (file?.filePath) {
+        downloadFile(file);
       }
     } catch (error) {
-      console.log('Error generating PDF:', error);
-      setLoader(false);
-    } finally {
-      setLoader(false);
+      console.log(error, "error in downloadThePdf")
     }
+    setLoader(false);
   };
 
 

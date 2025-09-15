@@ -41,13 +41,10 @@ const App = () => {
   GooglePlacesSDK.initialize(googleApiKey);
 
   const updateFcmToken = async () => {
-    console.log('FCM______');
     const fcmToken = await messaging().getToken();
     const token = storage.getString('token');
     const oldFcm = storage.getString('fcm');
-    console.log(`New FCM toekn ${fcmToken} old FCM token ${oldFcm}`);
     if (fcmToken !== oldFcm) {
-      console.log('FCM Token refresh-----');
       storage.set('fcm', fcmToken);
       await UPDATE_FCM_TOKEN({
         data: {

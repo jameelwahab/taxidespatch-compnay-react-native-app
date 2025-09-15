@@ -42,7 +42,6 @@ const ConfirmationModal = forwardRef(({header}: Props, ref) => {
     onAgree?: () => void;
     icon?: () => void;
   }) => {
-    console.log(icon, 'icon');
     setVisiblity(true);
     setText(title);
     setSubText(desc);

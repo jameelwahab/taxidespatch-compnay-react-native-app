@@ -47,6 +47,7 @@ import OptionModal from '../../components/OptionModal';
 import ConfirmationModal from '../../components/ConfirmationModal';
 import CancelModal from '../Job/JobDetail/CancelModal';
 import CreatePdf from '../../functions/CreatePdf';
+import downloadFile from '../../functions/downloadFile';
 
 const Dashboard = ({ navigation }) => {
   const ref_options = useRef();
@@ -119,6 +120,7 @@ const Dashboard = ({ navigation }) => {
         navigation.navigate(routes.prereviewPdf, {
           title: 'PDF Preview',
           url: resp.html,
+          job: job,
         });
       }
     } catch (error) {
@@ -306,7 +308,7 @@ const Dashboard = ({ navigation }) => {
                             color={colors.black}
                             fontSize={10}>
                             {index == 0
-                              ? data.total_jobs_count
+                              ? data?.total_jobs_count
                               : `£ ${Math.round(
                                 data?.company_totals?.total_job_fare,
                               )} `}
@@ -327,7 +329,7 @@ const Dashboard = ({ navigation }) => {
                             color={colors.black}
                             fontSize={10}>
                             {index == 0
-                              ? data.live_jobs_count
+                              ? data?.live_jobs_count
                               : `£ ${Math.round(
                                 data?.company_totals?.total_driver_fare,
                               )}`}
@@ -348,7 +350,7 @@ const Dashboard = ({ navigation }) => {
                             color={colors.black}
                             fontSize={10}>
                             {index == 0
-                              ? data.completed_jobs_count
+                              ? data?.completed_jobs_count
                               : `£ ${Math.round(data?.company_totals?.revenue)}`}
                           </Regular>
                         </Row>
@@ -366,7 +368,7 @@ const Dashboard = ({ navigation }) => {
                             style={{ marginLeft: 10 }}
                             color={colors.black}
                             fontSize={10}>
-                            {index == 0 && data.completed_jobs_count}
+                            {index == 0 && data?.waiting_jobs_count}
                           </Regular>
                         </Row>
 

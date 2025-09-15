@@ -11,6 +11,22 @@ const { bagIcon } = require('../assets/base64/bagIcon');
 const { smLuggageIcon } = require('../assets/base64/smLuggageIcon');
 const { lgLuggageIcon } = require('../assets/base64/lgLuggageIcon');
 
+export const makePdfFromHtml = async (htmlContent,job) => {
+  try {
+    let options = {
+      html: htmlContent,
+      fileName: job?.name || `job_${dayjs().format('YYYYMMDD_HHmmss')}`,
+      directory: 'Documents',
+    };
+    let file = await RNHTMLtoPDF.convert(options);
+    return file;
+  } catch (error) {
+    console.log("Error in makePdfFromHtml", error)
+    return error
+  }
+}
+
+
 const CreatePdf = async (job, onlyHtml = false) => {
 
   console.log(job, "job")
@@ -81,6 +97,7 @@ const CreatePdf = async (job, onlyHtml = false) => {
             margin-right: 15px;
             width: 32px;
             height: 32px;
+            border-radius: 50%; /* Circular logo */
           }
           h1 {
             color: #202F62;
@@ -268,6 +285,9 @@ const CreatePdf = async (job, onlyHtml = false) => {
           .icon-item span {
             font-weight: bold; /* Make the numbers bold */
           }
+            .header-content-logo{
+            border-radius: 100px;
+            }
           @media print {
             * {
               -webkit-print-color-adjust: exact !important;
@@ -278,7 +298,7 @@ const CreatePdf = async (job, onlyHtml = false) => {
       <body>
         <div class="container">
           <div class="header-content">
-            <img src="${!!job?.company_info?.logo ? bucketUrl + job?.company_info?.logo : logo}" />
+            <img class="header-content-logo" src="${!!job?.company_info?.logo ? bucketUrl + job?.company_info?.logo : logo}" />
             <h1>${job?.company_info?.name}</h1>
           </div>
   

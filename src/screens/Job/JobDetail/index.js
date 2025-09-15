@@ -183,6 +183,7 @@ const JobDetail = ({ navigation, route }) => {
         navigation.navigate(routes.prereviewPdf, {
           title: 'PDF Preview',
           url: resp.html,
+          job: job,
         });
       }
     } catch (error) {
@@ -973,7 +974,7 @@ const JobDetail = ({ navigation, route }) => {
                                     </Flex>
                                   )}
                                 </Flex>
-                                {console.log(item,"item")}
+                                {console.log(item, "item")}
 
                                 {item.purpose == 'pickup' && (
                                   <>

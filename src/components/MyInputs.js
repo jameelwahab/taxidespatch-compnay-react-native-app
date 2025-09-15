@@ -34,7 +34,6 @@ const MyInputs = ({
 }) => {
   const [showPassword, setShowPassword] = useState(false);
 
-  // console.log(label,value)
   const textInputView = () => {
     return (
       <View style={[{ marginTop: 10 }, style]}>

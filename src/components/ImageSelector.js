@@ -25,7 +25,6 @@ const ImageSelector = ({
   enableDocument = false,
 }) => {
   const openCamera = async () => {
-    console.log('openCamera');
     // closeModal()
     let granted;
     if (Platform.OS == 'android') {
@@ -42,7 +41,7 @@ const ImageSelector = ({
     } else {
       granted = true;
     }
-    console.log('granted');
+
     if (granted) {
       setTimeout(() => {
         ImageCropPicker.openCamera({
@@ -54,7 +53,6 @@ const ImageSelector = ({
           cropperToolbarColor: colors.background,
         })
           .then(image => {
-            console.log('IMAGE', image);
             // onImagePicked(multiple ? [image] : makeImageObject(image));
             onImagePicked(
               multiple ? [makeImageObject(image)] : makeImageObject(image),

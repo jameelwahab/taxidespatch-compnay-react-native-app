@@ -33,7 +33,6 @@ const MapViewScreen = ({navigation}) => {
   });
 
   const onMapPress = event => {
-    console.log(event.nativeEvent, 'event');
     mapRef.current?.animateToRegion(
       {
         latitude: event.nativeEvent.coordinate.latitude,
@@ -46,7 +45,6 @@ const MapViewScreen = ({navigation}) => {
   };
 
   const onRegionChangeComplete =async newRegion => {
-    console.log(newRegion, 'newRegion');
     setRegion(newRegion);
 
   };

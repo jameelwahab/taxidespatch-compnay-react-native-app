@@ -64,7 +64,6 @@ const JobList = ({ navigation, route }) => {
   const [filterView, setFilterView] = useState(false);
 
   const callback = (jobId, job) => {
-    console.log(job?.job_status != tabs[selectedTab]?.type, 'jobId from callback');
     if (jobId && job?.job_status == tabs[selectedTab]?.type) {
       let index = jobsList.findIndex(x => x?._id == jobId);
       if (index > -1) {
@@ -79,7 +78,7 @@ const JobList = ({ navigation, route }) => {
       pagingRef.current.page = 0;
       pagingRef.current.canLoadMore = false;
       setLoaders({ overall: true, pagination: false, refresh: false });
-      setJobsList([]);
+      // setJobsList([]);
       getJobsList();
     }
   };
@@ -89,8 +88,6 @@ const JobList = ({ navigation, route }) => {
 
 
   const assignDriverToJob = async (driver, forJobId) => {
-    console.log(forJobId, 'forJobId');
-    console.log(driver, "driver")
     setLoaders({ overall: true, pagination: false, refresh: false });
     const res = await SEND_JOB_REQUEST({
       navigation,
@@ -186,6 +183,7 @@ const JobList = ({ navigation, route }) => {
         navigation.navigate(routes.prereviewPdf, {
           title: 'PDF Preview',
           url: resp.html,
+          job: job,
         });
       }
     } catch (error) {
