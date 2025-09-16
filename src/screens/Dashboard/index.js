@@ -48,6 +48,7 @@ import ConfirmationModal from '../../components/ConfirmationModal';
 import CancelModal from '../Job/JobDetail/CancelModal';
 import CreatePdf from '../../functions/CreatePdf';
 import downloadFile from '../../functions/downloadFile';
+import dayjs from 'dayjs';
 
 const Dashboard = ({ navigation }) => {
   const ref_options = useRef();
@@ -67,7 +68,10 @@ const Dashboard = ({ navigation }) => {
   };
 
   const getDashboardData = async () => {
-    let res = await DASHBOARD({ navigation });
+    let endDate = dayjs().format('YYYY-MM-DD');
+    let startDate = dayjs().subtract(6, 'day').format('YYYY-MM-DD');
+
+    let res = await DASHBOARD({ navigation, startDate, endDate });
     if (res.code == 200) {
       setData(res?.dashboard);
       storage.set('user', JSON.stringify(res?.dashboard?.company));
@@ -92,7 +96,7 @@ const Dashboard = ({ navigation }) => {
 
       setLoading(false);
       setRefreshing(false);
-    }else {
+    } else {
       setLoading(false);
       setRefreshing(false);
     }
