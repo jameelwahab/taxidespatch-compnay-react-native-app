@@ -17,7 +17,7 @@ import ResetPass from '../screens/Auth/ResetPass.js';
 import OTP from '../screens/Auth/OTP';
 import EditProfile from '../screens/Accounts/EditProfile';
 import WebViewScreen from '../screens/Accounts/WebView';
-import ChangePassword from '../screens/Accounts/ChangePassword';
+import ChangePassword from '../screens/Driver/ChangePassword.js';
 import AddAdress from '../screens/Job/AddAdress';
 import MapViewScreen from '../screens/Job/MapView';
 import Tracking from '../screens/Job/Tracking.js';
@@ -109,12 +109,22 @@ const MainStack = () => {
       <Stack.Screen name={routes.mapScreen} component={MapViewScreen} />
       <Stack.Screen name={routes.tracking} component={Tracking} />
       <Stack.Screen name={routes.driverTracking} component={DriverTracking} />
-      <Stack.Screen name={routes.externalDriverDetail}  component={ExternalDriverDetail} />
-      <Stack.Screen name={routes.addExternalDriver}  component={ExternalDriversAddEdit} />
+      <Stack.Screen
+        name={routes.externalDriverDetail}
+        component={ExternalDriverDetail}
+      />
+      <Stack.Screen
+        name={routes.addExternalDriver}
+        component={ExternalDriversAddEdit}
+      />
       <Stack.Screen name={routes.jobFilter} component={JobFilter} />
       <Stack.Screen name={routes.jobHistory} component={JobHistory} />
       <Stack.Screen name={routes.companySetting} component={CompanySetting} />
       <Stack.Screen name={routes.prereviewPdf} component={PreviewPDF} />
+      <Stack.Screen
+        name={routes.driverChangePassword}
+        component={ChangePassword}
+      />
     </Stack.Navigator>
   );
 };
