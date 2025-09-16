@@ -520,7 +520,7 @@ const optionList = [
   {
     title: 'Complete',
     icon: () => icons.check(colors.icon),
-    value: 'Complete',
+    value: 'complete',
     onShow: ['live',]
   },
   {
