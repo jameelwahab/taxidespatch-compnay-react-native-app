@@ -109,9 +109,15 @@ const EditAddDriver = ({navigation, route}) => {
       },
     ),
 
+    // address: Yup.string()
+    //   .required('Address is required')
+    //   .min(5, 'Address must be at least 5 characters'),
     address: Yup.string()
       .required('Address is required')
-      .min(5, 'Address must be at least 5 characters'),
+      .min(5, 'Address must be at least 5 characters')
+      .trim()
+      .matches(/^(?!\s*$).+$/, 'Address cannot be empty or spaces only'),
+
     profile: Yup.mixed()
       .nullable()
       .optional()
@@ -913,8 +919,8 @@ const EditAddDriver = ({navigation, route}) => {
                   marginTop: isEdit ? 10 : 20,
                   marginBottom: 25,
                 }}>
-                <Title>Licence Credentials</Title>
-                <Description>{`Please fill the licences form that requir below. As it's import to know if the driver can drive`}</Description>
+                <Title>Licence Info</Title>
+                <Description>{`Please fill out the license form required below, as it is important to know whether the driver is eligible to drive.`}</Description>
                 <View style={{marginTop: 0}}>
                   <MyInputs
                     label="Licence Number"
