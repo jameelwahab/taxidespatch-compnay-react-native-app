@@ -271,16 +271,18 @@ const JobDetail = ({ navigation, route }) => {
   };
 
   const assignDriverToJob = async driver => {
+    console.log(driver, "driver to assign")
+    setLoader(true);
     const res = await SEND_JOB_REQUEST({
       navigation,
       jobId: jobId,
-      driverId: driver?.user_id,
+      driverId: driver?.driver_type == "external" ? driver?._id : driver?.user_id,
     });
     if (res.code == 200) {
-      callback?.(jobId, res?.job);
+      callback?.(jobId, job);
       setJob(res?.job);
+
       showSuccessToast(res?.message);
-      navigation.goBack();
       setLoader(false);
     } else {
       setLoader(false);
@@ -298,7 +300,7 @@ const JobDetail = ({ navigation, route }) => {
     ]);
   }
 
-  console.log(job, 'job');
+
 
   const pdfHtml = `<!DOCTYPE html>
   <html lang="en">
@@ -597,7 +599,7 @@ const JobDetail = ({ navigation, route }) => {
                     </div>
                     <div class="info-item">
                       <h2>Vehicle</h2>
-                      <p>${job?.external_driver_info?.vehical_number || ''}</p>
+                      <p>${job?.external_driver_info?.vehicle_id || ''}</p>
                     </div>
                     <div class="info-item">
                       <h2></h2>
@@ -943,14 +945,15 @@ const JobDetail = ({ navigation, route }) => {
                   noShadow
                   nofloating
                   icon={() => icons.change(colors.white, 15)}
-                  handlePress={() =>
+                  handlePress={() => {
+                    console.log(job, "job")
                     navigation.navigate(routes?.selectDriver, {
                       driverId: job?.driver_info?._id,
                       onDriverSelect,
                       jobId,
-                      catId: job?.vehicle_category_info?._id,
+                      vehicalCatId: job?.vehicle_category_info,
                     })
-                  }
+                  }}
                   title={'Change'}
                 />
               </View>
@@ -999,7 +1002,7 @@ const JobDetail = ({ navigation, route }) => {
                     driver,
                     onDriverSelect,
                     jobId,
-                    catId: job?.vehicle_category_info?._id,
+                    vehicalCatId: job?.vehicle_category_info,
                   })
                 }
                 title={'Change'}
@@ -1331,7 +1334,7 @@ const JobDetail = ({ navigation, route }) => {
                       navigation.navigate(routes?.selectDriver, {
                         onDriverSelect,
                         jobId,
-                        catId: job?.vehicle_category_info?._id,
+                        vehicalCatId: job?.vehicle_category_info,
                       })
                     }
                     style={__styles.addView}>

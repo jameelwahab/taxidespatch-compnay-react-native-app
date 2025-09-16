@@ -8,6 +8,7 @@ import {
   View,
   Image,
   Pressable,
+  Alert,
 } from 'react-native';
 import { Regular, Title } from '../../../components/Typography';
 import { Flex, Row } from '../../../UIComponents/FlexViews';
@@ -26,10 +27,12 @@ import { SlideInRight } from 'react-native-reanimated';
 import MyInputs from '../../../components/MyInputs';
 import TabView from '../../../components/TabView';
 import debounce from '../../../functions/debounce';
+import ConfirmationModal from '../../../components/ConfirmationModal';
 
 const Driver = ({ navigation, route }) => {
+  const ref_confirm = useRef();
   const isFirstRender = useRef(true);
-  const { jobId, catId, driverId } = route?.params;
+  const { vehicalCatId, driverId } = route?.params;
   const [selectedDriver, setSelectedDriver] = useState(null);
   const [drivers, setDrivers] = useState([]);
   const [loader, setLoader] = useState(false);
@@ -53,16 +56,30 @@ const Driver = ({ navigation, route }) => {
     setSearching(false);
   };
 
-  // useFocusEffect(() => {
-  //     getDrivers();
-  // }, []);
-
+  const onSubmit = () => {
+    if (selectedDriver?.driver_type == "internal" && (vehicalCatId?._id != selectedDriver?.vehicle_id?.vehicle_category_info?._id)) {
+      ref_confirm.current?.show({
+        title: "Alert",
+        desc: "Job demands " + vehicalCatId?.name + " vehicle category, selected driver belongs to " + selectedDriver?.vehicle_id?.vehicle_category_info?.name + " category. Do you want to proceed?",
+        onAgree: () => {
+          route?.params?.onDriverSelect?.(selectedDriver);
+          navigation.goBack();
+        }
+      })
+    } else {
+      route?.params?.onDriverSelect?.(selectedDriver);
+      navigation.goBack();
+    }
+  }
   useFocusEffect(
     useCallback(() => {
       setDrivers([]);
       setLoader(true);
+      setSearching(false)
+      setRefreshing(false)
+      setSearchText("")
       getDrivers();
-    }, []),
+    }, [tab]),
   );
 
   useEffect(() => {
@@ -70,13 +87,9 @@ const Driver = ({ navigation, route }) => {
       isFirstRender.current = false;
       return;
     }
-    if (searchText?.length > 0) {
-      setSearching(true)
-    } else {
-      setLoader(true)
-    }
+    setSearching(true)
     debounce(() => getDrivers(), 300);
-  }, [tab, searchText]);
+  }, [searchText]);
 
   const __header = () => {
     return (
@@ -108,27 +121,27 @@ const Driver = ({ navigation, route }) => {
   }
 
   const rightView = () => {
-    if (tab == 1) {
-      return (
-        <TouchableOpacity
-          onPress={() => navigation.navigate(routes.addExternalDriver)}
-          style={{
-            backgroundColor: colors.secondary,
-            borderRadius: 5,
-            paddingHorizontal: 15,
-            height: 30,
-            justifyContent: 'center',
-            // paddingVertical: 5,
-          }}>
-          <Row alignItems="center">
-            {icons.plus(colors.white, 18)}
-            <Regular fontFamily="B" color={colors.white}>
-              Add Driver
-            </Regular>
-          </Row>
-        </TouchableOpacity>
-      );
-    } else return null
+
+    return (
+      <TouchableOpacity
+        onPress={() => navigation.navigate(tab == 1 ? routes.addExternalDriver : routes.addEditDriver, { callback: () => { } })}
+        style={{
+          backgroundColor: colors.secondary,
+          borderRadius: 5,
+          paddingHorizontal: 15,
+          height: 30,
+          justifyContent: 'center',
+          // paddingVertical: 5,
+        }}>
+        <Row alignItems="center">
+          {icons.plus(colors.white, 18)}
+          <Regular fontFamily="B" color={colors.white}>
+            Add Driver
+          </Regular>
+        </Row>
+      </TouchableOpacity>
+    );
+
   };
 
 
@@ -224,25 +237,39 @@ const Driver = ({ navigation, route }) => {
                       <TouchableOpacity
                         hitSlop={{ top: 20, left: 20, right: 20, bottom: 20 }}
                         style={{ marginLeft: 5 }}
-                        onPress={() =>
-                          navigation.navigate(routes?.driverDetail, {
-                            driverId: item?._id,
-                          })
-                        }>
+                        onPress={() => {
+                          if (item?.driver_type == "external") {
+                            navigation.navigate(routes?.externalDriverDetail, {
+                              driverId: item?._id,
+                              driver: item
+                            })
+                          } else {
+                            navigation.navigate(routes?.driverDetail, {
+                              driverId: item?._id,
+                            })
+                          }
+                        }}>
                         {icons.info(colors.secondary, 12)}
                       </TouchableOpacity>
                     </Row>
-
-                    <Regular fontFamily="S">
-                      {item.vehicle_id?.make +
-                        ' ' +
-                        item.vehicle_id?.variant +
-                        ' ' +
-                        item.vehicle_id?.model}
-                    </Regular>
-                    <Description>
-                      ({item.vehicle_id?.vehicle_category_info?.name})
-                    </Description>
+                    {item?.driver_type != "external" &&
+                      <>
+                        <Regular fontFamily="S">
+                          {item.vehicle_id?.make +
+                            ' ' +
+                            item.vehicle_id?.variant +
+                            ' ' +
+                            item.vehicle_id?.model}
+                        </Regular>
+                        <Description>
+                          ({item.vehicle_id?.vehicle_category_info?.name})
+                        </Description>
+                      </>}
+                    {item?.driver_type == "external" && item?.contact_number &&
+                      <Regular fontFamily="S">
+                        {item?.contact_number}
+                      </Regular>
+                    }
                   </Flex>
                 </Flex>
               </TouchableOpacity>
@@ -256,16 +283,12 @@ const Driver = ({ navigation, route }) => {
         <Flex ph={10} pb={5}>
           <MyButton
             title="Select"
-            handlePress={() => {
-              console.log(route?.params, 'route?.params');
-              route?.params?.onDriverSelect?.(selectedDriver);
-              navigation.goBack();
-            }}
+            handlePress={onSubmit}
           />
         </Flex>
       )}
 
-
+      <ConfirmationModal ref={ref_confirm} />
     </RootView>
   );
 };

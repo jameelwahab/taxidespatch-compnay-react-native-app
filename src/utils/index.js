@@ -2,6 +2,7 @@ export {colors} from './colors.js';
 export {fonts} from './fonts.js';
 export {icons} from './icons.js';
 export {statusColors} from './constant.js';
+export { gaps } from "./gaps";
 
 export const defaultLocation = {
   latitude: 55.3781, // center of UK

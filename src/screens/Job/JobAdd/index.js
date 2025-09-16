@@ -27,11 +27,13 @@ import routes from '../../../navigations/routes';
 import { Flex, Row } from '../../../UIComponents/FlexViews';
 import { colors, icons } from '../../../utils';
 import { __styles } from './__styles';
+import ConfirmationModal from '../../../components/ConfirmationModal';
+import useBackHandler from '../../../hooks/useBackHandler';
 
 const JobAdd = ({ navigation, route }) => {
   const job = route?.params?.job;
+  const ref_confirmation = useRef();
   const { callback } = route?.params;
-  console.log('job____', job);
   const ref_options = useRef();
   const width = useWindowDimensions().width;
   const ref_car_selection = useRef(null);
@@ -664,11 +666,27 @@ const JobAdd = ({ navigation, route }) => {
     );
   };
 
+  const onBackPress = () => {
+    if (!!values?.carType || !!values?.detail || !!values?.driverFare || !!values?.jobFare || !!values?.referenceName || (values?.routes?.length > 0)) {
+      ref_confirmation?.current?.show({
+        title: 'Discard changes?',
+        desc: 'Going back will lose data you have entered',
+        onAgree: () => navigation.goBack(),
+      });
+    } else {
+      navigation.goBack();
+    }
+    return true
+  }
+
+  useBackHandler(onBackPress);
+
   return (
     <RootView paddingHorizontal={0}>
       <Flex flex={1}>
         <View style={{ paddingHorizontal: 10 }}>
           <MyHeader
+            customBackPress={onBackPress}
             title={job ? 'Edit Job' : 'Add Job'}
             rightView={rightView}
           />
@@ -696,6 +714,7 @@ const JobAdd = ({ navigation, route }) => {
       />
 
       <OptionModal onSelect={onSelect} ref={ref_options} />
+      <ConfirmationModal ref={ref_confirmation} />
     </RootView>
   );
 };

@@ -1,19 +1,19 @@
-import {View, Text, TouchableOpacity, Image, Alert} from 'react-native';
-import React, {useState} from 'react';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {bucketUrl, colors, fonts, icons, statusColors} from '../utils';
-import {Row, Flex} from '../UIComponents/FlexViews';
+import { View, Text, TouchableOpacity, Image, Alert } from 'react-native';
+import React, { useState } from 'react';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { bucketUrl, colors, fonts, icons, statusColors } from '../utils';
+import { Row, Flex } from '../UIComponents/FlexViews';
 import CircaleIconView from '../components/CircleIconView';
-import {Regular, Title, Description, Heading} from '../components/Typography';
+import { Regular, Title, Description, Heading } from '../components/Typography';
 import clipName from '../functions/clipName';
 import routes from '../navigations/routes';
 import dayjs from 'dayjs';
 import MyImage from '../components/MyImage';
 import UserImage from '../components/UserImage';
 import moreIcon from '../assets/icons/more.png';
-import {Menu, MenuDivider, MenuItem} from 'react-native-material-menu';
+import { Menu, MenuDivider, MenuItem } from 'react-native-material-menu';
 
-const JobView = ({item, index, type, callback, modalOpen}) => {
+const JobView = ({ item, index, type, callback, modalOpen, onOptionPress }) => {
   const navigation = useNavigation();
   const [selecteVisibleMenuId, setSelectedVisibleMenuId] = useState(null);
   const route = useRoute();
@@ -36,8 +36,8 @@ const JobView = ({item, index, type, callback, modalOpen}) => {
   const completedJobAlert = jobId => {
     console.log('JOB ID', jobId);
     Alert.alert('Completed', 'Are you sure you want to complete the job?', [
-      {text: 'Ok'},
-      {text: 'Yes'},
+      { text: 'Ok' },
+      { text: 'Yes' },
     ]);
   };
   const driverView = () => {
@@ -235,8 +235,23 @@ const JobView = ({item, index, type, callback, modalOpen}) => {
           </Menu>
         </View>
       )}
+      {/* <View style={{ position: 'absolute', right: 0 }}>
+        <TouchableOpacity
+          style={{
+            width: 35,
+            height: 40,
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}
+          onPress={() => onOptionPress?.(item, index)}>
+          <Image
+            source={require('../assets/icons/more.png')}
+            style={{ width: 20, height: 20 }}
+          />
+        </TouchableOpacity>
+      </View> */}
       {type == 0 && (
-        <Row justifyContent="center" style={{position: 'relative'}}>
+        <Row justifyContent="center" style={{ position: 'relative' }}>
           <View
             style={{
               backgroundColor: statusColors[item?.job_status]?.bg,
@@ -250,15 +265,15 @@ const JobView = ({item, index, type, callback, modalOpen}) => {
             <Regular
               fontFamily="S"
               color={statusColors[item?.job_status]?.text}
-              style={{textTransform: 'capitalize'}}>
+              style={{ textTransform: 'capitalize' }}>
               {item?.job_status === 'waiting'
                 ? 'Waiting Approval'
                 : item?.job_status == 'passenger_not_available'
-                ? 'No Show'
-                : item?.job_status}
+                  ? 'No Show'
+                  : item?.job_status}
             </Regular>
             {item?.action_info?.action_by == '1' && (
-              <Description style={{fontStyle: 'italic'}} color="#FFFFFF">
+              <Description style={{ fontStyle: 'italic' }} color="#FFFFFF">
                 By Self
               </Description>
             )}
@@ -303,12 +318,12 @@ const JobView = ({item, index, type, callback, modalOpen}) => {
         {/* <View style={{ backgroundColor: colors.secondary, width: 30, height: 30, borderRadius: 50, alignItems: 'center', justifyContent: 'center' }}>
           <Description color={colors.white}>{clipName(item?.name)}</Description>
         </View> */}
-        <View style={{marginLeft: 5}}>
+        <View style={{ marginLeft: 5 }}>
           <Title style={{}}>{item?.name}</Title>
         </View>
       </Row>
 
-      <View style={{marginTop: 10, paddingHorizontal: 5}}>
+      <View style={{ marginTop: 10, paddingHorizontal: 5 }}>
         <View style={{}}>
           <Row style={{}} alignItems="center" justifyContent="space-between">
             <Flex flex={1}>
@@ -322,7 +337,7 @@ const JobView = ({item, index, type, callback, modalOpen}) => {
                 />
                 <Flex ml={3}>
                   <Description
-                    style={{textTransform: 'capitalize'}}
+                    style={{ textTransform: 'capitalize' }}
                     fontFamily="s">
                     {item?.payment_method + ' '}
                   </Description>
@@ -366,18 +381,18 @@ const JobView = ({item, index, type, callback, modalOpen}) => {
           </Row>
         </View>
 
-        <View style={{marginTop: 15}}>
+        <View style={{ marginTop: 15 }}>
           <Row alignItems="center" justifyContent="space-between">
             <Flex flex={1}>
               <Regular fontFamily="b">Passengers</Regular>
               <Row marginTop={5}>
-                <Row style={{paddingRight: 15}} alignItems="center">
+                <Row style={{ paddingRight: 15 }} alignItems="center">
                   <CircaleIconView
                     icon={() => icons.person(colors.pickerPointer, 8)}
                     color={colors.pickerPointer}
                     size={15}
                   />
-                  <Description style={{marginLeft: 5}}>
+                  <Description style={{ marginLeft: 5 }}>
                     {item?.job_routes.reduce(
                       (total, item) => total + item?.number_of_adults,
                       0,
@@ -391,7 +406,7 @@ const JobView = ({item, index, type, callback, modalOpen}) => {
                     color={colors.pickerPointer}
                     size={18}
                   />
-                  <Description style={{marginLeft: 5}}>
+                  <Description style={{ marginLeft: 5 }}>
                     {item?.job_routes.reduce(
                       (total, item) => total + item?.number_of_children,
                       0,
@@ -407,13 +422,13 @@ const JobView = ({item, index, type, callback, modalOpen}) => {
                 <Regular fontFamily="b">Luggage</Regular>
               </Row>
               <Row marginTop={5}>
-                <Row style={{paddingRight: 5}}>
+                <Row style={{ paddingRight: 5 }}>
                   <CircaleIconView
                     icon={() => icons.handBag(colors.dropPointer, 8)}
                     color={colors.dropPointer}
                     size={15}
                   />
-                  <Description style={{marginLeft: 2}}>
+                  <Description style={{ marginLeft: 2 }}>
                     {item?.job_routes.reduce(
                       (total, item) => total + item?.number_of_handbags,
                       0,
@@ -421,13 +436,13 @@ const JobView = ({item, index, type, callback, modalOpen}) => {
                   </Description>
                 </Row>
 
-                <Row style={{paddingRight: 5}}>
+                <Row style={{ paddingRight: 5 }}>
                   <CircaleIconView
                     icon={() => icons.travelBag(colors.dropPointer, 8)}
                     color={colors.dropPointer}
                     size={15}
                   />
-                  <Description style={{marginLeft: 2}}>
+                  <Description style={{ marginLeft: 2 }}>
                     {item?.job_routes.reduce(
                       (total, item) => total + item?.number_of_big_bags,
                       0,
@@ -440,7 +455,7 @@ const JobView = ({item, index, type, callback, modalOpen}) => {
                     color={colors.dropPointer}
                     size={15}
                   />
-                  <Description style={{marginLeft: 2}}>
+                  <Description style={{ marginLeft: 2 }}>
                     {item?.job_routes.reduce(
                       (total, item) => total + item?.number_of_xl_bags || 0,
                       0,
@@ -456,11 +471,11 @@ const JobView = ({item, index, type, callback, modalOpen}) => {
               <Regular fontFamily="b">Scheduled at</Regular>
               <Row marginTop={5} alignItems="center">
                 {icons.clock(colors.secondary, 12)}
-                <Description style={{marginLeft: 5}} fontFamily="s">
+                <Description style={{ marginLeft: 5 }} fontFamily="s">
                   {firstPickup
                     ? dayjs(firstPickup?.date).format('MMM DD,') +
-                      ' ' +
-                      firstPickup?.time
+                    ' ' +
+                    firstPickup?.time
                     : 'N/A'}
                 </Description>
               </Row>
@@ -469,7 +484,7 @@ const JobView = ({item, index, type, callback, modalOpen}) => {
         </View>
       </View>
 
-      <View style={{marginTop: 15}}>
+      <View style={{ marginTop: 15 }}>
         {item?.job_routes.map((x, i) => (
           <Row alignItems="center" marginTop={5} key={i}>
             {icons.location(x?.purpose == 'pickup' ? '#428D4D' : '#D73131', 15)}
