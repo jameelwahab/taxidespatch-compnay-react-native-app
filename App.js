@@ -1,3 +1,4 @@
+globalThis.RNFB_SILENCE_MODULAR_DEPRECATION_WARNINGS = true;
 import {NavigationContainer} from '@react-navigation/native';
 import MainStack from './src/navigations';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';

@@ -4,8 +4,7 @@ import React_RCTAppDelegate
 import ReactAppDependencyProvider
 import Firebase
 import GoogleMaps
-import UserNotifications
-import RNCPushNotificationIOS
+
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate,UNUserNotificationCenterDelegate {
@@ -35,11 +34,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate,UNUserNotificationCenterDe
       in: window,
       launchOptions: launchOptions
     )
-    
-    UNUserNotificationCenter.current().delegate = self
-    
-    // Register with APNs
-    application.registerForRemoteNotifications()
+  
     showSplashScreen()
     return true
   }
@@ -53,37 +48,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate,UNUserNotificationCenterDe
         }
     }
   
-  //  NOTIFICATIONS HANDLING
-
-   func application(_ application: UIApplication,
-      didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
-      RNCPushNotificationIOS.didRegisterForRemoteNotifications(withDeviceToken: deviceToken)
-    }
-
-     func application(_ application: UIApplication,
-      didFailToRegisterForRemoteNotificationsWithError error: Error) {
-      RNCPushNotificationIOS.didFailToRegisterForRemoteNotificationsWithError(error)
-    }
-
-     func application(_ application: UIApplication,
-      didReceiveRemoteNotification userInfo: [AnyHashable : Any],
-      fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
-      RNCPushNotificationIOS.didReceiveRemoteNotification(userInfo, fetchCompletionHandler: completionHandler)
-    }
-
-    func userNotificationCenter(_ center: UNUserNotificationCenter,
-      willPresent notification: UNNotification,
-      withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
-      completionHandler([.alert, .badge, .sound])
-    }
-
-    func userNotificationCenter(_ center: UNUserNotificationCenter,
-      didReceive response: UNNotificationResponse,
-      withCompletionHandler completionHandler: @escaping () -> Void) {
-      RNCPushNotificationIOS.didReceive(response)
-      completionHandler()
-    }
-
+ 
+   
 
 }
 
