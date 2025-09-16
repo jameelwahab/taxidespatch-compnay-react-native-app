@@ -4,6 +4,7 @@ import {
   Alert,
   FlatList,
   Linking,
+  Pressable,
   StyleSheet,
   TouchableOpacity,
   View,
@@ -47,7 +48,6 @@ const DriverDetails = ({navigation, route}) => {
 
   const onSelect = item => {
     const {value} = item;
-    console.log(value, 'value______');
     ref_options?.current?.closeModal();
     if (driver?.has_active_jobs) {
       return Alert.alert(
@@ -111,11 +111,16 @@ const DriverDetails = ({navigation, route}) => {
           }}>
           <View style={{}}>
             {!!driver?.image ? (
-              <MyImage
-                source={{uri: bucketUrl + driver?.image}}
-                style={{width: 70, height: 70}}
-                imageStyle={{borderRadius: 50}}
-              />
+              <Pressable
+                onPress={() => {
+                  setSelectedImg({img: [driver?.image], isVisible: true});
+                }}>
+                <MyImage
+                  source={{uri: bucketUrl + driver?.image}}
+                  style={{width: 70, height: 70}}
+                  imageStyle={{borderRadius: 50}}
+                />
+              </Pressable>
             ) : (
               <UserAvatar
                 first_name={driver.first_name}
