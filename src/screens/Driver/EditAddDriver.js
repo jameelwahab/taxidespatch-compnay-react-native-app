@@ -818,6 +818,7 @@ const EditAddDriver = ({ navigation, route }) => {
                 </Description>
                 <View style={{ marginTop: 10 }}>
                   <MyInputs
+                    isEmail={true}
                     label="Email"
                     value={values.email}
                     handleChange={handleChange('email')}

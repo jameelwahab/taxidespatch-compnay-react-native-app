@@ -41,7 +41,6 @@ import MyInputs from '../../components/MyInputs';
 import { MyButton } from '../../components/Buttons';
 import { DELETE_JOB, SEND_JOB_REQUEST, UPDATE_JOB_STATUS } from '../../DAL/jobs';
 import { showSuccessToast } from '../../functions/showToast';
-import PushNotification, { Importance } from 'react-native-push-notification';
 import LinearGradient from 'react-native-linear-gradient';
 import OptionModal from '../../components/OptionModal';
 import ConfirmationModal from '../../components/ConfirmationModal';
