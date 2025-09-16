@@ -1,20 +1,3 @@
-// import {StyleSheet, Text, View} from 'react-native';
-// import React from 'react';
-// import RootView from '../../../components/RootView';
-// import {Header} from 'react-native/Libraries/NewAppScreen';
-// import MyHeader from '../../../components/MyHeader';
-
-// const JobHistory = () => {
-//   return (
-//     <RootView>
-//       <MyHeader title="Job History" />
-//     </RootView>
-//   );
-// };
-
-// export default JobHistory;
-
-// const styles = StyleSheet.create({});
 import React, { useEffect, useRef, useState } from 'react';
 import {
   FlatList,
@@ -36,7 +19,7 @@ import { JOBS_LIST } from '../../../DAL';
 import JobView from '../../../MajorComponents/JobView';
 import routes from '../../../navigations/routes';
 import { Flex, Row } from '../../../UIComponents/FlexViews';
-import { colors, icons } from '../../../utils';
+import { colors, icons, optionList } from '../../../utils';
 import { __styles } from './__styles';
 import * as Yup from 'yup';
 import Modal from 'react-native-modal';
@@ -360,49 +343,3 @@ const JobHistory = ({ navigation, route }) => {
 export default JobHistory;
 
 
-const optionList = [
-  {
-    title: 'Cancel',
-    icon: () => icons.cross(colors.icon, 25),
-    value: 'cancel',
-    onShow: ['live', 'assigned', 'pending',]
-  },
-
-  {
-    title: 'Pending',
-    icon: () => icons.clock_outlined(colors.icon),
-    value: 'pending',
-    onShow: ['assigned', 'cancelled']
-  },
-  {
-    title: 'Complete',
-    icon: () => icons.check(colors.icon),
-    value: 'Complete',
-    onShow: ['live',]
-  },
-  {
-    title: 'Edit',
-    icon: () => icons.edit2(colors.icon),
-    value: 'edit',
-    onShow: ["waiting", "pending", "waiting", "assigned"]
-  },
-
-  {
-    title: 'Delete',
-    icon: () => icons.trashFilled(colors.icon),
-    value: 'delete',
-    onShow: ["waiting", "pending", "assigned"]
-  },
-  {
-    title: 'Preview Pdf',
-    icon: () => icons.eyeOpen(colors.icon),
-    value: 'preview',
-    onShow: ["waiting", "pending", "waiting", "assigned", "live", "completed", "cancelled", "passenger_not_available"]
-  },
-  {
-    title: 'Download Pdf',
-    icon: () => icons.download(colors.icon),
-    value: 'download',
-    onShow: ["waiting", "pending", "waiting", "assigned", "live", "completed", "cancelled", "passenger_not_available"]
-  },
-];

@@ -17,7 +17,7 @@ import { JOBS_LIST } from '../../../DAL';
 import JobView from '../../../MajorComponents/JobView';
 import routes from '../../../navigations/routes';
 import { Flex, Row } from '../../../UIComponents/FlexViews';
-import { colors, icons } from '../../../utils';
+import { colors, icons, optionList } from '../../../utils';
 import { __styles } from './__styles';
 import { DELETE_JOB, SEND_JOB_REQUEST } from '../../../DAL/jobs';
 import { showSuccessToast } from '../../../functions/showToast';
@@ -502,50 +502,3 @@ const JobList = ({ navigation, route }) => {
 export default JobList;
 
 
-
-const optionList = [
-  {
-    title: 'Cancel',
-    icon: () => icons.cross(colors.icon, 25),
-    value: 'cancel',
-    onShow: ['live', 'assigned', 'pending',]
-  },
-
-  {
-    title: 'Pending',
-    icon: () => icons.clock_outlined(colors.icon),
-    value: 'pending',
-    onShow: ['assigned', 'cancelled']
-  },
-  {
-    title: 'Complete',
-    icon: () => icons.check(colors.icon),
-    value: 'complete',
-    onShow: ['live',]
-  },
-  {
-    title: 'Edit',
-    icon: () => icons.edit2(colors.icon),
-    value: 'edit',
-    onShow: ["waiting", "pending", "waiting", "assigned"]
-  },
-
-  {
-    title: 'Delete',
-    icon: () => icons.trashFilled(colors.icon),
-    value: 'delete',
-    onShow: ["waiting", "pending", "assigned"]
-  },
-  {
-    title: 'Preview Pdf',
-    icon: () => icons.eyeOpen(colors.icon),
-    value: 'preview',
-    onShow: ["waiting", "pending", "waiting", "assigned", "live", "completed", "cancelled", "passenger_not_available"]
-  },
-  {
-    title: 'Download Pdf',
-    icon: () => icons.download(colors.icon),
-    value: 'download',
-    onShow: ["waiting", "pending", "waiting", "assigned", "live", "completed", "cancelled", "passenger_not_available"]
-  },
-];

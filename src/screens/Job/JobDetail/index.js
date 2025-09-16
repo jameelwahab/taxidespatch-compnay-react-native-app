@@ -39,7 +39,7 @@ import EmptyView from '../../../components/EmptyView';
 import dayjs from 'dayjs';
 import { showSuccessToast } from '../../../functions/showToast';
 import MyImage from '../../../components/MyImage';
-import { status } from '../../../utils/constant';
+import { optionList, status } from '../../../utils/constant';
 import MapView, { Marker } from 'react-native-maps';
 import CancelModal from './CancelModal';
 import isArray from '../../../functions/isArray';
@@ -1139,49 +1139,3 @@ const JobDetail = ({ navigation, route }) => {
 export default JobDetail;
 
 
-const optionList = [
-  {
-    title: 'Cancel',
-    icon: () => icons.cross(colors.icon, 25),
-    value: 'cancel',
-    onShow: ['live', 'assigned', 'pending',]
-  },
-
-  {
-    title: 'Pending',
-    icon: () => icons.clock_outlined(colors.icon),
-    value: 'pending',
-    onShow: ['assigned', 'cancelled']
-  },
-  {
-    title: 'Complete',
-    icon: () => icons.check(colors.icon),
-    value: 'complete',
-    onShow: ['live',]
-  },
-  {
-    title: 'Edit',
-    icon: () => icons.edit2(colors.icon),
-    value: 'edit',
-    onShow: ["waiting", "pending", "waiting", "assigned"]
-  },
-
-  {
-    title: 'Delete',
-    icon: () => icons.trashFilled(colors.icon),
-    value: 'delete',
-    onShow: ["waiting", "pending", "assigned"]
-  },
-  {
-    title: 'Preview Pdf',
-    icon: () => icons.eyeOpen(colors.icon),
-    value: 'preview',
-    onShow: ["waiting", "pending", "waiting", "assigned", "live", "completed", "cancelled", "passenger_not_available"]
-  },
-  {
-    title: 'Download Pdf',
-    icon: () => icons.download(colors.icon),
-    value: 'download',
-    onShow: ["waiting", "pending", "waiting", "assigned", "live", "completed", "cancelled", "passenger_not_available"]
-  },
-];

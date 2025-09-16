@@ -7,7 +7,7 @@ import {
   Button,
 } from 'react-native';
 import RootView from '../../components/RootView';
-import { colors, icons, socketUrl } from '../../utils';
+import { colors, icons, optionList, socketUrl } from '../../utils';
 import { Flex, Row } from '../../UIComponents/FlexViews';
 import {
   Description,
@@ -546,49 +546,3 @@ const Dashboard = ({ navigation }) => {
 export default Dashboard;
 
 
-const optionList = [
-  {
-    title: 'Cancel',
-    icon: () => icons.cross(colors.icon, 25),
-    value: 'cancel',
-    onShow: ['live', 'assigned', 'pending',]
-  },
-
-  {
-    title: 'Pending',
-    icon: () => icons.clock_outlined(colors.icon),
-    value: 'pending',
-    onShow: ['assigned', 'cancelled']
-  },
-  {
-    title: 'Complete',
-    icon: () => icons.check(colors.icon),
-    value: 'complete',
-    onShow: ['live',]
-  },
-  {
-    title: 'Edit',
-    icon: () => icons.edit2(colors.icon),
-    value: 'edit',
-    onShow: ["waiting", "pending", "waiting", "assigned"]
-  },
-
-  {
-    title: 'Delete',
-    icon: () => icons.trashFilled(colors.icon),
-    value: 'delete',
-    onShow: ["waiting", "pending", "assigned"]
-  },
-  {
-    title: 'Preview Pdf',
-    icon: () => icons.eyeOpen(colors.icon),
-    value: 'preview',
-    onShow: ["waiting", "pending", "waiting", "assigned", "live", "completed", "cancelled", "passenger_not_available"]
-  },
-  {
-    title: 'Download Pdf',
-    icon: () => icons.download(colors.icon),
-    value: 'download',
-    onShow: ["waiting", "pending", "waiting", "assigned", "live", "completed", "cancelled", "passenger_not_available"]
-  },
-];
