@@ -39,6 +39,7 @@ const routes = {
   companySetting: 'COMPANY_SETTING_SCREEN',
   prereviewPdf: 'PREREVIEW_PDF_SCREEN',
   externalDriverDetail: 'EXTERNAL_DRIVER_DETAIL_SCREEN',
+  driverChangePassword: 'DRIVER_CHANGE_PASSWORD',
 };
 
 export default routes;

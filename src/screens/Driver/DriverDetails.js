@@ -47,6 +47,7 @@ const DriverDetails = ({navigation, route}) => {
 
   const onSelect = item => {
     const {value} = item;
+    console.log(value, 'value______');
     ref_options?.current?.closeModal();
     if (driver?.has_active_jobs) {
       return Alert.alert(
@@ -61,6 +62,14 @@ const DriverDetails = ({navigation, route}) => {
           {text: 'No'},
           {text: 'Yes', onPress: () => deleteFromServer()},
         ]);
+      }
+    }, 200);
+
+    setTimeout(() => {
+      if (value == 'changepassword') {
+        navigation.navigate(routes.driverChangePassword, {
+          userId: driver?.user_id,
+        });
       }
     }, 200);
   };
@@ -739,5 +748,10 @@ const optionList = () => [
     title: 'Delete',
     icon: () => icons.trashFilled(colors.icon),
     value: 'delete',
+  },
+  {
+    title: 'Change Password',
+    icon: () => icons.resetPassword(colors.icon),
+    value: 'changepassword',
   },
 ];
