@@ -9,34 +9,33 @@ import {
   PermissionsAndroid,
   Alert,
 } from 'react-native';
-import React, { useEffect, useRef, useState } from 'react';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import React, {useEffect, useRef, useState} from 'react';
+import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import Dashboard from '../../screens/Dashboard';
 import Driver from '../../screens/Driver';
 import JobList from '../../screens/Job/JobList';
 import Accounts from '../../screens/Accounts/Accounts';
-import { bucketUrl, colors, fonts, icons } from '../../utils';
+import {bucketUrl, colors, fonts, icons} from '../../utils';
 import routes from '../routes';
-import { Description, Regular } from '../../components/Typography';
-import { storage } from '../../functions/mmkv';
-import { selectUser, setUser } from '../../redux/reducers/userSlice';
+import {Description, Regular} from '../../components/Typography';
+import {storage} from '../../functions/mmkv';
+import {selectUser, setUser} from '../../redux/reducers/userSlice';
 import UserImage from '../../components/UserImage';
-import { useDispatch, useSelector } from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import messaging from '@react-native-firebase/messaging';
-import notifee, { AndroidImportance, EventType } from '@notifee/react-native';
+import notifee, {AndroidImportance, EventType} from '@notifee/react-native';
 import notificationHandler from '../../functions/notificationHandler';
 // import PushNotificationIOS from '@react-native-community/push-notification-ios';
 // import PushNotification, {Importance} from 'react-native-push-notification';
 
 const Tab = createBottomTabNavigator();
 
-const MyBottomTabs = ({ navigation, route }) => {
+const MyBottomTabs = ({navigation, route}) => {
   const dispatch = useDispatch();
-  const { user } = useSelector(selectUser);
+  const {user} = useSelector(selectUser);
 
   const userRef = useRef(user);
   const [curRoute, setCurRoute] = useState('');
-
 
   async function requestUserPermissionAndCreateChannel() {
     const authorizationStatus = await notifee.requestPermission();
@@ -46,11 +45,11 @@ const MyBottomTabs = ({ navigation, route }) => {
       console.log('Notification permission denied');
     }
 
-    if (Platform.OS === "android") {
+    if (Platform.OS === 'android') {
       notifee.createChannel({
         id: 'default',
         name: 'Default Channel',
-        importance: AndroidImportance.HIGH
+        importance: AndroidImportance.HIGH,
       });
     }
   }
@@ -64,58 +63,57 @@ const MyBottomTabs = ({ navigation, route }) => {
       requestUserPermissionAndCreateChannel();
     }, 500);
 
-    const unsubscribe = notifee.onForegroundEvent(({ type, detail }) => {
+    const unsubscribe = notifee.onForegroundEvent(({type, detail}) => {
       switch (type) {
         case EventType.DISMISSED:
           break;
         case EventType.PRESS:
-          notificationHandler({ navigation, notification: detail.notification })
+          notificationHandler({navigation, notification: detail.notification});
           break;
       }
     });
 
-
     const unsubscribe1 = messaging().onMessage(async remoteMessage => {
-      console.log("onMessage", remoteMessage)
+      console.log('onMessage', remoteMessage);
 
-      notifee.incrementBadgeCount()
+      notifee.incrementBadgeCount();
       await notifee.displayNotification({
         title: remoteMessage?.notification?.title,
         body: remoteMessage?.notification?.body,
         data: remoteMessage?.data,
         id: remoteMessage?.messageId,
         android: {
-          channelId: "default",
+          channelId: 'default',
           // smallIcon: "ic_stat_name",
           color: colors.primary,
         },
         ios: {
-          sound: "default"
-        }
+          sound: 'default',
+        },
       });
     });
 
     const unsubscribe2 = messaging().onNotificationOpenedApp(notification => {
       if (notification) {
-        notificationHandler({ navigation, notification })
+        notificationHandler({navigation, notification});
       }
     });
 
-    messaging().getInitialNotification().then(notification => {
-      if (notification) {
-        notificationHandler({ navigation, notification })
-      }
-    });
+    messaging()
+      .getInitialNotification()
+      .then(notification => {
+        if (notification) {
+          notificationHandler({navigation, notification});
+        }
+      });
 
     return () => {
       try {
         unsubscribe?.();
         unsubscribe1?.();
         unsubscribe2?.();
-      } catch (e) {
-
-      }
-    }
+      } catch (e) {}
+    };
 
     // PushNotification.configure({
     //   onRegister: function (token) {
@@ -254,9 +252,9 @@ const MyBottomTabs = ({ navigation, route }) => {
         options={{
           title: 'Home',
           // tabBarButton: ({ onPress }) => myTabbarButton("Home", icons.home, routes.dashboard, onPress),
-          tabBarIcon: ({ color }) => icons.home(color),
-          tabBarLabel: ({ focused, color, children }) => (
-            <Description style={{ marginTop: 2 }} fontFamily={'B'} color={color}>
+          tabBarIcon: ({color}) => icons.home(color),
+          tabBarLabel: ({focused, color, children}) => (
+            <Description style={{marginTop: 2}} fontFamily={'B'} color={color}>
               {children}
             </Description>
           ),
@@ -269,9 +267,9 @@ const MyBottomTabs = ({ navigation, route }) => {
         options={{
           title: 'Jobs',
           // tabBarButton: ({ onPress }) => myTabbarButton("Jobs", icons.job, routes.joblist, onPress),
-          tabBarIcon: ({ color }) => icons.job(color),
-          tabBarLabel: ({ focused, color, children }) => (
-            <Description style={{ marginTop: 2 }} fontFamily={'B'} color={color}>
+          tabBarIcon: ({color}) => icons.job(color),
+          tabBarLabel: ({focused, color, children}) => (
+            <Description style={{marginTop: 2}} fontFamily={'B'} color={color}>
               {children}
             </Description>
           ),
@@ -284,9 +282,9 @@ const MyBottomTabs = ({ navigation, route }) => {
         options={{
           title: 'Drivers',
           // tabBarButton: ({ onPress }) => myTabbarButton("Drivers", icons.person, routes.drawerDriver, onPress),
-          tabBarIcon: ({ color }) => icons.person(color),
-          tabBarLabel: ({ focused, color, children }) => (
-            <Description style={{ marginTop: 2 }} fontFamily={'B'} color={color}>
+          tabBarIcon: ({color}) => icons.person(color),
+          tabBarLabel: ({focused, color, children}) => (
+            <Description style={{marginTop: 2}} fontFamily={'B'} color={color}>
               {children}
             </Description>
           ),
@@ -299,7 +297,7 @@ const MyBottomTabs = ({ navigation, route }) => {
         options={{
           title: 'Profile',
           // tabBarButton: ({ onPress }) => profileTabbarButton("Account", icons.menu, routes.accounts, onPress),
-          tabBarIcon: ({ focused }) => (
+          tabBarIcon: ({focused}) => (
             <View>
               <UserImage
                 image={user?.logo}
@@ -331,9 +329,9 @@ const MyBottomTabs = ({ navigation, route }) => {
             </View>
           ),
 
-          tabBarLabel: ({ focused, color, children }) => (
+          tabBarLabel: ({focused, color, children}) => (
             <Description
-              style={{ marginTop: 2 }}
+              style={{marginTop: 2}}
               fontFamily={focused ? 'B' : 'B'}
               color={color}>
               {children}

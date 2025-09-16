@@ -45,7 +45,7 @@ const App = () => {
     const fcmToken = await messaging().getToken();
     const token = storage.getString('token');
     const oldFcm = storage.getString('fcm');
-    if (fcmToken !== oldFcm) {
+    if (fcmToken !== oldFcm && !!token) {
       storage.set('fcm', fcmToken);
       await UPDATE_FCM_TOKEN({
         data: {
