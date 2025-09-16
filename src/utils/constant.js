@@ -45,6 +45,7 @@ export const status = {
   dropped: 'Dropped passengers at destination',
   reached_pickup: 'Reached at Pickup address',
   reached_dropoff: 'Arrived on Dropoff address',
+  passenger_not_available: 'Passenger no show',
 };
 
 

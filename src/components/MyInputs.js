@@ -63,7 +63,7 @@ const MyInputs = ({
               selectionColor={
                 Platform.OS == 'ios' ? colors.primary : colors.primary + '44'
               }
-              autoCapitalize="none"
+              autoCapitalize={isEmail ? 'none' : 'sentences'}
               autoCorrect={false}
               placeholderTextColor={colors.inputPlaceholder}
               placeholder={placeholder}

@@ -451,8 +451,12 @@ const CreatePdf = async (job, onlyHtml = false) => {
                     <div class="route-address">
                       <span>📍 ${item.location?.address || 'N/A'}</span>
                     </div>
-                    ${item.contact_number
+                    ${item?.contact_number
               ? `<div class="route-contact">Contact: ${item.contact_number}</div>`
+              : ''
+            }
+                 ${item?.passenger_name
+              ? `<div class="route-contact">Passenger Name: ${item?.passenger_name}</div>`
               : ''
             }
                     ${item.note
