@@ -2,6 +2,7 @@ import { View, Text } from 'react-native'
 import React from 'react'
 import dayjs from 'dayjs';
 import RNHTMLtoPDF from 'react-native-html-to-pdf';
+import { bucketUrl } from '../utils';
 
 const { logo } = require('../assets/base64/logo');
 const { menIcon } = require('../assets/base64/menIcon');
@@ -10,9 +11,25 @@ const { bagIcon } = require('../assets/base64/bagIcon');
 const { smLuggageIcon } = require('../assets/base64/smLuggageIcon');
 const { lgLuggageIcon } = require('../assets/base64/lgLuggageIcon');
 
+export const makePdfFromHtml = async (htmlContent,job) => {
+  try {
+    let options = {
+      html: htmlContent,
+      fileName: job?.name || `job_${dayjs().format('YYYYMMDD_HHmmss')}`,
+      directory: 'Documents',
+    };
+    let file = await RNHTMLtoPDF.convert(options);
+    return file;
+  } catch (error) {
+    console.log("Error in makePdfFromHtml", error)
+    return error
+  }
+}
+
+
 const CreatePdf = async (job, onlyHtml = false) => {
 
-
+  console.log(job, "job")
   try {
     const alphabets = [
       'A',
@@ -42,6 +59,7 @@ const CreatePdf = async (job, onlyHtml = false) => {
       'Y',
       'Z',
     ];
+
 
     const pdfHtml = `<!DOCTYPE html>
     <html lang="en">
@@ -79,6 +97,7 @@ const CreatePdf = async (job, onlyHtml = false) => {
             margin-right: 15px;
             width: 32px;
             height: 32px;
+            border-radius: 50%; /* Circular logo */
           }
           h1 {
             color: #202F62;
@@ -266,6 +285,9 @@ const CreatePdf = async (job, onlyHtml = false) => {
           .icon-item span {
             font-weight: bold; /* Make the numbers bold */
           }
+            .header-content-logo{
+            border-radius: 100px;
+            }
           @media print {
             * {
               -webkit-print-color-adjust: exact !important;
@@ -276,7 +298,7 @@ const CreatePdf = async (job, onlyHtml = false) => {
       <body>
         <div class="container">
           <div class="header-content">
-            <img src="${logo}" />
+            <img class="header-content-logo" src="${!!job?.company_info?.logo ? bucketUrl + job?.company_info?.logo : logo}" />
             <h1>${job?.company_info?.name}</h1>
           </div>
   
@@ -429,8 +451,12 @@ const CreatePdf = async (job, onlyHtml = false) => {
                     <div class="route-address">
                       <span>📍 ${item.location?.address || 'N/A'}</span>
                     </div>
-                    ${item.contact_number
+                    ${item?.contact_number
               ? `<div class="route-contact">Contact: ${item.contact_number}</div>`
+              : ''
+            }
+                 ${item?.passenger_name
+              ? `<div class="route-contact">Passenger Name: ${item?.passenger_name}</div>`
               : ''
             }
                     ${item.note
@@ -477,17 +503,17 @@ const CreatePdf = async (job, onlyHtml = false) => {
         </div>
       </body>
     </html>`;
+
+
     if (onlyHtml) {
       return { html: pdfHtml };
     } else {
       let options = {
         html: pdfHtml,
-        fileName: 'Statement',
+        fileName: job?.name || `job_${dayjs().format('YYYYMMDD_HHmmss')}`,
         directory: 'Documents',
       };
-
       let file = await RNHTMLtoPDF.convert(options);
-
       return file;
     }
   } catch (error) {

@@ -1,27 +1,27 @@
 import MyHeader from '../../../components/MyHeader';
 import RootView from '../../../components/RootView';
-import {Image, KeyboardAvoidingView, Pressable, View} from 'react-native';
-import {bucketUrl, colors, icons} from '../../../utils';
-import {IconButton} from '../../../components/Buttons';
-import {useEffect, useState} from 'react';
+import { Image, KeyboardAvoidingView, Pressable, View } from 'react-native';
+import { bucketUrl, colors, icons } from '../../../utils';
+import { IconButton } from '../../../components/Buttons';
+import { useEffect, useState } from 'react';
 import ImageSelector from '../../../components/ImageSelector';
-import {MyButton} from '../../../components/Buttons';
-import {useFormik} from 'formik';
+import { MyButton } from '../../../components/Buttons';
+import { useFormik } from 'formik';
 import MyInputs from '../../../components/MyInputs';
 import MyKeyboardAvoidingView from '../../../components/MyKeyboardAvoidingView';
-import {storage} from '../../../functions/mmkv';
-import {Description, Title} from '../../../components/Typography';
-import {object, string} from 'yup';
-import {UPDATE_COMPANY_INFO, UPLOAD_SINGAL_IMAGE} from '../../../DAL';
+import { storage } from '../../../functions/mmkv';
+import { Description, Title } from '../../../components/Typography';
+import { object, string } from 'yup';
+import { UPDATE_COMPANY_INFO, UPLOAD_SINGAL_IMAGE } from '../../../DAL';
 import routes from '../../../navigations/routes';
 import MyImage from '../../../components/MyImage';
 import PhoneInput from '../../../components/PhoneInput';
 import validatePhoneNumber from '../../../functions/validatePhoneNumber';
 import getPhoneNumberAnditsCounrtyCode from '../../../functions/getPhoneNumberAnditsCounrtyCode';
-import {isValidEmail} from '../../../functions/isValidEmail';
-import {useDispatch, useSelector} from 'react-redux';
-import {selectUser, setUserAndToken} from '../../../redux/reducers/userSlice';
-import {showSuccessToast} from '../../../functions/showToast';
+import { isValidEmail } from '../../../functions/isValidEmail';
+import { useDispatch, useSelector } from 'react-redux';
+import { selectUser, setUserAndToken } from '../../../redux/reducers/userSlice';
+import { showSuccessToast } from '../../../functions/showToast';
 import * as Yup from 'yup';
 
 const schema = object().shape({
@@ -59,12 +59,13 @@ const schema = object().shape({
   address: string().required('Please enter the company address'),
 });
 
-const EditProfile = ({navigation}) => {
+const EditProfile = ({ navigation }) => {
   const [showCameraModel, setShowCameraModel] = useState(false);
   const [loading, setLoading] = useState(false);
-  const {user} = useSelector(selectUser);
+  const { user } = useSelector(selectUser);
   const dispatch = useDispatch();
 
+  console.log('user from edit profile', user);
   const {
     values,
     handleChange,
@@ -110,7 +111,7 @@ const EditProfile = ({navigation}) => {
         if (!!res && res.code == 200) {
           showSuccessToast('Profile updated successfully');
           storage.set('user', JSON.stringify(res.company));
-          dispatch(setUserAndToken({user: res.company, token: res.token}));
+          dispatch(setUserAndToken({ user: res.company, token: res.token }));
           navigation.goBack();
         }
       }
@@ -122,7 +123,7 @@ const EditProfile = ({navigation}) => {
   const uploadImg = async () => {
     const file = new FormData();
     file.append('file', values.logo);
-    return UPLOAD_SINGAL_IMAGE({file})
+    return UPLOAD_SINGAL_IMAGE({ file })
       .then(res => res.path)
       .catch(_ => undefined);
   };
@@ -130,9 +131,13 @@ const EditProfile = ({navigation}) => {
   useEffect(() => {
     for (const [key, value] of Object.entries(user)) {
       if (key == 'contact_number') {
-        let {phone, country} = getPhoneNumberAnditsCounrtyCode(value);
-        setFieldValue('contact_number', phone);
-        setFieldValue('countryCode', country?.dial_code);
+        let obj = getPhoneNumberAnditsCounrtyCode(value);
+        if (!!obj?.phone) {
+          setFieldValue('contact_number', obj.phone);
+        }
+        if (obj?.country) {
+          setFieldValue('countryCode', obj.country?.dial_code);
+        }
       } else {
         setFieldValue(key, value);
       }
@@ -158,14 +163,14 @@ const EditProfile = ({navigation}) => {
     }
     return (
       <View
-        style={{alignItems: 'center', justifyContent: 'center', marginTop: 20}}>
-        <View style={{borderRadius: 100}}>
+        style={{ alignItems: 'center', justifyContent: 'center', marginTop: 20 }}>
+        <View style={{ borderRadius: 100 }}>
           {!!values.logo ? (
             <Pressable>
               <MyImage
-                source={{uri: imgCheck()}}
-                style={{height: 80, width: 80}}
-                imageStyle={{borderRadius: 100}}
+                source={{ uri: imgCheck() }}
+                style={{ height: 80, width: 80 }}
+                imageStyle={{ borderRadius: 100 }}
               />
             </Pressable>
           ) : (
@@ -185,7 +190,7 @@ const EditProfile = ({navigation}) => {
             handlePress={() => setShowCameraModel(true)}
             icon={() => icons.edit2(undefined, 15)}
             color={colors.lightBG}
-            style={{position: 'absolute', right: 0, bottom: 0}}
+            style={{ position: 'absolute', right: 0, bottom: 0 }}
             size={25}
           />
         </View>

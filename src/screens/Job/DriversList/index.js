@@ -32,7 +32,8 @@ import ConfirmationModal from '../../../components/ConfirmationModal';
 const Driver = ({ navigation, route }) => {
   const ref_confirm = useRef();
   const isFirstRender = useRef(true);
-  const { vehicalCatId, driverId } = route?.params;
+  const { vehicalCatId, driverId, jobId } = route?.params;
+
   const [selectedDriver, setSelectedDriver] = useState(null);
   const [drivers, setDrivers] = useState([]);
   const [loader, setLoader] = useState(false);
@@ -62,12 +63,12 @@ const Driver = ({ navigation, route }) => {
         title: "Alert",
         desc: "Job demands " + vehicalCatId?.name + " vehicle category, selected driver belongs to " + selectedDriver?.vehicle_id?.vehicle_category_info?.name + " category. Do you want to proceed?",
         onAgree: () => {
-          route?.params?.onDriverSelect?.(selectedDriver);
+          route?.params?.onDriverSelect?.(selectedDriver, jobId);
           navigation.goBack();
         }
       })
     } else {
-      route?.params?.onDriverSelect?.(selectedDriver);
+      route?.params?.onDriverSelect?.(selectedDriver, jobId);
       navigation.goBack();
     }
   }
@@ -253,18 +254,18 @@ const Driver = ({ navigation, route }) => {
                       </TouchableOpacity>
                     </Row>
                     {item?.driver_type != "external" &&
-                      <>
-                        <Regular fontFamily="S">
+                      <Flex alignItems='center' ph={5}>
+                        <Regular style={{ textAlign: 'center' }} numberOfLines={1} fontFamily="S">
                           {item.vehicle_id?.make +
                             ' ' +
                             item.vehicle_id?.variant +
                             ' ' +
                             item.vehicle_id?.model}
                         </Regular>
-                        <Description>
+                        <Description style={{ textAlign: 'center' }}>
                           ({item.vehicle_id?.vehicle_category_info?.name})
                         </Description>
-                      </>}
+                      </Flex>}
                     {item?.driver_type == "external" && item?.contact_number &&
                       <Regular fontFamily="S">
                         {item?.contact_number}

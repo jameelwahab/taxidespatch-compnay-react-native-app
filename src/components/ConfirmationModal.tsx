@@ -42,7 +42,6 @@ const ConfirmationModal = forwardRef(({header}: Props, ref) => {
     onAgree?: () => void;
     icon?: () => void;
   }) => {
-    console.log(icon, 'icon');
     setVisiblity(true);
     setText(title);
     setSubText(desc);
@@ -58,10 +57,14 @@ const ConfirmationModal = forwardRef(({header}: Props, ref) => {
   };
 
   const onOkPress = () => {
-    setTimeout(() => {
-      hide();
-    }, 300);
-    other?.func?.();
+    hide();
+
+    setTimeout(
+      () => {
+        other?.func?.();
+      },
+       400,
+    );
   };
 
   useImperativeHandle(
@@ -94,18 +97,7 @@ const ConfirmationModal = forwardRef(({header}: Props, ref) => {
         statusBarTranslucent={true}>
         <SafeAreaView>
           <View style={{marginVertical: 20}}>
-            <View style={__style.headingView}>
-              <Pressable
-                hitSlop={{top: 10, left: 10, right: 10, bottom: 10}}
-                style={{
-                  marginTop: !!header ? undefined : 5,
-                  marginBottom: 10,
-                }}
-                onPress={hide}>
-                {icons.cross(15, colors.white)}
-                {/* <Image source={ic_cross} style={{ height: 20, width: 20 }} /> */}
-              </Pressable>
-            </View>
+            <View style={__style.headingView}></View>
             <View style={__style.rootView}>
               {!!other?.icon ? (
                 <Row justifyContent="center">{other.icon?.()}</Row>
@@ -114,35 +106,29 @@ const ConfirmationModal = forwardRef(({header}: Props, ref) => {
               )}
               <ScrollView showsVerticalScrollIndicator={false}>
                 <View style={{paddingVertical: 10, paddingHorizontal: 10}}>
-                  {/* <Title>{text}</Title> */}
-                  <Heading style={{textAlign:"center"}}>{text}</Heading>
+                  <Heading style={{textAlign: 'center'}}>{text}</Heading>
                   {!!subText && (
                     <View style={{marginTop: 5}}>
-                      <Regular style={{textAlign:"center"}}>{subText}</Regular>
+                      <Regular style={{textAlign: 'center'}}>{subText}</Regular>
                     </View>
                   )}
                 </View>
               </ScrollView>
 
               <Row alignItems="center" justifyContent="center" marginTop={-10}>
-                  <MyButton
-                  style={{width: 100,}}
-                  // fontColor={colors.primary}
-                  // color={colors.primaryLight}
+                <MyButton
+                  style={{width: 100}}
                   handlePress={hide}
-                  // shadow
                   title={'No'}
                 />
 
                 <View style={{width: 20}} />
+
                 <MyButton
-                
-                  style={{width: 100,}}
+                  style={{width: 100}}
                   handlePress={onOkPress}
                   title={'Yes'}
                 />
-                
-              
               </Row>
             </View>
           </View>

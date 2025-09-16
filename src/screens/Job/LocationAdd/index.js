@@ -51,11 +51,9 @@ const LocationAdd = ({ navigation, route }) => {
   const closeTimePicker = () => setDateTime({ isVisible: false });
 
   const getPlacesFromGoogle = async text => {
-    console.log(text, 'fetchPredictions');
     setIsLocating(true);
     const res = await GooglePlacesSDK.fetchPredictions(text);
     setIsLocating(false);
-    console.log(res, 'GooglePlaces');
     if (isArray(res)) {
       setAddressList(res);
     } else {

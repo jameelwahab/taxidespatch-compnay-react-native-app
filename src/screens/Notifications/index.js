@@ -49,7 +49,6 @@ const Notification = ({navigation}) => {
       <View>
         <TouchableOpacity
           onPress={() => {
-            console.log('Clicked______');
             closeAllRows();
             notificationStatusUpdater(item?._id);
             setTimeout(() => {
@@ -129,7 +128,6 @@ const Notification = ({navigation}) => {
   // reached end
   const onEndReached = () => {
     if (pagingRef.current.canLoadMore) {
-      console.log('ON REACHED END');
       pagingRef.current.canLoadMore = false;
       getNotificationList();
       setPagination(true);
@@ -144,7 +142,6 @@ const Notification = ({navigation}) => {
         page: pagingRef.current.page,
       });
       if (res.code === 200) {
-        console.log('RES____', res);
         setNotificationList(
           pagingRef.current.page == 0
             ? res?.notifications
@@ -171,7 +168,6 @@ const Notification = ({navigation}) => {
 
   // notification status updater
   const notificationStatusUpdater = async id => {
-    console.log('ID______', id);
     const notification = notificationList.find(notifi => notifi._id == id);
     if (notification.is_read) return;
     const updatedNotificationList = notificationList.map(el =>
@@ -227,7 +223,6 @@ const Notification = ({navigation}) => {
   };
 
   const deleteNotification = async notifeId => {
-    console.log(notifeId);
 
     const updatedNotificationList = notificationList.filter(
       notifi => notifi._id != notifeId,

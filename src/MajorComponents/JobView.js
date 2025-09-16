@@ -12,12 +12,13 @@ import MyImage from '../components/MyImage';
 import UserImage from '../components/UserImage';
 import moreIcon from '../assets/icons/more.png';
 import { Menu, MenuDivider, MenuItem } from 'react-native-material-menu';
+import { IconButton, IconsBtnWithTitle, MyButton } from '../components/Buttons';
 
-const JobView = ({ item, index, type, callback, modalOpen, onOptionPress }) => {
+const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect }) => {
   const navigation = useNavigation();
   const [selecteVisibleMenuId, setSelectedVisibleMenuId] = useState(null);
   const route = useRoute();
-  // console.log('ITEM', item);
+
 
   const divider = () => (
     <View
@@ -40,19 +41,63 @@ const JobView = ({ item, index, type, callback, modalOpen, onOptionPress }) => {
       { text: 'Yes' },
     ]);
   };
+
+  const selectDriverView = () => {
+    return (
+      <View
+        style={{
+          backgroundColor: colors.white,
+          padding: 10,
+          borderRadius: 10,
+          borderWidth: 1,
+          borderColor: colors.primary + '22',
+          backgroundColor: colors.warn + '22',
+          marginTop: 10,
+        }}>
+        <Row alignItems="center">
+          <Flex flex={1}>
+            <Regular>No Driver Selected</Regular>
+          </Flex>
+
+          <View style={{ justifyContent: 'center' }}>
+            <IconsBtnWithTitle
+              style={{
+                marginTop: 0,
+                paddingVertical: 8,
+                paddingHorizontal: 10,
+              }}
+              noShadow
+              nofloating
+              icon={() => icons.plus(colors.white, 15)}
+              handlePress={() => {
+                navigation.navigate(routes?.selectDriver, {
+                  driverId: item?.driver_info?._id,
+                  onDriverSelect: (driver, jobId) => onDriverSelect(driver, jobId),
+                  jobId: item?._id,
+                  vehicalCatId: item?.vehicle_category_info,
+                })
+              }}
+              title={'Select Driver'}
+            />
+          </View>
+        </Row>
+      </View>
+    )
+  }
   const driverView = () => {
     return (
       <View
         style={{
           backgroundColor: colors.primaryLight,
-          padding: 10,
+          padding: 5,
           borderRadius: 10,
           borderWidth: 1,
           borderColor: colors.primary + '22',
-          marginTop: 10,
+          marginTop: 10
         }}>
-        <Row alignItems="center">
-          {item?.driver_info && (
+
+        <Row alignItems="center" >
+          {!!item?.driver_info && !item?.is_manual && (
             <UserImage
               image={item?.driver_info?.image}
               name={item?.driver_info?.first_name}
@@ -62,58 +107,54 @@ const JobView = ({ item, index, type, callback, modalOpen, onOptionPress }) => {
             />
           )}
 
-          <Flex flex={1} ml={10}>
-            <View>
-              {item?.is_manual ? (
-                <>
-                  <Title>Driver</Title>
-                  <Row alignItems="center" justifyContent="space-between">
-                    <View>
-                      <Regular color={colors.primary}>
-                        {item?.external_driver_info.name}
-                      </Regular>
-                      <Regular>
-                        {item?.external_driver_info.vehical_number}
-                      </Regular>
-                      {/* <Description>
-                        {item?.external_driver_info.address}
-                      </Description> */}
-                    </View>
-                    <View
-                      style={{
-                        paddingVertical: 3,
-                        paddingHorizontal: 5,
-                        borderRadius: 8,
-                        backgroundColor: '#FFFFFF',
-                      }}>
-                      <Regular style={colors.primary} fontFamily="S">
-                        {'External Driver'}
-                      </Regular>
-                    </View>
-                  </Row>
-                </>
-              ) : (
-                <>
-                  <Title>Driver</Title>
-                  <Regular color={colors.primary}>
-                    {item?.driver_info?.first_name +
-                      ' ' +
-                      item?.driver_info?.last_name}
-                  </Regular>
-                  <Row alignItems="center">
-                    <Regular fontFamily="S">
-                      {item?.vehicle_info?.make +
-                        ' ' +
-                        item?.vehicle_info?.variant +
-                        ' ' +
-                        item?.vehicle_info?.model}
+          <Flex flex={1} ml={10} >
+            <Description fontFamily='B' underlined>{item?.is_manual ? "External Driver" : "Driver"}</Description>
+            {item?.is_manual ? (
+              <>
+                <Row alignItems="center" justifyContent="space-between">
+                  <View>
+                    <Regular color={colors.primary}>
+                      {item?.external_driver_info?.name}
                     </Regular>
-                    <Description>
-                      ({item?.vehicle_category_info?.name})
-                    </Description>
-                  </Row>
+                    <Regular  >
+                      {item?.external_driver_info?.vehical_number}
+                    </Regular>
+                  </View>
+                  {/* <View
+                    style={{
+                      paddingVertical: 3,
+                      paddingHorizontal: 5,
+                      borderRadius: 8,
+                      backgroundColor: '#FFFFFF',
+                    }}>
+                    <Regular style={colors.primary} fontFamily="S">
+                      {'External Driver'}
+                    </Regular>
+                  </View> */}
+                </Row>
+              </>
+            ) : (
+              <>
+                {/* <Title>Driver</Title> */}
+                <Regular color={colors.primary}>
+                  {item?.driver_info?.first_name +
+                    ' ' +
+                    item?.driver_info?.last_name}
+                </Regular>
+                <Row alignItems="center" flexWrap="wrap">
+                  <Regular fontFamily="S" numberOfLines={1}>
+                    {item?.vehicle_info?.make +
+                      ' ' +
+                      item?.vehicle_info?.variant +
+                      ' ' +
+                      item?.vehicle_info?.model}
+                  </Regular>
+                  <Description>
+                    ({item?.vehicle_category_info?.name})
+                  </Description>
+                </Row>
 
-                  {/* {item?.action_info?.action_by == '1' &&
+                {/* {item?.action_info?.action_by == '1' &&
                     // item?.job_status != 'live' &&
                     type != 0 && (
                       <Flex mt={12}>
@@ -132,11 +173,36 @@ const JobView = ({ item, index, type, callback, modalOpen, onOptionPress }) => {
                         </View>
                       </Flex>
                     )} */}
-                </>
-              )}
-            </View>
+              </>
+            )}
           </Flex>
 
+          {(item?.job_status == 'assigned' ||
+            item?.job_status == 'pending' ||
+            item?.job_status == 'waiting') && (
+              <View style={{ justifyContent: 'center' }}>
+                <IconsBtnWithTitle
+                  style={{
+                    marginTop: 0,
+                    paddingVertical: 8,
+                    paddingHorizontal: 10,
+                  }}
+                  noShadow
+                  nofloating
+                  icon={() => icons.change(colors.white, 15)}
+                  handlePress={() => {
+                    console.log(item, "job")
+                    navigation.navigate(routes?.selectDriver, {
+                      driverId: item?.driver_info?._id,
+                      onDriverSelect,
+                      jobId: item?._id,
+                      vehicalCatId: item?.vehicle_category_info,
+                    })
+                  }}
+                  title={'Change'}
+                />
+              </View>
+            )}
           {/* <Row alignItems="center">
             <View
               style={{
@@ -173,7 +239,7 @@ const JobView = ({ item, index, type, callback, modalOpen, onOptionPress }) => {
         marginTop: 10,
       }}>
       {/*=======manager update job status=======*/}
-      {(item?.job_status === 'live' ||
+      {/* {(item?.job_status === 'live' ||
         item?.job_status === 'assigned' ||
         item?.job_status === 'pending' ||
         item?.job_status === 'cancelled') && (
@@ -226,7 +292,7 @@ const JobView = ({ item, index, type, callback, modalOpen, onOptionPress }) => {
                 onPress={() => {
                   {
                     setSelectedVisibleMenuId(null);
-                    modalOpen(item._id, 'cancelled');
+                    modalOpen(item._id, 'completed');
                   }
                 }}>
                 <Regular fontSize={16}>Cancel</Regular>
@@ -234,22 +300,14 @@ const JobView = ({ item, index, type, callback, modalOpen, onOptionPress }) => {
             )}
           </Menu>
         </View>
-      )}
-      {/* <View style={{ position: 'absolute', right: 0 }}>
-        <TouchableOpacity
-          style={{
-            width: 35,
-            height: 40,
-            justifyContent: 'center',
-            alignItems: 'center',
-          }}
-          onPress={() => onOptionPress?.(item, index)}>
-          <Image
-            source={require('../assets/icons/more.png')}
-            style={{ width: 20, height: 20 }}
-          />
-        </TouchableOpacity>
-      </View> */}
+      )} */}
+
+      <IconButton
+        icon={() => icons.threeDots(colors.black, 15)}
+        handlePress={() => onOptionPress?.(item, index)}
+        style={{ position: 'absolute', right: 5, top: 8, zIndex: 6 }}
+      />
+
       {type == 0 && (
         <Row justifyContent="center" style={{ position: 'relative' }}>
           <View
@@ -315,12 +373,10 @@ const JobView = ({ item, index, type, callback, modalOpen, onOptionPress }) => {
       )}
 
       <Row marginTop={type == 0 ? 5 : 10} alignItems="center">
-        {/* <View style={{ backgroundColor: colors.secondary, width: 30, height: 30, borderRadius: 50, alignItems: 'center', justifyContent: 'center' }}>
-          <Description color={colors.white}>{clipName(item?.name)}</Description>
-        </View> */}
-        <View style={{ marginLeft: 5 }}>
-          <Title style={{}}>{item?.name}</Title>
-        </View>
+        {!!item?.name &&
+          <View style={{ marginLeft: 5 }}>
+            <Title style={{}}>{item?.name}</Title>
+          </View>}
       </Row>
 
       <View style={{ marginTop: 10, paddingHorizontal: 5 }}>
@@ -498,7 +554,7 @@ const JobView = ({ item, index, type, callback, modalOpen, onOptionPress }) => {
       </View>
 
       {/* {item?.driver_info && driverView()} */}
-      {(item?.driver_info || item?.external_driver_info) && driverView()}
+      {(item?.driver_info || item?.external_driver_info) ? driverView() : selectDriverView()}
     </TouchableOpacity>
   );
 };

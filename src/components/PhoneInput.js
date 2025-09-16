@@ -52,7 +52,6 @@ const PhoneInput = ({
 
   useEffect(() => {
     if (defaultCountryCode) {
-      console.log(defaultCountryCode, 'defaultCountryCode');
       let country = countriesList.find(
         country => country.dial_code == defaultCountryCode,
       );

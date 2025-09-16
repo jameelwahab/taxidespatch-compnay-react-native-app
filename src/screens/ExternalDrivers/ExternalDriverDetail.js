@@ -100,7 +100,7 @@ const ExternalDriverDetail = ({ navigation, route }) => {
             textTransform: !capitalize
               ? undefined
               : 'capitalize',
-            width: '60%',
+            // width: '60%',
           }}
           fontFamily="B"
           align="right">

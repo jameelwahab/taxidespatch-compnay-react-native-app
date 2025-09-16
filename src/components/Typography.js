@@ -68,6 +68,7 @@ const Regular = ({
 }) => {
   return (
     <Text
+    
       allowFontScaling={false}
       style={[
         {

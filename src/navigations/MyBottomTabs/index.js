@@ -248,7 +248,7 @@ const MyBottomTabs = ({navigation, route}) => {
         name={routes.accounts}
         component={Accounts}
         options={{
-          title: 'Account',
+          title: 'Profile',
           // tabBarButton: ({ onPress }) => profileTabbarButton("Account", icons.menu, routes.accounts, onPress),
           tabBarIcon: ({focused}) => (
             <View>

@@ -34,7 +34,6 @@ const MyInputs = ({
 }) => {
   const [showPassword, setShowPassword] = useState(false);
 
-  // console.log(label,value)
   const textInputView = () => {
     return (
       <View style={[{ marginTop: 10 }, style]}>
@@ -64,7 +63,7 @@ const MyInputs = ({
               selectionColor={
                 Platform.OS == 'ios' ? colors.primary : colors.primary + '44'
               }
-              autoCapitalize="none"
+              autoCapitalize={isEmail ? 'none' : 'sentences'}
               autoCorrect={false}
               placeholderTextColor={colors.inputPlaceholder}
               placeholder={placeholder}
