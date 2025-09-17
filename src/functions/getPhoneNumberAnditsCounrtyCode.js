@@ -4,7 +4,7 @@ import { parsePhoneNumber } from 'libphonenumber-js/min'
 import countriesList from '../assets/data/countryList.json'
 
 const getPhoneNumberAnditsCounrtyCode = (value) => {
-  console.log(value, "value")
+
   try {
 
 

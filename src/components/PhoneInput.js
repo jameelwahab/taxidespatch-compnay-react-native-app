@@ -70,6 +70,7 @@ const PhoneInput = ({
         let country = countriesList.find(
           country => country.dial_code == '+' + parsed?.countryCallingCode,
         );
+
         setCountry(country);
         onCountryChange?.(country?.dial_code);
       } catch (e) {}

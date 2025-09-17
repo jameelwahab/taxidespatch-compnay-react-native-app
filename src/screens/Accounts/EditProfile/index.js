@@ -65,7 +65,6 @@ const EditProfile = ({ navigation }) => {
   const { user } = useSelector(selectUser);
   const dispatch = useDispatch();
 
-  console.log('user from edit profile', user);
   const {
     values,
     handleChange,

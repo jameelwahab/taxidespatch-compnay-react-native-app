@@ -31,6 +31,7 @@ const MyInputs = ({
   showError = false,
   numberOfLines = 1,
   lableSporter,
+  showDisabled = false,
 }) => {
   const [showPassword, setShowPassword] = useState(false);
 
@@ -47,7 +48,7 @@ const MyInputs = ({
         )}
         <View
           style={[
-            __styles.text_input_view,
+            !enabled && showDisabled ? __styles.text_input_view_disabled : __styles.text_input_view,
             multiline ? { height: 100 } : { height: 45 },
             style,
           ]}>
@@ -138,9 +139,26 @@ const __styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
+  text_input_view_disabled: {
+    // borderWidth: Platform.OS == 'android' ? 0.3 : 0.3,
+    borderWidth: 0.3,
+    // borderColor: colors.primary + '99',
+    borderColor: colors.inputBorder + "99",
+    backgroundColor: colors.inputBorder + "99",
+    opacity: 0.6,
+    height: 45,
+    paddingHorizontal: 10,
+    // paddingHorizontal: 10,
+    // paddingVertical: 7,
+    borderRadius: 10,
+    fontFamily: fonts.medium,
+    color: colors.black,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
   text_input: {
     flex: 1,
-    paddingLeft: 10,
+    // paddingLeft: 10,
     fontFamily: fonts.medium,
     color: colors.black,
   },
