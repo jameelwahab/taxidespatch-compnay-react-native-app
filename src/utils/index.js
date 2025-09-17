@@ -2,7 +2,7 @@ export { colors } from './colors.js';
 export { fonts } from './fonts.js';
 export { icons } from './icons.js';
 export { statusColors, optionList } from './constant.js';
-export { gaps } from "./gaps";
+export { gaps } from './gaps';
 
 export const defaultLocation = {
   latitude: 55.3781, // center of UK
@@ -25,7 +25,7 @@ export const API_SECRET_KEY = '3ZGErMDCyxTOZYFr56HGD';
 export const domain = 'https://cabiapi.metadevzone.com/';
 export const bucketUrl = 'https://cabbee.lon1.digitaloceanspaces.com/';
 // export const socketUrl = "http://192.168.1.234:4001/"
-export const socketUrl = 'https://cabiapi.metadevzone.com/';
+export const socketUrl = 'https://cabiapi.metadevzone.com';
 
 export const publish_key =
   'pk_test_51PFqj206MAIOMsZ4BBYucql9i8WQS9b02WmGsxM1TOZCSbPBzLgMhcfMfF3Pksv3MXW2eLHmqZxOfxDgfdSOWbKx00ExqcuvCp';

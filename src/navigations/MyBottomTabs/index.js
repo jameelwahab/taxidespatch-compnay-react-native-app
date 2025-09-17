@@ -37,7 +37,6 @@ const MyBottomTabs = ({ navigation, route }) => {
   const userRef = useRef(user);
   const [curRoute, setCurRoute] = useState('');
 
-
   async function requestUserPermissionAndCreateChannel() {
     const authorizationStatus = await notifee.requestPermission();
     if (authorizationStatus === messaging.AuthorizationStatus.AUTHORIZED) {
@@ -46,11 +45,11 @@ const MyBottomTabs = ({ navigation, route }) => {
       console.log('Notification permission denied');
     }
 
-    if (Platform.OS === "android") {
+    if (Platform.OS === 'android') {
       notifee.createChannel({
         id: 'default',
         name: 'Default Channel',
-        importance: AndroidImportance.HIGH
+        importance: AndroidImportance.HIGH,
       });
     }
   }
@@ -69,153 +68,53 @@ const MyBottomTabs = ({ navigation, route }) => {
         case EventType.DISMISSED:
           break;
         case EventType.PRESS:
-          notificationHandler({ navigation, notification: detail.notification })
+          notificationHandler({ navigation, notification: detail.notification });
           break;
       }
     });
 
-
     const unsubscribe1 = messaging().onMessage(async remoteMessage => {
-      console.log("onMessage", remoteMessage)
+      console.log('onMessage', remoteMessage);
 
-      notifee.incrementBadgeCount()
+      notifee.incrementBadgeCount();
       await notifee.displayNotification({
         title: remoteMessage?.notification?.title,
         body: remoteMessage?.notification?.body,
         data: remoteMessage?.data,
         id: remoteMessage?.messageId,
         android: {
-          channelId: "default",
+          channelId: 'default',
           // smallIcon: "ic_stat_name",
           color: colors.primary,
         },
         ios: {
-          sound: "default"
-        }
+          sound: 'default',
+        },
       });
     });
 
     const unsubscribe2 = messaging().onNotificationOpenedApp(notification => {
       if (notification) {
-        notificationHandler({ navigation, notification })
+        notificationHandler({ navigation, notification });
       }
     });
 
-    messaging().getInitialNotification().then(notification => {
-      if (notification) {
-        notificationHandler({ navigation, notification })
-      }
-    });
+    messaging()
+      .getInitialNotification()
+      .then(notification => {
+        if (notification) {
+          notificationHandler({ navigation, notification });
+        }
+      });
 
     return () => {
       try {
         unsubscribe?.();
         unsubscribe1?.();
         unsubscribe2?.();
-      } catch (e) {
+      } catch (e) { }
+    };
 
-      }
-    }
-
-    // PushNotification.configure({
-    //   onRegister: function (token) {
-    //     console.log('TOKEN:', token);
-    //   },
-
-    //   onNotification: function (notification) {
-    //     console.log('Notification click');
-    //     console.log('NOTIFICATION:', notification);
-    //     const jobId = notification?.data?.job_id;
-    //     if (Platform.OS == 'ios' && notification.foreground === false) return;
-    //     if (notification.userInteraction === true) {
-    //       navigation.navigate(routes.jobDetail, {jobId});
-    //     }
-
-    //     notification.finish(PushNotificationIOS.FetchResult.NoData);
-    //   },
-
-    //   onAction: function (notification) {
-    //     console.log('ACTION:', notification.action);
-    //     console.log('NOTIFICATION:', notification);
-    //   },
-
-    //   onRegistrationError: function (err) {
-    //     console.error(err.message, err);
-    //   },
-
-    //   permissions: {
-    //     alert: true,
-    //     badge: true,
-    //     sound: true,
-    //   },
-
-    //   popInitialNotification: true,
-
-    //   requestPermissions: true,
-    // });
-
-    // // create channel Id
-    // PushNotification.createChannel(
-    //   {
-    //     channelId: 'channel-id',
-    //     channelName: 'My channel',
-    //     channelDescription: 'A channel to categorise your notifications',
-    //     playSound: true,
-    //     soundName: 'default',
-    //     importance: Importance.HIGH,
-    //     vibrate: true,
-    //   },
-    //   created => console.log(`createChannel returned '${created}'`),
-    // );
-
-    // const unsubscribe = messaging().onNotificationOpenedApp(remoteMessage => {
-    //   if (remoteMessage) {
-    //     const jobId = remoteMessage.data?.job_id;
-    //     if (jobId) {
-    //       navigation.navigate(routes.jobDetail, {jobId});
-    //     }
-    //   }
-    // });
-
-    // messaging()
-    //   .getInitialNotification()
-    //   .then(remoteMessage => {
-    //     if (remoteMessage) {
-    //       const jobId = remoteMessage.data?.job_id;
-    //       if (jobId) {
-    //         navigation.navigate(routes.jobDetail, {jobId});
-    //       }
-    //     }
-    //   });
-
-    // const unsubscribeOnMessage = messaging().onMessage(async remoteMessage => {
-    //   console.log('FCM forground message arrived!', remoteMessage);
-    //   const currentUser = userRef.current;
-    //   console.log('Current user', currentUser);
-    //   if (currentUser) {
-    //     const currentCount = currentUser?.unread_count || 0;
-    //     dispatch(
-    //       setUser({
-    //         ...currentUser,
-    //         unread_count: currentCount + 1,
-    //       }),
-    //     );
-    //   }
-    //   PushNotification.localNotification({
-    //     channelId: 'channel-id',
-    //     title: remoteMessage.notification?.title,
-    //     message: remoteMessage.notification?.body,
-    //     playSound: true,
-    //     soundName: 'default',
-    //     importance: Importance.HIGH,
-    //     data: remoteMessage.data,
-    //     userInfo: remoteMessage.data,
-    //   });
-    // });
-    // return () => {
-    //   unsubscribeOnMessage();
-    //   unsubscribe();
-    // };
   }, []);
 
   return (
@@ -307,15 +206,7 @@ const MyBottomTabs = ({ navigation, route }) => {
                 borderWidth={0}
                 name={user?.name}
               />
-              {/* {user.logo == "" ?
-							<View style={{ height: 30, width: 30, borderRadius: 15, overflow: "hidden", backgroundColor: colors.white + '90', alignItems: 'center', justifyContent: 'center' }}>
-								<Regular>R</Regular>
-							</View> :
-							<MyImage
-								source={{ uri: bucketUrl + user.logo }}
-								style={{ height: 30, width: 30, }}
-								imageStyle={{ borderRadius: 15 }} />
-						} */}
+
 
               <View
                 style={{
