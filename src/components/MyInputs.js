@@ -55,7 +55,7 @@ const MyInputs = ({
           {leftIcon?.()}
           <Flex flex={1}>
             <TextInput
-              style={__styles.text_input}
+              style={[__styles.text_input, { paddingLeft: !!leftIcon ? 10 : 0, }]}
               onBlur={handleBlur}
               editable={enabled}
               value={value}

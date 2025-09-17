@@ -79,7 +79,7 @@ const Driver = ({ navigation }) => {
     let res = await DRIVERS_LIST({
       navigation,
       page: pagingRef.current.page,
-      searchText: '',
+      searchText: searchText,
       type: tab == 0 ? 'internal' : 'external',
     });
     if (res.code == 200) {
