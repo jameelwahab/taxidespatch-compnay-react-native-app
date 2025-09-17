@@ -45,7 +45,7 @@ const CompanySetting = ({ navigation }) => {
         is: true,
         then: (schema) => schema
           .required('Driver location message is required')
-          .test('min-words', 'Minimum 5 words are required', function(value) {
+          .test('min-words', 'Minimum 5 words are required', function (value) {
             if (!value) return false;
             const words = value.trim().split(/\s+/).filter(word => word.length > 0);
             return words.length >= 5;
@@ -216,6 +216,10 @@ const CompanySetting = ({ navigation }) => {
                 handleChange={handleChange('driverLocationStatment')}
                 showError={!!errors.driverLocationStatment && touched.driverLocationStatment}
                 errorMessage={errors.driverLocationStatment}
+                keywordsList={[{
+                  title: "Total Distance",
+                  value: "{total_distance}"
+                }, { title: "Radius", value: "{radius}" }]}
               // rightIcon={() => (
               //   <IconButton
               //     size={20}

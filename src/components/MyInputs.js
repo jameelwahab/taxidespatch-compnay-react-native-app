@@ -6,7 +6,7 @@ import {
   Pressable,
   Platform,
 } from 'react-native';
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { colors, fonts, icons } from '../utils';
 import { Flex } from '../UIComponents/FlexViews';
 import { Description, Regular, Title } from './Typography';
@@ -32,8 +32,45 @@ const MyInputs = ({
   numberOfLines = 1,
   lableSporter,
   showDisabled = false,
+  keywordsList = [],
 }) => {
   const [showPassword, setShowPassword] = useState(false);
+  const [selection, setSelection] = useState({ start: 0, end: 0 });
+  const inputRef = useRef();
+
+  const keywordsView = () => {
+    if (keywordsList.length === 0) return null;
+    return (
+      <View style={__styles.keywordView}>
+        {keywordsList.map((keyword, index) => (
+          <TouchableOpacity 
+            key={index} 
+            style={__styles.keyword}
+            onPress={() => handleKeywordPress(keyword?.value)}
+          >
+            <Description>{keyword?.title}</Description>
+          </TouchableOpacity>
+        ))}
+      </View>
+    );
+  };
+
+  const handleKeywordPress = (keyword) => {
+    if (typeof value !== 'string') return;
+    let left = value.slice(0, selection.start);
+    let right = value.slice(selection.end);
+    if (left && left[left.length - 1] !== ' ') left += ' ';
+    if (right && right[0] !== ' ') keyword += ' ';
+    const newValue = left + keyword + right;
+    handleChange(newValue);
+    setTimeout(() => {
+      const pos = (left + keyword).length;
+      setSelection({ start: pos, end: pos });
+      inputRef.current?.focus();
+    }, 0);
+  };
+
+
 
   const textInputView = () => {
     return (
@@ -55,6 +92,7 @@ const MyInputs = ({
           {leftIcon?.()}
           <Flex flex={1}>
             <TextInput
+              ref={inputRef}
               style={[__styles.text_input, { paddingLeft: !!leftIcon ? 10 : 0, }]}
               onBlur={handleBlur}
               editable={enabled}
@@ -78,9 +116,8 @@ const MyInputs = ({
               secureTextEntry={isPassword ? !showPassword : false}
               numberOfLines={numberOfLines}
               multiline={multiline}
-            // render={innerProps => (
-            // 	<NativeTextInput {...innerProps}
-            // 		style={[{ paddingHorizontal: 12, height: HP('2'), },]} />)}
+              selection={selection}
+              onSelectionChange={e => setSelection(e.nativeEvent.selection)}
             />
           </Flex>
           {isPassword ? (
@@ -96,6 +133,7 @@ const MyInputs = ({
             rightIcon()
           ) : null}
         </View>
+        {keywordsView()}
         {showError && (
           <Description
             fontSize={12}
@@ -123,6 +161,20 @@ const MyInputs = ({
 export default MyInputs;
 
 const __styles = StyleSheet.create({
+  keyword: {
+    backgroundColor: colors.secondary + '22',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 20,
+    marginRight: 5,
+    marginTop: 5,
+  },
+  keywordView: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    
+
+  },
   text_input_view: {
     // borderWidth: Platform.OS == 'android' ? 0.3 : 0.3,
     borderWidth: 0.3,

@@ -48,6 +48,7 @@ import CancelModal from '../Job/JobDetail/CancelModal';
 import CreatePdf from '../../functions/CreatePdf';
 import downloadFile from '../../functions/downloadFile';
 import dayjs from 'dayjs';
+import notifee from '@notifee/react-native';
 
 const Dashboard = ({ navigation }) => {
   const ref_options = useRef();
@@ -72,6 +73,7 @@ const Dashboard = ({ navigation }) => {
 
     let res = await DASHBOARD({ navigation, startDate, endDate });
     if (res.code == 200) {
+      notifee.setBadgeCount(res?.company?.unread_count || 0);
       setData(res?.dashboard);
       storage.set('user', JSON.stringify(res?.dashboard?.company));
       dispatch(setUser(res?.dashboard?.company));

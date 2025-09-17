@@ -76,7 +76,7 @@ const MyBottomTabs = ({ navigation, route }) => {
     const unsubscribe1 = messaging().onMessage(async remoteMessage => {
       console.log('onMessage', remoteMessage);
 
-      notifee.incrementBadgeCount();
+      // notifee.incrementBadgeCount();
       await notifee.displayNotification({
         title: remoteMessage?.notification?.title,
         body: remoteMessage?.notification?.body,
