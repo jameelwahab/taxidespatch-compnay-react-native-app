@@ -75,7 +75,7 @@ const Notification = ({ navigation }) => {
               <Description
                 fontFamily=""
                 style={{ marginTop: 10, fontWeight: '600' }}>
-                {dayjs(item.createdAt).format('YYYY-MM-DD  hh:mm A')}
+                {dayjs(item.createdAt).format('DD-MM-YYYY  hh:mm A')}
               </Description>
             </Flex>
             {!item?.is_read && (
