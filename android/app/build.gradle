@@ -79,7 +79,6 @@ android {
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
-
     namespace "com.cabi.company.app"
     defaultConfig {
         applicationId "com.cabi.company.app"

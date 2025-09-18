@@ -10,13 +10,13 @@ import {
 } from 'react-native';
 import MyRefreshControl from '../../components/MyRefreshControl';
 import EmptyView from '../../components/EmptyView';
-import {Description, Title} from '../../components/Typography';
-import {Flex, Row} from '../../UIComponents/FlexViews';
-import {useEffect, useRef, useState} from 'react';
-import {colors, icons} from '../../utils';
+import { Description, Title } from '../../components/Typography';
+import { Flex, Row } from '../../UIComponents/FlexViews';
+import { useEffect, useRef, useState } from 'react';
+import { colors, icons } from '../../utils';
 import MyLoader from '../../components/MyLoader';
-import {SwipeListView} from 'react-native-swipe-list-view';
-
+import { SwipeListView } from 'react-native-swipe-list-view';
+import notifee from '@notifee/react-native';
 import UserImage from '../../components/UserImage';
 import {
   DELETE_NOTIFICATION,
@@ -27,13 +27,13 @@ import {
 import dayjs from 'dayjs';
 import routes from '../../navigations/routes';
 import FooterLoader from '../../components/FooterLoader';
-import {useDispatch, useSelector} from 'react-redux';
-import {selectUser, setUser} from '../../redux/reducers/userSlice';
+import { useDispatch, useSelector } from 'react-redux';
+import { selectUser, setUser } from '../../redux/reducers/userSlice';
 
-const Notification = ({navigation}) => {
+const Notification = ({ navigation }) => {
   const rowRef = useRef({});
   const dispatch = useDispatch();
-  const {user} = useSelector(selectUser);
+  const { user } = useSelector(selectUser);
   const pagingRef = useRef({
     canLoadMore: true,
     page: 0,
@@ -44,7 +44,7 @@ const Notification = ({navigation}) => {
   const [pagination, setPagination] = useState(false);
 
   //   render notification list
-  const __notificationlist = ({item}) => {
+  const __notificationlist = ({ item }) => {
     return (
       <View>
         <TouchableOpacity
@@ -62,20 +62,20 @@ const Notification = ({navigation}) => {
             backgroundColor: item?.is_read ? '#FFFFFF' : '#f2f1f6',
           }}
           activeOpacity={1}>
-          <Row style={{gap: 15}} alignItems="center">
+          <Row style={{ gap: 15 }} alignItems="center">
             <UserImage
               image={item?.driver_info?.image}
               size={40}
               borderWidth={0}
               name={item?.driver_info?.name}
             />
-            <Flex style={{flex: 1}}>
+            <Flex style={{ flex: 1 }}>
               <Title>{item?.title}</Title>
               <Description>{item?.description} </Description>
               <Description
                 fontFamily=""
-                style={{marginTop: 10, fontWeight: '600'}}>
-                {dayjs(item.createdAt).format('YYYY-MM-DD  hh:mm A')}
+                style={{ marginTop: 10, fontWeight: '600' }}>
+                {dayjs(item.createdAt).format('DD-MM-YYYY  hh:mm A')}
               </Description>
             </Flex>
             {!item?.is_read && (
@@ -90,19 +90,19 @@ const Notification = ({navigation}) => {
             )}
           </Row>
         </TouchableOpacity>
-        <View style={{width: '100%', height: 1, backgroundColor: '#e0e2e4'}} />
+        <View style={{ width: '100%', height: 1, backgroundColor: '#e0e2e4' }} />
       </View>
     );
   };
 
-  const __hiddenItem = ({item}) => {
+  const __hiddenItem = ({ item }) => {
     return (
-      <Row justifyContent="flex-end" style={{height: '100%'}}>
+      <Row justifyContent="flex-end" style={{ height: '100%' }}>
         <TouchableOpacity
           activeOpacity={0.8}
           style={styles.hiddenBtnWrapper}
           onPress={() => {
-            deleteNotificationAlert(item._id);
+            deleteNotificationAlert(item);
           }}>
           {icons.trashFilled(colors.white, 25)}
         </TouchableOpacity>
@@ -142,6 +142,7 @@ const Notification = ({navigation}) => {
         page: pagingRef.current.page,
       });
       if (res.code === 200) {
+        notifee.setBadgeCount(res?.unread_count || 0);
         setNotificationList(
           pagingRef.current.page == 0
             ? res?.notifications
@@ -171,10 +172,13 @@ const Notification = ({navigation}) => {
     const notification = notificationList.find(notifi => notifi._id == id);
     if (notification.is_read) return;
     const updatedNotificationList = notificationList.map(el =>
-      el._id == id ? {...el, is_read: true} : el,
+      el._id == id ? { ...el, is_read: true } : el,
     );
     setNotificationList(updatedNotificationList);
-    await READ_NOTIFICATION({navigation, id: id});
+    await READ_NOTIFICATION({ navigation, id: id });
+    notifee.getBadgeCount().then(count => {
+      notifee.setBadgeCount(count > 0 ? count - 1 : 0);
+    })
   };
 
   const markAllAsReadAlert = () => {
@@ -190,7 +194,7 @@ const Notification = ({navigation}) => {
           onPress: markAllAsRead,
         },
       ],
-      {cancelable: true},
+      { cancelable: true },
     );
   };
 
@@ -202,6 +206,7 @@ const Notification = ({navigation}) => {
     setNotificationList(updatedNotificationList);
     let res = await READ_ALL_NOTIFICATIONS({});
     if (res.code == 200) {
+      notifee.setBadgeCount(0);
       dispatch(
         setUser({
           ...user,
@@ -211,24 +216,29 @@ const Notification = ({navigation}) => {
     }
   };
 
-  const deleteNotificationAlert = notifeId => {
+  const deleteNotificationAlert = notification => {
     Alert.alert('Delete', 'Are you sure you want to delete notification?', [
-      {text: 'No', onPress: () => rowRef.current[notifeId]?.closeRow()},
+      { text: 'No', onPress: () => rowRef.current[notification._id]?.closeRow() },
       {
         text: 'Yes',
         style: 'destructive',
-        onPress: () => deleteNotification(notifeId),
+        onPress: () => deleteNotification(notification),
       },
     ]);
   };
 
-  const deleteNotification = async notifeId => {
+  const deleteNotification = async notification => {
 
     const updatedNotificationList = notificationList.filter(
-      notifi => notifi._id != notifeId,
+      notifi => notifi._id != notification._id,
     );
     setNotificationList(updatedNotificationList);
-    await DELETE_NOTIFICATION({id: notifeId});
+    if (notification?.is_read === false) {
+      notifee.getBadgeCount().then(count => {
+        notifee.setBadgeCount(count > 0 ? count - 1 : 0);
+      })
+    }
+    await DELETE_NOTIFICATION({ id: notification._id });
   };
 
   useEffect(() => {
@@ -241,7 +251,7 @@ const Notification = ({navigation}) => {
   return (
     <RootView paddingHorizontal={0}>
       {/*=====header=====*/}
-      <View style={{paddingHorizontal: 10}}>
+      <View style={{ paddingHorizontal: 10 }}>
         <MyHeader
           title="Notifications"
           markAllAsRead
@@ -263,7 +273,7 @@ const Notification = ({navigation}) => {
         data={notificationList}
         onEndReached={onEndReached}
         keyExtractor={item => item._id}
-        contentContainerStyle={{paddingBottom: 20}}
+        contentContainerStyle={{ paddingBottom: 20 }}
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={!loading && <EmptyView />}
         renderItem={__notificationlist}
