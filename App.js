@@ -13,11 +13,11 @@ import {colors, fonts, googleApiKey} from './src/utils';
 import {useEffect} from 'react';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
-import {KeyboardProvider} from 'react-native-keyboard-controller';
 import GooglePlacesSDK from 'react-native-google-places-sdk';
 import {storage} from './src/functions/mmkv';
 import {UPDATE_FCM_TOKEN} from './src/DAL/notification';
 import messaging from '@react-native-firebase/messaging';
+import {KeyboardProvider} from 'react-native-keyboard-controller';
 
 const toastConfig = {
   success: props => (

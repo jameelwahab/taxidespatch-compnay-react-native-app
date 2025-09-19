@@ -228,7 +228,7 @@ const JobView = ({
             </Regular>
           </Row> */}
           {item?.job_status == 'passenger_not_available' && (
-            <PaymentStatusView chose handlePress={onChosePayment} />
+            <PaymentStatusView handlePress={onChosePayment} />
           )}
         </Row>
       </View>

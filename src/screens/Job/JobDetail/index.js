@@ -175,8 +175,8 @@ const JobDetail = ({navigation, route}) => {
   const paymentStatusUpdate = () => {
     console.log('callBack_____');
     ref_paymentConfirmationModal?.current?.show({
-      title: 'Manage Driver Payment',
-      desc: 'Select an action to either pay the driver or stop the payment.',
+      title: 'Approve Job Cancellation',
+      desc: 'The driver canceled this job because the passenger was not present. Please choose whether to release the payment or cancel it.',
       // icon: () => icons.cross(),
     });
   };
@@ -730,7 +730,7 @@ const JobDetail = ({navigation, route}) => {
           <Flex flex={1}>
             <TouchableOpacity
               style={[__styles.bt_wrapper, {backgroundColor: colors.tomato}]}>
-              <Regular color={colors.white}>Reject</Regular>
+              <Regular color={colors.white}>Cancel</Regular>
             </TouchableOpacity>
           </Flex>
           <Flex flex={1}>

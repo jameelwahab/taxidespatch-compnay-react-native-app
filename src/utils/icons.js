@@ -84,12 +84,12 @@ export const icons = {
       style={{width: size, height: size, tintColor: color}}
     />
   ),
-  noShow: (color = undefined, size = 20) => (
-    <Image
-      source={require('../assets/icons/no-vision.png')}
-      style={{width: size, height: size, tintColor: color}}
-    />
-  ),
+  // noShow: (color = undefined, size = 20) => (
+  //   <Image
+  //     source={require('../assets/icons/no-vision.png')}
+  //     style={{width: size, height: size, tintColor: color}}
+  //   />
+  // ),
 
   circleTick: (color = undefined, size = 20) => (
     <Image
