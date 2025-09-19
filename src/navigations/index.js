@@ -34,6 +34,7 @@ import CompanySetting from '../screens/Accounts/CompanySettings/index.js';
 import PreviewPDF from '../screens/Job/JobDetail/Preview.js';
 import ExternalDriversAddEdit from '../screens/ExternalDrivers/ExternalDriversAddEdit.js';
 import ExternalDriverDetail from '../screens/ExternalDrivers/ExternalDriverDetail.js';
+import Remarks from '../screens/Remarks/index.js';
 
 const Stack = createNativeStackNavigator();
 
@@ -125,6 +126,7 @@ const MainStack = () => {
         name={routes.driverChangePassword}
         component={ChangePassword}
       />
+      <Stack.Screen name={routes.remarks} component={Remarks} />
     </Stack.Navigator>
   );
 };

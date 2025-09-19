@@ -1,8 +1,8 @@
 // export const googleApiKey = "AIzaSyCJG3tp-0y5oyqQfbarGQlW1GCVW6nM3Sw"
 // export const googleApiKey = "AIzaSyCtUHsoi68e2BxUaObGg7fcNAX5IuRHR4E"
 
-import { colors } from "./colors";
-import { icons } from "./icons";
+import {colors} from './colors';
+import {icons} from './icons';
 
 export const statusColors = {
   cancelled: {
@@ -48,51 +48,89 @@ export const status = {
   passenger_not_available: 'Passenger no show',
 };
 
-
-
 export const optionList = [
   {
     title: 'Cancel',
     icon: () => icons.cross(colors.icon, 25),
     value: 'cancel',
-    onShow: ['live', 'assigned', 'pending',]
+    onShow: ['live', 'assigned', 'pending'],
+    forExternalDriver: true,
+    forInternalDriver: true,
   },
 
   {
     title: 'Pending',
     icon: () => icons.clock_outlined(colors.icon),
     value: 'pending',
-    onShow: ['assigned', 'cancelled']
+    onShow: ['assigned', 'cancelled'],
+    forExternalDriver: true,
+    forInternalDriver: true,
   },
   {
     title: 'Complete',
     icon: () => icons.check(colors.icon),
     value: 'complete',
-    onShow: ['live',]
+    onShow: ['live'],
+    forExternalDriver: true,
+    forInternalDriver: true,
   },
   {
     title: 'Edit',
     icon: () => icons.edit2(colors.icon),
     value: 'edit',
-    onShow: ["waiting", "pending", "waiting", "assigned"]
+    onShow: ['waiting', 'pending', 'waiting', 'assigned'],
+    forExternalDriver: true,
+    forInternalDriver: true,
   },
 
   {
     title: 'Delete',
     icon: () => icons.trashFilled(colors.icon),
     value: 'delete',
-    onShow: ["waiting", "pending", "assigned"]
+    onShow: ['waiting', 'pending', 'assigned'],
+    forExternalDriver: true,
+    forInternalDriver: true,
+  },
+  {
+    title: 'No Show',
+    icon: () => icons.eyeClose(colors.icon),
+    value: 'noshow',
+    onShow: ['assigned'],
+    forExternalDriver: true,
+    forInternalDriver: false,
   },
   {
     title: 'Preview Pdf',
     icon: () => icons.eyeOpen(colors.icon),
     value: 'preview',
-    onShow: ["waiting", "pending", "waiting", "assigned", "live", "completed", "cancelled", "passenger_not_available"]
+    onShow: [
+      'waiting',
+      'pending',
+      'waiting',
+      'assigned',
+      'live',
+      'completed',
+      'cancelled',
+      'passenger_not_available',
+    ],
+    forExternalDriver: true,
+    forInternalDriver: true,
   },
   {
     title: 'Download Pdf',
     icon: () => icons.download(colors.icon),
     value: 'download',
-    onShow: ["waiting", "pending", "waiting", "assigned", "live", "completed", "cancelled", "passenger_not_available"]
+    onShow: [
+      'waiting',
+      'pending',
+      'waiting',
+      'assigned',
+      'live',
+      'completed',
+      'cancelled',
+      'passenger_not_available',
+    ],
+    forExternalDriver: true,
+    forInternalDriver: true,
   },
 ];

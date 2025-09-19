@@ -1,4 +1,4 @@
-import React, { forwardRef, useImperativeHandle, useState } from 'react';
+import React, {forwardRef, useImperativeHandle, useState} from 'react';
 import {
   View,
   StyleSheet,
@@ -10,15 +10,16 @@ import {
   StatusBar,
 } from 'react-native';
 import Modal from 'react-native-modal';
-import { colors } from '../utils';
-import { Regular } from './Typography';
+import {colors} from '../utils';
+import {Regular} from './Typography';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 export default OptionModal = forwardRef(
-  ({ noIcon = false, renderItem, onSelect, titleKey }, ref) => {
+  ({noIcon = false, renderItem, onSelect, titleKey}, ref) => {
     const [isVisible, setIsVisible] = useState(false);
     const [list, setList] = useState([]);
     const [selectedItem, setSelectedItem] = useState(null);
-
+    const {bottom} = useSafeAreaInsets();
     const closeModal = () => {
       setIsVisible(false);
       setSelectedItem(null);
@@ -43,7 +44,7 @@ export default OptionModal = forwardRef(
       [],
     );
 
-    const __renderItem = ({ item, index }) => {
+    const __renderItem = ({item, index}) => {
       return (
         <TouchableHighlight
           onPress={() => {
@@ -68,7 +69,7 @@ export default OptionModal = forwardRef(
                 {item.icon()}
               </View>
             )}
-            <View style={{ marginLeft: 10 }}>
+            <View style={{marginLeft: 10}}>
               {
                 <Regular fontSize={16}>
                   {!!titleKey ? item[titleKey] : item.title}
@@ -85,22 +86,22 @@ export default OptionModal = forwardRef(
         onBackButtonPress={closeModal}
         onBackdropPress={closeModal}
         useNativeDriverForBackdrop={true}
-        style={{ margin: 0 }}
+        style={{margin: 0}}
         deviceWidth={Dimensions.get('window').width + StatusBar.currentHeight}
         deviceHeight={Dimensions.get('window').height + StatusBar.currentHeight}
         statusBarTranslucent={true}
         animationInTiming={300}
         animationOutTiming={300}>
-        <SafeAreaView
+        <View
           style={{
             borderTopLeftRadius: 10,
             borderTopRightRadius: 10,
             marginTop: 'auto',
             backgroundColor: colors.white,
-            marginBottom: StatusBar.currentHeight,
+            marginBottom: bottom,
           }}>
           <View style={ModalStyle.container}>
-            <View style={{ maxHeight: 700 }}>
+            <View style={{maxHeight: 700}}>
               <FlatList
                 showsVerticalScrollIndicator={false}
                 data={list}
@@ -114,7 +115,7 @@ export default OptionModal = forwardRef(
               />
             </View>
           </View>
-        </SafeAreaView>
+        </View>
       </Modal>
     );
   },

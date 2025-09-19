@@ -40,6 +40,7 @@ const routes = {
   prereviewPdf: 'PREREVIEW_PDF_SCREEN',
   externalDriverDetail: 'EXTERNAL_DRIVER_DETAIL_SCREEN',
   driverChangePassword: 'DRIVER_CHANGE_PASSWORD',
+  remarks: 'REMARKS_SCREEN',
 };
 
 export default routes;

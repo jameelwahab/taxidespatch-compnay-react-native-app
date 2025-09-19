@@ -19,8 +19,16 @@ export const colors = {
 
   danger: '#ff0505',
   tomato: '#EA453C',
+  tomatoLight: '#F28B82',
   warn: '#FF9500',
-  info : '#17A2B8',
+  info: '#17A2B8',
   pickerPointer: '#428D4D',
   dropPointer: '#D73131',
+
+  green: '#327C3E',
+  lighGreen: '#e2f9f2',
+  yelow: '#ffbe07',
+  lightYellow: '#fff3cd',
+  orange: '#ff9300',
+  orangeLight: '#806617',
 };

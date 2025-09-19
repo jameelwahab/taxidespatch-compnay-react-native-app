@@ -59,4 +59,16 @@ export const __styles = StyleSheet.create({
     // backgroundColor: colors.secondary + '22',
     // borderRadius: 25 / 2,
   },
+
+  // payment buttons style
+  row_container: {
+    gap: 10,
+  },
+  bt_wrapper: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 8,
+    height: 30,
+    backgroundColor: colors.green,
+  },
 });

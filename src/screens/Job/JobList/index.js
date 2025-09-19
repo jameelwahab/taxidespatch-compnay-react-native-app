@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {
   FlatList,
   Pressable,
@@ -6,50 +6,51 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { IconsBtnWithTitle, } from '../../../components/Buttons';
+import {IconsBtnWithTitle} from '../../../components/Buttons';
 import EmptyView from '../../../components/EmptyView';
 import MyHeader from '../../../components/MyHeader';
 import MyLoader from '../../../components/MyLoader';
 import MyRefreshControl from '../../../components/MyRefreshControl';
 import RootView from '../../../components/RootView';
-import { Description, Regular } from '../../../components/Typography';
-import { JOBS_LIST } from '../../../DAL';
+import {Description, Regular} from '../../../components/Typography';
+import {JOBS_LIST} from '../../../DAL';
 import JobView from '../../../MajorComponents/JobView';
 import routes from '../../../navigations/routes';
-import { Flex, Row } from '../../../UIComponents/FlexViews';
-import { colors, icons, optionList } from '../../../utils';
-import { __styles } from './__styles';
-import { DELETE_JOB, SEND_JOB_REQUEST } from '../../../DAL/jobs';
-import { showSuccessToast } from '../../../functions/showToast';
+import {Flex, Row} from '../../../UIComponents/FlexViews';
+import {colors, icons, optionList} from '../../../utils';
+import {__styles} from './__styles';
+import {DELETE_JOB, SEND_JOB_REQUEST} from '../../../DAL/jobs';
+import {showSuccessToast} from '../../../functions/showToast';
 import dayjs from 'dayjs';
-import { useSelector } from 'react-redux';
-import { selectUser } from '../../../redux/reducers/userSlice';
+import {useSelector} from 'react-redux';
+import {selectUser} from '../../../redux/reducers/userSlice';
 import OptionModal from '../../../components/OptionModal';
 import CreatePdf from '../../../functions/CreatePdf';
 import ConfirmationModal from '../../../components/ConfirmationModal';
 import downloadFile from '../../../functions/downloadFile';
 import CancelModal from '../JobDetail/CancelModal';
-import { useFocusEffect } from '@react-navigation/native';
+import {useFocusEffect} from '@react-navigation/native';
+import PaymentConfirmationModal from '../../../components/PaymentConfirmationModal';
 
-
-const JobList = ({ navigation, route }) => {
+const JobList = ({navigation, route}) => {
   const ref_options = useRef();
   const ref_confirm = useRef();
   const ref_cancel = useRef();
-  const { user } = useSelector(selectUser);
+  const ref_paymentConfirmationModal = useRef();
+  const {user} = useSelector(selectUser);
   const [selectedTab, setSelectedTab] = useState(0);
   const tab_ref = useRef(null);
   const [jobsList, setJobsList] = useState([]);
-  const pagingRef = useRef({ canLoadMore: true, page: 0 });
+  const pagingRef = useRef({canLoadMore: true, page: 0});
   const [tabs, setTabs] = useState([
-    { title: 'All', type: undefined },
-    { title: 'Pending', type: 'pending' },
-    { title: 'Assigned', type: 'assigned' },
-    { title: 'Waiting Approval', type: 'waiting' },
-    { title: 'Live', type: 'live' },
-    { title: 'Completed', type: 'completed' },
-    { title: 'No Show', type: 'passenger_not_available' },
-    { title: 'Cancelled', type: 'cancelled' },
+    {title: 'All', type: undefined},
+    {title: 'Pending', type: 'pending'},
+    {title: 'Assigned', type: 'assigned'},
+    {title: 'Waiting Approval', type: 'waiting'},
+    {title: 'Live', type: 'live'},
+    {title: 'Completed', type: 'completed'},
+    {title: 'No Show', type: 'passenger_not_available'},
+    {title: 'Cancelled', type: 'cancelled'},
   ]);
 
   const [loaders, setLoaders] = useState({
@@ -77,44 +78,48 @@ const JobList = ({ navigation, route }) => {
     } else {
       pagingRef.current.page = 0;
       pagingRef.current.canLoadMore = false;
-      setLoaders({ overall: true, pagination: false, refresh: false });
+      setLoaders({overall: true, pagination: false, refresh: false});
       // setJobsList([]);
       getJobsList();
     }
   };
 
-
-
-
+  const paymentStatusUpdate = () => {
+    console.log('callBack_____');
+    ref_paymentConfirmationModal?.current?.show({
+      title: 'Manage Driver Payment',
+      desc: 'Select an action to either pay the driver or stop the payment.',
+    });
+  };
 
   const assignDriverToJob = async (driver, forJobId) => {
-    setLoaders({ overall: true, pagination: false, refresh: false });
+    setLoaders({overall: true, pagination: false, refresh: false});
     const res = await SEND_JOB_REQUEST({
       navigation,
       jobId: forJobId,
-      driverId: driver?.driver_type == "external" ? driver?._id : driver?.user_id,
+      driverId:
+        driver?.driver_type == 'external' ? driver?._id : driver?.user_id,
     });
     if (res.code == 200) {
       callback(res?.job?._id, res?.job);
       showSuccessToast(res?.message);
-      disableLoader()
+      disableLoader();
     } else {
-      disableLoader()
+      disableLoader();
     }
   };
 
-  const deleteJob = async (nJobId) => {
-    setLoaders({ overall: true, pagination: false, refresh: false });
-    const res = await DELETE_JOB({ navigation, jobId: nJobId });
+  const deleteJob = async nJobId => {
+    setLoaders({overall: true, pagination: false, refresh: false});
+    const res = await DELETE_JOB({navigation, jobId: nJobId});
     if (res.code == 200) {
       showSuccessToast(res?.message);
-      disableLoader()
+      disableLoader();
       callback(nJobId);
     } else {
-      disableLoader()
+      disableLoader();
     }
   };
-
 
   const callBackFilter = (value, selectedTab, filterView) => {
     setFilters({
@@ -123,7 +128,7 @@ const JobList = ({ navigation, route }) => {
     });
     setSelectedTab(selectedTab);
     setFilterView(filterView);
-    setLoaders({ overall: true, pagination: false, refresh: false });
+    setLoaders({overall: true, pagination: false, refresh: false});
     pagingRef.current.page = 0;
     pagingRef.current.canLoadMore = false;
     setJobsList([]);
@@ -138,7 +143,7 @@ const JobList = ({ navigation, route }) => {
     setFilterView(false);
     pagingRef.current.page = 0;
     pagingRef.current.canLoadMore = false;
-    setLoaders({ overall: true, pagination: false, refresh: false });
+    setLoaders({overall: true, pagination: false, refresh: false});
     setJobsList([]);
     getJobsList(true);
   };
@@ -147,22 +152,19 @@ const JobList = ({ navigation, route }) => {
     console.log('FROM USEEFFECT');
     pagingRef.current.page = 0;
     pagingRef.current.canLoadMore = false;
-    setLoaders({ overall: true, pagination: false, refresh: false });
+    setLoaders({overall: true, pagination: false, refresh: false});
     setJobsList([]);
     getJobsList();
   }, [selectedTab]);
 
-
-
-
   const disableLoader = () => {
-    setLoaders({ overall: false, pagination: false, refresh: false });
+    setLoaders({overall: false, pagination: false, refresh: false});
   };
 
   const onRefresh = () => {
     pagingRef.current.page = 0;
     pagingRef.current.canLoadMore = false;
-    setLoaders({ overall: false, pagination: false, refresh: true });
+    setLoaders({overall: false, pagination: false, refresh: true});
     console.log('on refresh triggered');
     getJobsList();
   };
@@ -170,14 +172,14 @@ const JobList = ({ navigation, route }) => {
   const onEndReached = () => {
     if (pagingRef.current.canLoadMore) {
       pagingRef.current.canLoadMore = false;
-      setLoaders({ overall: false, pagination: true, refresh: false });
+      setLoaders({overall: false, pagination: true, refresh: false});
       getJobsList();
     }
   };
 
-  const previewThePdf = async (job) => {
+  const previewThePdf = async job => {
     try {
-      setLoaders({ overall: true, pagination: false, refresh: false });
+      setLoaders({overall: true, pagination: false, refresh: false});
       const resp = await CreatePdf(job, true);
       if (resp?.html) {
         navigation.navigate(routes.prereviewPdf, {
@@ -187,49 +189,48 @@ const JobList = ({ navigation, route }) => {
         });
       }
     } catch (error) {
-      console.log(error, "error in previewThePdf")
+      console.log(error, 'error in previewThePdf');
     }
     disableLoader();
-  }
+  };
 
-
-  const downloadThePdf = async (job) => {
+  const downloadThePdf = async job => {
     try {
-      setLoaders({ overall: true, pagination: false, refresh: false });
+      setLoaders({overall: true, pagination: false, refresh: false});
       const resp = await CreatePdf(job, false);
       if (resp?.filePath) {
         downloadFile(resp);
       }
     } catch (error) {
-      console.log(error, "error in downloadThePdf")
+      console.log(error, 'error in downloadThePdf');
     }
 
     disableLoader();
-  }
+  };
 
-  const downloadThePdfConfimration = (job) => {
-    console.log(ref_confirm?.current)
+  const downloadThePdfConfimration = job => {
+    console.log(ref_confirm?.current);
     ref_confirm?.current?.show({
-      title: "Download PDF",
-      desc: "Are you sure you want to download the PDF?",
+      title: 'Download PDF',
+      desc: 'Are you sure you want to download the PDF?',
       onAgree: () => downloadThePdf(job),
-    })
-  }
+    });
+  };
 
   const handleOptionSelect = async (opt, item) => {
-    const { value } = opt;
+    const {value} = opt;
     ref_options?.current?.closeModal();
     setTimeout(() => {
-      if (value == "preview") {
-        previewThePdf(item)
-      } else if (value == "download") {
-        downloadThePdfConfimration(item)
+      if (value == 'preview') {
+        previewThePdf(item);
+      } else if (value == 'download') {
+        downloadThePdfConfimration(item);
       } else if (value == 'pending') {
-        ref_cancel?.current?.openModal(item._id, "pending");
+        ref_cancel?.current?.openModal(item._id, 'pending');
       } else if (value == 'complete') {
-        ref_cancel?.current?.openModal(item._id, "completed");
+        ref_cancel?.current?.openModal(item._id, 'completed');
       } else if (value == 'cancel') {
-        ref_cancel?.current?.openModal(item._id, "cancelled");
+        ref_cancel?.current?.openModal(item._id, 'cancelled');
       } else if (value == 'edit') {
         navigation.navigate(routes?.addJob, {
           job: item,
@@ -237,27 +238,40 @@ const JobList = ({ navigation, route }) => {
         });
       } else if (value == 'delete') {
         ref_confirm?.current?.show({
-          title: "Delete Job",
-          desc: "Are you sure you want to delete this job?",
+          title: 'Delete Job',
+          desc: 'Are you sure you want to delete this job?',
           onAgree: () => deleteJob(item._id),
+        });
+      } else if (value == 'noshow') {
+        navigation.navigate(routes.remarks, {
+          paramsData: {jobId: item._id, jobStatus: 'passenger_not_available'},
         });
       }
     }, 500);
+  };
 
-  }
-
-
-
-
-  const filterTheOptions = (job) => {
+  const filterTheOptions = job => {
+    console.log(job, 'job______');
     let nlist = [...optionList];
-    nlist = nlist.filter(x => x?.onShow?.includes(job?.job_status));
+    nlist = nlist.filter(x => {
+      if (x?.onShow?.includes(job?.job_status)) {
+        if (job?.is_manual && x?.forExternalDriver) {
+          return true;
+        } else if (!job?.is_manual && x?.forInternalDriver) {
+          return true;
+        } else {
+          return false;
+        }
+      } else {
+        return false;
+      }
+    });
     return nlist;
   };
 
   const onOptionPress = (item, index) => {
-    ref_options?.current?.openModal(filterTheOptions(item), item)
-  }
+    ref_options?.current?.openModal(filterTheOptions(item), item);
+  };
 
   const getJobsList = async (hideFilter, date, tab) => {
     let start_date = undefined;
@@ -314,16 +328,15 @@ const JobList = ({ navigation, route }) => {
     }
   };
 
-
   React.useEffect(() => {
-    const unsubscribe = navigation.addListener('tabPress', (e) => {
+    const unsubscribe = navigation.addListener('tabPress', e => {
       // Prevent default behavior
       // e.preventDefault();
-      console.log(e, "tab press")
+      console.log(e, 'tab press');
 
       pagingRef.current.page = 0;
       pagingRef.current.canLoadMore = false;
-      setLoaders({ overall: true, pagination: false, refresh: false });
+      setLoaders({overall: true, pagination: false, refresh: false});
       setJobsList([]);
       getJobsList();
     });
@@ -394,9 +407,9 @@ const JobList = ({ navigation, route }) => {
         ref={tab_ref}
         KeyExtractor={(_, index) => _?.value}
         horizontal
-        contentContainerStyle={{ paddingHorizontal: 5 }}
+        contentContainerStyle={{paddingHorizontal: 5}}
         showsHorizontalScrollIndicator={false}
-        renderItem={({ item, index }) => {
+        renderItem={({item, index}) => {
           const active = index == selectedTab;
           return (
             <Pressable
@@ -435,15 +448,13 @@ const JobList = ({ navigation, route }) => {
     );
   };
 
-
-
   return (
     <RootView isInBottomTab paddingHorizontal={0}>
       <MyHeader
         showDrawer
         hideBackButton
         onFilterPress={() => {
-          navigation.navigate(routes?.jobFilter, { callBackFilter, selectedTab });
+          navigation.navigate(routes?.jobFilter, {callBackFilter, selectedTab});
         }}
         rightIconOnPress={() => navigation.navigate(routes.notification)}
         filterView={true}
@@ -465,7 +476,7 @@ const JobList = ({ navigation, route }) => {
             ListEmptyComponent={!loaders?.overall ? <EmptyView /> : null}
             onEndReached={onEndReached}
             data={jobsList}
-            renderItem={({ item, index }) => (
+            renderItem={({item, index}) => (
               <JobView
                 onOptionPress={onOptionPress}
                 item={item}
@@ -473,32 +484,30 @@ const JobList = ({ navigation, route }) => {
                 type={selectedTab}
                 callback={callback}
                 onDriverSelect={assignDriverToJob}
+                onChosePayment={paymentStatusUpdate}
               />
             )}
             showsVerticalScrollIndicator={false}
-            contentContainerStyle={{ paddingBottom: 50 }}
+            contentContainerStyle={{paddingBottom: 50}}
           />
         </Flex>
 
         <MyLoader enable={loaders?.overall} />
         <IconsBtnWithTitle
           handlePress={() =>
-            navigation.navigate(routes?.addJob, { callback, type: 'add' })
+            navigation.navigate(routes?.addJob, {callback, type: 'add'})
           }
           icon={() => icons.plus(colors.white)}
           title="Add Job"
         />
       </Flex>
 
-
       <OptionModal ref={ref_options} onSelect={handleOptionSelect} />
       <ConfirmationModal ref={ref_confirm} />
+      <PaymentConfirmationModal ref={ref_paymentConfirmationModal} />
       <CancelModal callback={callback} ref={ref_cancel} />
     </RootView>
   );
 };
 
-
 export default JobList;
-
-

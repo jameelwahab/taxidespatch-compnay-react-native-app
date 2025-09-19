@@ -6,10 +6,10 @@ import {
   Pressable,
   Platform,
 } from 'react-native';
-import React, { useState, useRef } from 'react';
-import { colors, fonts, icons } from '../utils';
-import { Flex } from '../UIComponents/FlexViews';
-import { Description, Regular, Title } from './Typography';
+import React, {useState, useRef} from 'react';
+import {colors, fonts, icons} from '../utils';
+import {Flex} from '../UIComponents/FlexViews';
+import {Description, Regular, Title} from './Typography';
 
 const MyInputs = ({
   rightIcon,
@@ -35,7 +35,7 @@ const MyInputs = ({
   keywordsList = [],
 }) => {
   const [showPassword, setShowPassword] = useState(false);
-  const [selection, setSelection] = useState({ start: 0, end: 0 });
+  const [selection, setSelection] = useState({start: 0, end: 0});
   const inputRef = useRef();
 
   const keywordsView = () => {
@@ -43,11 +43,10 @@ const MyInputs = ({
     return (
       <View style={__styles.keywordView}>
         {keywordsList.map((keyword, index) => (
-          <TouchableOpacity 
-            key={index} 
+          <TouchableOpacity
+            key={index}
             style={__styles.keyword}
-            onPress={() => handleKeywordPress(keyword?.value)}
-          >
+            onPress={() => handleKeywordPress(keyword?.value)}>
             <Description>{keyword?.title}</Description>
           </TouchableOpacity>
         ))}
@@ -55,7 +54,7 @@ const MyInputs = ({
     );
   };
 
-  const handleKeywordPress = (keyword) => {
+  const handleKeywordPress = keyword => {
     if (typeof value !== 'string') return;
     let left = value.slice(0, selection.start);
     let right = value.slice(selection.end);
@@ -65,35 +64,35 @@ const MyInputs = ({
     handleChange(newValue);
     setTimeout(() => {
       const pos = (left + keyword).length;
-      setSelection({ start: pos, end: pos });
+      setSelection({start: pos, end: pos});
       inputRef.current?.focus();
     }, 0);
   };
 
-
-
   const textInputView = () => {
     return (
-      <View style={[{ marginTop: 10 }, style]}>
+      <View style={[{marginTop: 10}, style]}>
         {label && (
-          <Regular fontFamily="B" style={{ marginVertical: !lableSporter && 5 }}>
+          <Regular fontFamily="B" style={{marginVertical: !lableSporter && 5}}>
             {label}
           </Regular>
         )}
         {lableSporter && (
-          <Description style={{ marginBottom: 5 }}>{lableSporter}</Description>
+          <Description style={{marginBottom: 5}}>{lableSporter}</Description>
         )}
         <View
           style={[
-            !enabled && showDisabled ? __styles.text_input_view_disabled : __styles.text_input_view,
-            multiline ? { height: 100 } : { height: 45 },
+            !enabled && showDisabled
+              ? __styles.text_input_view_disabled
+              : __styles.text_input_view,
+            multiline ? {height: 100} : {height: 45},
             style,
           ]}>
           {leftIcon?.()}
           <Flex flex={1}>
             <TextInput
               ref={inputRef}
-              style={[__styles.text_input, { paddingLeft: !!leftIcon ? 10 : 0, }]}
+              style={[__styles.text_input, {paddingLeft: !!leftIcon ? 10 : 0}]}
               onBlur={handleBlur}
               editable={enabled}
               value={value}
@@ -123,7 +122,7 @@ const MyInputs = ({
           {isPassword ? (
             <TouchableOpacity
               onPress={() => setShowPassword(val => !val)}
-              hitSlop={{ left: 10, bottom: 10, top: 10, right: 10 }}
+              hitSlop={{left: 10, bottom: 10, top: 10, right: 10}}
               style={__styles.eyeButton}>
               {showPassword
                 ? icons.eyeOpen(colors.icon, 18)
@@ -137,7 +136,7 @@ const MyInputs = ({
         {showError && (
           <Description
             fontSize={12}
-            style={{ marginTop: 3, marginLeft: 3 }}
+            style={{marginTop: 3, marginLeft: 3}}
             fontFamily="R"
             color={colors.danger}>
             {errorMessage}
@@ -172,8 +171,6 @@ const __styles = StyleSheet.create({
   keywordView: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    
-
   },
   text_input_view: {
     // borderWidth: Platform.OS == 'android' ? 0.3 : 0.3,
@@ -195,8 +192,8 @@ const __styles = StyleSheet.create({
     // borderWidth: Platform.OS == 'android' ? 0.3 : 0.3,
     borderWidth: 0.3,
     // borderColor: colors.primary + '99',
-    borderColor: colors.inputBorder + "99",
-    backgroundColor: colors.inputBorder + "99",
+    borderColor: colors.inputBorder + '99',
+    backgroundColor: colors.inputBorder + '99',
     opacity: 0.6,
     height: 45,
     paddingHorizontal: 10,

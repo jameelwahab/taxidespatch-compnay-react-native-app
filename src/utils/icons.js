@@ -84,6 +84,31 @@ export const icons = {
       style={{width: size, height: size, tintColor: color}}
     />
   ),
+  noShow: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/no-vision.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
+
+  circleTick: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/check-mark.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
+  alertCircle: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/alert-sign.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
+  rejectedCircle: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/delete-button.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
 
   lock: (color = colors.icon, size = 20) => (
     <Feather name="lock" size={size} color={color} />

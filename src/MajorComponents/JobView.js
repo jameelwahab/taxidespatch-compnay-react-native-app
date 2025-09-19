@@ -1,24 +1,32 @@
-import { View, Text, TouchableOpacity, Image, Alert } from 'react-native';
-import React, { useState } from 'react';
-import { useNavigation, useRoute } from '@react-navigation/native';
-import { bucketUrl, colors, fonts, icons, statusColors } from '../utils';
-import { Row, Flex } from '../UIComponents/FlexViews';
+import {View, Text, TouchableOpacity, Image, Alert} from 'react-native';
+import React, {useRef, useState} from 'react';
+import {useNavigation, useRoute} from '@react-navigation/native';
+import {bucketUrl, colors, fonts, icons, statusColors} from '../utils';
+import {Row, Flex} from '../UIComponents/FlexViews';
 import CircaleIconView from '../components/CircleIconView';
-import { Regular, Title, Description, Heading } from '../components/Typography';
+import {Regular, Title, Description, Heading} from '../components/Typography';
 import clipName from '../functions/clipName';
 import routes from '../navigations/routes';
 import dayjs from 'dayjs';
 import MyImage from '../components/MyImage';
 import UserImage from '../components/UserImage';
 import moreIcon from '../assets/icons/more.png';
-import { Menu, MenuDivider, MenuItem } from 'react-native-material-menu';
-import { IconButton, IconsBtnWithTitle, MyButton } from '../components/Buttons';
+import {Menu, MenuDivider, MenuItem} from 'react-native-material-menu';
+import {IconButton, IconsBtnWithTitle, MyButton} from '../components/Buttons';
+import PaymentStatusView from '../components/PaymentStatusView';
 
-const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect }) => {
+const JobView = ({
+  item,
+  index,
+  type,
+  callback,
+  onOptionPress,
+  onDriverSelect,
+  onChosePayment,
+}) => {
   const navigation = useNavigation();
   const [selecteVisibleMenuId, setSelectedVisibleMenuId] = useState(null);
   const route = useRoute();
-
 
   const divider = () => (
     <View
@@ -37,8 +45,8 @@ const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect })
   const completedJobAlert = jobId => {
     console.log('JOB ID', jobId);
     Alert.alert('Completed', 'Are you sure you want to complete the job?', [
-      { text: 'Ok' },
-      { text: 'Yes' },
+      {text: 'Ok'},
+      {text: 'Yes'},
     ]);
   };
 
@@ -59,7 +67,7 @@ const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect })
             <Regular>No Driver Selected</Regular>
           </Flex>
 
-          <View style={{ justifyContent: 'center' }}>
+          <View style={{justifyContent: 'center'}}>
             <IconsBtnWithTitle
               style={{
                 marginTop: 0,
@@ -72,18 +80,19 @@ const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect })
               handlePress={() => {
                 navigation.navigate(routes?.selectDriver, {
                   driverId: item?.driver_info?._id,
-                  onDriverSelect: (driver, jobId) => onDriverSelect(driver, jobId),
+                  onDriverSelect: (driver, jobId) =>
+                    onDriverSelect(driver, jobId),
                   jobId: item?._id,
                   vehicalCatId: item?.vehicle_category_info,
-                })
+                });
               }}
               title={'Select Driver'}
             />
           </View>
         </Row>
       </View>
-    )
-  }
+    );
+  };
   const driverView = () => {
     return (
       <View
@@ -93,10 +102,9 @@ const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect })
           borderRadius: 10,
           borderWidth: 1,
           borderColor: colors.primary + '22',
-          marginTop: 10
+          marginTop: 10,
         }}>
-
-        <Row alignItems="center" >
+        <Row alignItems="center">
           {!!item?.driver_info && !item?.is_manual && (
             <UserImage
               image={item?.driver_info?.image}
@@ -107,8 +115,10 @@ const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect })
             />
           )}
 
-          <Flex flex={1} ml={10} >
-            <Description fontFamily='B' underlined>{item?.is_manual ? "External Driver" : "Driver"}</Description>
+          <Flex flex={1} ml={10}>
+            <Description fontFamily="B" underlined>
+              {item?.is_manual ? 'External Driver' : 'Driver'}
+            </Description>
             {item?.is_manual ? (
               <>
                 <Row alignItems="center" justifyContent="space-between">
@@ -116,7 +126,7 @@ const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect })
                     <Regular color={colors.primary}>
                       {item?.external_driver_info?.name}
                     </Regular>
-                    <Regular  >
+                    <Regular>
                       {item?.external_driver_info?.vehical_number}
                     </Regular>
                   </View>
@@ -180,29 +190,29 @@ const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect })
           {(item?.job_status == 'assigned' ||
             item?.job_status == 'pending' ||
             item?.job_status == 'waiting') && (
-              <View style={{ justifyContent: 'center' }}>
-                <IconsBtnWithTitle
-                  style={{
-                    marginTop: 0,
-                    paddingVertical: 8,
-                    paddingHorizontal: 10,
-                  }}
-                  noShadow
-                  nofloating
-                  icon={() => icons.change(colors.white, 15)}
-                  handlePress={() => {
-                    console.log(item, "job")
-                    navigation.navigate(routes?.selectDriver, {
-                      driverId: item?.driver_info?._id,
-                      onDriverSelect,
-                      jobId: item?._id,
-                      vehicalCatId: item?.vehicle_category_info,
-                    })
-                  }}
-                  title={'Change'}
-                />
-              </View>
-            )}
+            <View style={{justifyContent: 'center'}}>
+              <IconsBtnWithTitle
+                style={{
+                  marginTop: 0,
+                  paddingVertical: 8,
+                  paddingHorizontal: 10,
+                }}
+                noShadow
+                nofloating
+                icon={() => icons.change(colors.white, 15)}
+                handlePress={() => {
+                  console.log(item, 'job');
+                  navigation.navigate(routes?.selectDriver, {
+                    driverId: item?.driver_info?._id,
+                    onDriverSelect,
+                    jobId: item?._id,
+                    vehicalCatId: item?.vehicle_category_info,
+                  });
+                }}
+                title={'Change'}
+              />
+            </View>
+          )}
           {/* <Row alignItems="center">
             <View
               style={{
@@ -217,6 +227,9 @@ const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect })
               {"Active"}
             </Regular>
           </Row> */}
+          {item?.job_status == 'passenger_not_available' && (
+            <PaymentStatusView chose handlePress={onChosePayment} />
+          )}
         </Row>
       </View>
     );
@@ -305,11 +318,11 @@ const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect })
       <IconButton
         icon={() => icons.threeDots(colors.black, 15)}
         handlePress={() => onOptionPress?.(item, index)}
-        style={{ position: 'absolute', right: 5, top: 8, zIndex: 6 }}
+        style={{position: 'absolute', right: 5, top: 8, zIndex: 6}}
       />
 
       {type == 0 && (
-        <Row justifyContent="center" style={{ position: 'relative' }}>
+        <Row justifyContent="center" style={{position: 'relative'}}>
           <View
             style={{
               backgroundColor: statusColors[item?.job_status]?.bg,
@@ -323,15 +336,15 @@ const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect })
             <Regular
               fontFamily="S"
               color={statusColors[item?.job_status]?.text}
-              style={{ textTransform: 'capitalize' }}>
+              style={{textTransform: 'capitalize'}}>
               {item?.job_status === 'waiting'
                 ? 'Waiting Approval'
                 : item?.job_status == 'passenger_not_available'
-                  ? 'No Show'
-                  : item?.job_status}
+                ? 'No Show'
+                : item?.job_status}
             </Regular>
             {item?.action_info?.action_by == '1' && (
-              <Description style={{ fontStyle: 'italic' }} color="#FFFFFF">
+              <Description style={{fontStyle: 'italic'}} color="#FFFFFF">
                 By Self
               </Description>
             )}
@@ -373,13 +386,14 @@ const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect })
       )}
 
       <Row marginTop={type == 0 ? 5 : 10} alignItems="center">
-        {!!item?.name &&
-          <View style={{ marginLeft: 5 }}>
+        {!!item?.name && (
+          <View style={{marginLeft: 5}}>
             <Title style={{}}>{item?.name}</Title>
-          </View>}
+          </View>
+        )}
       </Row>
 
-      <View style={{ marginTop: 10, paddingHorizontal: 5 }}>
+      <View style={{marginTop: 10, paddingHorizontal: 5}}>
         <View style={{}}>
           <Row style={{}} alignItems="center" justifyContent="space-between">
             <Flex flex={1}>
@@ -393,7 +407,7 @@ const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect })
                 />
                 <Flex ml={3}>
                   <Description
-                    style={{ textTransform: 'capitalize' }}
+                    style={{textTransform: 'capitalize'}}
                     fontFamily="s">
                     {item?.payment_method + ' '}
                   </Description>
@@ -437,18 +451,18 @@ const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect })
           </Row>
         </View>
 
-        <View style={{ marginTop: 15 }}>
+        <View style={{marginTop: 15}}>
           <Row alignItems="center" justifyContent="space-between">
             <Flex flex={1}>
               <Regular fontFamily="b">Passengers</Regular>
               <Row marginTop={5}>
-                <Row style={{ paddingRight: 15 }} alignItems="center">
+                <Row style={{paddingRight: 15}} alignItems="center">
                   <CircaleIconView
                     icon={() => icons.person(colors.pickerPointer, 8)}
                     color={colors.pickerPointer}
                     size={15}
                   />
-                  <Description style={{ marginLeft: 5 }}>
+                  <Description style={{marginLeft: 5}}>
                     {item?.job_routes.reduce(
                       (total, item) => total + item?.number_of_adults,
                       0,
@@ -462,7 +476,7 @@ const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect })
                     color={colors.pickerPointer}
                     size={18}
                   />
-                  <Description style={{ marginLeft: 5 }}>
+                  <Description style={{marginLeft: 5}}>
                     {item?.job_routes.reduce(
                       (total, item) => total + item?.number_of_children,
                       0,
@@ -478,13 +492,13 @@ const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect })
                 <Regular fontFamily="b">Luggage</Regular>
               </Row>
               <Row marginTop={5}>
-                <Row style={{ paddingRight: 5 }}>
+                <Row style={{paddingRight: 5}}>
                   <CircaleIconView
                     icon={() => icons.handBag(colors.dropPointer, 8)}
                     color={colors.dropPointer}
                     size={15}
                   />
-                  <Description style={{ marginLeft: 2 }}>
+                  <Description style={{marginLeft: 2}}>
                     {item?.job_routes.reduce(
                       (total, item) => total + item?.number_of_handbags,
                       0,
@@ -492,13 +506,13 @@ const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect })
                   </Description>
                 </Row>
 
-                <Row style={{ paddingRight: 5 }}>
+                <Row style={{paddingRight: 5}}>
                   <CircaleIconView
                     icon={() => icons.travelBag(colors.dropPointer, 8)}
                     color={colors.dropPointer}
                     size={15}
                   />
-                  <Description style={{ marginLeft: 2 }}>
+                  <Description style={{marginLeft: 2}}>
                     {item?.job_routes.reduce(
                       (total, item) => total + item?.number_of_big_bags,
                       0,
@@ -511,7 +525,7 @@ const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect })
                     color={colors.dropPointer}
                     size={15}
                   />
-                  <Description style={{ marginLeft: 2 }}>
+                  <Description style={{marginLeft: 2}}>
                     {item?.job_routes.reduce(
                       (total, item) => total + item?.number_of_xl_bags || 0,
                       0,
@@ -527,11 +541,11 @@ const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect })
               <Regular fontFamily="b">Scheduled at</Regular>
               <Row marginTop={5} alignItems="center">
                 {icons.clock(colors.secondary, 12)}
-                <Description style={{ marginLeft: 5 }} fontFamily="s">
+                <Description style={{marginLeft: 5}} fontFamily="s">
                   {firstPickup
                     ? dayjs(firstPickup?.date).format('MMM DD,') +
-                    ' ' +
-                    firstPickup?.time
+                      ' ' +
+                      firstPickup?.time
                     : 'N/A'}
                 </Description>
               </Row>
@@ -540,12 +554,15 @@ const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect })
         </View>
       </View>
 
-      <View style={{ marginTop: 15 }}>
+      <View style={{marginTop: 15}}>
         {item?.job_routes.map((x, i) => (
           <Row alignItems="center" marginTop={5} key={i}>
             {icons.location(x?.purpose == 'pickup' ? '#428D4D' : '#D73131', 15)}
             <Flex ml={5}>
-              <Description fontFamily="s" numberOfLines={1}>
+              <Description
+                fontFamily="s"
+                numberOfLines={1}
+                style={{marginRight: 10}}>
                 {x?.location?.address}
               </Description>
             </Flex>
@@ -554,7 +571,9 @@ const JobView = ({ item, index, type, callback, onOptionPress, onDriverSelect })
       </View>
 
       {/* {item?.driver_info && driverView()} */}
-      {(item?.driver_info || item?.external_driver_info) ? driverView() : selectDriverView()}
+      {item?.driver_info || item?.external_driver_info
+        ? driverView()
+        : selectDriverView()}
     </TouchableOpacity>
   );
 };
