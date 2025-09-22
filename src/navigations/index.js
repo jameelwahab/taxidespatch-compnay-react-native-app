@@ -35,6 +35,8 @@ import PreviewPDF from '../screens/Job/JobDetail/Preview.js';
 import ExternalDriversAddEdit from '../screens/ExternalDrivers/ExternalDriversAddEdit.js';
 import ExternalDriverDetail from '../screens/ExternalDrivers/ExternalDriverDetail.js';
 import Remarks from '../screens/Remarks/index.js';
+import Payouts from '../screens/Accounts/Payouts/index.js';
+import AddPayout from '../screens/Accounts/Payouts/AddPayout.js';
 
 const Stack = createNativeStackNavigator();
 
@@ -127,6 +129,8 @@ const MainStack = () => {
         component={ChangePassword}
       />
       <Stack.Screen name={routes.remarks} component={Remarks} />
+      <Stack.Screen name={routes.payouts} component={Payouts} />
+      <Stack.Screen name={routes.addPayOut} component={AddPayout} />
     </Stack.Navigator>
   );
 };

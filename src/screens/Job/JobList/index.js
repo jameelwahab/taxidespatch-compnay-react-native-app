@@ -85,7 +85,6 @@ const JobList = ({navigation, route}) => {
   };
 
   const paymentStatusUpdate = () => {
-    console.log('callBack_____');
     ref_paymentConfirmationModal?.current?.show({
       title: 'Approve Job Cancellation',
       desc: 'The driver canceled this job because the passenger was not present. Please choose whether to release the payment or cancel it.',

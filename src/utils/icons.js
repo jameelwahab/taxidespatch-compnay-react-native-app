@@ -91,6 +91,13 @@ export const icons = {
   //   />
   // ),
 
+  payout: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/atm-machine.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
+
   circleTick: (color = undefined, size = 20) => (
     <Image
       source={require('../assets/icons/check-mark.png')}
@@ -106,6 +113,31 @@ export const icons = {
   rejectedCircle: (color = undefined, size = 20) => (
     <Image
       source={require('../assets/icons/delete-button.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
+
+  gbpCurrency: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/moneygbp1.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
+  totalEarning: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/money-bag.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
+  remainingEarning: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/money-remaining.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
+  totalPaid: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/kindness.png')}
       style={{width: size, height: size, tintColor: color}}
     />
   ),

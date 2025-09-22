@@ -82,6 +82,7 @@ const Remarks = ({navigation, route}) => {
       <MyKeyboardAvoidingView scrollEnabled>
         <ImageUploader
           defaultImg={isArray(values?.imgs) ? values?.imgs : null}
+          label="Upload Images"
           multiple={true}
           style={{marginVertical: 10}}
           onImageSelected={res => {

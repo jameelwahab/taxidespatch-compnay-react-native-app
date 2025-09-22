@@ -236,6 +236,17 @@ const Driver = ({navigation}) => {
                 £ 110
               </Description>
             </Row>
+            <Row
+              justifyContent="space-between"
+              marginTop={5}
+              alignItems="center">
+              <Description fontFamily="B" color={colors.border}>
+                Total Paid:
+              </Description>
+              <Description fontFamily="B" color={colors.green}>
+                £ 93
+              </Description>
+            </Row>
           </Flex>
         </TouchableOpacity>
       </View>

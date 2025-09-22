@@ -105,7 +105,7 @@ const JobView = ({
           marginTop: 10,
         }}>
         <Row alignItems="center">
-          {!!item?.driver_info && !item?.is_manual && (
+          {/* {!!item?.driver_info && !item?.is_manual && (
             <UserImage
               image={item?.driver_info?.image}
               name={item?.driver_info?.first_name}
@@ -113,7 +113,19 @@ const JobView = ({
               borderWidth={0}
               borderColor={colors.primary}
             />
-          )}
+          )} */}
+
+          <UserImage
+            image={item?.driver_info?.image}
+            name={
+              item?.is_manual
+                ? item?.external_driver_info?.name
+                : item?.driver_info?.first_name
+            }
+            size={30}
+            borderWidth={0}
+            borderColor={colors.primary}
+          />
 
           <Flex flex={1} ml={10}>
             <Description fontFamily="B" underlined>
@@ -228,8 +240,11 @@ const JobView = ({
             </Regular>
           </Row> */}
           {item?.job_status == 'passenger_not_available' && (
-            <PaymentStatusView handlePress={onChosePayment} />
+            <PaymentStatusView handlePress={onChosePayment} pending={true} />
           )}
+          {/* {item?.job_status == 'passenger_not_available' && item?.is_manual && (
+            <PaymentStatusView paid={true} />
+          )} */}
         </Row>
       </View>
     );

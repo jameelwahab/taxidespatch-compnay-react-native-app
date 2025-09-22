@@ -33,6 +33,7 @@ const MyInputs = ({
   lableSporter,
   showDisabled = false,
   keywordsList = [],
+  // handlePress,
 }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [selection, setSelection] = useState({start: 0, end: 0});
@@ -89,6 +90,7 @@ const MyInputs = ({
             style,
           ]}>
           {leftIcon?.()}
+          {/* <Pressable style={{flex: 1}} onPress={handlePress}> */}
           <Flex flex={1}>
             <TextInput
               ref={inputRef}
@@ -119,6 +121,8 @@ const MyInputs = ({
               onSelectionChange={e => setSelection(e.nativeEvent.selection)}
             />
           </Flex>
+          {/* </Pressable> */}
+
           {isPassword ? (
             <TouchableOpacity
               onPress={() => setShowPassword(val => !val)}

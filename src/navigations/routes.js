@@ -41,6 +41,8 @@ const routes = {
   externalDriverDetail: 'EXTERNAL_DRIVER_DETAIL_SCREEN',
   driverChangePassword: 'DRIVER_CHANGE_PASSWORD',
   remarks: 'REMARKS_SCREEN',
+  payouts: 'PAYOUTS_SCREEN',
+  addPayOut: 'ADDPAYOUT_SCREEN',
 };
 
 export default routes;

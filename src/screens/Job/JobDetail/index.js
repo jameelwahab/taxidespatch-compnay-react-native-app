@@ -398,8 +398,14 @@ const JobDetail = ({navigation, route}) => {
           )}
 
           {job?.job_status == 'passenger_not_available' && (
-            <PaymentStatusView paid={true} />
+            <PaymentStatusView
+              handlePress={paymentStatusUpdate}
+              pending={true}
+            />
           )}
+          {/* {job?.job_status == 'passenger_not_available' && job?.is_manual && (
+            <PaymentStatusView paid />
+          )} */}
         </Row>
       </View>
     );

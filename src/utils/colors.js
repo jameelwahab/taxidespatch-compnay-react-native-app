@@ -16,6 +16,7 @@ export const colors = {
   inputPlaceholder: '#999999',
   icon: '#404040',
   inputBorder: '#C6C6C8',
+  separator: '#C6C6C8',
 
   danger: '#ff0505',
   tomato: '#EA453C',
@@ -25,8 +26,10 @@ export const colors = {
   pickerPointer: '#428D4D',
   dropPointer: '#D73131',
 
-  green: '#327C3E',
-  lighGreen: '#e2f9f2',
+  // green: '#327C3E',
+  green: '#3DA95B',
+  // lighGreen: '#e2f9f2',
+  lighGreen: '#F0FDF4',
   yelow: '#ffbe07',
   lightYellow: '#fff3cd',
   orange: '#ff9300',

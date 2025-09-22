@@ -285,7 +285,9 @@ const DriverDetails = ({navigation, route}) => {
                   ? '*********'
                   : item?.type == 'date'
                   ? dayjs(value).format('DD-MM-YYYY')
-                  : value}
+                  : value
+                  ? value
+                  : item.valueKey}
               </Regular>
             </Row>
           </View>
@@ -346,6 +348,23 @@ const DriverDetails = ({navigation, route}) => {
                   {icons.edit2(undefined, 13)}
                 </TouchableOpacity>
               )}
+            </Row>
+          }
+          ItemSeparatorComponent={<View style={{height: 10}} />}
+          KeyExtractor={(_, index) => index.toString()}
+          renderItem={__renderItem}
+        />
+
+        {/*========Earnings info=======*/}
+        <FlatList
+          data={earnings}
+          style={{marginBottom: 15}}
+          ListHeaderComponent={
+            <Row
+              marginBottom={10}
+              alignItems="center"
+              justifyContent="space-between">
+              <Heading color={colors.black}>{'Earnings Info'}</Heading>
             </Row>
           }
           ItemSeparatorComponent={<View style={{height: 10}} />}
@@ -733,20 +752,23 @@ const taxiLicence = [
   },
 ];
 
-const __styles = StyleSheet.create({
-  profile_container: {
-    backgroundColor: colors.primary,
-    borderBottomRightRadius: 20,
-    borderBottomLeftRadius: 20,
+const earnings = [
+  {
+    title: 'Total earning',
+    valueKey: '203',
+    icon: icons.totalEarning,
   },
-  box_container: {
-    paddingHorizontal: 7,
-    paddingVertical: 10,
-    borderRadius: 5,
-    backgroundColor: colors.lightBG,
-    marginTop: 5,
+  {
+    title: 'Remaining',
+    valueKey: '110',
+    icon: icons.remainingEarning,
   },
-});
+  {
+    title: 'Total paid',
+    valueKey: '93',
+    icon: icons.totalPaid,
+  },
+];
 
 const optionList = () => [
   {
@@ -760,3 +782,19 @@ const optionList = () => [
     value: 'changepassword',
   },
 ];
+
+const __styles = StyleSheet.create({
+  profile_container: {
+    backgroundColor: colors.primary,
+    borderBottomRightRadius: 20,
+    borderBottomLeftRadius: 20,
+    marginTop: '-10',
+  },
+  box_container: {
+    paddingHorizontal: 7,
+    paddingVertical: 10,
+    borderRadius: 5,
+    backgroundColor: colors.lightBG,
+    marginTop: 5,
+  },
+});

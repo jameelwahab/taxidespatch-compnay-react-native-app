@@ -94,6 +94,7 @@ const Description = ({
   align = 'left',
   underlined = false,
   children,
+  mb,
   ...props
 }) => {
   return (
@@ -106,6 +107,7 @@ const Description = ({
           fontFamily: type[fontFamily],
           color,
           textAlign: align,
+          marginBottom: mb,
         },
         underlined ? __styles.underline : underlined,
         style,
