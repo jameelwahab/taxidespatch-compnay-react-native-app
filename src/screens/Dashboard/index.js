@@ -7,8 +7,8 @@ import {
   Button,
 } from 'react-native';
 import RootView from '../../components/RootView';
-import { colors, icons, optionList, socketUrl } from '../../utils';
-import { Flex, Row } from '../../UIComponents/FlexViews';
+import {colors, icons, optionList, socketUrl} from '../../utils';
+import {Flex, Row} from '../../UIComponents/FlexViews';
 import {
   Description,
   Heading,
@@ -16,31 +16,31 @@ import {
   Title,
 } from '../../components/Typography';
 import MyHeader from '../../components/MyHeader';
-import { FlatList } from 'react-native-gesture-handler';
-import { useState, useCallback, useEffect, useRef } from 'react';
+import {FlatList} from 'react-native-gesture-handler';
+import {useState, useCallback, useEffect, useRef} from 'react';
 import routes from '../../navigations/routes';
 import Divider from '../../UIComponents/Divider';
 import JobView from '../../MajorComponents/JobView';
-import { COMPANY_DETAILS, DASHBOARD } from '../../DAL';
+import {COMPANY_DETAILS, DASHBOARD} from '../../DAL';
 import MyLoader from '../../components/MyLoader';
-import { isObject, useFormik } from 'formik';
+import {isObject, useFormik} from 'formik';
 import EmptyView from '../../components/EmptyView';
 import MyRefreshControl from '../../components/MyRefreshControl';
-import { useFocusEffect } from '@react-navigation/native';
+import {useFocusEffect} from '@react-navigation/native';
 import CircleIconView from '../../components/CircleIconView';
-import { setSettings } from '../../redux/reducers/settingSlice';
-import { useDispatch, useSelector } from 'react-redux';
-import { setUser, selectUser, setSocket } from '../../redux/reducers/userSlice';
-import { storage } from '../../functions/mmkv';
+import {setSettings} from '../../redux/reducers/settingSlice';
+import {useDispatch, useSelector} from 'react-redux';
+import {setUser, selectUser, setSocket} from '../../redux/reducers/userSlice';
+import {storage} from '../../functions/mmkv';
 import io from 'socket.io-client';
 import Modal from 'react-native-modal';
 import * as Yup from 'yup';
-import { KeyboardStickyView } from 'react-native-keyboard-controller';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {KeyboardStickyView} from 'react-native-keyboard-controller';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import MyInputs from '../../components/MyInputs';
-import { MyButton } from '../../components/Buttons';
-import { DELETE_JOB, SEND_JOB_REQUEST, UPDATE_JOB_STATUS } from '../../DAL/jobs';
-import { showSuccessToast } from '../../functions/showToast';
+import {MyButton} from '../../components/Buttons';
+import {DELETE_JOB, SEND_JOB_REQUEST, UPDATE_JOB_STATUS} from '../../DAL/jobs';
+import {showInfoToast, showSuccessToast} from '../../functions/showToast';
 import LinearGradient from 'react-native-linear-gradient';
 import OptionModal from '../../components/OptionModal';
 import ConfirmationModal from '../../components/ConfirmationModal';
@@ -50,18 +50,16 @@ import downloadFile from '../../functions/downloadFile';
 import dayjs from 'dayjs';
 import notifee from '@notifee/react-native';
 
-const Dashboard = ({ navigation }) => {
+const Dashboard = ({navigation}) => {
   const ref_options = useRef();
   const ref_confirm = useRef();
   const ref_cancel = useRef();
-  const { socket, user } = useSelector(selectUser);
+  const {socket, user} = useSelector(selectUser);
   const [jobtab, setJobTab] = useState(0);
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const dispatch = useDispatch();
-
-
 
   const callback = (jobId, job) => {
     getDashboardData();
@@ -71,7 +69,7 @@ const Dashboard = ({ navigation }) => {
     let endDate = dayjs().format('YYYY-MM-DD');
     let startDate = dayjs().subtract(6, 'day').format('YYYY-MM-DD');
 
-    let res = await DASHBOARD({ navigation, startDate, endDate });
+    let res = await DASHBOARD({navigation, startDate, endDate});
     if (res.code == 200) {
       notifee.setBadgeCount(res?.company?.unread_count || 0);
       setData(res?.dashboard);
@@ -103,9 +101,9 @@ const Dashboard = ({ navigation }) => {
     }
   };
 
-  const deleteJob = async (nJobId) => {
+  const deleteJob = async nJobId => {
     setLoading(true);
-    const res = await DELETE_JOB({ navigation, jobId: nJobId });
+    const res = await DELETE_JOB({navigation, jobId: nJobId});
     if (res.code == 200) {
       getDashboardData();
       showSuccessToast(res?.message);
@@ -115,9 +113,7 @@ const Dashboard = ({ navigation }) => {
     }
   };
 
-
-
-  const previewThePdf = async (job) => {
+  const previewThePdf = async job => {
     try {
       setLoading(true);
       const resp = await CreatePdf(job, true);
@@ -129,13 +125,12 @@ const Dashboard = ({ navigation }) => {
         });
       }
     } catch (error) {
-      console.log(error, "error in previewThePdf")
+      console.log(error, 'error in previewThePdf');
     }
     setLoading(false);
-  }
+  };
 
-
-  const downloadThePdf = async (job) => {
+  const downloadThePdf = async job => {
     try {
       setLoading(true);
       const resp = await CreatePdf(job, false);
@@ -143,27 +138,27 @@ const Dashboard = ({ navigation }) => {
         downloadFile(resp);
       }
     } catch (error) {
-      console.log(error, "error in downloadThePdf")
+      console.log(error, 'error in downloadThePdf');
     }
     setLoading(false);
-  }
+  };
 
-  const downloadThePdfConfimration = (job) => {
-    console.log(ref_confirm?.current)
+  const downloadThePdfConfimration = job => {
+    console.log(ref_confirm?.current);
     ref_confirm?.current?.show({
-      title: "Download PDF",
-      desc: "Are you sure you want to download the PDF?",
+      title: 'Download PDF',
+      desc: 'Are you sure you want to download the PDF?',
       onAgree: () => downloadThePdf(job),
-    })
-  }
+    });
+  };
 
   const assignDriverToJob = async (driver, forJobId) => {
-
     setLoading(true);
     const res = await SEND_JOB_REQUEST({
       navigation,
       jobId: forJobId,
-      driverId: driver?.driver_type == "external" ? driver?._id : driver?.user_id,
+      driverId:
+        driver?.driver_type == 'external' ? driver?._id : driver?.user_id,
     });
     if (res.code == 200) {
       getDashboardData();
@@ -174,21 +169,27 @@ const Dashboard = ({ navigation }) => {
     }
   };
 
-
   const handleOptionSelect = async (opt, item) => {
-    const { value } = opt;
+    const {value} = opt;
     ref_options?.current?.closeModal();
     setTimeout(() => {
-      if (value == "preview") {
-        previewThePdf(item)
-      } else if (value == "download") {
-        downloadThePdfConfimration(item)
+      if (value == 'preview') {
+        previewThePdf(item);
+      } else if (value == 'download') {
+        downloadThePdfConfimration(item);
       } else if (value == 'pending') {
-        ref_cancel?.current?.openModal(item._id, "pending");
+        ref_cancel?.current?.openModal(item._id, 'pending');
       } else if (value == 'complete') {
-        ref_cancel?.current?.openModal(item._id, "completed");
+        if (item?.job_status == 'pending') {
+          showInfoToast(
+            'Please assign a driver before marking this job as completed.',
+            'Driver Assignment Required',
+          );
+          return;
+        }
+        ref_cancel?.current?.openModal(item._id, 'completed');
       } else if (value == 'cancel') {
-        ref_cancel?.current?.openModal(item._id, "cancelled");
+        ref_cancel?.current?.openModal(item._id, 'cancelled');
       } else if (value == 'edit') {
         navigation.navigate(routes?.addJob, {
           job: item,
@@ -196,27 +197,23 @@ const Dashboard = ({ navigation }) => {
         });
       } else if (value == 'delete') {
         ref_confirm?.current?.show({
-          title: "Delete Job",
-          desc: "Are you sure you want to delete this job?",
+          title: 'Delete Job',
+          desc: 'Are you sure you want to delete this job?',
           onAgree: () => deleteJob(item._id),
         });
       }
     }, 500);
+  };
 
-  }
-
-  const filterTheOptions = (job) => {
+  const filterTheOptions = job => {
     let nlist = [...optionList];
     nlist = nlist.filter(x => x?.onShow?.includes(job?.job_status));
     return nlist;
   };
 
   const onOptionPress = (item, index) => {
-    ref_options?.current?.openModal(filterTheOptions(item), item)
-  }
-
-
-
+    ref_options?.current?.openModal(filterTheOptions(item), item);
+  };
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -229,10 +226,6 @@ const Dashboard = ({ navigation }) => {
       getDashboardData();
     }, [socket]),
   );
-
-
-
-
 
   const statsView = () => {
     const jobs = [
@@ -249,8 +242,8 @@ const Dashboard = ({ navigation }) => {
     ];
 
     return (
-      <View style={{ paddingBottom: 10 }}>
-        <View style={{ marginTop: 10 }}>
+      <View style={{paddingBottom: 10}}>
+        <View style={{marginTop: 10}}>
           <Row alignItems="center" justifyContent="space-between">
             {jobs.map(
               (el, index) => {
@@ -260,16 +253,15 @@ const Dashboard = ({ navigation }) => {
                       marginRight: index != 0 ? 5 : 0,
                       marginLeft: index != 0 ? 5 : 0,
                       flex: 1,
-                    }}
-                  >
+                    }}>
                     <LinearGradient
                       colors={
                         index === 0
                           ? ['#c0e3ff', '#e2f1fd']
                           : ['#c8e6c9', '#ecf6e5']
                       }
-                      start={{ x: 0, y: 0 }}
-                      end={{ x: 1, y: 1 }}
+                      start={{x: 0, y: 0}}
+                      end={{x: 1, y: 1}}
                       key={index}
                       style={{
                         flex: 1,
@@ -295,7 +287,7 @@ const Dashboard = ({ navigation }) => {
                       ]}
                     /> */}
 
-                      <View style={{ padding: 10, }}>
+                      <View style={{padding: 10}}>
                         <Title fontSize={16} color={colors.primary}>
                           {el.title}
                         </Title>
@@ -309,14 +301,14 @@ const Dashboard = ({ navigation }) => {
                           </Heading>
                           {/* {icons.pound(colors.black, 25)} */}
                           <Regular
-                            style={{ marginLeft: 10 }}
+                            style={{marginLeft: 10}}
                             color={colors.black}
                             fontSize={10}>
                             {index == 0
                               ? data?.total_jobs_count
                               : `£ ${Math.round(
-                                data?.company_totals?.total_job_fare,
-                              )} `}
+                                  data?.company_totals?.total_job_fare,
+                                )} `}
                           </Regular>
                         </Row>
 
@@ -330,14 +322,14 @@ const Dashboard = ({ navigation }) => {
                           </Heading>
                           {/* {icons.pound(colors.black, 25)} */}
                           <Regular
-                            style={{ marginLeft: 10 }}
+                            style={{marginLeft: 10}}
                             color={colors.black}
                             fontSize={10}>
                             {index == 0
                               ? data?.live_jobs_count
                               : `£ ${Math.round(
-                                data?.company_totals?.total_driver_fare,
-                              )}`}
+                                  data?.company_totals?.total_driver_fare,
+                                )}`}
                           </Regular>
                         </Row>
 
@@ -351,12 +343,14 @@ const Dashboard = ({ navigation }) => {
                           </Heading>
                           {/* {icons.pound(colors.black, 25)} */}
                           <Regular
-                            style={{ marginLeft: 10 }}
+                            style={{marginLeft: 10}}
                             color={colors.black}
                             fontSize={10}>
                             {index == 0
                               ? data?.completed_jobs_count
-                              : `£ ${Math.round(data?.company_totals?.revenue)}`}
+                              : `£ ${Math.round(
+                                  data?.company_totals?.revenue,
+                                )}`}
                           </Regular>
                         </Row>
 
@@ -370,7 +364,7 @@ const Dashboard = ({ navigation }) => {
                           </Heading>
                           {/* {icons.pound(colors.black, 25)} */}
                           <Regular
-                            style={{ marginLeft: 10 }}
+                            style={{marginLeft: 10}}
                             color={colors.black}
                             fontSize={10}>
                             {index == 0 && data?.waiting_jobs_count}
@@ -485,29 +479,29 @@ const Dashboard = ({ navigation }) => {
     return (
       <View style={{}}>
         {statsView()}
-        <Heading color={colors.black} style={{ marginBottom: 5 }}>
+        <Heading color={colors.black} style={{marginBottom: 5}}>
           {'Jobs'}
         </Heading>
         {tabView(['Live Jobs', 'Pending'], jobtab, val => setJobTab(val))}
-        <View style={{ marginBottom: 5 }} />
+        <View style={{marginBottom: 5}} />
       </View>
     );
   };
 
   const jobsListing = () => {
     return (
-      <View style={{ flex: 1 }}>
+      <View style={{flex: 1}}>
         <FlatList
           refreshControl={
             <MyRefreshControl onRefresh={onRefresh} refreshing={refreshing} />
           }
-          contentContainerStyle={{ paddingBottom: 10 }}
+          contentContainerStyle={{paddingBottom: 10}}
           ListHeaderComponent={listHeaderComponent()}
           showsVerticalScrollIndicator={false}
           data={data ? (jobtab == 0 ? data.live_jobs : data.pending_jobs) : []}
           KeyExtractor={item => item._id}
           ListEmptyComponent={!loading && <EmptyView />}
-          renderItem={({ item, index }) => (
+          renderItem={({item, index}) => (
             <JobView
               item={item}
               index={index}
@@ -537,10 +531,7 @@ const Dashboard = ({ navigation }) => {
         <MyLoader enable={loading} />
       </Flex>
 
-      <OptionModal
-        ref={ref_options}
-        onSelect={handleOptionSelect}
-      />
+      <OptionModal ref={ref_options} onSelect={handleOptionSelect} />
 
       <ConfirmationModal ref={ref_confirm} />
       <CancelModal callback={callback} ref={ref_cancel} />
@@ -549,5 +540,3 @@ const Dashboard = ({ navigation }) => {
 };
 
 export default Dashboard;
-
-

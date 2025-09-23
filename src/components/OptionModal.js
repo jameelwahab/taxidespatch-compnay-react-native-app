@@ -1,4 +1,4 @@
-import React, { forwardRef, useImperativeHandle, useState } from 'react';
+import React, {forwardRef, useImperativeHandle, useState} from 'react';
 import {
   View,
   StyleSheet,
@@ -10,11 +10,14 @@ import {
   StatusBar,
 } from 'react-native';
 import Modal from 'react-native-modal';
-import { colors } from '../utils';
-import { Regular } from './Typography';
+import {colors} from '../utils';
+import {Regular} from './Typography';
+import {getSoftMenuBarHeight} from 'react-native-extra-dimensions-android';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 export default OptionModal = forwardRef(
-  ({ noIcon = false, renderItem, onSelect, titleKey }, ref) => {
+  ({noIcon = false, renderItem, onSelect, titleKey}, ref) => {
+    const {bottom} = useSafeAreaInsets();
     const [isVisible, setIsVisible] = useState(false);
     const [list, setList] = useState([]);
     const [selectedItem, setSelectedItem] = useState(null);
@@ -43,7 +46,7 @@ export default OptionModal = forwardRef(
       [],
     );
 
-    const __renderItem = ({ item, index }) => {
+    const __renderItem = ({item, index}) => {
       return (
         <TouchableHighlight
           onPress={() => {
@@ -68,7 +71,7 @@ export default OptionModal = forwardRef(
                 {item.icon()}
               </View>
             )}
-            <View style={{ marginLeft: 10 }}>
+            <View style={{marginLeft: 10}}>
               {
                 <Regular fontSize={16}>
                   {!!titleKey ? item[titleKey] : item.title}
@@ -85,7 +88,10 @@ export default OptionModal = forwardRef(
         onBackButtonPress={closeModal}
         onBackdropPress={closeModal}
         useNativeDriverForBackdrop={true}
-        style={{ margin: 0 }}
+        style={{
+          margin: 0,
+          // bottom: Platform.OS == 'ios' ? 30 : getSoftMenuBarHeight() + 5,
+        }}
         deviceWidth={Dimensions.get('window').width + StatusBar.currentHeight}
         deviceHeight={Dimensions.get('window').height + StatusBar.currentHeight}
         statusBarTranslucent={true}
@@ -97,10 +103,11 @@ export default OptionModal = forwardRef(
             borderTopRightRadius: 10,
             marginTop: 'auto',
             backgroundColor: colors.white,
-            marginBottom: StatusBar.currentHeight,
+            paddingBottom: getSoftMenuBarHeight(),
+            // paddingBottom: bottom,
           }}>
           <View style={ModalStyle.container}>
-            <View style={{ maxHeight: 700 }}>
+            <View style={{maxHeight: 700}}>
               <FlatList
                 showsVerticalScrollIndicator={false}
                 data={list}
