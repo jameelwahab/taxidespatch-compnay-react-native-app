@@ -8,7 +8,7 @@ import {
   Dimensions,
   Platform,
 } from 'react-native';
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useCallback, useEffect, useRef, useState} from 'react';
 import RootView from '../../../components/RootView';
 import {
   Description,
@@ -35,7 +35,7 @@ import MyLoader from '../../../components/MyLoader';
 import isObject from '../../../functions/isObject';
 import EmptyView from '../../../components/EmptyView';
 import dayjs from 'dayjs';
-import {showSuccessToast} from '../../../functions/showToast';
+import {showInfoToast, showSuccessToast} from '../../../functions/showToast';
 import MyImage from '../../../components/MyImage';
 import {optionList, status} from '../../../utils/constant';
 import MapView, {Marker} from 'react-native-maps';
@@ -71,12 +71,24 @@ const JobDetail = ({navigation, route}) => {
   const [driver, setDriver] = useState(undefined);
   const [job, setJob] = useState(undefined);
   const [loader, setLoader] = useState(false);
+  const [isShowing, setIsShowing] = useState(true);
   const [selectedImg, setSelectedImg] = useState({
     isVisible: false,
     img: [],
     index: 0,
   });
 
+  useFocusEffect(
+    useCallback(() => {
+      setIsShowing(true);
+
+      return () => {
+        setTimeout(() => {
+          setIsShowing(false);
+        }, 300);
+      };
+    }, []),
+  );
   const callbackForThisScreen = (jobId, job) => {
     console.log('callback______');
     callback?.(jobId, job);
@@ -243,6 +255,20 @@ const JobDetail = ({navigation, route}) => {
       } else if (value == 'pending') {
         ref_cancelModal?.current?.openModal(jobId, 'pending');
       } else if (value == 'complete') {
+        if (job?.job_status == 'pending') {
+          showInfoToast(
+            'Please assign a driver before marking this job as completed.',
+            'Driver Assignment Required',
+          );
+          return;
+        }
+        if (job?.job_status == 'waiting') {
+          showInfoToast(
+            'The assigned driver must accept the job before it can be completed.',
+            'Job Acceptance Pending',
+          );
+          return;
+        }
         ref_cancelModal?.current?.openModal(jobId, 'completed');
       } else if (value == 'noshow') {
         navigation.navigate(routes.remarks, {
@@ -252,6 +278,8 @@ const JobDetail = ({navigation, route}) => {
             callback: callbackForRefreshJobDetail,
           },
         });
+
+        // ref_cancelModal?.current?.openModal(jobId, 'completed');
       }
     }, 400);
   };
@@ -568,6 +596,59 @@ const JobDetail = ({navigation, route}) => {
     );
   };
 
+  const mapView = () => {
+    return (
+      <Pressable
+        onPress={() =>
+          navigation.navigate(routes?.driverTracking, {
+            jobId: jobId,
+            location: job?.driver_current_location,
+            callback: (location, jobId) => {
+              console.log(location, jobId, 'callback ƒlocation');
+              if (jobId == job?._id) {
+                setJob({...job, driver_current_location: location});
+              }
+            },
+          })
+        }
+        style={{
+          marginTop: 5,
+          height: 120,
+          borderRadius: 10,
+          overflow: 'hidden',
+          borderWidth: 1,
+          borderColor: colors.primary + '22',
+        }}>
+        <View pointerEvents="none" style={{flex: 1}}>
+          <MapView
+            style={{flex: 1}}
+            // style={StyleSheet.absoluteFillObject}
+            // region={defaultLocation}
+            region={
+              isObject(job?.driver_current_location)
+                ? {
+                    latitude: job?.driver_current_location?.lat,
+                    longitude: job?.driver_current_location?.lng,
+                    latitudeDelta: 0.01,
+                    longitudeDelta: 0.01,
+                  }
+                : defaultLocation
+            }>
+            {isObject(job?.driver_current_location) && (
+              <Marker
+                coordinate={{
+                  latitude: job?.driver_current_location?.lat,
+                  longitude: job?.driver_current_location?.lng,
+                }}
+                image={require('../../../assets/icons/carpin.png')}
+              />
+            )}
+          </MapView>
+        </View>
+      </Pressable>
+    );
+  };
+
   const trackView = () => {
     return (
       <Flex mt={10}>
@@ -675,6 +756,7 @@ const JobDetail = ({navigation, route}) => {
                 )}
               </MapView>
             </Pressable>
+            {isShowing && mapView()}
           </>
         )}
       </Flex>

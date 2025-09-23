@@ -10,12 +10,12 @@ import {
 } from 'react-native';
 import MyRefreshControl from '../../components/MyRefreshControl';
 import EmptyView from '../../components/EmptyView';
-import { Description, Title } from '../../components/Typography';
-import { Flex, Row } from '../../UIComponents/FlexViews';
-import { useEffect, useRef, useState } from 'react';
-import { colors, icons } from '../../utils';
+import {Description, Title} from '../../components/Typography';
+import {Flex, Row} from '../../UIComponents/FlexViews';
+import {useEffect, useRef, useState} from 'react';
+import {colors, icons} from '../../utils';
 import MyLoader from '../../components/MyLoader';
-import { SwipeListView } from 'react-native-swipe-list-view';
+import {SwipeListView} from 'react-native-swipe-list-view';
 import notifee from '@notifee/react-native';
 import UserImage from '../../components/UserImage';
 import {
@@ -27,13 +27,15 @@ import {
 import dayjs from 'dayjs';
 import routes from '../../navigations/routes';
 import FooterLoader from '../../components/FooterLoader';
-import { useDispatch, useSelector } from 'react-redux';
-import { selectUser, setUser } from '../../redux/reducers/userSlice';
+import {useDispatch, useSelector} from 'react-redux';
+import {selectUser, setUser} from '../../redux/reducers/userSlice';
+import ConfirmationModal from '../../components/ConfirmationModal';
 
-const Notification = ({ navigation }) => {
+const Notification = ({navigation}) => {
   const rowRef = useRef({});
+  const ref_confirm = useRef();
   const dispatch = useDispatch();
-  const { user } = useSelector(selectUser);
+  const {user} = useSelector(selectUser);
   const pagingRef = useRef({
     canLoadMore: true,
     page: 0,
@@ -44,7 +46,7 @@ const Notification = ({ navigation }) => {
   const [pagination, setPagination] = useState(false);
 
   //   render notification list
-  const __notificationlist = ({ item }) => {
+  const __notificationlist = ({item}) => {
     return (
       <View>
         <TouchableOpacity
@@ -62,19 +64,19 @@ const Notification = ({ navigation }) => {
             backgroundColor: item?.is_read ? '#FFFFFF' : '#f2f1f6',
           }}
           activeOpacity={1}>
-          <Row style={{ gap: 15 }} alignItems="center">
+          <Row style={{gap: 15}} alignItems="center">
             <UserImage
               image={item?.driver_info?.image}
               size={40}
               borderWidth={0}
               name={item?.driver_info?.name}
             />
-            <Flex style={{ flex: 1 }}>
+            <Flex style={{flex: 1}}>
               <Title>{item?.title}</Title>
               <Description>{item?.description} </Description>
               <Description
                 fontFamily=""
-                style={{ marginTop: 10, fontWeight: '600' }}>
+                style={{marginTop: 10, fontWeight: '600'}}>
                 {dayjs(item.createdAt).format('DD-MM-YYYY  hh:mm A')}
               </Description>
             </Flex>
@@ -90,14 +92,14 @@ const Notification = ({ navigation }) => {
             )}
           </Row>
         </TouchableOpacity>
-        <View style={{ width: '100%', height: 1, backgroundColor: '#e0e2e4' }} />
+        <View style={{width: '100%', height: 1, backgroundColor: '#e0e2e4'}} />
       </View>
     );
   };
 
-  const __hiddenItem = ({ item }) => {
+  const __hiddenItem = ({item}) => {
     return (
-      <Row justifyContent="flex-end" style={{ height: '100%' }}>
+      <Row justifyContent="flex-end" style={{height: '100%'}}>
         <TouchableOpacity
           activeOpacity={0.8}
           style={styles.hiddenBtnWrapper}
@@ -172,30 +174,35 @@ const Notification = ({ navigation }) => {
     const notification = notificationList.find(notifi => notifi._id == id);
     if (notification.is_read) return;
     const updatedNotificationList = notificationList.map(el =>
-      el._id == id ? { ...el, is_read: true } : el,
+      el._id == id ? {...el, is_read: true} : el,
     );
     setNotificationList(updatedNotificationList);
-    await READ_NOTIFICATION({ navigation, id: id });
+    await READ_NOTIFICATION({navigation, id: id});
     notifee.getBadgeCount().then(count => {
       notifee.setBadgeCount(count > 0 ? count - 1 : 0);
-    })
+    });
   };
 
   const markAllAsReadAlert = () => {
-    Alert.alert(
-      'Mark all as read',
-      'Are you sure you want to mark all notifications as read?',
-      [
-        {
-          text: 'Cancel',
-        },
-        {
-          text: 'Yes, Mark All',
-          onPress: markAllAsRead,
-        },
-      ],
-      { cancelable: true },
-    );
+    // Alert.alert(
+    //   'Mark all as read',
+    //   'Are you sure you want to mark all notifications as read?',
+    //   [
+    //     {
+    //       text: 'Cancel',
+    //     },
+    //     {
+    //       text: 'Yes, Mark All',
+    //       onPress: markAllAsRead,
+    //     },
+    //   ],
+    //   {cancelable: true},
+    // );
+    ref_confirm?.current?.show({
+      title: 'Mark all as read',
+      desc: 'Are you sure you want to mark all notifications as read?',
+      onAgree: markAllAsRead,
+    });
   };
 
   const markAllAsRead = async () => {
@@ -218,7 +225,7 @@ const Notification = ({ navigation }) => {
 
   const deleteNotificationAlert = notification => {
     Alert.alert('Delete', 'Are you sure you want to delete notification?', [
-      { text: 'No', onPress: () => rowRef.current[notification._id]?.closeRow() },
+      {text: 'No', onPress: () => rowRef.current[notification._id]?.closeRow()},
       {
         text: 'Yes',
         style: 'destructive',
@@ -228,7 +235,6 @@ const Notification = ({ navigation }) => {
   };
 
   const deleteNotification = async notification => {
-
     const updatedNotificationList = notificationList.filter(
       notifi => notifi._id != notification._id,
     );
@@ -236,9 +242,9 @@ const Notification = ({ navigation }) => {
     if (notification?.is_read === false) {
       notifee.getBadgeCount().then(count => {
         notifee.setBadgeCount(count > 0 ? count - 1 : 0);
-      })
+      });
     }
-    await DELETE_NOTIFICATION({ id: notification._id });
+    await DELETE_NOTIFICATION({id: notification._id});
   };
 
   useEffect(() => {
@@ -251,7 +257,7 @@ const Notification = ({ navigation }) => {
   return (
     <RootView paddingHorizontal={0}>
       {/*=====header=====*/}
-      <View style={{ paddingHorizontal: 10 }}>
+      <View style={{paddingHorizontal: 10}}>
         <MyHeader
           title="Notifications"
           markAllAsRead
@@ -273,7 +279,7 @@ const Notification = ({ navigation }) => {
         data={notificationList}
         onEndReached={onEndReached}
         keyExtractor={item => item._id}
-        contentContainerStyle={{ paddingBottom: 20 }}
+        contentContainerStyle={{paddingBottom: 20}}
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={!loading && <EmptyView />}
         renderItem={__notificationlist}
@@ -284,6 +290,8 @@ const Notification = ({ navigation }) => {
         closeOnRowBeginSwipe={true}
         ListFooterComponent={<FooterLoader isVisible={pagination} />}
       />
+
+      <ConfirmationModal ref={ref_confirm} />
 
       {/*======loader=====*/}
       <MyLoader enable={loading} />

@@ -12,6 +12,7 @@ import {
 import Modal from 'react-native-modal';
 import {colors} from '../utils';
 import {Regular} from './Typography';
+import {getSoftMenuBarHeight} from 'react-native-extra-dimensions-android';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 export default OptionModal = forwardRef(
@@ -98,7 +99,8 @@ export default OptionModal = forwardRef(
             borderTopRightRadius: 10,
             marginTop: 'auto',
             backgroundColor: colors.white,
-            marginBottom: bottom,
+            paddingBottom: getSoftMenuBarHeight(),
+            // paddingBottom: bottom,
           }}>
           <View style={ModalStyle.container}>
             <View style={{maxHeight: 700}}>

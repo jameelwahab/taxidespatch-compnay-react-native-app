@@ -40,7 +40,7 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import MyInputs from '../../components/MyInputs';
 import {MyButton} from '../../components/Buttons';
 import {DELETE_JOB, SEND_JOB_REQUEST, UPDATE_JOB_STATUS} from '../../DAL/jobs';
-import {showSuccessToast} from '../../functions/showToast';
+import {showInfoToast, showSuccessToast} from '../../functions/showToast';
 import LinearGradient from 'react-native-linear-gradient';
 import OptionModal from '../../components/OptionModal';
 import ConfirmationModal from '../../components/ConfirmationModal';
@@ -180,6 +180,13 @@ const Dashboard = ({navigation}) => {
       } else if (value == 'pending') {
         ref_cancel?.current?.openModal(item._id, 'pending');
       } else if (value == 'complete') {
+        if (item?.job_status == 'pending') {
+          showInfoToast(
+            'Please assign a driver before marking this job as completed.',
+            'Driver Assignment Required',
+          );
+          return;
+        }
         ref_cancel?.current?.openModal(item._id, 'completed');
       } else if (value == 'cancel') {
         ref_cancel?.current?.openModal(item._id, 'cancelled');

@@ -47,6 +47,11 @@ const CancelModal = forwardRef(({callback}, ref) => {
   };
 
   const submit = async values => {
+    const obj = {
+      job_id: jobId.current.value,
+      note: values?.reason,
+      job_status: jobId.current.status,
+    };
     setLoader(true);
     let res = await UPDATE_JOB_STATUS({
       navigation,
@@ -56,10 +61,8 @@ const CancelModal = forwardRef(({callback}, ref) => {
         job_status: jobId.current.status,
       },
     });
-    // console.log(res, 'res');
     setLoader(false);
     if (res.code == 200) {
-      // console.log(jobId, 'jobId');
       callback?.(res?.job?._id, res?.job);
       closeModal();
       showSuccessToast(res?.message);
@@ -102,7 +105,7 @@ const CancelModal = forwardRef(({callback}, ref) => {
               __modalStyle.innerView,
               {
                 paddingBottom:
-                  Platform.OS == 'ios' ? bottom : StatusBar.currentHeight + 10,
+                  Platform.OS == 'ios' ? bottom : StatusBar.currentHeight + 30,
               },
             ]}>
             <View>
@@ -129,7 +132,7 @@ const CancelModal = forwardRef(({callback}, ref) => {
               <MyInputs
                 label="Reason"
                 name="reason"
-                placeholder="Reason for canceling the job"
+                placeholder={statusPlaceholderOption[jobId?.current?.status]}
                 value={values.reason}
                 handleChange={handleChange('reason')}
                 errorMessage={errors.reason}
@@ -168,4 +171,9 @@ let statusOptions = {
   pending: 'Move to Pending',
   completed: 'Complete the Job',
   cancelled: 'Cancelling the Job',
+};
+let statusPlaceholderOption = {
+  pending: 'Reason for pending the job',
+  completed: 'Reason for complete the job',
+  cancelled: 'Reason for cancel the job',
 };

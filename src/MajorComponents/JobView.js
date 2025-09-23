@@ -1,5 +1,5 @@
 import {View, Text, TouchableOpacity, Image, Alert} from 'react-native';
-import React, {useRef, useState} from 'react';
+import React, {useState} from 'react';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import {bucketUrl, colors, fonts, icons, statusColors} from '../utils';
 import {Row, Flex} from '../UIComponents/FlexViews';

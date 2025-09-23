@@ -20,7 +20,11 @@ import {Flex, Row} from '../../../UIComponents/FlexViews';
 import {colors, icons, optionList} from '../../../utils';
 import {__styles} from './__styles';
 import {DELETE_JOB, SEND_JOB_REQUEST} from '../../../DAL/jobs';
-import {showSuccessToast} from '../../../functions/showToast';
+import {
+  showErrorToast,
+  showInfoToast,
+  showSuccessToast,
+} from '../../../functions/showToast';
 import dayjs from 'dayjs';
 import {useSelector} from 'react-redux';
 import {selectUser} from '../../../redux/reducers/userSlice';
@@ -45,8 +49,8 @@ const JobList = ({navigation, route}) => {
   const [tabs, setTabs] = useState([
     {title: 'All', type: undefined},
     {title: 'Pending', type: 'pending'},
-    {title: 'Assigned', type: 'assigned'},
     {title: 'Waiting Approval', type: 'waiting'},
+    {title: 'Assigned', type: 'assigned'},
     {title: 'Live', type: 'live'},
     {title: 'Completed', type: 'completed'},
     {title: 'No Show', type: 'passenger_not_available'},
@@ -227,6 +231,24 @@ const JobList = ({navigation, route}) => {
       } else if (value == 'pending') {
         ref_cancel?.current?.openModal(item._id, 'pending');
       } else if (value == 'complete') {
+        if (item?.job_status == 'pending') {
+          // showInfoToast(
+          //   'You need to assign a driver before marking this job as complete.',
+          //   'Alert',
+          // );
+          showInfoToast(
+            'Please assign a driver before marking this job as completed.',
+            'Driver Assignment Required',
+          );
+          return;
+        }
+        if (item?.job_status == 'waiting') {
+          showInfoToast(
+            'The assigned driver must accept the job before it can be completed.',
+            'Job Acceptance Pending',
+          );
+          return;
+        }
         ref_cancel?.current?.openModal(item._id, 'completed');
       } else if (value == 'cancel') {
         ref_cancel?.current?.openModal(item._id, 'cancelled');
