@@ -19,7 +19,11 @@ import routes from '../../../navigations/routes';
 import {Flex, Row} from '../../../UIComponents/FlexViews';
 import {colors, icons, optionList} from '../../../utils';
 import {__styles} from './__styles';
-import {DELETE_JOB, SEND_JOB_REQUEST} from '../../../DAL/jobs';
+import {
+  DELETE_JOB,
+  SEND_JOB_REQUEST,
+  UPDATE_PAYMENT_STATUS,
+} from '../../../DAL/jobs';
 import {
   showErrorToast,
   showInfoToast,
@@ -88,11 +92,32 @@ const JobList = ({navigation, route}) => {
     }
   };
 
-  const paymentStatusUpdate = () => {
+  const paymentStatusUpdate = job => {
+    console.log(job, 'job_____');
     ref_paymentConfirmationModal?.current?.show({
       title: 'Approve Job Cancellation',
       desc: 'The driver canceled this job because the passenger was not present. Please choose whether to release the payment or cancel it.',
+      onAction: action => updatePaymentStatus(action, job),
     });
+  };
+
+  const updatePaymentStatus = async (action, job) => {
+    console.log(action, job, '-------');
+    console.log(job._id);
+    try {
+      setLoaders({overall: true, pagination: false, refresh: false});
+
+      const res = await UPDATE_PAYMENT_STATUS({
+        navigation,
+        id: job?._id,
+        data: {payment_status: action},
+      });
+      if (res?.code == 200) {
+        callback(res?.job?._id, res?.job);
+      }
+    } finally {
+      disableLoader();
+    }
   };
 
   const assignDriverToJob = async (driver, forJobId) => {
@@ -232,10 +257,6 @@ const JobList = ({navigation, route}) => {
         ref_cancel?.current?.openModal(item._id, 'pending');
       } else if (value == 'complete') {
         if (item?.job_status == 'pending') {
-          // showInfoToast(
-          //   'You need to assign a driver before marking this job as complete.',
-          //   'Alert',
-          // );
           showInfoToast(
             'Please assign a driver before marking this job as completed.',
             'Driver Assignment Required',
@@ -272,7 +293,6 @@ const JobList = ({navigation, route}) => {
   };
 
   const filterTheOptions = job => {
-    console.log(job, 'job______');
     let nlist = [...optionList];
     nlist = nlist.filter(x => {
       if (x?.onShow?.includes(job?.job_status)) {

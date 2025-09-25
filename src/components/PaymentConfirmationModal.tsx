@@ -34,7 +34,7 @@ import CircleIconView from './CircleIconView';
       title = '',
       desc = '',
       isHtml = false,
-      onAgree,
+      onAction,
       icon = null,
     }: {
       title?: string;
@@ -47,7 +47,7 @@ import CircleIconView from './CircleIconView';
       setText(title);
       setSubText(desc);
       setIsHtml(isHtml);
-      setOther({func: onAgree, icon: icon});
+      setOther({func: onAction, icon: icon});
     };
   
     const hide = () => {
@@ -57,12 +57,13 @@ import CircleIconView from './CircleIconView';
       setOther({func: null, icon: null});
     };
   
-    const onOkPress = () => {
+    const onOkPress = (action) => {
+      console.log(action,'modalaction_____')
       hide();
   
       setTimeout(
         () => {
-          other?.func?.();
+          other?.func?.(action);
         },
          400,
       );
@@ -119,12 +120,12 @@ import CircleIconView from './CircleIconView';
                     )} 
                         <Row marginTop={25} style={__style.row_container}>
                         <Flex flex={1}>
-                            <TouchableOpacity style={__style.bt_wrapper}>
+                            <TouchableOpacity style={__style.bt_wrapper} onPress={()=>onOkPress('paid')}>
                             <Regular color={colors.white}>Release</Regular>
                             </TouchableOpacity>
                         </Flex>
                         <Flex flex={1}>
-                            <TouchableOpacity
+                            <TouchableOpacity onPress={()=>onOkPress('cancle')}
                             style={[__style.bt_wrapper, {backgroundColor: colors.tomato}]}>
                             <Regular color={colors.white}>Cancel</Regular>
                             </TouchableOpacity>

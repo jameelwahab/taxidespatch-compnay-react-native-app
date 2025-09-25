@@ -95,5 +95,13 @@ export const UPDATE_JOB_STATUS = ({navigation, data}) =>
     path: `api/jobs/update_job_status`,
     method: 'POST',
     postData: data,
-    navigation
+    navigation,
+  });
+
+export const UPDATE_PAYMENT_STATUS = ({navigation, id, data}) =>
+  invokeApi({
+    path: `api/jobs/update_job_payment_status/${id}`,
+    method: 'PUT',
+    navigation,
+    postData: data,
   });

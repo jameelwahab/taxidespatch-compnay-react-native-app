@@ -285,9 +285,7 @@ const DriverDetails = ({navigation, route}) => {
                   ? '*********'
                   : item?.type == 'date'
                   ? dayjs(value).format('DD-MM-YYYY')
-                  : value
-                  ? value
-                  : item.valueKey}
+                  : value}
               </Regular>
             </Row>
           </View>
@@ -605,6 +603,25 @@ const credentials = [
   },
 ];
 
+const earnings = [
+  {
+    title: 'Total earning',
+    valueKey: 'total_earnings',
+    icon: icons.totalEarning,
+  },
+  {
+    title: 'Remaining',
+    // valueKey: '£110.00',
+    valueKey: 'remaining',
+    icon: icons.remainingEarning,
+  },
+  {
+    title: 'Total paid',
+    valueKey: 'total_paid',
+    icon: icons.totalPaid,
+  },
+];
+
 const licence = [
   {
     title: 'Number',
@@ -749,24 +766,6 @@ const taxiLicence = [
     valueKey: 'vehicle_id',
     innerValueKey: 'taxi_licence_info',
     innerValueKey2: 'licence_documents',
-  },
-];
-
-const earnings = [
-  {
-    title: 'Total earning',
-    valueKey: '203',
-    icon: icons.totalEarning,
-  },
-  {
-    title: 'Remaining',
-    valueKey: '110',
-    icon: icons.remainingEarning,
-  },
-  {
-    title: 'Total paid',
-    valueKey: '93',
-    icon: icons.totalPaid,
   },
 ];
 

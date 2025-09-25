@@ -1,6 +1,6 @@
 import dayjs from 'dayjs';
-import { useFormik } from 'formik';
-import React, { useEffect, useRef, useState } from 'react';
+import {useFormik} from 'formik';
+import React, {useEffect, useRef, useState} from 'react';
 import {
   Alert,
   FlatList,
@@ -10,7 +10,7 @@ import {
   View,
 } from 'react-native';
 import * as Yup from 'yup';
-import { MyButton } from '../../../components/Buttons';
+import {MyButton} from '../../../components/Buttons';
 import CircleIconView from '../../../components/CircleIconView';
 import MyHeader from '../../../components/MyHeader';
 import MyInputs from '../../../components/MyInputs';
@@ -18,23 +18,23 @@ import MyLoader from '../../../components/MyLoader';
 import MyModalList from '../../../components/MyModalList';
 import OptionModal from '../../../components/OptionModal';
 import RootView from '../../../components/RootView';
-import { Description, Regular, Title } from '../../../components/Typography';
-import { ADD_JOB, CAR_CATEGORIES, UPDATE_JOB } from '../../../DAL';
+import {Description, Regular, Title} from '../../../components/Typography';
+import {ADD_JOB, CAR_CATEGORIES, UPDATE_JOB} from '../../../DAL';
 import breakReference from '../../../functions/breakReference';
 import isArray from '../../../functions/isArray';
-import { showSuccessToast } from '../../../functions/showToast';
+import {showSuccessToast} from '../../../functions/showToast';
 import routes from '../../../navigations/routes';
-import { Flex, Row } from '../../../UIComponents/FlexViews';
-import { colors, icons } from '../../../utils';
-import { __styles } from './__styles';
+import {Flex, Row} from '../../../UIComponents/FlexViews';
+import {colors, icons} from '../../../utils';
+import {__styles} from './__styles';
 import ConfirmationModal from '../../../components/ConfirmationModal';
 import useBackHandler from '../../../hooks/useBackHandler';
 import _ from 'lodash';
 
-const JobAdd = ({ navigation, route }) => {
+const JobAdd = ({navigation, route}) => {
   const job = route?.params?.job;
   const ref_confirmation = useRef();
-  const { callback } = route?.params;
+  const {callback} = route?.params;
   const ref_options = useRef();
   const width = useWindowDimensions().width;
   const ref_car_selection = useRef(null);
@@ -42,7 +42,7 @@ const JobAdd = ({ navigation, route }) => {
   const [loading, setLoading] = useState(false);
 
   const getCarTypesListFromServer = async () => {
-    let res = await CAR_CATEGORIES({ navigation });
+    let res = await CAR_CATEGORIES({navigation});
     if (res.code == 200) {
       setCarCategoriesList(res.vehicle_categories);
     }
@@ -53,7 +53,7 @@ const JobAdd = ({ navigation, route }) => {
   }, []);
 
   const updateJobToServer = async body => {
-    let res = await UPDATE_JOB({ navigation, body, jobId: job?._id });
+    let res = await UPDATE_JOB({navigation, body, jobId: job?._id});
     console.log(res);
     if (res.code == 200) {
       route?.params?.callback?.(res?.job?._id, res?.job);
@@ -66,7 +66,7 @@ const JobAdd = ({ navigation, route }) => {
   };
 
   const addJobToServer = async body => {
-    let res = await ADD_JOB({ navigation, body });
+    let res = await ADD_JOB({navigation, body});
     if (res.code == 200) {
       console.log('res', res);
       if (callback) {
@@ -99,7 +99,7 @@ const JobAdd = ({ navigation, route }) => {
     }
   };
 
-  const { handleSubmit, values, handleChange, errors, touched, setFieldValue } =
+  const {handleSubmit, values, handleChange, errors, touched, setFieldValue} =
     useFormik({
       initialValues: {
         referenceName: job?.name || '',
@@ -110,39 +110,39 @@ const JobAdd = ({ navigation, route }) => {
         paymentOption: job?.payment_method || 'cash',
         routes: isArray(job?.job_routes)
           ? job?.job_routes.map(item => {
-            if (item?.purpose == 'pickup') {
-              return {
-                purpose: item?.purpose,
-                location: {
-                  address: item?.location?.address,
-                  lat: item?.location?.lat,
-                  lng: item?.location?.lng,
-                  placeId: item?.location?.placeId || '',
-                },
-                date: dayjs(item?.date).format('YYYY-MM-DD'),
-                time: item?.time,
-                number_of_adults: item?.number_of_adults,
-                number_of_children: item?.number_of_children,
-                number_of_handbags: item?.number_of_handbags,
-                number_of_big_bags: item?.number_of_big_bags,
-                number_of_xl_bags: item?.number_of_xl_bags,
-                contact_number: item?.contact_number,
-                note: item?.note || '',
-                passenger_name: item?.passenger_name || '',
-              };
-            } else {
-              return {
-                purpose: item?.purpose,
-                location: {
-                  address: item?.location?.address,
-                  lat: item?.location?.lat,
-                  lng: item?.location?.lng,
-                  placeId: item?.location?.placeId || '',
-                },
-                note: item?.note || '',
-              };
-            }
-          })
+              if (item?.purpose == 'pickup') {
+                return {
+                  purpose: item?.purpose,
+                  location: {
+                    address: item?.location?.address,
+                    lat: item?.location?.lat,
+                    lng: item?.location?.lng,
+                    placeId: item?.location?.placeId || '',
+                  },
+                  date: dayjs(item?.date).format('YYYY-MM-DD'),
+                  time: item?.time,
+                  number_of_adults: item?.number_of_adults,
+                  number_of_children: item?.number_of_children,
+                  number_of_handbags: item?.number_of_handbags,
+                  number_of_big_bags: item?.number_of_big_bags,
+                  number_of_xl_bags: item?.number_of_xl_bags,
+                  contact_number: item?.contact_number,
+                  note: item?.note || '',
+                  passenger_name: item?.passenger_name || '',
+                };
+              } else {
+                return {
+                  purpose: item?.purpose,
+                  location: {
+                    address: item?.location?.address,
+                    lat: item?.location?.lat,
+                    lng: item?.location?.lng,
+                    placeId: item?.location?.placeId || '',
+                  },
+                  note: item?.note || '',
+                };
+              }
+            })
           : [],
       },
       validationSchema: validationSchema,
@@ -191,7 +191,7 @@ const JobAdd = ({ navigation, route }) => {
   ];
 
   const onSelect = (item, selectedItem) => {
-    const { value } = item;
+    const {value} = item;
     ref_options?.current?.closeModal();
     setTimeout(() => {
       if (value == 'edit') {
@@ -202,7 +202,7 @@ const JobAdd = ({ navigation, route }) => {
         });
       } else if (value == 'delete') {
         Alert.alert('Delete', 'Are you sure you want to delete this route', [
-          { text: 'No' },
+          {text: 'No'},
           {
             text: 'Yes',
             onPress: () => {
@@ -221,7 +221,7 @@ const JobAdd = ({ navigation, route }) => {
 
   const informationView = () => {
     return (
-      <View style={{ width, paddingHorizontal: 10 }}>
+      <View style={{width, paddingHorizontal: 10}}>
         <MyInputs
           label="Detail"
           placeholder="Any instruction or detail about job"
@@ -275,15 +275,15 @@ const JobAdd = ({ navigation, route }) => {
           errorMessage={errors?.referenceName}
           showError={touched?.referenceName && errors?.referenceName}
         />
-        <View style={{ marginTop: 10 }}>
+        <View style={{marginTop: 10}}>
           <Regular fontFamily="B">Payment option</Regular>
 
           <Row alignItems="center">
             <Flex flex={1}>
               <Pressable
-                hitSlop={{ left: 10, right: 10, top: 10, bottom: 10 }}
+                hitSlop={{left: 10, right: 10, top: 10, bottom: 10}}
                 onPress={() => setFieldValue('paymentOption', 'cash')}
-                style={{ marginTop: 10, alignSelf: 'flex-start' }}>
+                style={{marginTop: 10, alignSelf: 'flex-start'}}>
                 <Row alignItems="center">
                   <View
                     style={{
@@ -299,7 +299,7 @@ const JobAdd = ({ navigation, route }) => {
                       borderRadius: 50,
                     }}
                   />
-                  <Regular fontSize={15} style={{ marginLeft: 5 }}>
+                  <Regular fontSize={15} style={{marginLeft: 5}}>
                     Cash
                   </Regular>
                 </Row>
@@ -308,9 +308,9 @@ const JobAdd = ({ navigation, route }) => {
 
             <Flex flex={1}>
               <Pressable
-                hitSlop={{ left: 10, right: 10, top: 10, bottom: 10 }}
+                hitSlop={{left: 10, right: 10, top: 10, bottom: 10}}
                 onPress={() => setFieldValue('paymentOption', 'account')}
-                style={{ marginTop: 10, alignSelf: 'flex-start' }}>
+                style={{marginTop: 10, alignSelf: 'flex-start'}}>
                 <Row alignItems="center">
                   <View
                     style={{
@@ -326,7 +326,7 @@ const JobAdd = ({ navigation, route }) => {
                       borderRadius: 50,
                     }}
                   />
-                  <Regular fontSize={15} style={{ marginLeft: 5 }}>
+                  <Regular fontSize={15} style={{marginLeft: 5}}>
                     Account
                   </Regular>
                 </Row>
@@ -335,9 +335,9 @@ const JobAdd = ({ navigation, route }) => {
 
             <Flex flex={1}>
               <Pressable
-                hitSlop={{ left: 10, right: 10, top: 10, bottom: 10 }}
+                hitSlop={{left: 10, right: 10, top: 10, bottom: 10}}
                 onPress={() => setFieldValue('paymentOption', 'card')}
-                style={{ marginTop: 10, alignSelf: 'flex-start' }}>
+                style={{marginTop: 10, alignSelf: 'flex-start'}}>
                 <Row alignItems="center">
                   <View
                     style={{
@@ -353,7 +353,7 @@ const JobAdd = ({ navigation, route }) => {
                       borderRadius: 50,
                     }}
                   />
-                  <Regular fontSize={15} style={{ marginLeft: 5 }}>
+                  <Regular fontSize={15} style={{marginLeft: 5}}>
                     Card
                   </Regular>
                 </Row>
@@ -368,7 +368,7 @@ const JobAdd = ({ navigation, route }) => {
             {errors?.routes && touched?.routes && (
               <Description
                 fontSize={12}
-                style={{ marginLeft: 5 }}
+                style={{marginLeft: 5}}
                 fontFamily="R"
                 color={colors.danger}>
                 ({errors?.routes})
@@ -382,7 +382,7 @@ const JobAdd = ({ navigation, route }) => {
 
   const footerView = () => {
     return (
-      <View style={{ paddingHorizontal: 10 }}>
+      <View style={{paddingHorizontal: 10}}>
         <MyButton
           handlePress={() =>
             navigation.navigate(routes?.addLocation, {
@@ -398,7 +398,7 @@ const JobAdd = ({ navigation, route }) => {
 
   const routeView = (item, index) => {
     return (
-      <View style={{ width: 20, marginRight: 5, alignItems: 'center' }}>
+      <View style={{width: 20, marginRight: 5, alignItems: 'center'}}>
         <View
           style={{
             borderLeftWidth: 1,
@@ -433,17 +433,17 @@ const JobAdd = ({ navigation, route }) => {
     );
   };
 
-  const __renderItem = ({ item, index }) => {
+  const __renderItem = ({item, index}) => {
     return (
       <Row paddingHorizontal={10}>
         {routeView(item, index)}
         <Flex flex={1}>
-          <Pressable style={[__styles.taskView, { padding: 10 }]}>
+          <Pressable style={[__styles.taskView, {padding: 10}]}>
             <Row>
               <Flex flex={3} style={__styles.rightBox}>
                 <Row>
                   <Flex flex={1}>
-                    <Title fontFamily="B" style={{ textTransform: 'capitalize' }}>
+                    <Title fontFamily="B" style={{textTransform: 'capitalize'}}>
                       {item?.purpose == 'pickup' ? 'Pickup' : 'Dropoff'}
                     </Title>
                   </Flex>
@@ -457,7 +457,7 @@ const JobAdd = ({ navigation, route }) => {
                       </Regular>
                       <Flex ml={5}>
                         <Regular
-                          style={{ textTransform: 'uppercase' }}
+                          style={{textTransform: 'uppercase'}}
                           color={colors.secondary}
                           fontFamily="B">
                           {item?.time + ' '}
@@ -473,7 +473,7 @@ const JobAdd = ({ navigation, route }) => {
                         item: breakReference(item),
                       })
                     }
-                    hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                    hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}
                     style={{
                       height: 20,
                       width: 20,
@@ -487,12 +487,9 @@ const JobAdd = ({ navigation, route }) => {
                   </TouchableOpacity>
                 </Row>
 
-
-
-
-                <Flex mt={2} style={{ paddingRight: 10 }}>
+                <Flex mt={2} style={{paddingRight: 10}}>
                   <Row>
-                    <View style={{ marginTop: 2 }}>
+                    <View style={{marginTop: 2}}>
                       {icons.location(
                         item?.purpose != 'dropoff'
                           ? colors.pickerPointer
@@ -500,20 +497,18 @@ const JobAdd = ({ navigation, route }) => {
                         14,
                       )}
                     </View>
-                    <Regular fontSize={14} style={{ marginLeft: 2 }}>
+                    <Regular fontSize={14} style={{marginLeft: 2}}>
                       {item?.location?.address}
                     </Regular>
                   </Row>
                 </Flex>
 
-
-
-                <View style={{ marginTop: 5 }}>
+                <View style={{marginTop: 5}}>
                   <Row>
                     <Flex flex={1}>
                       {!!item?.contact_number && (
                         <Flex mt={2}>
-                          <Row style={{ marginRight: 10 }} alignItems="center">
+                          <Row style={{marginRight: 10}} alignItems="center">
                             <CircleIconView
                               icon={() => icons.phoneFilled(colors.primary, 10)}
                               color={colors.primary}
@@ -530,7 +525,7 @@ const JobAdd = ({ navigation, route }) => {
 
                       {!!item?.passenger_name && (
                         <Flex mt={!!item?.contact_number ? 5 : 0}>
-                          <Row style={{ marginRight: 10 }} alignItems="center">
+                          <Row style={{marginRight: 10}} alignItems="center">
                             <CircleIconView
                               icon={() => icons.person(colors.primary, 10)}
                               color={colors.primary}
@@ -545,9 +540,6 @@ const JobAdd = ({ navigation, route }) => {
                         </Flex>
                       )}
                     </Flex>
-
-
-
 
                     {item.purpose != 'dropoff' && (
                       <>
@@ -567,7 +559,7 @@ const JobAdd = ({ navigation, route }) => {
                         )}
 
                         {!!item?.number_of_children && (
-                          <Row style={{ marginLeft: 10 }} alignItems="center">
+                          <Row style={{marginLeft: 10}} alignItems="center">
                             <CircleIconView
                               icon={() => icons.child(colors.secondary, 10)}
                               color={colors.secondary}
@@ -581,7 +573,7 @@ const JobAdd = ({ navigation, route }) => {
                           </Row>
                         )}
                         {!!item?.number_of_handbags && (
-                          <Row style={{ marginLeft: 10 }} alignItems="center">
+                          <Row style={{marginLeft: 10}} alignItems="center">
                             <CircleIconView
                               icon={() => icons.handBag(colors.dropPointer, 10)}
                               color={colors.dropPointer}
@@ -596,7 +588,7 @@ const JobAdd = ({ navigation, route }) => {
                         )}
 
                         {!!item?.number_of_big_bags && (
-                          <Row style={{ marginLeft: 10 }} alignItems="center">
+                          <Row style={{marginLeft: 10}} alignItems="center">
                             <CircleIconView
                               icon={() =>
                                 icons.travelBag(colors.dropPointer, 10)
@@ -613,7 +605,7 @@ const JobAdd = ({ navigation, route }) => {
                         )}
 
                         {!!item?.number_of_xl_bags && (
-                          <Row style={{ marginLeft: 10 }} alignItems="center">
+                          <Row style={{marginLeft: 10}} alignItems="center">
                             <CircleIconView
                               icon={() => icons.luggage(colors.dropPointer, 10)}
                               color={colors.dropPointer}
@@ -632,7 +624,7 @@ const JobAdd = ({ navigation, route }) => {
                 </View>
 
                 {!!item?.note && (
-                  <View style={{ marginTop: 5 }}>
+                  <View style={{marginTop: 5}}>
                     <Regular>
                       <Regular fontFamily="B" color={colors.primary}>
                         Note:{' '}
@@ -643,9 +635,9 @@ const JobAdd = ({ navigation, route }) => {
                 )}
               </Flex>
             </Row>
-          </Pressable >
-        </Flex >
-      </Row >
+          </Pressable>
+        </Flex>
+      </Row>
     );
   };
 
@@ -675,35 +667,37 @@ const JobAdd = ({ navigation, route }) => {
       const r1 = routes1[i];
       const r2 = routes2[i];
 
-      if (r1.purpose != r2.purpose) return false
-      else if (r1.location?.placeId !== r2.location?.placeId) return false
-      else if (r1.note != r2.note) return false
+      if (r1.purpose != r2.purpose) return false;
+      else if (r1.location?.placeId !== r2.location?.placeId) return false;
+      else if (r1.note != r2.note) return false;
 
       if (r1.purpose === 'pickup') {
-        if (dayjs(r1.date).format('YYYY-MM-DD') !== dayjs(r2.date).format('YYYY-MM-DD')) return false
-        else if (r1.time !== r2.time) return false
-        else if (r1?.contact_number != r2?.contact_number) return false
-        else if (r1?.passenger_name != r2?.passenger_name) return false
-        else if (r1?.number_of_adults != r2?.number_of_adults) return false
-        else if (r1?.number_of_children != r2?.number_of_children) return false
-        else if (r1?.number_of_handbags != r2?.number_of_handbags) return false
-        else if (r1?.number_of_big_bags != r2?.number_of_big_bags) return false
-        else if (r1?.number_of_xl_bags != r2?.number_of_xl_bags) return false
+        if (
+          dayjs(r1.date).format('YYYY-MM-DD') !==
+          dayjs(r2.date).format('YYYY-MM-DD')
+        )
+          return false;
+        else if (r1.time !== r2.time) return false;
+        else if (r1?.contact_number != r2?.contact_number) return false;
+        else if (r1?.passenger_name != r2?.passenger_name) return false;
+        else if (r1?.number_of_adults != r2?.number_of_adults) return false;
+        else if (r1?.number_of_children != r2?.number_of_children) return false;
+        else if (r1?.number_of_handbags != r2?.number_of_handbags) return false;
+        else if (r1?.number_of_big_bags != r2?.number_of_big_bags) return false;
+        else if (r1?.number_of_xl_bags != r2?.number_of_xl_bags) return false;
       }
     }
     return true;
-  }
+  };
 
   const onBackPress = () => {
-
     if (!!job) {
-
-
-      if ((job?.vehicle_category_info?._id != values?.carType?._id) ||
-        (job?.description != values?.detail) ||
-        (job?.driver_fare != values?.driverFare) ||
-        (job?.job_fare != values?.jobFare) ||
-        (job?.name != values?.referenceName) ||
+      if (
+        job?.vehicle_category_info?._id != values?.carType?._id ||
+        job?.description != values?.detail ||
+        job?.driver_fare != values?.driverFare ||
+        job?.job_fare != values?.jobFare ||
+        job?.name != values?.referenceName ||
         isSameRoutes(job?.job_routes, values?.routes) === false
       ) {
         ref_confirmation?.current?.show({
@@ -714,25 +708,31 @@ const JobAdd = ({ navigation, route }) => {
       } else {
         navigation.goBack();
       }
-    } else if (!!values?.carType || !!values?.detail || !!values?.driverFare || !!values?.jobFare || !!values?.referenceName || (values?.routes?.length > 0)) {
+    } else if (
+      !!values?.carType ||
+      !!values?.detail ||
+      !!values?.driverFare ||
+      !!values?.jobFare ||
+      !!values?.referenceName ||
+      values?.routes?.length > 0
+    ) {
       ref_confirmation?.current?.show({
         title: 'Discard changes?',
         desc: 'Going back will lose data you have entered',
         onAgree: () => navigation.goBack(),
       });
-    }
-    else {
+    } else {
       navigation.goBack();
     }
-    return true
-  }
+    return true;
+  };
 
   useBackHandler(onBackPress);
 
   return (
     <RootView paddingHorizontal={0}>
       <Flex flex={1}>
-        <View style={{ paddingHorizontal: 10 }}>
+        <View style={{paddingHorizontal: 10}}>
           <MyHeader
             customBackPress={onBackPress}
             title={job ? 'Edit Job' : 'Add Job'}
@@ -742,7 +742,7 @@ const JobAdd = ({ navigation, route }) => {
         <Flex flex={1}>
           <FlatList
             showsVerticalScrollIndicator={false}
-            contentContainerStyle={{ paddingBottom: 30 }}
+            contentContainerStyle={{paddingBottom: 30}}
             data={values?.routes}
             keyExtractor={item => item.address}
             renderItem={__renderItem}
@@ -825,7 +825,7 @@ const validationSchema = Yup.object().shape({
       'is-less-than-jobFare',
       'Must be less than Job fare',
       function (value) {
-        const { jobFare } = this.parent;
+        const {jobFare} = this.parent;
         if (!value || !jobFare) return true;
 
         const driverFareNum = parseFloat(value);

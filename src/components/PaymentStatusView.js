@@ -4,25 +4,44 @@ import {Flex, Row} from '../UIComponents/FlexViews';
 import {Regular, Title} from './Typography';
 import {colors, icons} from '../utils';
 
-const PaymentStatusView = ({title, handlePress, pending, paid = false}) => {
+const PaymentStatusView = ({
+  title,
+  handlePress,
+  pending = false,
+  paid = false,
+  cancel = false,
+}) => {
   return (
     <Flex>
       <Regular fontSize={12} fontFamily="B">
         Payment
       </Regular>
-      {/* {pending && ( */}
-      <TouchableOpacity style={styles.chose_btn_wrapper} onPress={handlePress}>
-        <Regular fontSize={12} color={colors.white}>
-          Choose
-        </Regular>
-      </TouchableOpacity>
-      {/* )} */}
+      {pending && (
+        <TouchableOpacity
+          style={styles.chose_btn_wrapper}
+          onPress={handlePress}>
+          <Regular fontSize={12} color={colors.white}>
+            Choose
+          </Regular>
+        </TouchableOpacity>
+      )}
       {paid && (
         <View style={styles.paid_btn_wrapper}>
-          <Row>
+          <Row alignItems="center" style={styles.row_gap}>
             <Regular fontSize={12} color={colors.green}>
               Paid
             </Regular>
+            {icons.circleTick(colors.green, 10)}
+          </Row>
+        </View>
+      )}
+      {cancel && (
+        <View style={styles.paid_btn_wrapper}>
+          <Row alignItems="center" style={styles.row_gap}>
+            <Regular fontSize={12} color={colors.danger}>
+              Cancel
+            </Regular>
+            {icons.rejectedCircle(colors.danger, 10)}
           </Row>
         </View>
       )}
@@ -50,5 +69,11 @@ const styles = StyleSheet.create({
     },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
+  },
+  paid_btn_wrapper: {
+    width: 55,
+  },
+  row_gap: {
+    gap: 3,
   },
 });

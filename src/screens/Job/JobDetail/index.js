@@ -42,7 +42,7 @@ import MapView, {Marker} from 'react-native-maps';
 import CancelModal from './CancelModal';
 import isArray from '../../../functions/isArray';
 import ImageZoomer from '../../../components/ImageZoomer';
-import {SEND_JOB_REQUEST} from '../../../DAL/jobs';
+import {SEND_JOB_REQUEST, UPDATE_PAYMENT_STATUS} from '../../../DAL/jobs';
 import UserAvatar from '../../../components/UserAvatar';
 import RNHTMLtoPDF from 'react-native-html-to-pdf';
 import share from 'react-native-share';
@@ -53,6 +53,7 @@ import CreatePdf from '../../../functions/CreatePdf';
 import downloadFile from '../../../functions/downloadFile';
 import PaymentStatusView from '../../../components/PaymentStatusView';
 import PaymentConfirmationModal from '../../../components/PaymentConfirmationModal';
+import {useFocusEffect} from '@react-navigation/native';
 
 const {logo} = require('../../../assets/base64/logo');
 const {menIcon} = require('../../../assets/base64/menIcon');
@@ -189,8 +190,27 @@ const JobDetail = ({navigation, route}) => {
     ref_paymentConfirmationModal?.current?.show({
       title: 'Approve Job Cancellation',
       desc: 'The driver canceled this job because the passenger was not present. Please choose whether to release the payment or cancel it.',
-      // icon: () => icons.cross(),
+      onAction: action => updatePaymentStatus(action),
     });
+  };
+
+  const updatePaymentStatus = async action => {
+    console.log(action, job, '-------');
+    console.log(job._id);
+    try {
+      setLoader(true);
+
+      const res = await UPDATE_PAYMENT_STATUS({
+        navigation,
+        id: job?._id,
+        data: {payment_status: action},
+      });
+      if (res.code == 200) {
+        getJobDetail();
+      }
+    } catch (err) {
+      console.log(err);
+    }
   };
 
   function pdfShareAlert() {
@@ -427,13 +447,12 @@ const JobDetail = ({navigation, route}) => {
 
           {job?.job_status == 'passenger_not_available' && (
             <PaymentStatusView
-              handlePress={paymentStatusUpdate}
-              pending={true}
+              handlePress={() => paymentStatusUpdate()}
+              pending={job?.payment_status == 'pending'}
+              paid={job?.payment_status == 'paid'}
+              cancel={job?.payment_status == 'cancle'}
             />
           )}
-          {/* {job?.job_status == 'passenger_not_available' && job?.is_manual && (
-            <PaymentStatusView paid />
-          )} */}
         </Row>
       </View>
     );
@@ -487,7 +506,12 @@ const JobDetail = ({navigation, route}) => {
           )}
 
           {job?.job_status == 'passenger_not_available' && (
-            <PaymentStatusView chose={true} handlePress={paymentStatusUpdate} />
+            <PaymentStatusView
+              handlePress={() => paymentStatusUpdate()}
+              pending={job?.payment_status == 'pending'}
+              paid={job?.payment_status == 'paid'}
+              cancel={job?.payment_status == 'cancle'}
+            />
           )}
         </Row>
       </View>
@@ -711,51 +735,6 @@ const JobDetail = ({navigation, route}) => {
               justifyContent="space-between">
               <Title>{"Driver's Location"}</Title>
             </Row>
-
-            <Pressable
-              onPress={() =>
-                navigation.navigate(routes?.driverTracking, {
-                  jobId: jobId,
-                  location: job?.driver_current_location,
-                  callback: (location, jobId) => {
-                    console.log(location, jobId, 'callback ƒlocation');
-                    if (jobId == job?._id) {
-                      setJob({...job, driver_current_location: location});
-                    }
-                  },
-                })
-              }
-              style={{
-                marginTop: 5,
-                height: 120,
-                borderRadius: 10,
-                overflow: 'hidden',
-                borderWidth: 1,
-                borderColor: colors.primary + '22',
-              }}>
-              <MapView
-                style={StyleSheet.absoluteFillObject}
-                region={
-                  isObject(job?.driver_current_location)
-                    ? {
-                        latitude: job?.driver_current_location?.lat,
-                        longitude: job?.driver_current_location?.lng,
-                        latitudeDelta: 0.01,
-                        longitudeDelta: 0.01,
-                      }
-                    : defaultLocation
-                }>
-                {isObject(job?.driver_current_location) && (
-                  <Marker
-                    coordinate={{
-                      latitude: job?.driver_current_location?.lat,
-                      longitude: job?.driver_current_location?.lng,
-                    }}
-                    image={require('../../../assets/icons/carpin.png')}
-                  />
-                )}
-              </MapView>
-            </Pressable>
             {isShowing && mapView()}
           </>
         )}

@@ -47,7 +47,7 @@ const Driver = ({navigation}) => {
         } else {
           drivers.splice(index, 1);
         }
-        // console.log(drivers,"drivers")
+        // driver array re-render
         setDrivers([...drivers]);
       } else {
         setDrivers([newdriver, ...drivers]);
@@ -132,7 +132,7 @@ const Driver = ({navigation}) => {
   };
 
   useEffect(() => {
-    setDrivers([]); //
+    setDrivers([]);
     callApi();
   }, [tab]);
 
@@ -222,7 +222,7 @@ const Driver = ({navigation}) => {
                 Total Earnings:
               </Description>
               <Description fontFamily="B" color={colors.green}>
-                £ 203
+                £ {item?.total_earnings}
               </Description>
             </Row>
             <Row
@@ -233,7 +233,7 @@ const Driver = ({navigation}) => {
                 Remaining:
               </Description>
               <Description fontFamily="B" color={colors.yelow}>
-                £ 110
+                {/*  110 */}£ {item?.remaining}
               </Description>
             </Row>
             <Row
@@ -244,7 +244,7 @@ const Driver = ({navigation}) => {
                 Total Paid:
               </Description>
               <Description fontFamily="B" color={colors.green}>
-                £ 93
+                £ {item?.total_paid}
               </Description>
             </Row>
           </Flex>

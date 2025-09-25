@@ -37,6 +37,7 @@ import ExternalDriverDetail from '../screens/ExternalDrivers/ExternalDriverDetai
 import Remarks from '../screens/Remarks/index.js';
 import Payouts from '../screens/Accounts/Payouts/index.js';
 import AddPayout from '../screens/Accounts/Payouts/AddPayout.js';
+import PayoutDetail from '../screens/Accounts/Payouts/PayoutDetail.js';
 
 const Stack = createNativeStackNavigator();
 
@@ -131,6 +132,7 @@ const MainStack = () => {
       <Stack.Screen name={routes.remarks} component={Remarks} />
       <Stack.Screen name={routes.payouts} component={Payouts} />
       <Stack.Screen name={routes.addPayOut} component={AddPayout} />
+      <Stack.Screen name={routes.payoutSetail} component={PayoutDetail} />
     </Stack.Navigator>
   );
 };

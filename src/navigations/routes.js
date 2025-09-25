@@ -43,6 +43,7 @@ const routes = {
   remarks: 'REMARKS_SCREEN',
   payouts: 'PAYOUTS_SCREEN',
   addPayOut: 'ADDPAYOUT_SCREEN',
+  payoutSetail: 'PAYOUT_DETAIL_SCREEN',
 };
 
 export default routes;

@@ -240,7 +240,12 @@ const JobView = ({
             </Regular>
           </Row> */}
           {item?.job_status == 'passenger_not_available' && (
-            <PaymentStatusView handlePress={onChosePayment} pending={true} />
+            <PaymentStatusView
+              handlePress={() => onChosePayment(item)}
+              pending={item?.payment_status == 'pending'}
+              paid={item?.payment_status == 'paid'}
+              cancel={item?.payment_status == 'cancle'}
+            />
           )}
           {/* {item?.job_status == 'passenger_not_available' && item?.is_manual && (
             <PaymentStatusView paid={true} />

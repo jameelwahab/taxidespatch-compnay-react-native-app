@@ -1,40 +1,38 @@
-import { View, Text, Linking, StyleSheet, Alert } from 'react-native'
-import React, { useRef, useState } from 'react'
-import MyHeader from '../../components/MyHeader'
-import { Flex, Row } from '../../UIComponents/FlexViews'
-import RootView from '../../components/RootView'
-import { KeyboardAwareScrollView } from 'react-native-keyboard-controller'
-import MyKeyboardAvoidingView from '../../components/MyKeyboardAvoidingView'
-import StatView from '../../components/StatView'
-import MyImage from '../../components/MyImage'
-import UserAvatar from '../../components/UserAvatar'
-import { Description, Heading, Regular } from '../../components/Typography'
-import { IconButton } from '../../components/Buttons'
-import { bucketUrl, colors, icons } from '../../utils'
-import OptionModal from '../../components/OptionModal'
-import { DELETE_DRIVER } from '../../DAL'
-import routes from '../../navigations/routes'
-import MyLoader from '../../components/MyLoader'
-import { showSuccessToast } from '../../functions/showToast'
+import {View, Text, Linking, StyleSheet, Alert} from 'react-native';
+import React, {useRef, useState} from 'react';
+import MyHeader from '../../components/MyHeader';
+import {Flex, Row} from '../../UIComponents/FlexViews';
+import RootView from '../../components/RootView';
+import MyKeyboardAvoidingView from '../../components/MyKeyboardAvoidingView';
+import MyImage from '../../components/MyImage';
+import UserAvatar from '../../components/UserAvatar';
+import {Description, Heading, Regular} from '../../components/Typography';
+import {IconButton} from '../../components/Buttons';
+import {bucketUrl, colors, icons} from '../../utils';
+import OptionModal from '../../components/OptionModal';
+import {DELETE_DRIVER} from '../../DAL';
+import routes from '../../navigations/routes';
+import MyLoader from '../../components/MyLoader';
+import {showSuccessToast} from '../../functions/showToast';
 
-const ExternalDriverDetail = ({ navigation, route }) => {
+const ExternalDriverDetail = ({navigation, route}) => {
   const ref_options = useRef();
   const callback = route?.params?.callback;
-  const { driver: nDriver } = route?.params;
-  const [driver, setDriver] = useState(nDriver)
-  const [loader, setLoader] = useState(false)
+  const {driver: nDriver} = route?.params;
+  const [driver, setDriver] = useState(nDriver);
+  const [loader, setLoader] = useState(false);
+  console.log(driver);
 
   const afterEdit = (driverId, driver) => {
-    setDriver(driver)
+    setDriver(driver);
     callback?.(driverId, driver);
   };
 
   const deleteFromServer = async () => {
-
     setLoader(true);
     let resp = await DELETE_DRIVER({
       navigation,
-      driverId: driver?._id
+      driverId: driver?._id,
     });
     setLoader(false);
     if (resp.code == 200) {
@@ -44,32 +42,25 @@ const ExternalDriverDetail = ({ navigation, route }) => {
     }
   };
 
-
   const onSelect = item => {
-    const { value } = item;
+    const {value} = item;
     ref_options?.current?.closeModal();
 
     setTimeout(() => {
-
-
       if (value == 'delete') {
-
         if (driver?.has_active_jobs) {
           return Alert.alert(
             'Alert',
             'Driver has an active job so you cannot delete the driver!',
-            [{ text: 'Ok' }],
+            [{text: 'Ok'}],
           );
         }
 
-
         Alert.alert('Delete', 'Are you sure you want to delete this driver?', [
-          { text: 'No' },
-          { text: 'Yes', onPress: () => deleteFromServer() },
+          {text: 'No'},
+          {text: 'Yes', onPress: () => deleteFromServer()},
         ]);
-      }
-
-      else if (value == 'edit') {
+      } else if (value == 'edit') {
         navigation.navigate(routes.addExternalDriver, {
           driver: driver?._id,
           callback: afterEdit,
@@ -79,10 +70,13 @@ const ExternalDriverDetail = ({ navigation, route }) => {
     }, 200);
   };
 
-
-  const driverStatView = ({ icon, title, value, capitalize = false }) => {
+  const driverStatView = ({icon, title, value, capitalize = false}) => {
     return (
-      <Row paddingHorizontal={10} marginTop={10} alignItems="center" justifyContent="space-between">
+      <Row
+        paddingHorizontal={10}
+        marginTop={10}
+        alignItems="center"
+        justifyContent="space-between">
         <Row alignItems="center">
           {icon && (
             <IconButton
@@ -92,14 +86,12 @@ const ExternalDriverDetail = ({ navigation, route }) => {
               color={colors.primary + '22'}
             />
           )}
-          <Description style={{ marginLeft: 5 }}>{title}</Description>
+          <Description style={{marginLeft: 5}}>{title}</Description>
         </Row>
 
         <Regular
           style={{
-            textTransform: !capitalize
-              ? undefined
-              : 'capitalize',
+            textTransform: !capitalize ? undefined : 'capitalize',
             // width: '60%',
           }}
           fontFamily="B"
@@ -107,8 +99,8 @@ const ExternalDriverDetail = ({ navigation, route }) => {
           {value}
         </Regular>
       </Row>
-    )
-  }
+    );
+  };
 
   const profileView = () => {
     return (
@@ -122,9 +114,9 @@ const ExternalDriverDetail = ({ navigation, route }) => {
           <View style={{}}>
             {!!driver?.image ? (
               <MyImage
-                source={{ uri: bucketUrl + driver?.image }}
-                style={{ width: 70, height: 70 }}
-                imageStyle={{ borderRadius: 50 }}
+                source={{uri: bucketUrl + driver?.image}}
+                style={{width: 70, height: 70}}
+                imageStyle={{borderRadius: 50}}
               />
             ) : (
               <UserAvatar
@@ -137,14 +129,14 @@ const ExternalDriverDetail = ({ navigation, route }) => {
             )}
           </View>
 
-          <View style={{ alignItems: 'center', marginTop: 10 }}>
+          <View style={{alignItems: 'center', marginTop: 10}}>
             <Heading color={colors.white} fontFamily="B">
               {driver?.first_name + ' ' + driver?.last_name}
             </Heading>
             <Regular color={colors.white}>{driver?.contact_number}</Regular>
           </View>
 
-          <View style={{ marginTop: 15, marginBottom: 10 }}>
+          <View style={{marginTop: 15, marginBottom: 10}}>
             <Row>
               <IconButton
                 handlePress={() => {
@@ -194,7 +186,6 @@ const ExternalDriverDetail = ({ navigation, route }) => {
     );
   };
 
-
   return (
     <RootView paddingHorizontal={0}>
       <Flex ph={10}>
@@ -209,18 +200,44 @@ const ExternalDriverDetail = ({ navigation, route }) => {
           <Flex ph={10} mt={10}>
             <Heading color={colors.black}>{'Other Info'}</Heading>
           </Flex>
-          {driverStatView({ icon: icons.car, title: "Car's Registration Number", value: driver?.vehicle_id?.plate_number, })}
-          {driverStatView({ icon: icons.point, title: "Address", value: driver?.address, })}
+          {driverStatView({
+            icon: icons.car,
+            title: "Car's Registration Number",
+            value: driver?.vehicle_id?.plate_number,
+          })}
+          {driverStatView({
+            icon: icons.point,
+            title: 'Address',
+            value: driver?.address,
+          })}
 
+          <Flex ph={10} mt={10}>
+            <Heading color={colors.black}>{'Earnings Info'}</Heading>
+          </Flex>
+          {driverStatView({
+            icon: icons.totalEarning,
+            title: 'Total earning',
+            value: driver?.total_earnings,
+          })}
+          {driverStatView({
+            icon: icons.remainingEarning,
+            title: 'Remaining',
+            value: driver?.remaining,
+          })}
+          {driverStatView({
+            icon: icons.totalPaid,
+            title: 'Total paid',
+            value: driver?.total_paid,
+          })}
         </MyKeyboardAvoidingView>
       </Flex>
       <MyLoader enable={loader} />
       <OptionModal onSelect={onSelect} ref={ref_options} />
     </RootView>
-  )
-}
+  );
+};
 
-export default ExternalDriverDetail
+export default ExternalDriverDetail;
 
 const __styles = StyleSheet.create({
   profile_container: {
@@ -236,7 +253,6 @@ const __styles = StyleSheet.create({
     marginTop: 5,
   },
 });
-
 
 const optionList = () => [
   {

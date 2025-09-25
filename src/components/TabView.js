@@ -1,10 +1,10 @@
-import { View, Text, TouchableOpacity } from 'react-native'
-import React from 'react'
-import { colors } from '../utils';
-import { Row } from '../UIComponents/FlexViews';
-import { Regular } from './Typography';
+import {View, Text, TouchableOpacity} from 'react-native';
+import React from 'react';
+import {colors} from '../utils';
+import {Row} from '../UIComponents/FlexViews';
+import {Regular} from './Typography';
 
-const TabView = ({ list, selected, setSelected }) => {
+const TabView = ({list, selected, setSelected}) => {
   if (list.length == 0) return null;
   return (
     <View
@@ -41,4 +41,4 @@ const TabView = ({ list, selected, setSelected }) => {
   );
 };
 
-export default TabView
+export default TabView;

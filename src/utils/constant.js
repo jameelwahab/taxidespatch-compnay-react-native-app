@@ -134,3 +134,21 @@ export const optionList = [
     forInternalDriver: true,
   },
 ];
+
+export const receiptOptionList = [
+  {
+    title: 'Preview Pdf',
+    icon: () => icons.eyeOpen(colors.icon),
+    value: 'preview',
+  },
+  {
+    title: 'Download Pdf',
+    icon: () => icons.download(colors.icon),
+    value: 'download',
+  },
+  {
+    title: 'Delete',
+    icon: () => icons.trashFilled(colors.icon, 25),
+    value: 'delete',
+  },
+];

@@ -1,17 +1,18 @@
-import { View, Text } from 'react-native'
-import React from 'react'
+import {View, Text} from 'react-native';
+import React from 'react';
 import dayjs from 'dayjs';
 import RNHTMLtoPDF from 'react-native-html-to-pdf';
-import { bucketUrl } from '../utils';
+import {bucketUrl} from '../utils';
+import {receiptHtml} from '../html/receipt';
 
-const { logo } = require('../assets/base64/logo');
-const { menIcon } = require('../assets/base64/menIcon');
-const { boyIcon } = require('../assets/base64/boyIcon');
-const { bagIcon } = require('../assets/base64/bagIcon');
-const { smLuggageIcon } = require('../assets/base64/smLuggageIcon');
-const { lgLuggageIcon } = require('../assets/base64/lgLuggageIcon');
+const {logo} = require('../assets/base64/logo');
+const {menIcon} = require('../assets/base64/menIcon');
+const {boyIcon} = require('../assets/base64/boyIcon');
+const {bagIcon} = require('../assets/base64/bagIcon');
+const {smLuggageIcon} = require('../assets/base64/smLuggageIcon');
+const {lgLuggageIcon} = require('../assets/base64/lgLuggageIcon');
 
-export const makePdfFromHtml = async (htmlContent,job) => {
+export const makePdfFromHtml = async (htmlContent, job) => {
   try {
     let options = {
       html: htmlContent,
@@ -21,15 +22,13 @@ export const makePdfFromHtml = async (htmlContent,job) => {
     let file = await RNHTMLtoPDF.convert(options);
     return file;
   } catch (error) {
-    console.log("Error in makePdfFromHtml", error)
-    return error
+    console.log('Error in makePdfFromHtml', error);
+    return error;
   }
-}
+};
 
-
-const CreatePdf = async (job, onlyHtml = false) => {
-
-  console.log(job, "job")
+const CreatePdf = async (job, onlyHtml = false, onlyReceiptHtml = false) => {
+  console.log(job, 'job___');
   try {
     const alphabets = [
       'A',
@@ -59,7 +58,6 @@ const CreatePdf = async (job, onlyHtml = false) => {
       'Y',
       'Z',
     ];
-
 
     const pdfHtml = `<!DOCTYPE html>
     <html lang="en">
@@ -298,7 +296,11 @@ const CreatePdf = async (job, onlyHtml = false) => {
       <body>
         <div class="container">
           <div class="header-content">
-            <img class="header-content-logo" src="${!!job?.company_info?.logo ? bucketUrl + job?.company_info?.logo : logo}" />
+            <img class="header-content-logo" src="${
+              !!job?.company_info?.logo
+                ? bucketUrl + job?.company_info?.logo
+                : logo
+            }" />
             <h1>${job?.company_info?.name}</h1>
           </div>
   
@@ -306,13 +308,14 @@ const CreatePdf = async (job, onlyHtml = false) => {
             <div class="details-card">
               <div class="card-heading">Job Details</div>
               <div class="info-grid">
-              ${!!job?.name
-        ? `<div class="info-item">
+              ${
+                !!job?.name
+                  ? `<div class="info-item">
                   <h2>Reference</h2>
                   <p>${job?.name}</p>
                 </div>`
-        : ''
-      }
+                  : ''
+              }
                 <div class="info-item">
                   <h2>Job Fare (£)</h2>
                   <p>${job?.job_fare}</p>
@@ -323,11 +326,12 @@ const CreatePdf = async (job, onlyHtml = false) => {
                 </div>
                 <div class="info-item">
                   <h2>Payment</h2>
-                  <p>${job?.payment_method
-        ? job?.payment_method.charAt(0).toUpperCase() +
-        job.payment_method.slice(1)
-        : ''
-      }</p>
+                  <p>${
+                    job?.payment_method
+                      ? job?.payment_method.charAt(0).toUpperCase() +
+                        job.payment_method.slice(1)
+                      : ''
+                  }</p>
                 </div>
                 <div class="info-item">
                  <h2>Date</h2>
@@ -337,18 +341,20 @@ const CreatePdf = async (job, onlyHtml = false) => {
   
                  
               </div>
-                 ${!!job?.description
-        ? `<div class="info-item">
+                 ${
+                   !!job?.description
+                     ? `<div class="info-item">
                   <h2>Detail</h2>
                   <p>${job?.description}</p>
                 </div>`
-        : ''
-      }
+                     : ''
+                 }
   
             </div>
   
-            ${job?.is_manual
-        ? `
+            ${
+              job?.is_manual
+                ? `
                   <div class="details-card">
                     <div class="card-heading">Driver Details</div>
                     <div class="info-grid">
@@ -358,7 +364,9 @@ const CreatePdf = async (job, onlyHtml = false) => {
                       </div>
                       <div class="info-item">
                         <h2>Phone</h2>
-                        <p>${job?.external_driver_info?.contact_number || ''}</p>
+                        <p>${
+                          job?.external_driver_info?.contact_number || ''
+                        }</p>
                       </div>
                       <div class="info-item">
                         <h2>Vehicle</h2>
@@ -375,25 +383,27 @@ const CreatePdf = async (job, onlyHtml = false) => {
                     </div>
                   </div>
                 `
-        : job?.driver_info && Object.keys(job?.driver_info).length > 0
-          ? `
+                : job?.driver_info && Object.keys(job?.driver_info).length > 0
+                ? `
                   <div class="details-card">
                     <div class="card-heading">Driver Details</div>
                     <div class="info-grid">
                       <div class="info-item">
                         <h2>Name</h2>
-                        <p>${job?.driver_info?.first_name || ''} ${job?.driver_info?.last_name || ''
-          }</p>
+                        <p>${job?.driver_info?.first_name || ''} ${
+                    job?.driver_info?.last_name || ''
+                  }</p>
                       </div>
-                      ${!!job?.driver_info?.contact_number
-            ? `
+                      ${
+                        !!job?.driver_info?.contact_number
+                          ? `
                             <div class="info-item">
                               <h2>Phone</h2>
                               <p>${job?.driver_info?.contact_number || ''}</p>
                             </div>
                           `
-            : ''
-          }
+                          : ''
+                      }
                   
                     </div>
                       <div class="info-grid">
@@ -412,8 +422,8 @@ const CreatePdf = async (job, onlyHtml = false) => {
                       </div>
                   </div>
                 `
-          : ''
-      }
+                : ''
+            }
           </div>
   
           <div>
@@ -425,46 +435,53 @@ const CreatePdf = async (job, onlyHtml = false) => {
               Routes
             </div>
             ${job?.job_routes
-        ?.map(
-          (item, index) => `
+              ?.map(
+                (item, index) => `
               <div class="route-item">
                 <div class="route-timeline">
-                  <div class="route-icon-circle ${item.purpose === 'pickup' ? 'icon-a' : 'icon-b'
-            }">
+                  <div class="route-icon-circle ${
+                    item.purpose === 'pickup' ? 'icon-a' : 'icon-b'
+                  }">
                     ${alphabets[index]}
                   </div>
                 </div>
                 <div class="route-card">
                   <div class="route-content">
                     <div class="route-header-row">
-                      <div class="route-title">${item.purpose === 'pickup'
-              ? 'Pickup Location'
-              : 'Drop-off Location'
-            }</div>
-                      ${item.purpose === 'pickup'
-              ? `<div class="route-datetime">${dayjs(
-                item.date,
-              ).format('MMM DD, YYYY')}, ${item.time}</div>`
-              : ''
-            }
+                      <div class="route-title">${
+                        item.purpose === 'pickup'
+                          ? 'Pickup Location'
+                          : 'Drop-off Location'
+                      }</div>
+                      ${
+                        item.purpose === 'pickup'
+                          ? `<div class="route-datetime">${dayjs(
+                              item.date,
+                            ).format('MMM DD, YYYY')}, ${item.time}</div>`
+                          : ''
+                      }
                     </div>
                     <div class="route-address">
                       <span>📍 ${item.location?.address || 'N/A'}</span>
                     </div>
-                    ${item?.contact_number
-              ? `<div class="route-contact">Contact: ${item.contact_number}</div>`
-              : ''
-            }
-                 ${item?.passenger_name
-              ? `<div class="route-contact">Passenger Name: ${item?.passenger_name}</div>`
-              : ''
-            }
-                    ${item.note
-              ? `<div class="route-note">Note: ${item.note}</div>`
-              : ''
-            }
-                    ${item.purpose == 'pickup'
-              ? `<div class="icon-group">
+                    ${
+                      item?.contact_number
+                        ? `<div class="route-contact">Contact: ${item.contact_number}</div>`
+                        : ''
+                    }
+                 ${
+                   item?.passenger_name
+                     ? `<div class="route-contact">Passenger Name: ${item?.passenger_name}</div>`
+                     : ''
+                 }
+                    ${
+                      item.note
+                        ? `<div class="route-note">Note: ${item.note}</div>`
+                        : ''
+                    }
+                    ${
+                      item.purpose == 'pickup'
+                        ? `<div class="icon-group">
                           <div class="icon-item">
                             <img src="${menIcon}" />
                             <span>${item?.number_of_adults}</span>
@@ -486,30 +503,33 @@ const CreatePdf = async (job, onlyHtml = false) => {
                             <span>${item?.number_of_xl_bags}</span>
                           </div>
                         </div>`
-              : ''
-            }
+                        : ''
+                    }
                   </div>
                 </div>
               </div>
             `,
-        )
-        .join('')}
+              )
+              .join('')}
           </div>
           <div class="footer">
             <p>Generated on ${dayjs().format('MMM DD, YYYY [at] h:mm A')}</p>
-            <p>© ${new Date().getFullYear()} <span class="footer-company-name">${job?.company_info?.name
-      }</span>. All rights reserved.</p>
+            <p>© ${new Date().getFullYear()} <span class="footer-company-name">${
+      job?.company_info?.name
+    }</span>. All rights reserved.</p>
           </div>
         </div>
       </body>
     </html>`;
 
-
+    if (onlyHtml && onlyReceiptHtml) {
+      return {html: receiptHtml(job)};
+    }
     if (onlyHtml) {
-      return { html: pdfHtml };
+      return {html: pdfHtml};
     } else {
       let options = {
-        html: pdfHtml,
+        html: onlyReceiptHtml ? receiptHtml(job) : pdfHtml,
         fileName: job?.name || `job_${dayjs().format('YYYYMMDD_HHmmss')}`,
         directory: 'Documents',
       };
@@ -520,6 +540,6 @@ const CreatePdf = async (job, onlyHtml = false) => {
     console.log('Error in CreatePdf', error);
     return error;
   }
-}
+};
 
-export default CreatePdf
+export default CreatePdf;

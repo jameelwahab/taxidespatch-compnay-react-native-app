@@ -36,8 +36,9 @@ import ConfirmationModal from '../../../components/ConfirmationModal';
 const Driver = ({navigation, route}) => {
   const ref_confirm = useRef();
   const isFirstRender = useRef(true);
-  const {vehicalCatId, driverId, jobId, callBack, from} = route?.params;
-  console.log(callBack, from, 'callBack____');
+  const {vehicalCatId, driverId, jobId, callBackForSetDriver, from} =
+    route?.params;
+  console.log(callBackForSetDriver, from, 'callBackForDriver____');
 
   const [selectedDriver, setSelectedDriver] = useState(null);
   const [drivers, setDrivers] = useState([]);
@@ -67,8 +68,8 @@ const Driver = ({navigation, route}) => {
 
   const driverInfo = () => {
     console.log('driver info');
-    if (callBack) {
-      callBack(selectedDriver);
+    if (callBackForSetDriver) {
+      callBackForSetDriver(selectedDriver);
       navigation.goBack();
     }
   };

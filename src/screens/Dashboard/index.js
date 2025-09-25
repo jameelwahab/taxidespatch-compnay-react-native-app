@@ -324,7 +324,7 @@ const Dashboard = ({navigation}) => {
                           marginTop={5}
                           justifyContent="space-between">
                           <Heading fontSize={12}>
-                            {index == 0 ? 'Live Jobs' : 'Drivers Payout '}
+                            {index == 0 ? 'Live Jobs' : 'Drivers Fares '}
                           </Heading>
                           {/* {icons.pound(colors.black, 25)} */}
                           <Regular
