@@ -9,148 +9,85 @@ import {
 import React, {useEffect, useRef, useState} from 'react';
 import RootView from '../../../components/RootView';
 import MyHeader from '../../../components/MyHeader';
-import {IconsBtnWithTitle} from '../../../components/Buttons';
+import {IconButton, IconsBtnWithTitle} from '../../../components/Buttons';
 import {colors, icons} from '../../../utils';
 import routes from '../../../navigations/routes';
 import {Description, Regular, Title} from '../../../components/Typography';
 import {Flex, Row} from '../../../UIComponents/FlexViews';
 import TabView from '../../../components/TabView';
 import SeparatorView from '../../../components/SeparatorView';
-import {PAYOUT_LIST} from '../../../DAL/payouts';
-import MyLoader from '../../../components/MyLoader';
+import {DELETE_PAYOUT, PAYOUT_LIST} from '../../../DAL/payouts';
+import MyLoader, {SimpleLoader} from '../../../components/MyLoader';
 import {showErrorToast} from '../../../functions/showToast';
 import MyRefreshControl from '../../../components/MyRefreshControl';
 import FooterLoader from '../../../components/FooterLoader';
 import UserImage from '../../../components/UserImage';
 import dayjs from 'dayjs';
 import EmptyView from '../../../components/EmptyView';
+import OptionModal from '../../../components/OptionModal';
+import ConfirmationModal from '../../../components/ConfirmationModal';
+import {ref} from 'yup';
+import {receiptOptionList} from '../../../utils/constant';
+import CreatePdf from '../../../functions/CreatePdf';
+import downloadFile from '../../../functions/downloadFile';
+import MyChip from '../../../components/MyChip';
+import MyInputs from '../../../components/MyInputs';
+import debounce from '../../../functions/debounce';
 
-const Payouts = ({navigation}) => {
+const Payouts = ({navigation, route}) => {
   const [tab, setTab] = useState(0);
+  const ref_options = useRef();
+  const ref_confirm = useRef();
+  const isFirstRender = useRef(true);
+  const ref_filter = useRef({
+    startDate: '',
+    endDate: '',
+  });
   const pagingRef = useRef({canLoadMore: true, page: 0});
   const [payoutList, setPayoutList] = useState([]);
+  const [selectedPayout, setSelectedPayout] = useState();
+  const [searchText, setSearchText] = useState('');
+  const [filters, setFilters] = useState({
+    filterActive: '',
+    startDate: '',
+    endDate: '',
+    filterType: '',
+  });
   const [loaders, setLoaders] = useState({
     overall: false,
     pagination: false,
     refresh: false,
+    searching: false,
   });
 
   const __header = () => {
     return (
-      <TabView
-        list={['Internal Drivers', 'External Drivers']}
-        selected={tab}
-        setSelected={setTab}
-      />
-    );
-  };
-
-  const payoutView = () => {
-    return (
-      <TouchableOpacity
-        style={styles.payout_view_container}
-        activeOpacity={0.7}
-        onPress={() => navigation.navigate(routes.payoutSetail)}>
-        <Flex style={styles.payout_view_wrapper} mt={20}>
-          <Row style={styles.row_gap} alignItems="center">
-            <Image
-              source={require('../../../assets/images/profileImg.jpeg')}
-              style={styles.img}
-            />
-            <Flex>
-              <Regular fontFamily="B">Wahab Jameel</Regular>
-              <Row alignItems="center">
-                <Description fontSize={10}>June 1, 2024</Description>
-                {/* <Flex
-                  style={styles.external_view_conatiner}
-                  ml={10}
-                  justifyContent="center"
-                  alignItems="center">
-                  <Regular fontSize={10} color={colors.icons}>
-                    External
-                  </Regular>
-                </Flex> */}
-              </Row>
-            </Flex>
-
-            <Flex flex={1} justifyContent="center" alignItems="flex-end">
-              <Title>£34.00</Title>
-              <Flex
-                mt={3}
-                style={styles.paid_btn_wrapper}
-                justifyContent="center"
-                alignItems="center">
-                <Regular color="#3DA95B">Paid</Regular>
-              </Flex>
-            </Flex>
-          </Row>
-          <SeparatorView mtb={10} height={0.3} />
-          <Flex>
-            <Row
-              justifyContent="space-between"
-              alignItems="center
-        ">
-              <Flex>
-                <Row style={styles.row_gap} alignItems="center">
-                  {icons.gbpCurrency(colors.green, 16)}
-                  <Regular fontFamily="B" color={colors.green}>
-                    Cash
-                  </Regular>
-                </Row>
-              </Flex>
-
-              {icons.right(colors.icons, 16)}
-            </Row>
-          </Flex>
-        </Flex>
-
-        {/* <Flex style={styles.payout_view_wrapper} mt={10}>
-          <Row style={styles.row_gap} alignItems="center">
-            <Image
-              source={require('../../../assets/icons/avatar.png')}
-              style={styles.img}
-            />
-            <Flex>
-              <Description fontFamily="B" mb={3}>
-                Haider Ali
-              </Description>
-              <Description fontSize={10}>Aug 4, 2025</Description>
-            </Flex>
-            <Flex flex={1}>
-              <Row
-                alignItems="center"
-                justifyContent="flex-end"
-                style={styles.row_gap}>
-                {icons.right(colors.icons, 14)}
-              </Row>
-            </Flex>
-          </Row>
-          <SeparatorView
-            height={0.3}
-            backgroundColor={colors.separator}
-            mtb={10}
-          />
-          <Flex>
-            <Row
-              justifyContent="space-between"
-              alignItems="center
-        ">
-              <Flex>
-                <Row style={styles.row_gap} alignItems="center">
-                  {icons.gbpCurrency(colors.secondary, 20)}
-                  <Title>£ 347</Title>
-                </Row>
-              </Flex>
-              <Flex
-                style={styles.paid_btn_wrapper}
-                justifyContent="center"
-                alignItems="center">
-                <Regular color="#3DA95B">Paid</Regular>
-              </Flex>
-            </Row>
-          </Flex>
-        </Flex> */}
-      </TouchableOpacity>
+      <Flex pb={10} style={{backgroundColor: colors.lightBG}}>
+        <MyInputs
+          leftIcon={() => icons.search(colors.icon, 20)}
+          value={searchText}
+          handleChange={setSearchText}
+          placeholder={'Search Drivers...'}
+          rightIcon={() => {
+            if (loaders?.searching) {
+              return (
+                <IconButton size={22} icon={() => <SimpleLoader size={22} />} />
+              );
+            } else if (searchText?.length > 0) {
+              return (
+                <TouchableOpacity onPress={() => setSearchText('')}>
+                  {icons.cross()}
+                </TouchableOpacity>
+              );
+            } else return null;
+          }}
+        />
+        {/* <TabView
+          list={['Internal Drivers', 'External Drivers']}
+          selected={tab}
+          setSelected={setTab}
+        /> */}
+      </Flex>
     );
   };
 
@@ -167,94 +104,156 @@ const Payouts = ({navigation}) => {
           })
         }>
         <Flex style={styles.payout_view_wrapper}>
-          <Row style={styles.row_gap} alignItems="center">
-            <UserImage
-              image={item?.driver_info?.image}
-              name={item?.driver_info?.first_name}
-            />
-            <Flex>
-              <Regular fontFamily="B">
-                {item?.driver_info?.first_name +
-                  ' ' +
-                  item?.driver_info?.last_name}
-              </Regular>
-              <Row alignItems="center">
+          {/* <Row justifyContent="flex-end" marginTop={5}>
+            <TouchableOpacity
+              style={styles.threeDots_wrapper}
+              onPress={() => {
+                setSelectedPayout(item);
+                ref_options?.current?.openModal(receiptOptionList);
+              }}>
+              {icons.threeDots(colors.icons, 14)}
+            </TouchableOpacity>
+          </Row> */}
+          <Flex>
+            <Row style={styles.row_gap} alignItems="center">
+              <UserImage
+                image={item?.driver_info?.image}
+                name={item?.driver_info?.first_name}
+              />
+              <Flex>
+                <Regular fontFamily="B">
+                  {item?.driver_info?.first_name +
+                    ' ' +
+                    item?.driver_info?.last_name}
+                </Regular>
+
+                <Flex
+                  mt={5}
+                  style={[
+                    styles.external_view_conatiner,
+                    {
+                      backgroundColor:
+                        item?.driver_info?.driver_type == 'internal' &&
+                        colors.secondaryLight,
+                    },
+                  ]}
+                  justifyContent="center"
+                  alignItems="center">
+                  <Regular
+                    fontFamily="B"
+                    fontSize={10}
+                    color={
+                      item?.driver_info?.driver_type == 'internal'
+                        ? colors.secondary
+                        : colors.icons
+                    }
+                    style={{textTransform: 'capitalize'}}>
+                    {item?.driver_info?.driver_type}
+                  </Regular>
+                </Flex>
+              </Flex>
+
+              <Flex flex={1} justifyContent="center" alignItems="flex-end">
+                <Title>£{item?.amount}.00</Title>
+                {/* <Flex
+                  mt={3}
+                  style={styles.paid_btn_wrapper}
+                  justifyContent="center"
+                  alignItems="center">
+                  <Regular color="#3DA95B">Paid</Regular>
+                </Flex> */}
                 <Description fontSize={10}>
                   {dayjs(item?.createdAt).format('DD-MM-YYYY')}
                 </Description>
-                {/* <Flex
-                  style={styles.external_view_conatiner}
-                  ml={10}
-                  justifyContent="center"
-                  alignItems="center">
-                  <Regular fontSize={10} color={colors.icons}>
-                    External
-                  </Regular>
-                </Flex> */}
+              </Flex>
+            </Row>
+            <SeparatorView mtb={10} height={0.5} />
+            <Flex>
+              <Row
+                justifyContent="space-between"
+                alignItems="center
+        ">
+                <Flex>
+                  <Row style={styles.row_gap} alignItems="center">
+                    {item?.payment_method == 'cash'
+                      ? icons.gbpCurrency(colors.green, 14)
+                      : item?.payment_method == 'account'
+                      ? icons.accountDeposit(colors.secondary, 14)
+                      : icons.cheque(colors.yelow, 14)}
+                    <Regular
+                      fontFamily="B"
+                      fontSize={10}
+                      color={
+                        item?.payment_method == 'cash'
+                          ? colors.green
+                          : item?.payment_method == 'account'
+                          ? colors.secondary
+                          : colors.yelow
+                      }>
+                      {item?.payment_method == 'cash'
+                        ? 'Cash'
+                        : item?.payment_method == 'account'
+                        ? 'Account'
+                        : 'Cheque'}
+                    </Regular>
+                  </Row>
+                </Flex>
+
+                {icons.right(colors.icons, 16)}
               </Row>
             </Flex>
-
-            <Flex flex={1} justifyContent="center" alignItems="flex-end">
-              <Title>£{item?.amount}.00</Title>
-              <Flex
-                mt={3}
-                style={styles.paid_btn_wrapper}
-                justifyContent="center"
-                alignItems="center">
-                <Regular color="#3DA95B">Paid</Regular>
-              </Flex>
-            </Flex>
-          </Row>
-          <SeparatorView mtb={10} height={0.3} />
-          <Flex>
-            <Row
-              justifyContent="space-between"
-              alignItems="center
-        ">
-              <Flex>
-                <Row style={styles.row_gap} alignItems="center">
-                  {item?.payment_method == 'cash'
-                    ? icons.gbpCurrency(colors.green, 16)
-                    : item?.payment_method == 'account'
-                    ? icons.accountDeposit(colors.secondary, 16)
-                    : icons.cheque(colors.yelow, 16)}
-                  <Regular
-                    fontFamily="B"
-                    color={
-                      item?.payment_method == 'cash'
-                        ? colors.green
-                        : item?.payment_method == 'account'
-                        ? colors.secondary
-                        : colors.yelow
-                    }>
-                    {item?.payment_method == 'cash'
-                      ? 'Cash'
-                      : item?.payment_method == 'account'
-                      ? 'Account'
-                      : 'Cheque'}
-                  </Regular>
-                </Row>
-              </Flex>
-
-              {icons.right(colors.icons, 16)}
-            </Row>
           </Flex>
         </Flex>
       </TouchableOpacity>
     );
   };
 
+  const filtersView = () => {
+    // if (!filters.startDate || !filters.endDate) return null;
+    if (!filters.filterActive) return null;
+    return (
+      <Row alignItems="center" marginTop={10}>
+        <Regular>Filtered by: </Regular>
+        <MyChip
+          // title={
+          //   filters?.filterType?.title
+          //     ? filters.filterType.title
+          //     : filters?.startDate && filters?.endDate
+          //     ? `${dayjs(filters.startDate).format('MMM DD, YYYY')} - ${dayjs(
+          //         filters.endDate,
+          //       ).format('MMM DD, YYYY')}`
+          //     : ''
+          // }
+          title={
+            filters?.filterType?.title && filters?.startDate
+              ? `${filters?.filterType?.title} ${dayjs(
+                  filters.startDate,
+                ).format('MMM DD, YYYY')} - ${dayjs(filters.endDate).format(
+                  'MMM DD, YYYY',
+                )}`
+              : filters?.filterType?.title && !filters?.startDate
+              ? filters.filterType.title
+              : `${dayjs(filters.startDate).format('MMM DD, YYYY')} - ${dayjs(
+                  filters.endDate,
+                ).format('MMM DD, YYYY')}`
+          }
+          onPress={removeFilter}
+        />
+      </Row>
+    );
+  };
+
   const ammenList = (Id, newPayout) => {
     try {
       console.log(Id, newPayout);
-      if (tab == 0 && newPayout?.driver_info?.driver_type == 'external') {
-        setTab(1);
-        return;
-      }
-      if (tab == 1 && newPayout?.driver_info?.driver_type == 'internal') {
-        setTab(0);
-        return;
-      }
+      // if (tab == 0 && newPayout?.driver_info?.driver_type == 'external') {
+      //   setTab(1);
+      //   return;
+      // }
+      // if (tab == 1 && newPayout?.driver_info?.driver_type == 'internal') {
+      //   setTab(0);
+      //   return;
+      // }
       let index = payoutList.findIndex(el => el._id == Id);
       if (index != -1) {
         if (newPayout) {
@@ -271,11 +270,120 @@ const Payouts = ({navigation}) => {
       console.log(error, 'ammenList error');
     }
   };
+
+  const callBackFilter = value => {
+    console.log(value, 'call back___');
+    setFilters({
+      startDate: value.startDate,
+      endDate: value.endDate,
+      filterType: value.type,
+      filterActive: !!(value.startDate || value.endDate || value.type),
+    });
+    pagingRef.current.page = 0;
+    pagingRef.current.canLoadMore = false;
+    setPayoutList([]);
+    setLoaders({
+      overall: true,
+      pagination: false,
+      refresh: false,
+      searching: false,
+    });
+    getPayoutList(value);
+  };
+
+  const handleOptionSelect = opt => {
+    const {value} = opt;
+    ref_options?.current?.closeModal();
+    if (value == 'preview') {
+      previewThePdf();
+    } else if (value == 'download') {
+      downloadThePdfConfimration();
+    } else if (value == 'delete') {
+      deletePayoutConfirmation();
+    }
+  };
+
+  const previewThePdf = async payout => {
+    try {
+      setLoaders({
+        overall: true,
+        pagination: false,
+        refresh: false,
+        searching: false,
+      });
+      const resp = await CreatePdf(selectedPayout, true, true);
+      if (resp?.html) {
+        navigation.navigate(routes.prereviewPdf, {
+          title: 'PDF Preview',
+          url: resp.html,
+        });
+      }
+    } catch (error) {
+      console.log(error, 'error in previewThePdf');
+    }
+    disableLoader();
+  };
+
+  const deletePayoutConfirmation = () => {
+    ref_confirm?.current?.show({
+      title: 'Delete Payout',
+      desc: 'Are you sure you want to delete the payout?',
+      onAgree: () => deletePayout(),
+    });
+  };
+
+  const deletePayout = async () => {
+    try {
+      setLoaders({
+        overall: true,
+        pagination: false,
+        refresh: false,
+        searching: false,
+      });
+      const res = await DELETE_PAYOUT({navigation, id: selectedPayout._id});
+      console.log(res);
+      if (res.code == 200) {
+        ammenList?.(selectedPayout._id);
+      }
+    } finally {
+      disableLoader();
+    }
+  };
+
+  const downloadThePdfConfimration = () => {
+    console.log(ref_confirm?.current);
+    ref_confirm?.current?.show({
+      title: 'Download PDF',
+      desc: 'Are you sure you want to download the PDF?',
+      onAgree: () => downloadThePdf(),
+    });
+  };
+  const downloadThePdf = async () => {
+    try {
+      setLoaders({
+        overall: true,
+        pagination: false,
+        refresh: false,
+        searching: false,
+      });
+      const resp = await CreatePdf(selectedPayout, false, true);
+
+      if (resp?.filePath) {
+        downloadFile(resp);
+      }
+    } catch (error) {
+      console.log(error, 'error in downloadThePdf');
+    } finally {
+      disableLoader();
+    }
+  };
+
   const disableLoader = () => {
     setLoaders({
       overall: false,
       pagination: false,
       refresh: false,
+      searching: false,
     });
   };
 
@@ -286,6 +394,7 @@ const Payouts = ({navigation}) => {
       overall: false,
       pagination: false,
       refresh: true,
+      searching: false,
     });
     getPayoutList();
   };
@@ -297,17 +406,33 @@ const Payouts = ({navigation}) => {
         overall: false,
         pagination: true,
         refresh: false,
+        searching: false,
       });
       getPayoutList();
     }
   };
 
-  const getPayoutList = async () => {
+  const getPayoutList = async value => {
+    console.log(filters);
     try {
+      let start_date = undefined;
+      let end_date = undefined;
+      if (!!value?.startDate) {
+        start_date = dayjs(value.startDate).format('YYYY-MM-DD');
+        end_date = dayjs(value.endDate).format('YYYY-MM-DD');
+      }
+
       const res = await PAYOUT_LIST({
         navigation,
         page: pagingRef.current.page,
-        driver_type: tab == 0 ? 'internal' : 'external',
+        data: {
+          start_date,
+          end_date,
+          search: searchText,
+          driver_type:
+            value?.type?.value == 'all' ? undefined : value?.type?.value,
+          // value?.type?.value,
+        },
       });
       if (res.code == 200) {
         setPayoutList(
@@ -325,17 +450,23 @@ const Payouts = ({navigation}) => {
         } else {
           pagingRef.current.canLoadMore = false;
         }
-        disableLoader();
       } else {
-        disableLoader();
         showErrorToast(res.message);
       }
+    } catch (e) {
+      console.log(e, 'Api err');
     } finally {
       disableLoader();
     }
   };
 
-  useEffect(() => {
+  const removeFilter = () => {
+    setFilters({
+      startDate: '',
+      endDate: '',
+      filterType: '',
+      filterActive: false,
+    });
     pagingRef.current.page = 0;
     pagingRef.current.canLoadMore = false;
     setPayoutList([]);
@@ -343,21 +474,84 @@ const Payouts = ({navigation}) => {
       overall: true,
       pagination: false,
       refresh: false,
+      searching: false,
     });
     getPayoutList();
-  }, [tab]);
+  };
+
+  const callApi = () => {
+    console.log('call api');
+    pagingRef.current.page = 0;
+    pagingRef.current.canLoadMore = false;
+    setLoaders({
+      searching: true,
+      pagination: false,
+      refresh: false,
+      overall: false,
+    });
+    getPayoutList();
+  };
+
+  // useEffect(() => {
+  //   console.log(route?.params?.values, 'route params value___');
+  //   setFilters({
+  //     startDate: route?.params?.startDate,
+  //     endDate: route?.params?.endDate,
+  //     filterType: route?.params?.type,
+  //   });
+  // }, [route?.params?.values]);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    debounce(() => {
+      callApi(true);
+    }, 500);
+  }, [searchText]);
+
+  useEffect(() => {
+    console.log('main effect');
+    try {
+      pagingRef.current.page = 0;
+      pagingRef.current.canLoadMore = false;
+      setPayoutList([]);
+      setLoaders({
+        overall: true,
+        pagination: false,
+        refresh: false,
+        searching: false,
+      });
+      getPayoutList();
+    } catch (err) {
+      console.log(err, 'err___');
+    }
+  }, []);
   return (
     <RootView>
-      <MyHeader title="Payouts" />
+      <MyHeader
+        title="Payouts"
+        filterView={true}
+        onFilterPress={() =>
+          navigation.navigate(routes.jobFilter, {
+            callBackFilter,
+            filterData: filters,
+            from: 'payout',
+          })
+        }
+      />
 
+      {filtersView()}
+      {__header()}
       <Flex flex={1}>
         <FlatList
           data={payoutList}
           keyExtractor={item => item?._id}
+          // ListHeaderComponent={__header()}
           onEndReached={onEndReached}
-          ListHeaderComponent={__header()}
           renderItem={__renderItem}
-          contentContainerStyle={{paddingBottom: 60}}
+          // contentContainerStyle={{paddingBottom: 0}}
           showsVerticalScrollIndicator={false}
           ListEmptyComponent={!loaders?.overall && <EmptyView />}
           refreshControl={
@@ -380,6 +574,8 @@ const Payouts = ({navigation}) => {
         title={'Add Payout'}
       />
       <MyLoader enable={loaders.overall} />
+      <OptionModal ref={ref_options} onSelect={handleOptionSelect} />
+      <ConfirmationModal ref={ref_confirm} />
     </RootView>
   );
 };
@@ -394,14 +590,15 @@ const styles = StyleSheet.create({
   },
   payout_view_container: {
     // elevation: 3,
-    marginTop: 10,
+    // marginTop: 10,
+    marginBottom: 10,
   },
   payout_view_wrapper: {
     borderRadius: 8,
-    padding: 10,
     backgroundColor: colors.white,
     borderWidth: 0.3,
     borderColor: colors.inputBorder,
+    padding: 10,
   },
   row_gap: {
     gap: 10,
@@ -412,8 +609,16 @@ const styles = StyleSheet.create({
     backgroundColor: colors.lighGreen,
   },
   external_view_conatiner: {
-    width: 50,
+    width: 55,
+    height: 18,
     borderRadius: 50 / 2,
     backgroundColor: '#F3F4F6',
+  },
+  threeDots_wrapper: {
+    width: 25,
+    height: 20,
+    justifyContent: 'center',
+    alignItems: 'center',
+    // borderWidth: 1,
   },
 });

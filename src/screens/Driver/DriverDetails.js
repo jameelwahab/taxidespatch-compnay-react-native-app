@@ -610,15 +610,14 @@ const earnings = [
     icon: icons.totalEarning,
   },
   {
-    title: 'Remaining',
-    // valueKey: '£110.00',
-    valueKey: 'remaining',
-    icon: icons.remainingEarning,
-  },
-  {
     title: 'Total paid',
     valueKey: 'total_paid',
     icon: icons.totalPaid,
+  },
+  {
+    title: 'Remaining',
+    valueKey: 'remaining',
+    icon: icons.remainingEarning,
   },
 ];
 

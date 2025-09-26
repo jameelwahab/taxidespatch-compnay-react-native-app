@@ -36,7 +36,6 @@ import FastImage from 'react-native-fast-image';
 
 const PayoutDetail = ({navigation, route}) => {
   const {payoutId, paramsPayout, callBack} = route?.params;
-  console.log(payoutId, paramsPayout, 'id______');
   const ref_options = useRef();
   const ref_confirm = useRef();
   const [loader, setLoader] = useState(false);
@@ -100,7 +99,7 @@ const PayoutDetail = ({navigation, route}) => {
               </Flex>
             </Flex>
           </Row>
-          <SeparatorView mtb={10} />
+          {/* <SeparatorView mtb={10} />
           <Flex mt={5}>
             <Row
               justifyContent="space-between"
@@ -132,7 +131,7 @@ const PayoutDetail = ({navigation, route}) => {
                 £{payout?.driver_info?.total_paid}.00
               </Regular>
             </Row>
-          </Flex>
+          </Flex> */}
         </Flex>
       </Flex>
     );
@@ -186,7 +185,7 @@ const PayoutDetail = ({navigation, route}) => {
       <Flex mt={20}>
         <Title>Receipt</Title>
         <Flex mt={5} style={styles.driver_view_container}>
-          <Pressable>
+          <Pressable onPress={() => setImageZoomerVisible(true)}>
             <View style={styles.receipt_container}>
               <MyImage
                 source={{uri: bucketUrl + payout.attachments[0]}}
@@ -229,6 +228,19 @@ const PayoutDetail = ({navigation, route}) => {
               Amount
             </Regular>
             <Regular fontFamily="B">£{payout?.amount}.00</Regular>
+          </Row>
+          <SeparatorView mtb={7} />
+          <Row justifyContent="space-between" alignItems="center">
+            <Regular fontFamily="S" color={colors.icons}>
+              Payment Type
+            </Regular>
+            <Regular fontFamily="B">
+              {paramsPayout?.payment_method == 'cash'
+                ? 'Cash'
+                : paramsPayout?.payment_method == 'account'
+                ? 'Account'
+                : 'Cheque'}
+            </Regular>
           </Row>
           <SeparatorView mtb={7} />
           <Row justifyContent="space-between" alignItems="center">
@@ -348,20 +360,21 @@ const PayoutDetail = ({navigation, route}) => {
       />
       <ScrollView
         style={styles.container}
-        contentContainerStyle={{paddingBottom: 20}}>
+        contentContainerStyle={{paddingBottom: 20}}
+        showsVerticalScrollIndicator={false}>
         <Flex flex={1}>
           {payoutAmountView()}
           {driverView()}
-          {paymentMethodView()}
+          {transactionDetrailView()}
+          {/* {paymentMethodView()} */}
           {!!payout.note && noteView()}
           {isArray(payout?.attachments) && receiptView()}
-          {transactionDetrailView()}
         </Flex>
       </ScrollView>
 
       <ImageZoomer
         visible={imageZoomerVisible}
-        url={require('../../../assets/images/profileImg.jpeg')}
+        url={payout?.attachments[0]}
         closeModal={() => setImageZoomerVisible(false)}
       />
       <MyLoader enable={loader} />

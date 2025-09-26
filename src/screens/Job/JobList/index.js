@@ -177,7 +177,6 @@ const JobList = ({navigation, route}) => {
   };
 
   useEffect(() => {
-    console.log('FROM USEEFFECT');
     pagingRef.current.page = 0;
     pagingRef.current.canLoadMore = false;
     setLoaders({overall: true, pagination: false, refresh: false});

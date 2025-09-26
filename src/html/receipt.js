@@ -69,27 +69,6 @@ export const receiptHtml = payout => {
     </div>
 </div>
 
-        <div>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px;">
-                <span style="color: #6c757d;">Total Earnings Amount</span>
-                <span style="font-weight: 600; color: #15803d;">£ ${
-                  payout?.driver_info?.total_earnings
-                }</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px;">
-                <span style="color: #6c757d;">Remaining Amount</span>
-                <span style="font-weight: 600; color: #15803d;">£ ${
-                  payout?.driver_info?.remaining
-                }</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; font-size: 14px;">
-                <span style="color: #6c757d;">Total Paid</span>
-                <span style="font-weight: 600; color: #15803d;">£ ${
-                  payout?.driver_info?.total_paid
-                }</span>
-            </div>
-        </div>
-
         <h2 style="font-size: 16px; color: #333; margin-top: 30px; margin-bottom: 15px; font-weight: bold; border-bottom: 1px solid #eee; padding-bottom: 10px;">Transaction Details</h2>
         <div style="background-color: #f8f9fa; padding: 0 15px; border-radius: 8px;">
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #e5e7eb;">
@@ -99,7 +78,7 @@ export const receiptHtml = payout => {
                 }</span>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #e5e7eb;">
-                <span style="color: #6c757d; font-size: 14px;">Date & Time:</span>
+                <span style="color: #6c757d; font-size: 14px;">Date:</span>
                 <span style="font-weight: 600; color: #333; font-size: 14px;">${dayjs(
                   payout?.createdAt,
                 ).format('DD-MM-YYYY')}</span>
@@ -110,19 +89,21 @@ export const receiptHtml = payout => {
                   payout?.amount
                 }.00</span>
             </div>
+             <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #e5e7eb;">
+                <span style="color: #6c757d; font-size: 14px;">Payment Type</span>
+                <span style="font-weight:600; color:#333; font-size:14px; text-transform:capitalize;">
+                  ${
+                    payout?.payment_method == 'check'
+                      ? 'cheque'
+                      : payout?.payment_method
+                  }
+                  </span>
+
+            </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0;">
                 <span style="color: #6c757d; font-size: 14px;">Status</span>
                 <span style="background-color: #D1FAE5; color: #065F46; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">Paid</span>
             </div>
-        </div>
-        
-        <h2 style="font-size: 16px; color: #333; margin-top: 30px; margin-bottom: 15px; font-weight: bold; border-bottom: 1px solid #eee; padding-bottom: 10px;">Payment Method</h2>
-        <div style="background-color: #f8f9fa; padding: 12px; border-radius: 8px;">
-            <p style="font-weight: 600; color: #15803d; font-size: 14px; margin:0; text-transform: capitalize;">${
-              payout?.payment_method == 'check'
-                ? 'cheque'
-                : payout?.payment_method
-            }</p>
         </div>
 
        ${

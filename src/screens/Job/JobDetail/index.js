@@ -972,7 +972,7 @@ const JobDetail = ({navigation, route}) => {
 
               <Row marginTop={5}>
                 <Flex flex={1}>
-                  {detailView(icons.pound, 'Payment', job?.payment_method)}
+                  {detailView(icons.pound, 'Payment Type', job?.payment_method)}
                 </Flex>
                 {/* <Flex flex={1}>{paymentStatusView()}</Flex> */}
               </Row>

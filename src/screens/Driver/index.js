@@ -221,20 +221,7 @@ const Driver = ({navigation}) => {
               <Description fontFamily="B" color={colors.border}>
                 Total Earnings:
               </Description>
-              <Description fontFamily="B" color={colors.green}>
-                £ {item?.total_earnings}
-              </Description>
-            </Row>
-            <Row
-              justifyContent="space-between"
-              marginTop={5}
-              alignItems="center">
-              <Description fontFamily="B" color={colors.border}>
-                Remaining:
-              </Description>
-              <Description fontFamily="B" color={colors.yelow}>
-                {/*  110 */}£ {item?.remaining}
-              </Description>
+              <Description fontFamily="B">£ {item?.total_earnings}</Description>
             </Row>
             <Row
               justifyContent="space-between"
@@ -243,8 +230,17 @@ const Driver = ({navigation}) => {
               <Description fontFamily="B" color={colors.border}>
                 Total Paid:
               </Description>
-              <Description fontFamily="B" color={colors.green}>
-                £ {item?.total_paid}
+              <Description fontFamily="B">£ {item?.total_paid}</Description>
+            </Row>
+            <Row
+              justifyContent="space-between"
+              marginTop={5}
+              alignItems="center">
+              <Description fontFamily="B" color={colors.border}>
+                Remaining:
+              </Description>
+              <Description fontFamily="B">
+                {/*  110 */}£ {item?.remaining}
               </Description>
             </Row>
           </Flex>

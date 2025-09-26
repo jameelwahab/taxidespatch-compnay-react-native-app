@@ -70,7 +70,7 @@ export const optionList = [
     title: 'Complete',
     icon: () => icons.check(colors.icon),
     value: 'complete',
-    onShow: ['live'],
+    onShow: ['assigned', 'live'],
     forExternalDriver: true,
     forInternalDriver: true,
   },
@@ -150,5 +150,50 @@ export const receiptOptionList = [
     title: 'Delete',
     icon: () => icons.trashFilled(colors.icon, 25),
     value: 'delete',
+  },
+];
+
+export const jobPaymentOptionList = [
+  {
+    title: 'Cash',
+    value: 'cash',
+  },
+  {
+    title: 'Account',
+    value: 'account',
+  },
+  {
+    title: 'Card',
+    value: 'card',
+  },
+];
+
+export const payoutPaymentOptionList = [
+  {
+    title: 'Cash',
+    value: 'cash',
+  },
+  {
+    title: 'Account',
+    value: 'account',
+  },
+  {
+    title: 'Cheque Deposit',
+    value: 'check',
+  },
+];
+
+export const payoutTypeList = [
+  // {
+  //   title: 'All Drivers',
+  //   value: 'all',
+  // },
+  {
+    title: 'Internal Drivers',
+    value: 'internal',
+  },
+  {
+    title: 'External Drivers',
+    value: 'external',
   },
 ];

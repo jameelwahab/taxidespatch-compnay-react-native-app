@@ -30,6 +30,8 @@ import {__styles} from './__styles';
 import ConfirmationModal from '../../../components/ConfirmationModal';
 import useBackHandler from '../../../hooks/useBackHandler';
 import _ from 'lodash';
+import SelectPaymentOption from '../../../components/SelectPaymentOption';
+import {jobPaymentOptionList} from '../../../utils/constant';
 
 const JobAdd = ({navigation, route}) => {
   const job = route?.params?.job;
@@ -275,92 +277,13 @@ const JobAdd = ({navigation, route}) => {
           errorMessage={errors?.referenceName}
           showError={touched?.referenceName && errors?.referenceName}
         />
-        <View style={{marginTop: 10}}>
-          <Regular fontFamily="B">Payment option</Regular>
 
-          <Row alignItems="center">
-            <Flex flex={1}>
-              <Pressable
-                hitSlop={{left: 10, right: 10, top: 10, bottom: 10}}
-                onPress={() => setFieldValue('paymentOption', 'cash')}
-                style={{marginTop: 10, alignSelf: 'flex-start'}}>
-                <Row alignItems="center">
-                  <View
-                    style={{
-                      width: 5,
-                      height: 5,
-                      padding: 4,
-                      backgroundColor: colors.white,
-                      borderWidth: 5,
-                      borderColor:
-                        values?.paymentOption == 'cash'
-                          ? colors.primary
-                          : colors.border + '70',
-                      borderRadius: 50,
-                    }}
-                  />
-                  <Regular fontSize={15} style={{marginLeft: 5}}>
-                    Cash
-                  </Regular>
-                </Row>
-              </Pressable>
-            </Flex>
-
-            <Flex flex={1}>
-              <Pressable
-                hitSlop={{left: 10, right: 10, top: 10, bottom: 10}}
-                onPress={() => setFieldValue('paymentOption', 'account')}
-                style={{marginTop: 10, alignSelf: 'flex-start'}}>
-                <Row alignItems="center">
-                  <View
-                    style={{
-                      width: 5,
-                      height: 5,
-                      padding: 4,
-                      backgroundColor: colors.white,
-                      borderWidth: 5,
-                      borderColor:
-                        values?.paymentOption == 'account'
-                          ? colors.primary
-                          : colors.border + '70',
-                      borderRadius: 50,
-                    }}
-                  />
-                  <Regular fontSize={15} style={{marginLeft: 5}}>
-                    Account
-                  </Regular>
-                </Row>
-              </Pressable>
-            </Flex>
-
-            <Flex flex={1}>
-              <Pressable
-                hitSlop={{left: 10, right: 10, top: 10, bottom: 10}}
-                onPress={() => setFieldValue('paymentOption', 'card')}
-                style={{marginTop: 10, alignSelf: 'flex-start'}}>
-                <Row alignItems="center">
-                  <View
-                    style={{
-                      width: 5,
-                      height: 5,
-                      padding: 4,
-                      backgroundColor: colors.white,
-                      borderWidth: 5,
-                      borderColor:
-                        values?.paymentOption == 'card'
-                          ? colors.primary
-                          : colors.border + '70',
-                      borderRadius: 50,
-                    }}
-                  />
-                  <Regular fontSize={15} style={{marginLeft: 5}}>
-                    Card
-                  </Regular>
-                </Row>
-              </Pressable>
-            </Flex>
-          </Row>
-        </View>
+        <SelectPaymentOption
+          title="Payment Type"
+          list={jobPaymentOptionList}
+          activeValue={values.paymentOption}
+          onOptionSelect={val => setFieldValue('paymentOption', val)}
+        />
 
         <Flex mt={15}>
           <Row alignItems="baseline">

@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import React, {useState, useRef} from 'react';
 import {colors, fonts, icons} from '../utils';
-import {Flex} from '../UIComponents/FlexViews';
+import {Flex, Row} from '../UIComponents/FlexViews';
 import {Description, Regular, Title} from './Typography';
 
 const MyInputs = ({
@@ -33,6 +33,8 @@ const MyInputs = ({
   lableSporter,
   showDisabled = false,
   keywordsList = [],
+  capitalize = false,
+  labelRightView,
   // handlePress,
 }) => {
   const [showPassword, setShowPassword] = useState(false);
@@ -70,72 +72,95 @@ const MyInputs = ({
     }, 0);
   };
 
+  const myInputView = () => {
+    return (
+      <View
+        style={[
+          !enabled && showDisabled
+            ? __styles.text_input_view_disabled
+            : __styles.text_input_view,
+          multiline ? {height: 100} : {height: 45},
+          style,
+        ]}>
+        {leftIcon?.()}
+        {/* <Pressable style={{flex: 1}} onPress={handlePress}> */}
+        <Flex flex={1}>
+          <TextInput
+            ref={inputRef}
+            style={[__styles.text_input, {paddingLeft: !!leftIcon ? 10 : 0}]}
+            onBlur={handleBlur}
+            editable={enabled}
+            value={value}
+            autoComplete="off"
+            cursorColor={colors.primary}
+            selectionColor={
+              Platform.OS == 'ios' ? colors.primary : colors.primary + '44'
+            }
+            autoCapitalize={isEmail ? 'none' : 'sentences'}
+            autoCorrect={false}
+            placeholderTextColor={colors.inputPlaceholder}
+            placeholder={placeholder}
+            allowFontScaling={false}
+            autoFocus={autoFocus}
+            onChangeText={handleChange}
+            textAlignVertical={multiline ? 'top' : undefined}
+            keyboardType={
+              isNumber ? 'decimal-pad' : isEmail ? 'email-address' : 'default'
+            }
+            secureTextEntry={isPassword ? !showPassword : false}
+            numberOfLines={numberOfLines}
+            multiline={multiline}
+            selection={selection}
+            onSelectionChange={e => setSelection(e.nativeEvent.selection)}
+          />
+        </Flex>
+        {/* </Pressable> */}
+
+        {isPassword ? (
+          <TouchableOpacity
+            onPress={() => setShowPassword(val => !val)}
+            hitSlop={{left: 10, bottom: 10, top: 10, right: 10}}
+            style={__styles.eyeButton}>
+            {showPassword
+              ? icons.eyeOpen(colors.icon, 18)
+              : icons.eyeClose(colors.icon, 18)}
+          </TouchableOpacity>
+        ) : rightIcon ? (
+          rightIcon()
+        ) : null}
+      </View>
+    );
+  };
+
   const textInputView = () => {
     return (
       <View style={[{marginTop: 10}, style]}>
-        {label && (
-          <Regular fontFamily="B" style={{marginVertical: !lableSporter && 5}}>
-            {label}
-          </Regular>
-        )}
-        {lableSporter && (
-          <Description style={{marginBottom: 5}}>{lableSporter}</Description>
-        )}
-        <View
-          style={[
-            !enabled && showDisabled
-              ? __styles.text_input_view_disabled
-              : __styles.text_input_view,
-            multiline ? {height: 100} : {height: 45},
-            style,
-          ]}>
-          {leftIcon?.()}
-          {/* <Pressable style={{flex: 1}} onPress={handlePress}> */}
+        <Row alignItems="center">
           <Flex flex={1}>
-            <TextInput
-              ref={inputRef}
-              style={[__styles.text_input, {paddingLeft: !!leftIcon ? 10 : 0}]}
-              onBlur={handleBlur}
-              editable={enabled}
-              value={value}
-              autoComplete="off"
-              cursorColor={colors.primary}
-              selectionColor={
-                Platform.OS == 'ios' ? colors.primary : colors.primary + '44'
-              }
-              autoCapitalize={isEmail ? 'none' : 'sentences'}
-              autoCorrect={false}
-              placeholderTextColor={colors.inputPlaceholder}
-              placeholder={placeholder}
-              allowFontScaling={false}
-              autoFocus={autoFocus}
-              onChangeText={handleChange}
-              textAlignVertical={multiline ? 'top' : undefined}
-              keyboardType={
-                isNumber ? 'decimal-pad' : isEmail ? 'email-address' : 'default'
-              }
-              secureTextEntry={isPassword ? !showPassword : false}
-              numberOfLines={numberOfLines}
-              multiline={multiline}
-              selection={selection}
-              onSelectionChange={e => setSelection(e.nativeEvent.selection)}
-            />
+            {label && (
+              <Regular
+                fontFamily="B"
+                style={{marginVertical: !lableSporter && 5}}>
+                {label}
+              </Regular>
+            )}
+            {lableSporter && (
+              <Description style={{marginBottom: 5}}>
+                {lableSporter}
+              </Description>
+            )}
           </Flex>
-          {/* </Pressable> */}
+          {labelRightView?.()}
+        </Row>
 
-          {isPassword ? (
-            <TouchableOpacity
-              onPress={() => setShowPassword(val => !val)}
-              hitSlop={{left: 10, bottom: 10, top: 10, right: 10}}
-              style={__styles.eyeButton}>
-              {showPassword
-                ? icons.eyeOpen(colors.icon, 18)
-                : icons.eyeClose(colors.icon, 18)}
-            </TouchableOpacity>
-          ) : rightIcon ? (
-            rightIcon()
-          ) : null}
-        </View>
+        {!!onPress ? (
+          <Pressable onPress={onPress}>
+            <View pointerEvents="none">{myInputView()}</View>
+          </Pressable>
+        ) : (
+          myInputView()
+        )}
+
         {keywordsView()}
         {showError && (
           <Description
@@ -150,15 +175,7 @@ const MyInputs = ({
     );
   };
 
-  if (onPress) {
-    return (
-      <Pressable onPress={onPress}>
-        <View pointerEvents="none">{textInputView()}</View>
-      </Pressable>
-    );
-  } else {
-    return <>{textInputView()}</>;
-  }
+  return <>{textInputView()}</>;
 };
 
 export default MyInputs;

@@ -8,14 +8,12 @@ export const ADD_PAYOUT = ({navigation, data}) =>
     postData: data,
   });
 
-export const PAYOUT_LIST = ({navigation, page, driver_type}) =>
+export const PAYOUT_LIST = ({navigation, page, data}) =>
   invokeApi({
     path: `api/payout/list_payout?page=${page}&limit=10`,
     method: 'POST',
     navigation,
-    postData: {
-      driver_type,
-    },
+    postData: data,
   });
 
 export const PAYOUT_DETAIL = ({navigation, id}) =>

@@ -220,14 +220,14 @@ const ExternalDriverDetail = ({navigation, route}) => {
             value: driver?.total_earnings,
           })}
           {driverStatView({
-            icon: icons.remainingEarning,
-            title: 'Remaining',
-            value: driver?.remaining,
-          })}
-          {driverStatView({
             icon: icons.totalPaid,
             title: 'Total paid',
             value: driver?.total_paid,
+          })}
+          {driverStatView({
+            icon: icons.remainingEarning,
+            title: 'Remaining',
+            value: driver?.remaining,
           })}
         </MyKeyboardAvoidingView>
       </Flex>

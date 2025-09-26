@@ -153,6 +153,12 @@ export const icons = {
       style={{width: size, height: size, tintColor: color}}
     />
   ),
+  managePayout: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/return.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
 
   lock: (color = colors.icon, size = 20) => (
     <Feather name="lock" size={size} color={color} />

@@ -22,6 +22,8 @@ import {useFormik} from 'formik';
 import * as Yup from 'yup';
 import {UPLOAD_MULTIPLE_IMAGE} from '../../../DAL';
 import {ADD_PAYOUT} from '../../../DAL/payouts';
+import SelectPaymentOption from '../../../components/SelectPaymentOption';
+import {payoutPaymentOptionList} from '../../../utils/constant';
 
 const AddPayout = ({navigation, route}) => {
   const {callBack} = route?.params;
@@ -177,8 +179,16 @@ const AddPayout = ({navigation, route}) => {
             <Regular fontFamily="S" color={colors.icons}>
               Total Earnings Amount
             </Regular>
-            <Regular color={colors.green} fontFamily="B">
-              £ {driver?.total_earnings ? driver?.total_earnings : '00'}
+            <Regular fontFamily="B">
+              £{driver?.total_earnings ? driver?.total_earnings : '00'}
+            </Regular>
+          </Row>
+          <Row justifyContent="space-between" alignItems="center">
+            <Regular fontFamily="S" color={colors.icons}>
+              Total Paid
+            </Regular>
+            <Regular fontFamily="B">
+              £{driver?.total_paid ? driver?.total_paid : '00'}
             </Regular>
           </Row>
           <Row
@@ -188,16 +198,8 @@ const AddPayout = ({navigation, route}) => {
             <Regular fontFamily="S" color={colors.icons}>
               Remaining Amount
             </Regular>
-            <Regular color={colors.yelow} fontFamily="B">
-              £ {driver?.remaining ? driver?.remaining : '00'}
-            </Regular>
-          </Row>
-          <Row justifyContent="space-between" alignItems="center">
-            <Regular fontFamily="S" color={colors.icons}>
-              Total Paid
-            </Regular>
-            <Regular color={colors.green} fontFamily="B">
-              £ {driver?.total_paid ? driver?.total_paid : '00'}
+            <Regular fontFamily="B">
+              £{driver?.remaining ? driver?.remaining : '00'}
             </Regular>
           </Row>
         </Flex>
@@ -247,91 +249,12 @@ const AddPayout = ({navigation, route}) => {
           errorMessage={errors?.amountToPay}
         />
 
-        <Flex mt={15}>
-          <Regular fontFamily="B">Payment Method</Regular>
-          <Row alignItems="center">
-            <Flex flex={1}>
-              <Pressable
-                hitSlop={{left: 8, right: 8, top: 8, bottom: 8}}
-                onPress={() => setFieldValue('paymentOption', 'cash')}
-                style={{marginTop: 10, alignSelf: 'flex-start'}}>
-                <Row alignItems="center">
-                  <View
-                    style={{
-                      width: 5,
-                      height: 5,
-                      padding: 4,
-                      backgroundColor: colors.white,
-                      borderWidth: 5,
-                      borderColor:
-                        values?.paymentOption == 'cash'
-                          ? colors.primary
-                          : colors.border + '70',
-                      borderRadius: 50,
-                    }}
-                  />
-                  <Regular fontSize={12} style={{marginLeft: 5}}>
-                    Cash
-                  </Regular>
-                </Row>
-              </Pressable>
-            </Flex>
-
-            <Flex flex={1}>
-              <Pressable
-                hitSlop={{left: 8, right: 8, top: 8, bottom: 8}}
-                onPress={() => setFieldValue('paymentOption', 'account')}
-                style={{marginTop: 10, alignSelf: 'flex-start'}}>
-                <Row alignItems="center">
-                  <View
-                    style={{
-                      width: 5,
-                      height: 5,
-                      padding: 4,
-                      backgroundColor: colors.white,
-                      borderWidth: 5,
-                      borderColor:
-                        values?.paymentOption == 'account'
-                          ? colors.primary
-                          : colors.border + '70',
-                      borderRadius: 50,
-                    }}
-                  />
-                  <Regular fontSize={12} style={{marginLeft: 5}}>
-                    Account
-                  </Regular>
-                </Row>
-              </Pressable>
-            </Flex>
-
-            <Flex flex={1}>
-              <Pressable
-                hitSlop={{left: 8, right: 8, top: 8, bottom: 8}}
-                onPress={() => setFieldValue('paymentOption', 'check')}
-                style={{marginTop: 10, alignSelf: 'flex-start'}}>
-                <Row alignItems="center">
-                  <View
-                    style={{
-                      width: 5,
-                      height: 5,
-                      padding: 4,
-                      backgroundColor: colors.white,
-                      borderWidth: 5,
-                      borderColor:
-                        values?.paymentOption == 'check'
-                          ? colors.primary
-                          : colors.border + '70',
-                      borderRadius: 50,
-                    }}
-                  />
-                  <Regular fontSize={12} style={{marginLeft: 5}}>
-                    Cheque Deposit
-                  </Regular>
-                </Row>
-              </Pressable>
-            </Flex>
-          </Row>
-        </Flex>
+        <SelectPaymentOption
+          title="Payment Type"
+          list={payoutPaymentOptionList}
+          activeValue={values.paymentOption}
+          onOptionSelect={val => setFieldValue('paymentOption', val)}
+        />
 
         <MyInputs
           label="Note"
