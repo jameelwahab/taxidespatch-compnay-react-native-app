@@ -21,7 +21,9 @@ const PaymentStatusView = ({
         <TouchableOpacity
           style={styles.chose_btn_wrapper}
           onPress={handlePress}>
-          <Description color={colors.white}>Manage</Description>
+          <Description color={colors.white} style={{marginTop: '-1'}}>
+            Manage
+          </Description>
         </TouchableOpacity>
       )}
       {/* {pending && (

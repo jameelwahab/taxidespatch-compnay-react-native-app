@@ -212,7 +212,6 @@ const Dashboard = ({navigation}) => {
 
   const filterTheOptions = job => {
     let nlist = [...optionList];
-    console.log(job, 'job____');
     nlist = nlist.filter(x => x?.onShow?.includes(job?.job_status));
     return nlist;
   };

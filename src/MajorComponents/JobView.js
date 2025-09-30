@@ -51,6 +51,7 @@ const JobView = ({
   };
 
   const selectDriverView = () => {
+    // if (item?.job_status == 'cancelled') return null;
     return (
       <View
         style={{

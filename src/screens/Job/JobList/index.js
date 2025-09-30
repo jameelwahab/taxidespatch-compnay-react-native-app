@@ -93,24 +93,24 @@ const JobList = ({navigation, route}) => {
   };
 
   const paymentStatusUpdate = job => {
-    console.log(job, 'job_____');
     ref_paymentConfirmationModal?.current?.show({
-      title: 'Approve Job Cancellation',
-      desc: 'The driver canceled this job because the passenger was not present. Please choose whether to release the payment or cancel it.',
+      // title: 'Approve Job Cancellation',
+      title: 'Manage Payout',
+      desc: 'Driver canceled the job as passenger wasn’t present. Do you want to release or cancel the payout?',
+      job,
       onAction: action => updatePaymentStatus(action, job),
     });
   };
 
   const updatePaymentStatus = async (action, job) => {
-    console.log(action, job, '-------');
-    console.log(job._id);
+    console.log(action, 'action_____');
     try {
       setLoaders({overall: true, pagination: false, refresh: false});
 
       const res = await UPDATE_PAYMENT_STATUS({
         navigation,
         id: job?._id,
-        data: {payment_status: action},
+        data: {payment_status: action?.action},
       });
       if (res?.code == 200) {
         callback(res?.job?._id, res?.job);
@@ -314,6 +314,7 @@ const JobList = ({navigation, route}) => {
   };
 
   const getJobsList = async (hideFilter, date, tab) => {
+    console.log(selectedTab, 'selectedTab___');
     let start_date = undefined;
     let end_date = undefined;
 

@@ -27,14 +27,10 @@ import {payoutPaymentOptionList} from '../../../utils/constant';
 
 const AddPayout = ({navigation, route}) => {
   const {callBack} = route?.params;
-  console.log(callBack, 'callBack______');
   const [driver, setDriver] = useState({});
-  const [pendingAmount, setPendingAmount] = useState('');
-  const [driverEarning, setDriverEarning] = useState();
   const [loading, setLoading] = useState(false);
 
   const callBackForSetDriver = driv => {
-    console.log(driv);
     setDriver(driv);
     setFieldValue(
       'driverName',
@@ -81,7 +77,6 @@ const AddPayout = ({navigation, route}) => {
             data: dataObj,
           });
 
-          console.log(res, 'res_______');
           if (res.code == 200) {
             callBack?.(res?.payout?._id, res?.payout);
             navigation.goBack();
@@ -213,29 +208,45 @@ const AddPayout = ({navigation, route}) => {
       <MyKeyboardAvoidingView>
         {isObject(driver) && driverView()}
         {!isObject(driver) && (
-          <Flex mt={10}>
-            <Title fontSize={13} style={{marginBottom: '-5'}}>
-              Select Driver*
-            </Title>
-            <TouchableOpacity
-              activeOpacity={0.6}
-              onPress={() =>
-                navigation.navigate(routes.selectDriver, {
-                  vehicalCatId: '',
-                  callBackForSetDriver,
-                  from: 'payout',
-                })
-              }>
-              <MyInputs
-                placeholder="Select driver"
-                enabled={false}
-                rightIcon={() => icons.right(colors.icons, 16)}
-                value={values.driverName}
-                showError={touched?.driverName && errors?.driverName}
-                errorMessage={errors?.driverName}
-              />
-            </TouchableOpacity>
-          </Flex>
+          // <Flex mt={10}>
+          //   <Title fontSize={13} style={{marginBottom: '-5'}}>
+          //     Select Driver*
+          //   </Title>
+          //   <TouchableOpacity
+          //     activeOpacity={0.6}
+          //     onPress={() =>
+          //       navigation.navigate(routes.selectDriver, {
+          //         vehicalCatId: '',
+          //         callBackForSetDriver,
+          //         from: 'payout',
+          //       })
+          //     }>
+          //     <MyInputs
+          //       placeholder="Select driver"
+          //       enabled={false}
+          //       rightIcon={() => icons.right(colors.icons, 16)}
+          //       value={values.driverName}
+          //       showError={touched?.driverName && errors?.driverName}
+          //       errorMessage={errors?.driverName}
+          //     />
+          //   </TouchableOpacity>
+          // </Flex>
+          <MyInputs
+            label="Select Driver*"
+            placeholder="Select driver"
+            enabled={false}
+            onPress={() => {
+              navigation.navigate(routes.selectDriver, {
+                vehicalCatId: '',
+                callBackForSetDriver,
+                from: 'payout',
+              });
+            }}
+            rightIcon={() => icons.right(colors.icons, 16)}
+            value={values.driverName}
+            showError={touched?.driverName && errors?.driverName}
+            errorMessage={errors?.driverName}
+          />
         )}
 
         {isObject(driver) && driverEarningView()}

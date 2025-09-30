@@ -1,8 +1,9 @@
 import Geolocation from '@react-native-community/geolocation';
-import { PermissionsAndroid, Platform } from 'react-native';
-import { isLocationEnabled, promptForEnableLocationIfNeeded } from 'react-native-android-location-enabler';
-
-
+import {PermissionsAndroid, Platform} from 'react-native';
+import {
+  isLocationEnabled,
+  promptForEnableLocationIfNeeded,
+} from 'react-native-android-location-enabler';
 
 const getCurrentLocation = async () => {
   if (Platform.OS === 'android') {
@@ -10,8 +11,8 @@ const getCurrentLocation = async () => {
       PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
     );
     if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
-      return false
-    }else if(granted === PermissionsAndroid.RESULTS.GRANTED){
+      return false;
+    } else if (granted === PermissionsAndroid.RESULTS.GRANTED) {
       const isEnabled = await isLocationEnabled();
       if (!isEnabled) {
         await promptForEnableLocationIfNeeded();
@@ -22,13 +23,13 @@ const getCurrentLocation = async () => {
   return new Promise((resolve, reject) => {
     Geolocation.getCurrentPosition(
       position => {
-        resolve(position.coords)
+        resolve(position.coords);
       },
       error => {
-         console.log(error,"error getCurrentPosition")
-        reject(error)
+        console.log(error, 'error getCurrentPosition');
+        reject(error);
       },
-      { enableHighAccuracy: false, timeout: 10000, maximumAge: 10000 },
+      {enableHighAccuracy: false, timeout: 10000, maximumAge: 10000},
     );
   });
 };

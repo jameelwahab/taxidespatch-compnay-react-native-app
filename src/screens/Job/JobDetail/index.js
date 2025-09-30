@@ -188,14 +188,16 @@ const JobDetail = ({navigation, route}) => {
   const paymentStatusUpdate = () => {
     console.log('callBack_____');
     ref_paymentConfirmationModal?.current?.show({
-      title: 'Approve Job Cancellation',
-      desc: 'The driver canceled this job because the passenger was not present. Please choose whether to release the payment or cancel it.',
+      // title: 'Approve Job Cancellation',
+      title: 'Manage Payout',
+      desc: 'Driver canceled the job as passenger wasn’t present. Do you want to release or cancel the payout?',
+      job,
       onAction: action => updatePaymentStatus(action),
     });
   };
 
   const updatePaymentStatus = async action => {
-    console.log(action, job, '-------');
+    console.log(action, 'action_____');
     console.log(job._id);
     try {
       setLoader(true);
@@ -203,13 +205,15 @@ const JobDetail = ({navigation, route}) => {
       const res = await UPDATE_PAYMENT_STATUS({
         navigation,
         id: job?._id,
-        data: {payment_status: action},
+        data: {payment_status: action?.action},
       });
       if (res.code == 200) {
         getJobDetail();
       }
     } catch (err) {
       console.log(err);
+    } finally {
+      setLoader(false);
     }
   };
 

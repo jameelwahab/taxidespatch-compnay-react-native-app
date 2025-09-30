@@ -70,7 +70,7 @@ export const optionList = [
     title: 'Complete',
     icon: () => icons.check(colors.icon),
     value: 'complete',
-    onShow: ['assigned', 'live'],
+    onShow: ['assigned', 'live', 'pending', 'waiting'],
     forExternalDriver: true,
     forInternalDriver: true,
   },
@@ -184,10 +184,6 @@ export const payoutPaymentOptionList = [
 ];
 
 export const payoutTypeList = [
-  // {
-  //   title: 'All Drivers',
-  //   value: 'all',
-  // },
   {
     title: 'Internal Drivers',
     value: 'internal',

@@ -7,7 +7,7 @@ import {Regular} from './Typography';
 const SelectPaymentOption = ({title, list, activeValue, onOptionSelect}) => {
   const renderPaymentOptions = item => {
     return (
-      <Flex flex={1} key={item.value}>
+      <Flex key={item.value} flex={1}>
         <Pressable
           hitSlop={{left: 10, right: 10, top: 10, bottom: 10}}
           onPress={() => onOptionSelect(item.value)}
@@ -38,7 +38,7 @@ const SelectPaymentOption = ({title, list, activeValue, onOptionSelect}) => {
   return (
     <Flex mt={15}>
       <Regular fontFamily="B">{title}</Regular>
-      <Row alignItems="center">
+      <Row alignItems="center" flexWrap="wrap">
         {list.map(item => renderPaymentOptions(item))}
       </Row>
     </Flex>

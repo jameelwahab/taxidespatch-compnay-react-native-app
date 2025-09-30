@@ -261,7 +261,7 @@ const Payouts = ({navigation, route}) => {
         } else {
           payoutList.splice(index, 1);
         }
-        // driver array re-render
+        // payouts array re-render
         setPayoutList([...payoutList]);
       } else {
         setPayoutList([newPayout, ...payoutList]);
@@ -272,7 +272,6 @@ const Payouts = ({navigation, route}) => {
   };
 
   const callBackFilter = value => {
-    console.log(value, 'call back___');
     setFilters({
       startDate: value.startDate,
       endDate: value.endDate,
@@ -431,7 +430,6 @@ const Payouts = ({navigation, route}) => {
           search: searchText,
           driver_type:
             value?.type?.value == 'all' ? undefined : value?.type?.value,
-          // value?.type?.value,
         },
       });
       if (res.code == 200) {
@@ -480,7 +478,6 @@ const Payouts = ({navigation, route}) => {
   };
 
   const callApi = () => {
-    console.log('call api');
     pagingRef.current.page = 0;
     pagingRef.current.canLoadMore = false;
     setLoaders({
@@ -491,15 +488,6 @@ const Payouts = ({navigation, route}) => {
     });
     getPayoutList();
   };
-
-  // useEffect(() => {
-  //   console.log(route?.params?.values, 'route params value___');
-  //   setFilters({
-  //     startDate: route?.params?.startDate,
-  //     endDate: route?.params?.endDate,
-  //     filterType: route?.params?.type,
-  //   });
-  // }, [route?.params?.values]);
 
   useEffect(() => {
     if (isFirstRender.current) {
@@ -512,7 +500,6 @@ const Payouts = ({navigation, route}) => {
   }, [searchText]);
 
   useEffect(() => {
-    console.log('main effect');
     try {
       pagingRef.current.page = 0;
       pagingRef.current.canLoadMore = false;
@@ -548,10 +535,8 @@ const Payouts = ({navigation, route}) => {
         <FlatList
           data={payoutList}
           keyExtractor={item => item?._id}
-          // ListHeaderComponent={__header()}
           onEndReached={onEndReached}
           renderItem={__renderItem}
-          // contentContainerStyle={{paddingBottom: 0}}
           showsVerticalScrollIndicator={false}
           ListEmptyComponent={!loaders?.overall && <EmptyView />}
           refreshControl={
@@ -589,15 +574,11 @@ const styles = StyleSheet.create({
     borderRadius: 35 / 2,
   },
   payout_view_container: {
-    // elevation: 3,
-    // marginTop: 10,
     marginBottom: 10,
   },
   payout_view_wrapper: {
     borderRadius: 8,
     backgroundColor: colors.white,
-    borderWidth: 0.3,
-    borderColor: colors.inputBorder,
     padding: 10,
   },
   row_gap: {

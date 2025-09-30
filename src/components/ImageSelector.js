@@ -53,6 +53,7 @@ const ImageSelector = ({
           cropperToolbarColor: colors.background,
         })
           .then(image => {
+            console.log(image, 'image__________');
             // onImagePicked(multiple ? [image] : makeImageObject(image));
             onImagePicked(
               multiple ? [makeImageObject(image)] : makeImageObject(image),
@@ -84,6 +85,7 @@ const ImageSelector = ({
       maxFiles: 20,
     })
       .then(image => {
+        console.log(image, 'image__________');
         if (!multiple) {
           onImagePicked(makeImageObject(image));
         } else {

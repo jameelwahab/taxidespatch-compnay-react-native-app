@@ -28,12 +28,12 @@ const JobFilter = ({navigation, route}) => {
     .test('dates-check', 'Invalid dates', function (values) {
       const {startDate, endDate, type} = values;
 
-      if (!startDate && !endDate && !type) {
-        return this.createError({
-          path: 'type',
-          message: 'Driver type is required',
-        });
-      }
+      // if (!startDate && !endDate && !type) {
+      //   return this.createError({
+      //     path: 'type',
+      //     message: 'Driver type is required',
+      //   });
+      // }
       if (!startDate && !endDate) return true;
       if (startDate && !endDate) {
         return this.createError({
@@ -59,6 +59,14 @@ const JobFilter = ({navigation, route}) => {
       return true;
     });
 
+  const jobFilterValidationSchema = Yup.object().shape({
+    startDate: Yup.date().nullable().required('Start date is required'),
+    endDate: Yup.date()
+      .nullable()
+      .required('End date is required')
+      .min(Yup.ref('startDate'), 'End date must be after start date'),
+  });
+
   return (
     <RootView>
       <MyHeader title="Filter" />
@@ -69,8 +77,11 @@ const JobFilter = ({navigation, route}) => {
             endDate: filterData?.endDate ? filterData?.endDate : null,
             type: filterData?.filterType || null,
           }}
-          validationSchema={validationSchema}
+          validationSchema={
+            !!from ? validationSchema : jobFilterValidationSchema
+          }
           onSubmit={values => {
+            if (!values.startDate && !values.endDate && !values.type) return;
             if (!!from) {
               if (
                 values.endDate == null &&
@@ -98,15 +109,6 @@ const JobFilter = ({navigation, route}) => {
             return (
               <>
                 {!!from && (
-                  // <Flex mt={5}>
-                  //   {formRatioBtn({
-                  //     title: 'Select Filter Type',
-                  //     list: ['all', 'internal', 'external'],
-                  //     selected: values.type,
-                  //     handleSelect: el => setFieldValue('type', el),
-                  //     style: {marginBottom: -5},
-                  //   })}
-                  // </Flex>
                   <MyInputs
                     labelRightView={() => {
                       if (!!values?.type) {
@@ -190,16 +192,7 @@ const JobFilter = ({navigation, route}) => {
                   errorMessage={errors.endDate}
                 />
 
-                <MyButton
-                  title="Apply"
-                  handlePress={handleSubmit}
-                  // handlePress={() => {
-                  //   if (callBackFilter) {
-                  //     callBackFilter(values, selectedTab, true);
-                  //   }
-                  //   navigation.goBack(routes.joblist);
-                  // }}
-                />
+                <MyButton title="Apply" handlePress={handleSubmit} />
 
                 <MyCalender
                   ref={ref_calender}
@@ -212,7 +205,6 @@ const JobFilter = ({navigation, route}) => {
                   title="Select one from below"
                   ref={ref_driver_type_selection}
                   onSelected={val => {
-                    console.log(val, 'value___');
                     setFieldValue('type', val);
                   }}
                   from="filter"
