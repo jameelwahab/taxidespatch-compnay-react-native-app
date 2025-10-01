@@ -197,7 +197,6 @@ const JobDetail = ({navigation, route}) => {
   };
 
   const updatePaymentStatus = async action => {
-    console.log(action, 'action_____');
     console.log(job._id);
     try {
       setLoader(true);
@@ -205,7 +204,11 @@ const JobDetail = ({navigation, route}) => {
       const res = await UPDATE_PAYMENT_STATUS({
         navigation,
         id: job?._id,
-        data: {payment_status: action?.action},
+        data: {
+          payment_status: action?.action,
+          no_show_job_fare: action?.values?.companyFare,
+          no_show_driver_fare: action?.values?.driverFare,
+        },
       });
       if (res.code == 200) {
         getJobDetail();

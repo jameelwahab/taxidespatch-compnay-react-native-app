@@ -73,6 +73,7 @@ const JobList = ({navigation, route}) => {
   const [filterView, setFilterView] = useState(false);
 
   const callback = (jobId, job) => {
+    console.log(jobId, job, 'callback______');
     if (jobId && job?.job_status == tabs[selectedTab]?.type) {
       let index = jobsList.findIndex(x => x?._id == jobId);
       if (index > -1) {
@@ -102,15 +103,35 @@ const JobList = ({navigation, route}) => {
     });
   };
 
+  // const updatePaymentStatus = async (action, job) => {
+  //   console.log(action, 'action_____');
+  //   try {
+  //     setLoaders({overall: true, pagination: false, refresh: false});
+
+  //     const res = await UPDATE_PAYMENT_STATUS({
+  //       navigation,
+  //       id: job?._id,
+  //       data: {payment_status: action?.action},
+  //     });
+  //     if (res?.code == 200) {
+  //       callback(res?.job?._id, res?.job);
+  //     }
+  //   } finally {
+  //     disableLoader();
+  //   }
+  // };
   const updatePaymentStatus = async (action, job) => {
-    console.log(action, 'action_____');
     try {
       setLoaders({overall: true, pagination: false, refresh: false});
 
       const res = await UPDATE_PAYMENT_STATUS({
         navigation,
         id: job?._id,
-        data: {payment_status: action?.action},
+        data: {
+          payment_status: action?.action,
+          no_show_job_fare: action?.values?.companyFare,
+          no_show_driver_fare: action?.values?.driverFare,
+        },
       });
       if (res?.code == 200) {
         callback(res?.job?._id, res?.job);
@@ -285,7 +306,11 @@ const JobList = ({navigation, route}) => {
         });
       } else if (value == 'noshow') {
         navigation.navigate(routes.remarks, {
-          paramsData: {jobId: item._id, jobStatus: 'passenger_not_available'},
+          paramsData: {
+            jobId: item._id,
+            jobStatus: 'passenger_not_available',
+            callback,
+          },
         });
       }
     }, 500);

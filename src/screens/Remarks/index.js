@@ -30,11 +30,11 @@ const Remarks = ({navigation, route}) => {
       validationSchema: scheme,
       onSubmit: async val => {
         setLoading(true);
-
+        console.log(val);
         try {
-          const img_res =
-            val.imgs != undefined ? await uploadImg(val.imgs) : undefined;
-          console.log(img_res, 'img_res____');
+          const img_res = isArray(val.imgs)
+            ? await uploadImg(val.imgs)
+            : undefined;
 
           let res = await UPDATE_JOB_STATUS({
             navigation,
@@ -47,9 +47,8 @@ const Remarks = ({navigation, route}) => {
           });
 
           if (res.code == 200) {
-            if (paramsData.callback) {
-              paramsData.callback();
-            }
+            paramsData.callback?.(res?.job?._id, res?.job);
+
             navigation.goBack();
           }
         } finally {
@@ -63,7 +62,7 @@ const Remarks = ({navigation, route}) => {
 
     // Saare images ek hi array me le aao
 
-    imagesToUpload.forEach(img => {
+    values.imgs.forEach(img => {
       file.append('file', {
         uri: img.uri,
         name: img.name,

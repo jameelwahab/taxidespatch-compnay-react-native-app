@@ -166,8 +166,7 @@ const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
                   initialValues={{companyFare: '', driverFare: ''}}
                   validationSchema={validationSchema}
                   onSubmit={values => {
-                    console.log('Form submitted:', values);
-                    // onOkPress({action: 'paid', values});
+                    onOkPress({action: 'paid', values});
                   }}>
                   {({
                     handleChange,
