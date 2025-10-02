@@ -213,7 +213,6 @@ const JobList = ({navigation, route}) => {
     pagingRef.current.page = 0;
     pagingRef.current.canLoadMore = false;
     setLoaders({overall: false, pagination: false, refresh: true});
-    console.log('on refresh triggered');
     getJobsList();
   };
 
@@ -394,21 +393,21 @@ const JobList = ({navigation, route}) => {
     }
   };
 
-  React.useEffect(() => {
-    const unsubscribe = navigation.addListener('tabPress', e => {
-      // Prevent default behavior
-      // e.preventDefault();
-      console.log(e, 'tab press');
+  // React.useEffect(() => {
+  //   const unsubscribe = navigation.addListener('tabPress', e => {
+  //     // Prevent default behavior
+  //     // e.preventDefault();
+  //     console.log(e, 'tab press');
 
-      pagingRef.current.page = 0;
-      pagingRef.current.canLoadMore = false;
-      setLoaders({overall: true, pagination: false, refresh: false});
-      setJobsList([]);
-      getJobsList();
-    });
+  //     pagingRef.current.page = 0;
+  //     pagingRef.current.canLoadMore = false;
+  //     setLoaders({overall: true, pagination: false, refresh: false});
+  //     setJobsList([]);
+  //     getJobsList();
+  //   });
 
-    return unsubscribe;
-  }, [navigation]);
+  //   return unsubscribe;
+  // }, [navigation]);
 
   const filteriew = () => {
     return (
