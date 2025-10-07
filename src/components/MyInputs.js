@@ -81,6 +81,8 @@ const MyInputs = ({
             : __styles.text_input_view,
           multiline ? {height: 100} : {height: 45},
           style,
+
+          ,
         ]}>
         {leftIcon?.()}
         {/* <Pressable style={{flex: 1}} onPress={handlePress}> */}

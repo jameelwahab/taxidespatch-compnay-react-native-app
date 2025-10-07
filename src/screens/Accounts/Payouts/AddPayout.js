@@ -31,6 +31,7 @@ const AddPayout = ({navigation, route}) => {
   const [loading, setLoading] = useState(false);
 
   const callBackForSetDriver = driv => {
+    console.log(driv);
     setDriver(driv);
     setFieldValue(
       'driverName',
@@ -38,12 +39,44 @@ const AddPayout = ({navigation, route}) => {
     );
   };
 
+  // const validationSchema = Yup.object().shape({
+  //   driverName: Yup.string().trim().required('Please select a driver'),
+  //   amountToPay: Yup.number()
+  //     .typeError('Amount must be a number')
+  //     .required('Amount to pay is required')
+  //     .positive('Amount must be greater than 0'),
+  //   paymentOption: Yup.string().trim().required('Payment method is required'),
+  // });
   const validationSchema = Yup.object().shape({
-    driverName: Yup.string().trim().required('Please select a driver.'),
+    driverName: Yup.string().trim().required('Please select a driver'),
     amountToPay: Yup.number()
       .typeError('Amount must be a number')
       .required('Amount to pay is required')
-      .positive('Amount must be greater than 0'),
+      .positive('Amount must be greater than 0')
+      .test(
+        'check-remaining-amount',
+        'Amount cannot exceed driver remaining amount',
+        function (value) {
+          const {driverName} = this.parent;
+
+          const remainingAmount = driver?.remaining || 0;
+
+          // Check if remaining amount is 0 or less
+          if (remainingAmount <= 0) {
+            return this.createError({
+              message: 'Driver has no remaining amount',
+            });
+          }
+          // Check if amount is greater than remaining amount
+          if (value > remainingAmount) {
+            return this.createError({
+              message: `Amount exceeds the remaining balance`,
+            });
+          }
+
+          return true;
+        },
+      ),
     paymentOption: Yup.string().trim().required('Payment method is required'),
   });
 
@@ -63,7 +96,6 @@ const AddPayout = ({navigation, route}) => {
         try {
           const img_res =
             val.receipt != undefined ? await uploadImg() : undefined;
-
           const dataObj = {
             driver_id: driver._id,
             amount: val.amountToPay,
@@ -71,12 +103,10 @@ const AddPayout = ({navigation, route}) => {
             note: val.note,
             attachments: img_res,
           };
-
           const res = await ADD_PAYOUT({
             navigation,
             data: dataObj,
           });
-
           if (res.code == 200) {
             callBack?.(res?.payout?._id, res?.payout);
             navigation.goBack();
