@@ -33,6 +33,8 @@ import MyInputs from '../../components/MyInputs';
 import debounce from '../../functions/debounce';
 import RootView from '../../components/RootView';
 import {showErrorToast} from '../../functions/showToast';
+import {isObject} from 'formik';
+import isArray from '../../functions/isArray';
 
 const DriverPayouts = ({navigation, route}) => {
   const {userId} = route?.params;
@@ -124,42 +126,7 @@ const DriverPayouts = ({navigation, route}) => {
                 </Flex>
               </Flex>
               <Flex>{icons.right(colors.icons, 16)}</Flex>
-              {/* {icons.right(colors.icons, 16)} */}
             </Row>
-            {/* <Flex>
-              <Row
-                justifyContent="space-between"
-                alignItems="center
-          ">
-                <Flex>
-                  <Row style={styles.row_gap} alignItems="center">
-                    {item?.payment_method == 'cash'
-                      ? icons.gbpCurrency(colors.green, 14)
-                      : item?.payment_method == 'account'
-                      ? icons.accountDeposit(colors.secondary, 14)
-                      : icons.cheque(colors.yelow, 14)}
-                    <Regular
-                      fontFamily="B"
-                      fontSize={10}
-                      color={
-                        item?.payment_method == 'cash'
-                          ? colors.green
-                          : item?.payment_method == 'account'
-                          ? colors.secondary
-                          : colors.yelow
-                      }>
-                      {item?.payment_method == 'cash'
-                        ? 'Cash'
-                        : item?.payment_method == 'account'
-                        ? 'Account'
-                        : 'Cheque'}
-                    </Regular>
-                  </Row>
-                </Flex>
-
-                {icons.right(colors.icons, 16)}
-              </Row>
-            </Flex> */}
           </Flex>
         </Flex>
       </TouchableOpacity>
@@ -473,7 +440,11 @@ const DriverPayouts = ({navigation, route}) => {
           renderItem={__renderItem}
           showsVerticalScrollIndicator={false}
           ListEmptyComponent={!loaders?.overall && <EmptyView />}
-          contentContainerStyle={{paddingVertical: 20}}
+          contentContainerStyle={{
+            paddingVertical: 20,
+            justifyContent: 'center',
+            flexGrow: !isArray(payoutList) && 1,
+          }}
           refreshControl={
             <MyRefreshControl
               onRefresh={onRefresh}
