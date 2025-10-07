@@ -44,6 +44,7 @@ const routes = {
   payouts: 'PAYOUTS_SCREEN',
   addPayOut: 'ADDPAYOUT_SCREEN',
   payoutSetail: 'PAYOUT_DETAIL_SCREEN',
+  driverPayouts: 'DRIVER_PAYOUTS_SCREEN',
 };
 
 export default routes;

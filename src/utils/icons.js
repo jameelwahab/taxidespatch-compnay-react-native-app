@@ -137,7 +137,7 @@ export const icons = {
   ),
   totalPaid: (color = undefined, size = 20) => (
     <Image
-      source={require('../assets/icons/kindness.png')}
+      source={require('../assets/icons/pay.png')}
       style={{width: size, height: size, tintColor: color}}
     />
   ),

@@ -29,3 +29,9 @@ export const DELETE_PAYOUT = ({navigation, id}) =>
     method: 'DELETE',
     navigation,
   });
+
+export const DRIVER_PAYOUTS = ({navigation, id}) =>
+  invokeApi({
+    path: `api/payout/list_driver_payout/${id}`,
+    method: 'GET',
+  });

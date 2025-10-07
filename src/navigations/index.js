@@ -38,6 +38,7 @@ import Remarks from '../screens/Remarks/index.js';
 import Payouts from '../screens/Accounts/Payouts/index.js';
 import AddPayout from '../screens/Accounts/Payouts/AddPayout.js';
 import PayoutDetail from '../screens/Accounts/Payouts/PayoutDetail.js';
+import DriverPayouts from '../screens/Driver/DriverPayouts.js';
 
 const Stack = createNativeStackNavigator();
 
@@ -133,6 +134,7 @@ const MainStack = () => {
       <Stack.Screen name={routes.payouts} component={Payouts} />
       <Stack.Screen name={routes.addPayOut} component={AddPayout} />
       <Stack.Screen name={routes.payoutSetail} component={PayoutDetail} />
+      <Stack.Screen name={routes.driverPayouts} component={DriverPayouts} />
     </Stack.Navigator>
   );
 };
