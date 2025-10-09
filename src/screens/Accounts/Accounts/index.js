@@ -14,6 +14,7 @@ import {selectUser} from '../../../redux/reducers/userSlice';
 import {selectSettings} from '../../../redux/reducers/settingSlice';
 import ImageZoomer from '../../../components/ImageZoomer';
 import ConfirmationModal from '../../../components/ConfirmationModal';
+import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlice';
 
 const Accounts = ({navigation}) => {
   const {user} = useSelector(selectUser);

@@ -27,7 +27,12 @@ export const makePdfFromHtml = async (htmlContent, job) => {
   }
 };
 
-const CreatePdf = async (job, onlyHtml = false, onlyReceiptHtml = false) => {
+const CreatePdf = async (
+  job,
+  onlyHtml = false,
+  onlyReceiptHtml = false,
+  companySettings,
+) => {
   console.log(job, 'job___');
   try {
     const alphabets = [
@@ -523,7 +528,7 @@ const CreatePdf = async (job, onlyHtml = false, onlyReceiptHtml = false) => {
     </html>`;
 
     if (onlyHtml && onlyReceiptHtml) {
-      return {html: receiptHtml(job)};
+      return {html: receiptHtml(job, companySettings)};
     }
     if (onlyHtml) {
       return {html: pdfHtml};

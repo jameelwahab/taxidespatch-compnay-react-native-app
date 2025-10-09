@@ -29,9 +29,12 @@ import routes from '../../navigations/routes';
 import {Flex, Row} from '../../UIComponents/FlexViews';
 import {bucketUrl, colors, gaps, icons} from '../../utils';
 import UserAvatar from '../../components/UserAvatar';
+import {selectCompanySettings} from '../../redux/reducers/companySettingsSlice';
+import {useSelector} from 'react-redux';
 
 const DriverDetails = ({navigation, route}) => {
   const ref_options = useRef();
+  const companySettings = useSelector(selectCompanySettings);
   const {item, edit, driverId, callback} = route.params;
   const [selectedImg, setSelectedImg] = useState({
     isVisible: false,
@@ -119,7 +122,9 @@ const DriverDetails = ({navigation, route}) => {
           }}>
           <Flex>{icon}</Flex>
         </View>
-        <Title style={{marginTop: 5}}>{value}</Title>
+        <Title style={{marginTop: 5}}>{`${
+          companySettings.currency == '$' ? '$' : '£'
+        }${value}`}</Title>
         <Description fontFamily="B">{title}</Description>
       </Flex>
     );
@@ -159,48 +164,6 @@ const DriverDetails = ({navigation, route}) => {
               <Description color={colors.white}>
                 {driver?.contact_number}
               </Description>
-              {/* <Row marginTop={5}>
-                <IconButton
-                  handlePress={() => {
-                    Linking.openURL(`sms:${driver?.contact_number}`);
-                  }}
-                  icon={() => icons.message2(colors.white, 15)}
-                  color={colors.white + '00'}
-                  style={{
-                    borderWidth: 1,
-                    borderColor: colors.white,
-                    marginRight: 15,
-                  }}
-                  size={25}
-                />
-                <IconButton
-                  handlePress={() => {
-                    Linking.openURL(`tel:${driver?.contact_number}`);
-                  }}
-                  icon={() => icons.phone(colors.white, 15)}
-                  color={colors.white + '00'}
-                  style={{
-                    borderWidth: 1,
-                    borderColor: colors.white,
-                    marginRight: 15,
-                  }}
-                  size={25}
-                />
-                <IconButton
-                  handlePress={() =>
-                    Linking.openURL(
-                      `whatsapp://send?phone=${driver?.contact_number}`,
-                    )
-                  }
-                  icon={() => icons.whatsapp(colors.white, 15)}
-                  color={colors.white + '00'}
-                  style={{
-                    borderWidth: 1,
-                    borderColor: colors.white,
-                  }}
-                  size={25}
-                />
-              </Row> */}
             </Flex>
 
             <Flex flex={1} alignItems="flex-end">
@@ -241,6 +204,8 @@ const DriverDetails = ({navigation, route}) => {
             </Flex>
           </Row>
 
+          {viewPayouts()}
+
           {/*======Earning view======*/}
           <Row
             alignItems="center"
@@ -267,8 +232,49 @@ const DriverDetails = ({navigation, route}) => {
               colors.lightYellow,
             )}
           </Row>
+          {/* <Flex mt={8} alignItems="flex-end">
+            <TouchableOpacity
+              onPress={() =>
+                navigation.navigate(routes.driverPayouts, {
+                  userId: driver?.user_id,
+                })
+              }
+              style={{
+                borderColor: colors.white,
+                width: 85,
+                height: 20,
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}>
+              <Row alignItems="center" style={{gap: 5}}>
+                <Regular color={colors.white} underlined>
+                  View Payouts
+                </Regular>
+              </Row>
+            </TouchableOpacity>
+          </Flex> */}
         </Flex>
       </View>
+    );
+  };
+
+  const viewPayouts = () => {
+    return (
+      <Flex alignItems="flex-end">
+        <TouchableOpacity
+          onPress={() =>
+            navigation.navigate(routes.driverPayouts, {
+              userId: driver?.user_id,
+            })
+          }
+          style={__styles.view_payouts_btn_wrapper}>
+          <Row alignItems="center" style={{gap: 5}}>
+            <Description color={colors.white} underlined>
+              View Payouts
+            </Description>
+          </Row>
+        </TouchableOpacity>
+      </Flex>
     );
   };
 
@@ -630,6 +636,7 @@ const DriverDetails = ({navigation, route}) => {
             renderItem={() => (
               <>
                 {profileView()}
+                {/* {viewPayouts()} */}
                 {summaryView()}
               </>
             )}
@@ -678,12 +685,12 @@ const credentials = [
     icon: icons.message2,
     dontCapitalize: true,
   },
-  {
-    title: 'Password',
-    valueKey: 'password',
-    icon: icons.lock,
-    type: 'password',
-  },
+  // {
+  //   title: 'Password',
+  //   valueKey: 'password',
+  //   icon: icons.lock,
+  //   type: 'password',
+  // },
 ];
 
 const earnings = [
@@ -862,11 +869,11 @@ const optionList = () => [
     icon: () => icons.resetPassword(colors.icon),
     value: 'changepassword',
   },
-  {
-    title: 'Payouts',
-    icon: () => icons.payout(colors.icon),
-    value: 'payouts',
-  },
+  // {
+  //   title: 'Payouts',
+  //   icon: () => icons.payout(colors.icon),
+  //   value: 'payouts',
+  // },
 ];
 
 const __styles = StyleSheet.create({
@@ -890,5 +897,11 @@ const __styles = StyleSheet.create({
     borderRadius: 15,
     padding: 10,
     flex: 1,
+  },
+  view_payouts_btn_wrapper: {
+    width: 85,
+    height: 20,
+    justifyContent: 'center',
+    alignItems: 'flex-end',
   },
 });

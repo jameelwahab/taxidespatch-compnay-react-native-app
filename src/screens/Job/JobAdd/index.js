@@ -32,9 +32,12 @@ import useBackHandler from '../../../hooks/useBackHandler';
 import _ from 'lodash';
 import SelectPaymentOption from '../../../components/SelectPaymentOption';
 import {jobPaymentOptionList} from '../../../utils/constant';
+import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlice';
+import {useSelector} from 'react-redux';
 
 const JobAdd = ({navigation, route}) => {
   const job = route?.params?.job;
+  const companySettings = useSelector(selectCompanySettings);
   const ref_confirmation = useRef();
   const {callback} = route?.params;
   const ref_options = useRef();
@@ -249,7 +252,11 @@ const JobAdd = ({navigation, route}) => {
               label="Job's Fare"
               isNumber={true}
               placeholder="200..."
-              rightIcon={() => icons?.pound(colors.primary, 15)}
+              rightIcon={() => {
+                return companySettings.currency == '$'
+                  ? icons.usd(colors.primary, 15)
+                  : icons?.pound(colors.primary, 15);
+              }}
               value={values?.jobFare}
               handleChange={handleChange('jobFare')}
               errorMessage={errors?.jobFare}
@@ -261,7 +268,11 @@ const JobAdd = ({navigation, route}) => {
               label="Driver's Fare"
               isNumber={true}
               placeholder="200..."
-              rightIcon={() => icons?.pound(colors.primary, 15)}
+              rightIcon={() => {
+                return companySettings.currency == '$'
+                  ? icons.usd(colors.primary, 15)
+                  : icons?.pound(colors.primary, 15);
+              }}
               value={values?.driverFare}
               handleChange={handleChange('driverFare')}
               errorMessage={errors?.driverFare}

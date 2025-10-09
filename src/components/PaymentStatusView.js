@@ -14,9 +14,7 @@ const PaymentStatusView = ({
 }) => {
   return (
     <Flex>
-      <Flex>
-        <Description fontFamily="B">Payout</Description>
-      </Flex>
+      <Flex>{/* <Description fontFamily="B">Payout</Description> */}</Flex>
       {pending && (
         <TouchableOpacity
           style={styles.chose_btn_wrapper}
@@ -42,7 +40,7 @@ const PaymentStatusView = ({
       )} */}
       {paid && (
         <Flex>
-          {/* <Description fontFamily="B">Payout</Description> */}
+          <Description fontFamily="B">Payout</Description>
           <View style={styles.paid_btn_wrapper}>
             <Row alignItems="center" style={styles.row_gap}>
               <Regular fontSize={12} color={colors.green} underlined>
@@ -55,7 +53,7 @@ const PaymentStatusView = ({
       )}
       {cancel && (
         <Flex>
-          {/* <Description fontFamily="B">Payout</Description> */}
+          <Description fontFamily="B">Payout</Description>
           <View style={styles.paid_btn_wrapper}>
             <Row alignItems="center" style={styles.row_gap}>
               <Regular fontSize={12} color={colors.danger} underlined>

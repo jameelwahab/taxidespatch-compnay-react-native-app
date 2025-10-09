@@ -103,23 +103,6 @@ const JobList = ({navigation, route}) => {
     });
   };
 
-  // const updatePaymentStatus = async (action, job) => {
-  //   console.log(action, 'action_____');
-  //   try {
-  //     setLoaders({overall: true, pagination: false, refresh: false});
-
-  //     const res = await UPDATE_PAYMENT_STATUS({
-  //       navigation,
-  //       id: job?._id,
-  //       data: {payment_status: action?.action},
-  //     });
-  //     if (res?.code == 200) {
-  //       callback(res?.job?._id, res?.job);
-  //     }
-  //   } finally {
-  //     disableLoader();
-  //   }
-  // };
   const updatePaymentStatus = async (action, job) => {
     try {
       setLoaders({overall: true, pagination: false, refresh: false});
@@ -311,6 +294,8 @@ const JobList = ({navigation, route}) => {
             callback,
           },
         });
+      } else if (value == 'managePayout') {
+        paymentStatusUpdate(item);
       }
     }, 500);
   };
@@ -319,6 +304,9 @@ const JobList = ({navigation, route}) => {
     let nlist = [...optionList];
     nlist = nlist.filter(x => {
       if (x?.onShow?.includes(job?.job_status)) {
+        if (x?.value === 'managePayout' && job?.payment_status !== 'pending') {
+          return false;
+        }
         if (job?.is_manual && x?.forExternalDriver) {
           return true;
         } else if (!job?.is_manual && x?.forInternalDriver) {

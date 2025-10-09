@@ -49,55 +49,84 @@ import CreatePdf from '../../functions/CreatePdf';
 import downloadFile from '../../functions/downloadFile';
 import dayjs from 'dayjs';
 import notifee from '@notifee/react-native';
+import MyChip from '../../components/MyChip';
+import {
+  selectCompanySettings,
+  setCompanySettings,
+} from '../../redux/reducers/companySettingsSlice';
 
-const Dashboard = ({navigation}) => {
+const Dashboard = ({navigation, route}) => {
   const ref_options = useRef();
   const ref_confirm = useRef();
   const ref_cancel = useRef();
   const {socket, user} = useSelector(selectUser);
+  const companySettings = useSelector(selectCompanySettings);
   const [jobtab, setJobTab] = useState(0);
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const dispatch = useDispatch();
+  const isFilterApplied = useRef(false);
+  const [filters, setFilters] = useState({
+    startDate: '',
+    endDate: '',
+  });
+  console.log(filters);
 
   const callback = (jobId, job) => {
     getDashboardData();
   };
 
-  const getDashboardData = async () => {
-    let endDate = dayjs().format('YYYY-MM-DD');
-    let startDate = dayjs().subtract(6, 'day').format('YYYY-MM-DD');
+  const callBackFilter = value => {
+    console.log(value);
+    isFilterApplied.current = true;
+    setFilters({
+      startDate: value.startDate,
+      endDate: value.endDate,
+    });
+    setLoading(true);
+    getDashboardData(value);
+  };
 
-    let res = await DASHBOARD({navigation, startDate, endDate});
-    if (res.code == 200) {
-      notifee.setBadgeCount(res?.company?.unread_count || 0);
-      setData(res?.dashboard);
-      storage.set('user', JSON.stringify(res?.dashboard?.company));
-      dispatch(setUser(res?.dashboard?.company));
-      dispatch(
-        setSettings({
-          privacyURL: res?.dashboard?.privacy_policy,
-          termsURL: res?.dashboard?.privacy_policy,
-        }),
-      );
-      try {
-        if (!socket) {
-          console.log(socket, !socket, 'before creatation');
-          let socketObj = io(
-            socketUrl + '?user_id=' + res?.dashboard?.company?.user_id,
-          );
-          dispatch(setSocket(socketObj));
+  const getDashboardData = async value => {
+    try {
+      let endDate = dayjs(value?.endDate).format('YYYY-MM-DD');
+      let startDate = dayjs(value?.startDate).format('YYYY-MM-DD');
+
+      let res = await DASHBOARD({navigation, startDate, endDate});
+      if (res.code == 200) {
+        const settings = res?.dashboard?.company_settings?.company_settings;
+        !!settings && dispatch(setCompanySettings(settings));
+        notifee.setBadgeCount(res?.company?.unread_count || 0);
+        setData(res?.dashboard);
+        storage.set('user', JSON.stringify(res?.dashboard?.company));
+        dispatch(setUser(res?.dashboard?.company));
+        dispatch(
+          setSettings({
+            privacyURL: res?.dashboard?.privacy_policy,
+            termsURL: res?.dashboard?.privacy_policy,
+          }),
+        );
+        try {
+          if (!socket) {
+            console.log(socket, !socket, 'before creatation');
+            let socketObj = io(
+              socketUrl + '?user_id=' + res?.dashboard?.company?.user_id,
+            );
+            dispatch(setSocket(socketObj));
+          }
+        } catch (e) {
+          console.log(e, 'e');
         }
-      } catch (e) {
-        console.log(e, 'e');
-      }
 
+        setLoading(false);
+        setRefreshing(false);
+      } else {
+        setLoading(false);
+        setRefreshing(false);
+      }
+    } finally {
       setLoading(false);
-      setRefreshing(false);
-    } else {
-      setLoading(false);
-      setRefreshing(false);
     }
   };
 
@@ -224,14 +253,36 @@ const Dashboard = ({navigation}) => {
     setRefreshing(true);
     getDashboardData();
   };
+  const removeFilter = () => {
+    console.log('remove');
+    setFilters({startDate: '', endDate: ''});
+    setLoading(true);
+    getDashboardData();
+    isFilterApplied.current = false;
+  };
 
   useFocusEffect(
     useCallback(() => {
+      if (isFilterApplied.current) return;
       setLoading(true);
       getDashboardData();
     }, [socket]),
   );
 
+  const filtersView = () => {
+    if (!filters.startDate) return null;
+    return (
+      <Row alignItems="center" marginTop={10}>
+        <Regular>Filtered by: </Regular>
+        <MyChip
+          title={`${dayjs(filters.startDate).format('MMM DD, YYYY')} - ${dayjs(
+            filters.endDate,
+          ).format('MMM DD, YYYY')}`}
+          onPress={removeFilter}
+        />
+      </Row>
+    );
+  };
   const statsView = () => {
     const jobs = [
       {
@@ -296,6 +347,7 @@ const Dashboard = ({navigation}) => {
                         <Title fontSize={16} color={colors.primary}>
                           {el.title}
                         </Title>
+
                         <Row
                           alignItems="center"
                           style={{}}
@@ -304,14 +356,15 @@ const Dashboard = ({navigation}) => {
                           <Heading fontSize={12}>
                             {index == 0 ? 'Total Jobs' : 'Job Fares '}
                           </Heading>
-                          {/* {icons.pound(colors.black, 25)} */}
                           <Regular
                             style={{marginLeft: 10}}
                             color={colors.black}
                             fontSize={10}>
                             {index == 0
                               ? data?.total_jobs_count
-                              : `£ ${Math.round(
+                              : `${
+                                  companySettings.currency == '$' ? '$' : '£'
+                                }${Math.round(
                                   data?.company_totals?.total_job_fare,
                                 )} `}
                           </Regular>
@@ -325,14 +378,15 @@ const Dashboard = ({navigation}) => {
                           <Heading fontSize={12}>
                             {index == 0 ? 'Live Jobs' : 'Drivers Fares '}
                           </Heading>
-                          {/* {icons.pound(colors.black, 25)} */}
                           <Regular
                             style={{marginLeft: 10}}
                             color={colors.black}
                             fontSize={10}>
                             {index == 0
                               ? data?.live_jobs_count
-                              : `£ ${Math.round(
+                              : `${
+                                  companySettings.currency == '$' ? '$' : '£'
+                                }${Math.round(
                                   data?.company_totals?.total_driver_fare,
                                 )}`}
                           </Regular>
@@ -346,16 +400,15 @@ const Dashboard = ({navigation}) => {
                           <Heading fontSize={12}>
                             {index == 0 ? 'Completed Jobs' : 'Company Revenue'}
                           </Heading>
-                          {/* {icons.pound(colors.black, 25)} */}
                           <Regular
                             style={{marginLeft: 10}}
                             color={colors.black}
                             fontSize={10}>
                             {index == 0
                               ? data?.completed_jobs_count
-                              : `£ ${Math.round(
-                                  data?.company_totals?.revenue,
-                                )}`}
+                              : `${
+                                  companySettings.currency == '$' ? '$' : '£'
+                                }${Math.round(data?.company_totals?.revenue)}`}
                           </Regular>
                         </Row>
 
@@ -365,14 +418,19 @@ const Dashboard = ({navigation}) => {
                           marginTop={5}
                           justifyContent="space-between">
                           <Heading fontSize={12}>
-                            {index == 0 && 'Waiting Jobs'}
+                            {index == 0 ? 'Waiting Jobs' : 'Total Payouts'}
                           </Heading>
-                          {/* {icons.pound(colors.black, 25)} */}
                           <Regular
                             style={{marginLeft: 10}}
                             color={colors.black}
                             fontSize={10}>
-                            {index == 0 && data?.waiting_jobs_count}
+                            {index == 0
+                              ? data?.waiting_jobs_count
+                              : `${
+                                  companySettings.currency == '$' ? '$' : '£'
+                                }${Math.round(
+                                  data?.company_totals?.total_amount,
+                                )}`}
                           </Regular>
                         </Row>
 
@@ -483,6 +541,7 @@ const Dashboard = ({navigation}) => {
   const listHeaderComponent = () => {
     return (
       <View style={{}}>
+        {filtersView()}
         {statsView()}
         <Heading color={colors.black} style={{marginBottom: 5}}>
           {'Jobs'}
@@ -528,6 +587,13 @@ const Dashboard = ({navigation}) => {
         notificationView={true}
         rightIconOnPress={() => navigation.navigate(routes.notification)}
         redDot={user?.unread_count > 0}
+        filterView={true}
+        onFilterPress={() =>
+          navigation.navigate(routes.jobFilter, {
+            callBackFilter,
+            // from:'dashboard'
+          })
+        }
       />
       {/* <Button title="Notification" onPress={notification} /> */}
 

@@ -22,10 +22,12 @@ import TabView from '../../components/TabView';
 import MyInputs from '../../components/MyInputs';
 import debounce from '../../functions/debounce';
 import {RotateInDownLeft} from 'react-native-reanimated';
+import {selectCompanySettings} from '../../redux/reducers/companySettingsSlice';
 
 const Driver = ({navigation}) => {
   const isFirstRender = useRef(true);
   const {user} = useSelector(selectUser);
+  const companySettings = useSelector(selectCompanySettings);
   const pagingRef = useRef({canLoadMore: true, page: 0});
   const [loaders, setLoaders] = useState({
     overall: false,
@@ -221,7 +223,9 @@ const Driver = ({navigation}) => {
               <Description fontFamily="B" color={colors.border}>
                 Total Earnings:
               </Description>
-              <Description fontFamily="B">£ {item?.total_earnings}</Description>
+              <Description fontFamily="B">{`${
+                companySettings.currency == '$' ? '$' : '£'
+              } ${item?.total_earnings}`}</Description>
             </Row>
             <Row
               justifyContent="space-between"
@@ -230,7 +234,9 @@ const Driver = ({navigation}) => {
               <Description fontFamily="B" color={colors.border}>
                 Total Paid:
               </Description>
-              <Description fontFamily="B">£ {item?.total_paid}</Description>
+              <Description fontFamily="B">{`${
+                companySettings.currency == '$' ? '$' : '£'
+              } ${item?.total_paid}`}</Description>
             </Row>
             <Row
               justifyContent="space-between"
@@ -239,9 +245,9 @@ const Driver = ({navigation}) => {
               <Description fontFamily="B" color={colors.border}>
                 Remaining:
               </Description>
-              <Description fontFamily="B">
-                {/*  110 */}£ {item?.remaining}
-              </Description>
+              <Description fontFamily="B">{`${
+                companySettings.currency == '$' ? '$' : '£'
+              } ${item?.remaining}`}</Description>
             </Row>
           </Flex>
         </TouchableOpacity>

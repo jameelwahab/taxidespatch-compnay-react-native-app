@@ -5,7 +5,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {useState} from 'react';
+import React, {useRef, useState} from 'react';
 import RootView from '../../../components/RootView';
 import MyHeader from '../../../components/MyHeader';
 import {IconsBtnWithTitle, MyButton} from '../../../components/Buttons';
@@ -24,8 +24,14 @@ import {UPLOAD_MULTIPLE_IMAGE} from '../../../DAL';
 import {ADD_PAYOUT} from '../../../DAL/payouts';
 import SelectPaymentOption from '../../../components/SelectPaymentOption';
 import {payoutPaymentOptionList} from '../../../utils/constant';
+import MyCalender from '../../../components/MyCalender';
+import dayjs from 'dayjs';
+import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlice';
+import {useSelector} from 'react-redux';
 
 const AddPayout = ({navigation, route}) => {
+  const companySettings = useSelector(selectCompanySettings);
+  const ref_calender = useRef(null);
   const {callBack} = route?.params;
   const [driver, setDriver] = useState({});
   const [loading, setLoading] = useState(false);
@@ -78,6 +84,9 @@ const AddPayout = ({navigation, route}) => {
         },
       ),
     paymentOption: Yup.string().trim().required('Payment method is required'),
+    date: Yup.date()
+      .required('Date is required')
+      .typeError('Please select a valid date'),
   });
 
   const {handleSubmit, values, handleChange, errors, touched, setFieldValue} =
@@ -88,6 +97,7 @@ const AddPayout = ({navigation, route}) => {
         paymentOption: 'cash',
         note: '',
         receipt: undefined,
+        date: '',
       },
 
       validationSchema: validationSchema,
@@ -98,10 +108,11 @@ const AddPayout = ({navigation, route}) => {
             val.receipt != undefined ? await uploadImg() : undefined;
           const dataObj = {
             driver_id: driver._id,
-            amount: val.amountToPay,
+            amount: Number(val.amountToPay),
             payment_method: val.paymentOption,
             note: val.note,
             attachments: img_res,
+            date: val.date,
           };
           const res = await ADD_PAYOUT({
             navigation,
@@ -205,7 +216,9 @@ const AddPayout = ({navigation, route}) => {
               Total Earnings Amount
             </Regular>
             <Regular fontFamily="B">
-              £{driver?.total_earnings ? driver?.total_earnings : '00'}
+              {`${companySettings.currency == '$' ? '$' : '£'}${
+                driver?.total_earnings ? driver?.total_earnings : '00'
+              }`}
             </Regular>
           </Row>
           <Row justifyContent="space-between" alignItems="center">
@@ -213,7 +226,9 @@ const AddPayout = ({navigation, route}) => {
               Total Paid
             </Regular>
             <Regular fontFamily="B">
-              £{driver?.total_paid ? driver?.total_paid : '00'}
+              {`${companySettings.currency == '$' ? '$' : '£'}${
+                driver?.total_earnings ? driver?.total_paid : '00'
+              }`}
             </Regular>
           </Row>
           <Row
@@ -224,7 +239,9 @@ const AddPayout = ({navigation, route}) => {
               Remaining Amount
             </Regular>
             <Regular fontFamily="B">
-              £{driver?.remaining ? driver?.remaining : '00'}
+              {`${companySettings.currency == '$' ? '$' : '£'}${
+                driver?.total_earnings ? driver?.remaining : '00'
+              }`}
             </Regular>
           </Row>
         </Flex>
@@ -238,29 +255,6 @@ const AddPayout = ({navigation, route}) => {
       <MyKeyboardAvoidingView>
         {isObject(driver) && driverView()}
         {!isObject(driver) && (
-          // <Flex mt={10}>
-          //   <Title fontSize={13} style={{marginBottom: '-5'}}>
-          //     Select Driver*
-          //   </Title>
-          //   <TouchableOpacity
-          //     activeOpacity={0.6}
-          //     onPress={() =>
-          //       navigation.navigate(routes.selectDriver, {
-          //         vehicalCatId: '',
-          //         callBackForSetDriver,
-          //         from: 'payout',
-          //       })
-          //     }>
-          //     <MyInputs
-          //       placeholder="Select driver"
-          //       enabled={false}
-          //       rightIcon={() => icons.right(colors.icons, 16)}
-          //       value={values.driverName}
-          //       showError={touched?.driverName && errors?.driverName}
-          //       errorMessage={errors?.driverName}
-          //     />
-          //   </TouchableOpacity>
-          // </Flex>
           <MyInputs
             label="Select Driver*"
             placeholder="Select driver"
@@ -285,9 +279,22 @@ const AddPayout = ({navigation, route}) => {
           placeholder="Enter amount to pay driver"
           handleChange={handleChange('amountToPay')}
           isNumber={true}
-          leftIcon={() => icons.pound(colors.icons, 14)}
+          leftIcon={() => {
+            return companySettings.currency == '$'
+              ? icons.usd(colors.icon, 14)
+              : icons.pound(colors.icons, 14);
+          }}
           showError={touched?.amountToPay && errors?.amountToPay}
           errorMessage={errors?.amountToPay}
+        />
+        <MyInputs
+          label="Date*"
+          value={values.date}
+          onPress={() => ref_calender.current.openModal(undefined, 'date')}
+          placeholder="DD-MM-YYYY"
+          rightIcon={() => icons.calendar(colors.primary)}
+          errorMessage={errors.date}
+          showError={touched.date && errors.date}
         />
 
         <SelectPaymentOption
@@ -320,6 +327,13 @@ const AddPayout = ({navigation, route}) => {
             loading={loading}
           />
         </Flex>
+        <MyCalender
+          // minimum={true}
+          ref={ref_calender}
+          onDateSelected={(date, type) =>
+            setFieldValue(type, dayjs(date).format('DD-MM-YYYY'))
+          }
+        />
       </MyKeyboardAvoidingView>
     </RootView>
   );

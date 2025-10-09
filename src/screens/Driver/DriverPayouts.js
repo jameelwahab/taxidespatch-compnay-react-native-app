@@ -332,6 +332,7 @@ const DriverPayouts = ({navigation, route}) => {
       const res = await DRIVER_PAYOUTS({
         navigation,
         id: userId,
+        page: pagingRef?.current?.page,
       });
       if (res.code == 200) {
         setPayoutList(

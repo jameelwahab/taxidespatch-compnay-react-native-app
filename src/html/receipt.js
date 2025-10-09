@@ -1,9 +1,12 @@
 import dayjs from 'dayjs';
 import {bucketUrl} from '../utils';
+import {selectCompanySettings} from '../redux/reducers/companySettingsSlice';
+import {useSelector} from 'react-redux';
 
 const {profileImg} = require('../assets/base64/profileImg');
 
-export const receiptHtml = payout => {
+export const receiptHtml = (payout, companySettings) => {
+  // const companySettings = useSelector(selectCompanySettings);
   console.log(payout, 'payout____');
   return `<!DOCTYPE html>
 <html>
@@ -25,9 +28,9 @@ export const receiptHtml = payout => {
             <p style="color: #6c757d; font-size: 14px; margin: 0;">${
               payout?.payout_id
             }</p>
-            <h1 style="color: #0d6efd; font-size: 48px; margin: 10px 0; font-weight: 700;">£${
-              payout?.amount
-            }.00</h1>
+            <h1 style="color: #0d6efd; font-size: 48px; margin: 10px 0; font-weight: 700;">
+            ${companySettings.currency == '$' ? '$' : '£'}${payout?.amount}.00
+             </h1>
             <p style="color: #6c757d; font-size: 14px; margin: 0;">${dayjs(
               payout?.createdat,
             ).format('DD-MM-YYYY')}</p>
@@ -85,9 +88,9 @@ export const receiptHtml = payout => {
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #e5e7eb;">
                 <span style="color: #6c757d; font-size: 14px;">Amount</span>
-                <span style="font-weight: 600; color: #333; font-size: 14px;">£${
-                  payout?.amount
-                }.00</span>
+                <span style="font-weight: 600; color: #333; font-size: 14px;">${
+                  companySettings.currency == '$' ? '$' : '£'
+                }${payout?.amount}.00</span>
             </div>
              <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #e5e7eb;">
                 <span style="color: #6c757d; font-size: 14px;">Payment Type</span>

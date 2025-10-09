@@ -100,6 +100,14 @@ export const optionList = [
     forInternalDriver: false,
   },
   {
+    title: 'Manage Payout',
+    icon: () => icons.managePayout(colors.icon),
+    value: 'managePayout',
+    onShow: ['passenger_not_available'],
+    forExternalDriver: true,
+    forInternalDriver: true,
+  },
+  {
     title: 'Preview Pdf',
     icon: () => icons.eyeOpen(colors.icon),
     value: 'preview',
@@ -192,4 +200,14 @@ export const payoutTypeList = [
     title: 'External Drivers',
     value: 'external',
   },
+];
+
+export const currenciesList = [
+  {title: 'US Dollar (USD)', value: '$'},
+  // {title: 'Australian Dollar (AUD)', value: 'A$'},
+  // {title: 'Canadian Dollar (CAD)', value: 'C$'},
+  // {title: 'New Zealand Dollar (NZD)', value: 'NZ$'},
+  // {title: 'Singapore Dollar (SGD)', value: 'S$'},
+  // {title: 'Euro (EUR)', value: '€'},
+  {title: 'British Pound (GBP)', value: '£'},
 ];

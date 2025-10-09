@@ -54,6 +54,8 @@ import downloadFile from '../../../functions/downloadFile';
 import PaymentStatusView from '../../../components/PaymentStatusView';
 import PaymentConfirmationModal from '../../../components/PaymentConfirmationModal';
 import {useFocusEffect} from '@react-navigation/native';
+import {useSelector} from 'react-redux';
+import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlice';
 
 const {logo} = require('../../../assets/base64/logo');
 const {menIcon} = require('../../../assets/base64/menIcon');
@@ -65,6 +67,7 @@ const {lgLuggageIcon} = require('../../../assets/base64/lgLuggageIcon');
 const imageSize = (Dimensions.get('window').width - 55) / 4;
 const JobDetail = ({navigation, route}) => {
   const {jobId, callback} = route?.params;
+  const companySettings = useSelector(selectCompanySettings);
   const ref_paymentConfirmationModal = useRef();
   const ref_options = useRef();
   const ref_cancelModal = useRef();
@@ -455,7 +458,7 @@ const JobDetail = ({navigation, route}) => {
           {job?.job_status == 'passenger_not_available' && (
             <PaymentStatusView
               handlePress={() => paymentStatusUpdate()}
-              pending={job?.payment_status == 'pending'}
+              // pending={job?.payment_status == 'pending'}
               paid={job?.payment_status == 'paid'}
               cancel={job?.payment_status == 'cancle'}
             />
@@ -515,7 +518,7 @@ const JobDetail = ({navigation, route}) => {
           {job?.job_status == 'passenger_not_available' && (
             <PaymentStatusView
               handlePress={() => paymentStatusUpdate()}
-              pending={job?.payment_status == 'pending'}
+              // pending={job?.payment_status == 'pending'}
               paid={job?.payment_status == 'paid'}
               cancel={job?.payment_status == 'cancle'}
             />
@@ -782,6 +785,9 @@ const JobDetail = ({navigation, route}) => {
     let nlist = [...optionList];
     nlist = nlist.filter(x => {
       if (x?.onShow?.includes(job?.job_status)) {
+        if (x?.value === 'managePayout' && job?.payment_status !== 'pending') {
+          return false;
+        }
         if (job?.is_manual && x?.forExternalDriver) {
           return true;
         } else if (!job?.is_manual && x?.forInternalDriver) {
@@ -956,7 +962,11 @@ const JobDetail = ({navigation, route}) => {
 
               <Row marginTop={5}>
                 <Flex flex={1}>
-                  {detailView(icons.pound, 'Job Fare (£)', job?.job_fare)}
+                  {detailView(
+                    icons.pound,
+                    `Job Fare (${companySettings.currency == '$' ? '$' : '£'})`,
+                    job?.job_fare,
+                  )}
                 </Flex>
                 <Flex flex={1}>
                   {detailView(
@@ -970,18 +980,41 @@ const JobDetail = ({navigation, route}) => {
                 <Flex flex={1}>
                   {detailView(
                     icons.pound,
-                    "Driver's Fare (£)",
+                    `Driver's Fare (${
+                      companySettings.currency == '$' ? '$' : '£'
+                    })`,
                     job?.driver_fare,
                   )}
                 </Flex>
                 <Flex flex={1}>{jobStatus()}</Flex>
               </Row>
+              {job?.payment_status == 'paid' && (
+                <Row marginTop={5}>
+                  <Flex flex={1}>
+                    {detailView(
+                      icons.payout,
+                      `No Show Job Fare (${
+                        companySettings.currency == '$' ? '$' : '£'
+                      })`,
+                      job?.no_show_job_fare,
+                    )}
+                  </Flex>
 
+                  <Flex flex={1}>
+                    {detailView(
+                      icons.payout,
+                      `No Show Driver's Fare (${
+                        companySettings.currency == '$' ? '$' : '£'
+                      })`,
+                      job?.no_show_driver_fare,
+                    )}
+                  </Flex>
+                </Row>
+              )}
               <Row marginTop={5}>
                 <Flex flex={1}>
                   {detailView(icons.pound, 'Payment Type', job?.payment_method)}
                 </Flex>
-                {/* <Flex flex={1}>{paymentStatusView()}</Flex> */}
               </Row>
               {!!job?.description &&
                 detailView(icons.pound, 'Detail', job?.description, false)}

@@ -12,7 +12,12 @@ import MyHeader from '../../../components/MyHeader';
 import {IconButton, IconsBtnWithTitle} from '../../../components/Buttons';
 import {colors, icons} from '../../../utils';
 import routes from '../../../navigations/routes';
-import {Description, Regular, Title} from '../../../components/Typography';
+import {
+  Description,
+  Heading,
+  Regular,
+  Title,
+} from '../../../components/Typography';
 import {Flex, Row} from '../../../UIComponents/FlexViews';
 import TabView from '../../../components/TabView';
 import SeparatorView from '../../../components/SeparatorView';
@@ -33,9 +38,13 @@ import downloadFile from '../../../functions/downloadFile';
 import MyChip from '../../../components/MyChip';
 import MyInputs from '../../../components/MyInputs';
 import debounce from '../../../functions/debounce';
+import LinearGradient from 'react-native-linear-gradient';
+import {useSelector} from 'react-redux';
+import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlice';
 
 const Payouts = ({navigation, route}) => {
   const [tab, setTab] = useState(0);
+  const companySettings = useSelector(selectCompanySettings);
   const ref_options = useRef();
   const ref_confirm = useRef();
   const isFirstRender = useRef(true);
@@ -47,6 +56,7 @@ const Payouts = ({navigation, route}) => {
   const [payoutList, setPayoutList] = useState([]);
   const [selectedPayout, setSelectedPayout] = useState();
   const [searchText, setSearchText] = useState('');
+  const [payoutSummary, setPayoutSumary] = useState('');
   const [filters, setFilters] = useState({
     filterActive: '',
     startDate: '',
@@ -82,11 +92,67 @@ const Payouts = ({navigation, route}) => {
             } else return null;
           }}
         />
-        {/* <TabView
-          list={['Internal Drivers', 'External Drivers']}
-          selected={tab}
-          setSelected={setTab}
-        /> */}
+        {/* <Flex mt={10}>
+          <LinearGradient
+            style={styles.earning_states_container}
+            colors={['#c8e6c9', '#ecf6e5']}>
+            <Title>Earnings</Title>
+            <Row justifyContent="space-between" marginTop={5}>
+              <Regular>Total Earnings</Regular>
+              <Regular>£{payoutSummary?.total_earnings ?? '00.00'}</Regular>
+            </Row>
+            <Row justifyContent="space-between" marginTop={5}>
+              <Regular>Total Paid</Regular>
+              <Regular>£{payoutSummary?.total_paid ?? '00.00'}</Regular>
+            </Row>
+            <Row justifyContent="space-between" marginTop={5}>
+              <Regular>Total</Regular>
+              <Regular>£{payoutSummary?.remaining ?? '00.00'}</Regular>
+            </Row>
+          </LinearGradient>
+        </Flex> */}
+      </Flex>
+    );
+  };
+
+  const earningsView = () => {
+    return (
+      <Flex style={{marginBottom: 10}}>
+        <LinearGradient
+          style={styles.earning_states_container}
+          colors={['#c8e6c9', '#ecf6e5']}>
+          <Heading fontSize={16}>Amount</Heading>
+          <Row justifyContent="space-between" marginTop={5}>
+            <Heading fontSize={12}>Total</Heading>
+            <Regular fontSize={12}>
+              {`${companySettings.currency == '$' ? '$' : '£'}${
+                payoutSummary?.total_earnings != null
+                  ? Math.round(Number(payoutSummary.total_earnings))
+                  : '00'
+              }`}
+            </Regular>
+          </Row>
+          <Row justifyContent="space-between" marginTop={5}>
+            <Heading fontSize={12}>Total Paid</Heading>
+            <Regular fontSize={12}>
+              {`${companySettings.currency == '$' ? '$' : '£'}${
+                payoutSummary?.total_earnings != null
+                  ? Math.round(Number(payoutSummary.total_paid))
+                  : '00'
+              }`}
+            </Regular>
+          </Row>
+          <Row justifyContent="space-between" marginTop={5}>
+            <Heading fontSize={12}>Remaining</Heading>
+            <Regular fontSize={12}>
+              {`${companySettings.currency == '$' ? '$' : '£'}${
+                payoutSummary?.total_earnings != null
+                  ? Math.round(Number(payoutSummary.remaining))
+                  : '00'
+              }`}
+            </Regular>
+          </Row>
+        </LinearGradient>
       </Flex>
     );
   };
@@ -154,7 +220,12 @@ const Payouts = ({navigation, route}) => {
               </Flex>
 
               <Flex flex={1} justifyContent="center" alignItems="flex-end">
-                <Title>£{item?.amount}.00</Title>
+                <Title>
+                  {`${companySettings.currency == '$' ? '$' : '£'}${
+                    item?.amount
+                  }`}
+                  .00
+                </Title>
                 {/* <Flex
                   mt={3}
                   style={styles.paid_btn_wrapper}
@@ -209,21 +280,11 @@ const Payouts = ({navigation, route}) => {
   };
 
   const filtersView = () => {
-    // if (!filters.startDate || !filters.endDate) return null;
     if (!filters.filterActive) return null;
     return (
       <Row alignItems="center" marginTop={10}>
         <Regular>Filtered by: </Regular>
         <MyChip
-          // title={
-          //   filters?.filterType?.title
-          //     ? filters.filterType.title
-          //     : filters?.startDate && filters?.endDate
-          //     ? `${dayjs(filters.startDate).format('MMM DD, YYYY')} - ${dayjs(
-          //         filters.endDate,
-          //       ).format('MMM DD, YYYY')}`
-          //     : ''
-          // }
           title={
             filters?.filterType?.title && filters?.startDate
               ? `${filters?.filterType?.title} ${dayjs(
@@ -432,7 +493,9 @@ const Payouts = ({navigation, route}) => {
             value?.type?.value == 'all' ? undefined : value?.type?.value,
         },
       });
+      console.log(res, 'res________');
       if (res.code == 200) {
+        setPayoutSumary(res?.payout_summary);
         setPayoutList(
           pagingRef.current.page == 0
             ? res.payouts
@@ -539,6 +602,7 @@ const Payouts = ({navigation, route}) => {
           renderItem={__renderItem}
           showsVerticalScrollIndicator={false}
           ListEmptyComponent={!loaders?.overall && <EmptyView />}
+          ListHeaderComponent={earningsView()}
           refreshControl={
             <MyRefreshControl
               onRefresh={onRefresh}
@@ -601,5 +665,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     // borderWidth: 1,
+  },
+  earning_states_container: {
+    backgroundColor: colors.white,
+    padding: 10,
+    borderRadius: 8,
   },
 });

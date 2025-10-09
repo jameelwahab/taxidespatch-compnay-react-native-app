@@ -19,12 +19,14 @@ import {DELETE_DRIVER} from '../../DAL';
 import routes from '../../navigations/routes';
 import MyLoader from '../../components/MyLoader';
 import {showSuccessToast} from '../../functions/showToast';
+import {useSelector} from 'react-redux';
+import {selectCompanySettings} from '../../redux/reducers/companySettingsSlice';
 
 const ExternalDriverDetail = ({navigation, route}) => {
   const ref_options = useRef();
   const callback = route?.params?.callback;
   const {driver: nDriver} = route?.params;
-  console.log();
+  const companySettings = useSelector(selectCompanySettings);
   const [driver, setDriver] = useState(nDriver);
   const [loader, setLoader] = useState(false);
   console.log(driver);
@@ -124,7 +126,9 @@ const ExternalDriverDetail = ({navigation, route}) => {
           }}>
           <Flex>{icon}</Flex>
         </View>
-        <Title style={{marginTop: 5}}>{value}</Title>
+        <Title style={{marginTop: 5}}>{`${
+          companySettings.currency == '$' ? '$' : '£'
+        }${value}`}</Title>
         <Description fontFamily="B">{title}</Description>
       </Flex>
     );

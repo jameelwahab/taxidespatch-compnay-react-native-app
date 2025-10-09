@@ -17,6 +17,7 @@ import {Regular} from '../../../components/Typography';
 
 const JobFilter = ({navigation, route}) => {
   const {callBackFilter, selectedTab, from, filterData} = route?.params;
+  console.log(from, 'from_____');
   const ref_calender = useRef(null);
   const ref_driver_type_selection = useRef(null);
 
@@ -28,12 +29,6 @@ const JobFilter = ({navigation, route}) => {
     .test('dates-check', 'Invalid dates', function (values) {
       const {startDate, endDate, type} = values;
 
-      // if (!startDate && !endDate && !type) {
-      //   return this.createError({
-      //     path: 'type',
-      //     message: 'Driver type is required',
-      //   });
-      // }
       if (!startDate && !endDate) return true;
       if (startDate && !endDate) {
         return this.createError({
@@ -81,8 +76,9 @@ const JobFilter = ({navigation, route}) => {
             !!from ? validationSchema : jobFilterValidationSchema
           }
           onSubmit={values => {
+            console.log(values);
             if (!values.startDate && !values.endDate && !values.type) return;
-            if (!!from) {
+            if (from == 'payout') {
               if (
                 values.endDate == null &&
                 values.startDate == null &&
@@ -93,6 +89,10 @@ const JobFilter = ({navigation, route}) => {
               navigation.goBack();
               return;
             }
+            // if (from == 'dashboard') {
+            //   callBackFilter?.(values);
+            //   return navigation.popTo(routes.dashboard, {values});
+            // }
             if (callBackFilter) {
               callBackFilter(values, selectedTab, true);
             }
@@ -108,7 +108,7 @@ const JobFilter = ({navigation, route}) => {
           }) => {
             return (
               <>
-                {!!from && (
+                {from == 'payout' && (
                   <MyInputs
                     labelRightView={() => {
                       if (!!values?.type) {

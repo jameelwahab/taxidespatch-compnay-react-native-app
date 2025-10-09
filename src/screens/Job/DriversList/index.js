@@ -32,14 +32,15 @@ import MyInputs from '../../../components/MyInputs';
 import TabView from '../../../components/TabView';
 import debounce from '../../../functions/debounce';
 import ConfirmationModal from '../../../components/ConfirmationModal';
+import {useSelector} from 'react-redux';
+import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlice';
 
 const Driver = ({navigation, route}) => {
   const ref_confirm = useRef();
   const isFirstRender = useRef(true);
   const {vehicalCatId, driverId, jobId, callBackForSetDriver, from} =
     route?.params;
-  console.log(callBackForSetDriver, from, 'callBackForDriver____');
-
+  const companySettings = useSelector(selectCompanySettings);
   const [selectedDriver, setSelectedDriver] = useState(null);
   const [drivers, setDrivers] = useState([]);
   const [loader, setLoader] = useState(false);

@@ -159,6 +159,12 @@ export const icons = {
       style={{width: size, height: size, tintColor: color}}
     />
   ),
+  managePayout1: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/payment.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
 
   lock: (color = colors.icon, size = 20) => (
     <Feather name="lock" size={size} color={color} />
@@ -235,6 +241,12 @@ export const icons = {
 
   job: (color = colors.icon, size = 20) => (
     <FontAwesome6 name="route" size={size} color={color} />
+  ),
+  usd: (color = colors.icon, size = 20) => (
+    <FontAwesome name="usd" size={size} color={color} />
+  ),
+  euro: (color = colors.icon, size = 20) => (
+    <FontAwesome name="euro" size={size} color={color} />
   ),
 
   cross: (color = colors.icon, size = 20) => (

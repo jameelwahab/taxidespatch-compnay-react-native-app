@@ -181,7 +181,7 @@ const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
                         <Flex flex={1}>
                           <MyInputs
                             label="Company Fare*"
-                            placeholder="200..."
+                            placeholder="00.00"
                             isNumber
                             value={values.companyFare}
                             handleChange={handleChange('companyFare')}
@@ -195,7 +195,7 @@ const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
                         <Flex flex={1}>
                           <MyInputs
                             label="Driver Fare*"
-                            placeholder="200..."
+                            placeholder="00.00"
                             isNumber
                             value={values.driverFare}
                             handleChange={handleChange('driverFare')}

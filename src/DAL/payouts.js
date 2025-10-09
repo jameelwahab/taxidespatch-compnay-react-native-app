@@ -30,8 +30,8 @@ export const DELETE_PAYOUT = ({navigation, id}) =>
     navigation,
   });
 
-export const DRIVER_PAYOUTS = ({navigation, id}) =>
+export const DRIVER_PAYOUTS = ({navigation, id, page}) =>
   invokeApi({
-    path: `api/payout/list_driver_payout/${id}`,
+    path: `api/payout/list_driver_payout/${id}?page=${page}&limit=10`,
     method: 'GET',
   });

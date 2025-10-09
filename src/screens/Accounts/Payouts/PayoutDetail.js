@@ -33,9 +33,12 @@ import UserImage from '../../../components/UserImage';
 import MyImage from '../../../components/MyImage';
 import isArray from '../../../functions/isArray';
 import FastImage from 'react-native-fast-image';
+import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlice';
+import {useSelector} from 'react-redux';
 
 const PayoutDetail = ({navigation, route}) => {
   const {payoutId, paramsPayout, callBack} = route?.params;
+  const companySettings = useSelector(selectCompanySettings);
   const ref_options = useRef();
   const ref_confirm = useRef();
   const [loader, setLoader] = useState(false);
@@ -49,7 +52,10 @@ const PayoutDetail = ({navigation, route}) => {
           {payout?.payout_id}
         </Title>
         <Flex alignItems="center" mt={15}>
-          <Heading fontSize={35}>£{payout?.amount}.00</Heading>
+          <Heading fontSize={35}>
+            {`${companySettings.currency == '$' ? '$' : '£'}${payout?.amount}`}
+            .00
+          </Heading>
           <Title color={colors.icons} fontSize={14}>
             {dayjs(payout?.createdAt).format('DD-MM-YYYY')}
           </Title>
@@ -227,7 +233,12 @@ const PayoutDetail = ({navigation, route}) => {
             <Regular fontFamily="S" color={colors.icons}>
               Amount
             </Regular>
-            <Regular fontFamily="B">£{payout?.amount}.00</Regular>
+            <Regular fontFamily="B">
+              {`${companySettings.currency == '$' ? '$' : '£'}${
+                payout?.amount
+              }`}
+              .00
+            </Regular>
           </Row>
           <SeparatorView mtb={7} />
           <Row justifyContent="space-between" alignItems="center">
@@ -264,7 +275,7 @@ const PayoutDetail = ({navigation, route}) => {
   const previewThePdf = async payout => {
     try {
       setLoader(true);
-      const resp = await CreatePdf(payout, true, true);
+      const resp = await CreatePdf(payout, true, true, companySettings);
       if (resp?.html) {
         navigation.navigate(routes.prereviewPdf, {
           title: 'PDF Preview',
