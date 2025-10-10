@@ -7,6 +7,7 @@ const routes = {
   resetPass: 'RESET_PASSWORD_SCREEN',
 
   changePassword: 'CHANGE_PASSWORD_SCREEN',
+  changeAccountPassword: 'CHANGE_ACCOUNT_PASSWORD_SCREEN',
 
   dashboard: 'DASHBOARD_SCREEN',
 

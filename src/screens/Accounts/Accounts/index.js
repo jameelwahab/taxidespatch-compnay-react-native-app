@@ -1,25 +1,25 @@
-import { View, TouchableOpacity, Alert, Pressable } from 'react-native';
-import React, { useState } from 'react';
+import {View, TouchableOpacity, Alert, Pressable} from 'react-native';
+import React, {useState} from 'react';
 import RootView from '../../../components/RootView';
-import { colors, icons } from '../../../utils';
-import { Heading, Regular } from '../../../components/Typography';
-import { Row } from '../../../UIComponents/FlexViews';
+import {colors, icons} from '../../../utils';
+import {Heading, Regular} from '../../../components/Typography';
+import {Row} from '../../../UIComponents/FlexViews';
 import routes from '../../../navigations/routes';
 import MyHeader from '../../../components/MyHeader';
-import { LOGOUT } from '../../../DAL';
-import { storage } from '../../../functions/mmkv';
+import {LOGOUT} from '../../../DAL';
+import {storage} from '../../../functions/mmkv';
 import UserImage from '../../../components/UserImage';
-import { useSelector } from 'react-redux';
-import { selectUser } from '../../../redux/reducers/userSlice';
-import { selectSettings } from '../../../redux/reducers/settingSlice';
+import {useSelector} from 'react-redux';
+import {selectUser} from '../../../redux/reducers/userSlice';
+import {selectSettings} from '../../../redux/reducers/settingSlice';
 import ImageZoomer from '../../../components/ImageZoomer';
 import ConfirmationModal from '../../../components/ConfirmationModal';
 
-const Accounts = ({ navigation }) => {
-  const { user } = useSelector(selectUser);
-  const { privacyURL, termsURL } = useSelector(selectSettings);
+const Accounts = ({navigation}) => {
+  const {user} = useSelector(selectUser);
+  const {privacyURL, termsURL} = useSelector(selectSettings);
   const [imageZoomerVisible, setImageZoomerVisible] = useState(false);
-  const ref_confirm = React.useRef()
+  const ref_confirm = React.useRef();
   const headerView = () => {
     return (
       <View
@@ -39,7 +39,7 @@ const Accounts = ({ navigation }) => {
             borderWidth={0}
           />
         </Pressable>
-        <Heading style={{ marginTop: 5 }}>{user.name}</Heading>
+        <Heading style={{marginTop: 5}}>{user.name}</Heading>
         <Regular>{user.email}</Regular>
       </View>
     );
@@ -113,7 +113,6 @@ const Accounts = ({ navigation }) => {
           paddingVertical: 5,
         }}>
         {options.map((el, index) => {
-          console.log(el.icon);
           return (
             <TouchableOpacity
               onPress={el.action}
@@ -137,7 +136,7 @@ const Accounts = ({ navigation }) => {
                     color={
                       index != options.length - 1 ? undefined : colors.danger
                     }
-                    style={{ marginLeft: !el.isSepical ? 10 : 0 }}>
+                    style={{marginLeft: !el.isSepical ? 10 : 0}}>
                     {el.title}
                   </Regular>
                 </Row>
@@ -157,8 +156,7 @@ const Accounts = ({ navigation }) => {
       title: 'Logout?',
       desc: 'Are you sure you want to logout?',
       onAgree: logOut,
-    })
-
+    });
   };
 
   const logOut = () => {
@@ -167,13 +165,13 @@ const Accounts = ({ navigation }) => {
     storage.delete('user');
     navigation.reset({
       index: 0,
-      routes: [{ name: routes.login }],
+      routes: [{name: routes.login}],
     });
   };
 
   return (
     <RootView isInBottomTab>
-      <View style={{ marginHorizontal: -10 }}>
+      <View style={{marginHorizontal: -10}}>
         <MyHeader
           title="Profile"
           hideBackButton

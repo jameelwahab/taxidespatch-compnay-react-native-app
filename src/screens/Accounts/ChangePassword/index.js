@@ -26,7 +26,7 @@ const scheme = object().shape({
     .required('Password is required'),
 });
 
-const ChangePassword = ({navigation}) => {
+const ChangeAccountPassword = ({navigation}) => {
   const [loader, setLoader] = useState(false);
 
   const {values, handleChange, handleSubmit, handleBlur, touched, errors} =
@@ -107,4 +107,4 @@ const __styles = StyleSheet.create({
   container: {},
 });
 
-export default ChangePassword;
+export default ChangeAccountPassword;
