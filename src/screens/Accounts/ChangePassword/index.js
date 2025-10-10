@@ -52,7 +52,7 @@ const ChangePassword = ({navigation}) => {
           <View style={{marginTop: 10}}>
             <MyInputs
               label="Old Password"
-              placeholder=""
+              placeholder="********"
               value={values?.old_password}
               handleChange={handleChange('old_password')}
               onBlur={handleBlur('old_password')}
@@ -65,7 +65,7 @@ const ChangePassword = ({navigation}) => {
 
             <MyInputs
               label="New Password"
-              placeholder=""
+              placeholder="********"
               value={values?.new_password}
               handleChange={handleChange('new_password')}
               onBlur={handleBlur('new_password')}
@@ -78,7 +78,7 @@ const ChangePassword = ({navigation}) => {
 
             <MyInputs
               label="Confirm Password"
-              placeholder=""
+              placeholder="********"
               value={values?.confirm_password}
               handleChange={handleChange('confirm_password')}
               onBlur={handleBlur('confirm_password')}

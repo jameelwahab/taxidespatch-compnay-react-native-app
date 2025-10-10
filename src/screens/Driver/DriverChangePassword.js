@@ -23,7 +23,7 @@ const scheme = object().shape({
     .required('Confirm password is required'),
 });
 
-const ChangePassword = ({navigation, route}) => {
+const DriverChangePassword = ({navigation, route}) => {
   const {userId} = route?.params;
   console.log(userId, 'userId____');
 
@@ -96,6 +96,6 @@ const ChangePassword = ({navigation, route}) => {
   );
 };
 
-export default ChangePassword;
+export default DriverChangePassword;
 
 const styles = StyleSheet.create({});
