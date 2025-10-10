@@ -263,6 +263,7 @@ const JobDetail = ({navigation, route}) => {
 
   const onSelect = item => {
     const {value} = item;
+    console.log(value, '_____');
     ref_options?.current?.closeModal();
     setTimeout(() => {
       if (value == 'edit') {
@@ -308,8 +309,8 @@ const JobDetail = ({navigation, route}) => {
             callback: callbackForRefreshJobDetail,
           },
         });
-
-        // ref_cancelModal?.current?.openModal(jobId, 'completed');
+      } else if (value == 'managePayout') {
+        paymentStatusUpdate(item);
       }
     }, 400);
   };
@@ -964,8 +965,10 @@ const JobDetail = ({navigation, route}) => {
                 <Flex flex={1}>
                   {detailView(
                     icons.pound,
-                    `Job Fare (${companySettings.currency == '$' ? '$' : '£'})`,
-                    job?.job_fare,
+                    `Job Fare`,
+                    `${companySettings.currency == '$' ? '$' : '£'}${
+                      job?.job_fare
+                    }`,
                   )}
                 </Flex>
                 <Flex flex={1}>
@@ -980,37 +983,38 @@ const JobDetail = ({navigation, route}) => {
                 <Flex flex={1}>
                   {detailView(
                     icons.pound,
-                    `Driver's Fare (${
-                      companySettings.currency == '$' ? '$' : '£'
-                    })`,
-                    job?.driver_fare,
+                    `Driver's Fare`,
+                    `${companySettings.currency == '$' ? '$' : '£'}${
+                      job?.driver_fare
+                    }`,
                   )}
                 </Flex>
                 <Flex flex={1}>{jobStatus()}</Flex>
               </Row>
-              {job?.payment_status == 'paid' && (
-                <Row marginTop={5}>
-                  <Flex flex={1}>
-                    {detailView(
-                      icons.payout,
-                      `No Show Job Fare (${
-                        companySettings.currency == '$' ? '$' : '£'
-                      })`,
-                      job?.no_show_job_fare,
-                    )}
-                  </Flex>
+              {job?.payment_status == 'paid' &&
+                job?.job_status == 'passenger_not_available' && (
+                  <Row marginTop={5}>
+                    <Flex flex={1}>
+                      {detailView(
+                        icons.payout,
+                        `Company Released Fare`,
+                        `${companySettings.currency == '$' ? '$' : '£'}${
+                          job?.no_show_job_fare
+                        }`,
+                      )}
+                    </Flex>
 
-                  <Flex flex={1}>
-                    {detailView(
-                      icons.payout,
-                      `No Show Driver's Fare (${
-                        companySettings.currency == '$' ? '$' : '£'
-                      })`,
-                      job?.no_show_driver_fare,
-                    )}
-                  </Flex>
-                </Row>
-              )}
+                    <Flex flex={1}>
+                      {detailView(
+                        icons.payout,
+                        `Driver Relased Fare`,
+                        `${companySettings.currency == '$' ? '$' : '£'}${
+                          job?.no_show_driver_fare
+                        }`,
+                      )}
+                    </Flex>
+                  </Row>
+                )}
               <Row marginTop={5}>
                 <Flex flex={1}>
                   {detailView(icons.pound, 'Payment Type', job?.payment_method)}

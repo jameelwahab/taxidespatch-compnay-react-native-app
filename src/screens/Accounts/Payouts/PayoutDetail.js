@@ -57,7 +57,7 @@ const PayoutDetail = ({navigation, route}) => {
             .00
           </Heading>
           <Title color={colors.icons} fontSize={14}>
-            {dayjs(payout?.createdAt).format('DD-MM-YYYY')}
+            {dayjs(payout?.date).format('DD-MM-YYYY')}
           </Title>
         </Flex>
       </Flex>
@@ -219,13 +219,13 @@ const PayoutDetail = ({navigation, route}) => {
           <Row justifyContent="space-between" alignItems="center">
             <Regular fontFamily="S" color={colors.icons}>
               {/* Date & Time: */}
-              Date
+              Payout Date
             </Regular>
             {/* <Regular fontFamily="B">
               {dayjs(payout?.createdAt).format('YYYY-MM-DD hh:mm A')}
             </Regular> */}
             <Regular fontFamily="B">
-              {dayjs(payout?.createdAt).format('YYYY-MM-DD')}
+              {dayjs(payout?.date).format('DD-MM-YYYY')}
             </Regular>
           </Row>
           <SeparatorView mtb={7} />

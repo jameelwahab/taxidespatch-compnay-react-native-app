@@ -11,7 +11,7 @@ import {colors, icons} from '../../../utils';
 import dayjs from 'dayjs';
 import routes from '../../../navigations/routes';
 import * as Yup from 'yup';
-import {payoutTypeList} from '../../../utils/constant';
+import {filtersDateList, payoutTypeList} from '../../../utils/constant';
 import MyModalList from '../../../components/MyModalList';
 import {Regular} from '../../../components/Typography';
 
@@ -108,32 +108,33 @@ const JobFilter = ({navigation, route}) => {
           }) => {
             return (
               <>
-                {from == 'payout' && (
-                  <MyInputs
-                    labelRightView={() => {
-                      if (!!values?.type) {
-                        return (
-                          <TouchableOpacity
-                            hitSlop={{top: 5, left: 5, bottom: 5, right: 5}}
-                            onPress={() => setFieldValue('type', null)}>
-                            <Regular underlined color={colors.tomato}>
-                              Clear
-                            </Regular>
-                          </TouchableOpacity>
-                        );
+                {from == 'payout' ||
+                  (from == 'dashboard' && (
+                    <MyInputs
+                      labelRightView={() => {
+                        if (!!values?.type) {
+                          return (
+                            <TouchableOpacity
+                              hitSlop={{top: 5, left: 5, bottom: 5, right: 5}}
+                              onPress={() => setFieldValue('type', null)}>
+                              <Regular underlined color={colors.tomato}>
+                                Clear
+                              </Regular>
+                            </TouchableOpacity>
+                          );
+                        }
+                      }}
+                      label="Select Drivers Type"
+                      value={values?.type?.title || ''}
+                      placeholder="select drivers type"
+                      rightIcon={() => icons.down2(colors.primary, 17)}
+                      onPress={() =>
+                        ref_driver_type_selection?.current?.openModal()
                       }
-                    }}
-                    label="Select Drivers Type"
-                    value={values?.type?.title || ''}
-                    placeholder="select drivers type"
-                    rightIcon={() => icons.down2(colors.primary, 17)}
-                    onPress={() =>
-                      ref_driver_type_selection?.current?.openModal()
-                    }
-                    errorMessage={errors.type}
-                    showError={touched?.type && errors?.type}
-                  />
-                )}
+                      errorMessage={errors.type}
+                      showError={touched?.type && errors?.type}
+                    />
+                  ))}
                 <MyInputs
                   labelRightView={() => {
                     if (!!values?.startDate) {
@@ -201,7 +202,7 @@ const JobFilter = ({navigation, route}) => {
                   }}
                 />
                 <MyModalList
-                  list={payoutTypeList}
+                  list={from == 'payout' ? payoutTypeList : filtersDateList}
                   title="Select one from below"
                   ref={ref_driver_type_selection}
                   onSelected={val => {

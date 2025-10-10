@@ -104,6 +104,7 @@ const JobList = ({navigation, route}) => {
   };
 
   const updatePaymentStatus = async (action, job) => {
+    console.log(action, 'action______');
     try {
       setLoaders({overall: true, pagination: false, refresh: false});
 
@@ -112,8 +113,8 @@ const JobList = ({navigation, route}) => {
         id: job?._id,
         data: {
           payment_status: action?.action,
-          no_show_job_fare: action?.values?.companyFare,
-          no_show_driver_fare: action?.values?.driverFare,
+          no_show_job_fare: Number(action?.values?.companyFare),
+          no_show_driver_fare: Number(action?.values?.driverFare),
         },
       });
       if (res?.code == 200) {

@@ -84,9 +84,7 @@ const AddPayout = ({navigation, route}) => {
         },
       ),
     paymentOption: Yup.string().trim().required('Payment method is required'),
-    date: Yup.date()
-      .required('Date is required')
-      .typeError('Please select a valid date'),
+    date: Yup.mixed().required('Date is required'),
   });
 
   const {handleSubmit, values, handleChange, errors, touched, setFieldValue} =
@@ -104,6 +102,10 @@ const AddPayout = ({navigation, route}) => {
       onSubmit: async val => {
         setLoading(true);
         try {
+          console.log(val.date);
+          let formattedDate = dayjs(val.date, 'DD-MM-YYYY').format(
+            'YYYY-MM-DD',
+          );
           const img_res =
             val.receipt != undefined ? await uploadImg() : undefined;
           const dataObj = {
@@ -112,14 +114,15 @@ const AddPayout = ({navigation, route}) => {
             payment_method: val.paymentOption,
             note: val.note,
             attachments: img_res,
-            date: val.date,
+            date: formattedDate,
           };
           const res = await ADD_PAYOUT({
             navigation,
             data: dataObj,
           });
           if (res.code == 200) {
-            callBack?.(res?.payout?._id, res?.payout);
+            // callBack?.(res?.payout?._id, res?.payout);
+            callBack?.();
             navigation.goBack();
           }
         } finally {
@@ -288,7 +291,7 @@ const AddPayout = ({navigation, route}) => {
           errorMessage={errors?.amountToPay}
         />
         <MyInputs
-          label="Date*"
+          label="Payout Date*"
           value={values.date}
           onPress={() => ref_calender.current.openModal(undefined, 'date')}
           placeholder="DD-MM-YYYY"

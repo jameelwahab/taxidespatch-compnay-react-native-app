@@ -211,3 +211,38 @@ export const currenciesList = [
   // {title: 'Euro (EUR)', value: '€'},
   {title: 'British Pound (GBP)', value: '£'},
 ];
+
+export const filtersDateList = [
+  {
+    title: 'Last 30 Days',
+    value: 'last30days',
+  },
+  {
+    title: 'Yesterday',
+    value: 'yesterday',
+  },
+  {
+    title: 'Last 7 Days',
+    value: 'last7days',
+  },
+  {
+    title: 'Current Month',
+    value: 'currentMonth',
+  },
+  {
+    title: 'Last Month',
+    value: 'lastMonth',
+  },
+  {
+    title: 'Current Year',
+    value: 'currentYear',
+  },
+  {
+    title: 'Last Year',
+    value: 'lastYear',
+  },
+  {
+    title: 'Custom Date Range',
+    value: 'customDate',
+  },
+];

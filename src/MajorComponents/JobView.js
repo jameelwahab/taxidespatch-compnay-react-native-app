@@ -585,51 +585,52 @@ const JobView = ({
             </Flex>
           </Row>
         </View>
-        {item?.payment_status == 'paid' && (
-          <View style={{marginTop: 15}}>
-            <Row alignItems="center" justifyContent="space-between">
-              <Flex flex={1}>
-                <Regular fontFamily="b">No Show Job Fare</Regular>
-                <Row marginTop={5} alignItems="center">
-                  <CircaleIconView
-                    icon={() => {
-                      return companySettings.currency == '$'
-                        ? icons.usd(colors.primary, 10)
-                        : icons.pound(colors.primary, 10);
-                    }}
-                    color={colors.secondary}
-                    size={18}
-                  />
-                  <Flex ml={3}>
-                    <Description fontFamily="s">
-                      {item?.no_show_job_fare}
-                    </Description>
-                  </Flex>
-                </Row>
-              </Flex>
+        {item?.payment_status == 'paid' &&
+          item?.job_status == 'passenger_not_available' && (
+            <View style={{marginTop: 15}}>
+              <Row alignItems="center" justifyContent="space-between">
+                <Flex flex={1}>
+                  <Regular fontFamily="b">Company Released Fare</Regular>
+                  <Row marginTop={5} alignItems="center">
+                    <CircaleIconView
+                      icon={() => {
+                        return companySettings.currency == '$'
+                          ? icons.usd(colors.primary, 10)
+                          : icons.pound(colors.primary, 10);
+                      }}
+                      color={colors.secondary}
+                      size={18}
+                    />
+                    <Flex ml={3}>
+                      <Description fontFamily="s">
+                        {item?.no_show_job_fare}
+                      </Description>
+                    </Flex>
+                  </Row>
+                </Flex>
 
-              <Flex flex={1}>
-                <Regular fontFamily="b">No Show Driver's Fare</Regular>
-                <Row marginTop={5} alignItems="center">
-                  <CircaleIconView
-                    icon={() => {
-                      return companySettings.currency == '$'
-                        ? icons.usd(colors.primary, 10)
-                        : icons.pound(colors.primary, 10);
-                    }}
-                    color={colors.secondary}
-                    size={18}
-                  />
-                  <Flex ml={3}>
-                    <Description fontFamily="s">
-                      {item?.no_show_driver_fare}
-                    </Description>
-                  </Flex>
-                </Row>
-              </Flex>
-            </Row>
-          </View>
-        )}
+                <Flex flex={1}>
+                  <Regular fontFamily="b">Driver Relased Fare</Regular>
+                  <Row marginTop={5} alignItems="center">
+                    <CircaleIconView
+                      icon={() => {
+                        return companySettings.currency == '$'
+                          ? icons.usd(colors.primary, 10)
+                          : icons.pound(colors.primary, 10);
+                      }}
+                      color={colors.secondary}
+                      size={18}
+                    />
+                    <Flex ml={3}>
+                      <Description fontFamily="s">
+                        {item?.no_show_driver_fare}
+                      </Description>
+                    </Flex>
+                  </Row>
+                </Flex>
+              </Row>
+            </View>
+          )}
       </View>
 
       <View style={{marginTop: 15}}>

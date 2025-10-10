@@ -54,6 +54,7 @@ import {
   selectCompanySettings,
   setCompanySettings,
 } from '../../redux/reducers/companySettingsSlice';
+import {getDateRange} from '../../functions/dateRange';
 
 const Dashboard = ({navigation, route}) => {
   const ref_options = useRef();
@@ -70,30 +71,49 @@ const Dashboard = ({navigation, route}) => {
   const [filters, setFilters] = useState({
     startDate: '',
     endDate: '',
+    type: {
+      title: 'Last 7 Days',
+      value: 'last7days',
+    },
   });
-  console.log(filters);
 
   const callback = (jobId, job) => {
     getDashboardData();
   };
 
   const callBackFilter = value => {
-    console.log(value);
     isFilterApplied.current = true;
-    setFilters({
-      startDate: value.startDate,
-      endDate: value.endDate,
-    });
-    setLoading(true);
-    getDashboardData(value);
+    
+    if (value?.type?.value == 'customDate') {
+      let startDate = dayjs(value?.startDate).format('YYYY-MM-DD');
+      let endDate = dayjs(value?.endDate).format('YYYY-MM-DD');
+      setFilters({
+        startDate: startDate,
+        endDate: endDate,
+        type: value?.type,
+      });
+      setLoading(true);
+      getDashboardData(startDate, endDate);
+    } else {
+      const {startDate, endDate} = getDateRange(value?.type?.value);
+      setFilters({
+        startDate: startDate,
+        endDate: endDate,
+        type: value?.type,
+      });
+      setLoading(true);
+      getDashboardData(startDate, endDate);
+    }
   };
 
-  const getDashboardData = async value => {
+  const getDashboardData = async (startDate, endDate) => {
+    console.log(startDate, endDate);
     try {
-      let endDate = dayjs(value?.endDate).format('YYYY-MM-DD');
-      let startDate = dayjs(value?.startDate).format('YYYY-MM-DD');
-
-      let res = await DASHBOARD({navigation, startDate, endDate});
+      let res = await DASHBOARD({
+        navigation,
+        startDate: startDate || '',
+        endDate: endDate || '',
+      });
       if (res.code == 200) {
         const settings = res?.dashboard?.company_settings?.company_settings;
         !!settings && dispatch(setCompanySettings(settings));
@@ -255,9 +275,16 @@ const Dashboard = ({navigation, route}) => {
   };
   const removeFilter = () => {
     console.log('remove');
-    setFilters({startDate: '', endDate: ''});
+    setFilters({
+      startDate: '',
+      endDate: '',
+      type: {
+        title: 'Last 7 Days',
+        value: 'last7days',
+      },
+    });
     setLoading(true);
-    getDashboardData();
+    getDashboardData('', '');
     isFilterApplied.current = false;
   };
 
@@ -265,7 +292,7 @@ const Dashboard = ({navigation, route}) => {
     useCallback(() => {
       if (isFilterApplied.current) return;
       setLoading(true);
-      getDashboardData();
+      getDashboardData('', '');
     }, [socket]),
   );
 
@@ -365,8 +392,8 @@ const Dashboard = ({navigation, route}) => {
                               : `${
                                   companySettings.currency == '$' ? '$' : '£'
                                 }${Math.round(
-                                  data?.company_totals?.total_job_fare,
-                                )} `}
+                                  data?.company_totals?.total_job_fare ?? 0,
+                                )}`}
                           </Regular>
                         </Row>
 
@@ -387,7 +414,7 @@ const Dashboard = ({navigation, route}) => {
                               : `${
                                   companySettings.currency == '$' ? '$' : '£'
                                 }${Math.round(
-                                  data?.company_totals?.total_driver_fare,
+                                  data?.company_totals?.total_driver_fare ?? 0,
                                 )}`}
                           </Regular>
                         </Row>
@@ -408,7 +435,9 @@ const Dashboard = ({navigation, route}) => {
                               ? data?.completed_jobs_count
                               : `${
                                   companySettings.currency == '$' ? '$' : '£'
-                                }${Math.round(data?.company_totals?.revenue)}`}
+                                }${Math.round(
+                                  data?.company_totals?.revenue ?? 0,
+                                )}`}
                           </Regular>
                         </Row>
 
@@ -429,7 +458,7 @@ const Dashboard = ({navigation, route}) => {
                               : `${
                                   companySettings.currency == '$' ? '$' : '£'
                                 }${Math.round(
-                                  data?.company_totals?.total_amount,
+                                  data?.company_totals?.total_paid_amount ?? 0,
                                 )}`}
                           </Regular>
                         </Row>
@@ -589,9 +618,10 @@ const Dashboard = ({navigation, route}) => {
         redDot={user?.unread_count > 0}
         filterView={true}
         onFilterPress={() =>
-          navigation.navigate(routes.jobFilter, {
+          navigation.navigate(routes.dashboardFilter, {
+            filters,
             callBackFilter,
-            // from:'dashboard'
+            from: 'dashboard',
           })
         }
       />

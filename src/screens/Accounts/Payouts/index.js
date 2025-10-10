@@ -117,10 +117,10 @@ const Payouts = ({navigation, route}) => {
 
   const earningsView = () => {
     return (
-      <Flex style={{marginBottom: 10}}>
-        <LinearGradient
-          style={styles.earning_states_container}
-          colors={['#c8e6c9', '#ecf6e5']}>
+      <LinearGradient
+        style={styles.earning_states_container}
+        colors={['#c8e6c9', '#ecf6e5']}>
+        <Flex style={{padding: 10}}>
           <Heading fontSize={16}>Amount</Heading>
           <Row justifyContent="space-between" marginTop={5}>
             <Heading fontSize={12}>Total</Heading>
@@ -152,8 +152,8 @@ const Payouts = ({navigation, route}) => {
               }`}
             </Regular>
           </Row>
-        </LinearGradient>
-      </Flex>
+        </Flex>
+      </LinearGradient>
     );
   };
 
@@ -234,7 +234,7 @@ const Payouts = ({navigation, route}) => {
                   <Regular color="#3DA95B">Paid</Regular>
                 </Flex> */}
                 <Description fontSize={10}>
-                  {dayjs(item?.createdAt).format('DD-MM-YYYY')}
+                  {dayjs(item?.date).format('DD-MM-YYYY')}
                 </Description>
               </Flex>
             </Row>
@@ -349,6 +349,19 @@ const Payouts = ({navigation, route}) => {
       searching: false,
     });
     getPayoutList(value);
+  };
+
+  const callBackAddPayout = () => {
+    pagingRef.current.page = 0;
+    pagingRef.current.canLoadMore = false;
+    setPayoutList([]);
+    setLoaders({
+      overall: true,
+      pagination: false,
+      refresh: false,
+      searching: false,
+    });
+    getPayoutList();
   };
 
   const handleOptionSelect = opt => {
@@ -616,7 +629,8 @@ const Payouts = ({navigation, route}) => {
       <IconsBtnWithTitle
         handlePress={() =>
           navigation.navigate(routes.addPayOut, {
-            callBack: ammenList,
+            // callBack: ammenList,
+            callBack: callBackAddPayout,
           })
         }
         icon={() => icons.plus(colors.white)}
@@ -668,7 +682,8 @@ const styles = StyleSheet.create({
   },
   earning_states_container: {
     backgroundColor: colors.white,
-    padding: 10,
+    // padding: 10,
     borderRadius: 8,
+    marginBottom: 10,
   },
 });
