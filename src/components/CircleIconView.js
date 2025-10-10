@@ -8,7 +8,6 @@ const CircleIconView = ({
   noOpacity = false,
   style,
 }) => {
-  console.log(icon, 'icon________');
   return (
     <View
       style={{

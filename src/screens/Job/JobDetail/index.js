@@ -1007,7 +1007,7 @@ const JobDetail = ({navigation, route}) => {
                     <Flex flex={1}>
                       {detailView(
                         icons.payout,
-                        `Driver Relased Fare`,
+                        `Driver Released Fare`,
                         `${companySettings.currency == '$' ? '$' : '£'}${
                           job?.no_show_driver_fare
                         }`,

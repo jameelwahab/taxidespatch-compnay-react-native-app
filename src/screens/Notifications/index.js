@@ -30,6 +30,7 @@ import FooterLoader from '../../components/FooterLoader';
 import {useDispatch, useSelector} from 'react-redux';
 import {selectUser, setUser} from '../../redux/reducers/userSlice';
 import ConfirmationModal from '../../components/ConfirmationModal';
+import SeparatorView from '../../components/SeparatorView';
 
 const Notification = ({navigation}) => {
   const rowRef = useRef({});
@@ -60,7 +61,7 @@ const Notification = ({navigation}) => {
             }, 200);
           }}
           style={{
-            padding: 15,
+            padding: 10,
             backgroundColor: item?.is_read ? '#FFFFFF' : '#f2f1f6',
           }}
           activeOpacity={1}>
@@ -80,19 +81,9 @@ const Notification = ({navigation}) => {
                 {dayjs(item.createdAt).format('DD-MM-YYYY  hh:mm A')}
               </Description>
             </Flex>
-            {!item?.is_read && (
-              <View
-                style={{
-                  width: 7,
-                  height: 7,
-                  borderRadius: 20,
-                  backgroundColor: '#0b8cfc',
-                }}
-              />
-            )}
+            {!item?.is_read && <View style={styles.active_dot} />}
           </Row>
         </TouchableOpacity>
-        <View style={{width: '100%', height: 1, backgroundColor: '#e0e2e4'}} />
       </View>
     );
   };
@@ -184,20 +175,6 @@ const Notification = ({navigation}) => {
   };
 
   const markAllAsReadAlert = () => {
-    // Alert.alert(
-    //   'Mark all as read',
-    //   'Are you sure you want to mark all notifications as read?',
-    //   [
-    //     {
-    //       text: 'Cancel',
-    //     },
-    //     {
-    //       text: 'Yes, Mark All',
-    //       onPress: markAllAsRead,
-    //     },
-    //   ],
-    //   {cancelable: true},
-    // );
     ref_confirm?.current?.show({
       title: 'Mark all as read',
       desc: 'Are you sure you want to mark all notifications as read?',
@@ -282,6 +259,7 @@ const Notification = ({navigation}) => {
         contentContainerStyle={{paddingBottom: 20}}
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={!loading && <EmptyView />}
+        ItemSeparatorComponent={<SeparatorView />}
         renderItem={__notificationlist}
         renderHiddenItem={__hiddenItem}
         rightOpenValue={-90}
@@ -331,6 +309,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: 8,
     marginHorizontal: 20,
+  },
+  active_dot: {
+    width: 7,
+    height: 7,
+    borderRadius: 20,
+    backgroundColor: colors.secondary,
   },
   // hiddent btn style
   hiddenBtnWrapper: {

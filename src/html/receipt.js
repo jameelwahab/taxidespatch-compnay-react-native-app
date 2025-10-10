@@ -32,7 +32,7 @@ export const receiptHtml = (payout, companySettings) => {
             ${companySettings.currency == '$' ? '$' : '£'}${payout?.amount}.00
              </h1>
             <p style="color: #6c757d; font-size: 14px; margin: 0;">${dayjs(
-              payout?.createdat,
+              payout?.date,
             ).format('DD-MM-YYYY')}</p>
         </div>
 
@@ -81,9 +81,9 @@ export const receiptHtml = (payout, companySettings) => {
                 }</span>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #e5e7eb;">
-                <span style="color: #6c757d; font-size: 14px;">Date:</span>
+                <span style="color: #6c757d; font-size: 14px;">Payout Date:</span>
                 <span style="font-weight: 600; color: #333; font-size: 14px;">${dayjs(
-                  payout?.createdAt,
+                  payout?.date,
                 ).format('DD-MM-YYYY')}</span>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #e5e7eb;">

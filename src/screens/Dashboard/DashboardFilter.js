@@ -133,9 +133,9 @@ const DashBoardFilter = ({navigation, route}) => {
                       );
                     }
                   }}
-                  label="Select Drivers Type"
+                  label="Select Filter Type"
                   value={values?.type?.title || ''}
-                  placeholder="select drivers type"
+                  placeholder="select filter type"
                   rightIcon={() => icons.down2(colors.primary, 17)}
                   onPress={() =>
                     ref_driver_type_selection?.current?.openModal()

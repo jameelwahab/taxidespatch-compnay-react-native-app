@@ -1,9 +1,9 @@
 import {View, Text} from 'react-native';
 import React from 'react';
 import MyImage from './MyImage';
-
 import {bucketUrl, colors} from '../utils';
 import {Regular} from './Typography';
+import FastImage from 'react-native-fast-image';
 
 const UserImage = ({
   image,
@@ -14,6 +14,7 @@ const UserImage = ({
   borderWidth = 1 / 4,
   borderColor = colors.borderColor,
 }) => {
+  console.log(image, 'image_____');
   return (
     <View
       style={{
@@ -35,6 +36,7 @@ const UserImage = ({
             <MyImage
               source={{uri: noS3 ? image : bucketUrl + image}}
               style={{height: '100%', width: '100%'}}
+              resizeMode={FastImage.resizeMode.cover}
             />
           )}
         </>

@@ -83,7 +83,7 @@ const Dashboard = ({navigation, route}) => {
 
   const callBackFilter = value => {
     isFilterApplied.current = true;
-    
+
     if (value?.type?.value == 'customDate') {
       let startDate = dayjs(value?.startDate).format('YYYY-MM-DD');
       let endDate = dayjs(value?.endDate).format('YYYY-MM-DD');
@@ -350,25 +350,25 @@ const Dashboard = ({navigation, route}) => {
                         flex: 1,
                         borderRadius: 10,
                       }}>
-                      {/* <Image
-                      source={
-                        index == 0
-                          ? require('../../assets/icons/travel.png')
-                          : require('../../assets/images/car.png')
-                      }
-                      style={[
-                        // StyleSheet.absoluteFillObject,
-                        {
-                          width: 40,
-                          height: 40,
-                          position: 'absolute',
-                          resizeMode: 'contain',
-                          opacity: 0.1,
-                          right: 10,
-                          top: 50,
-                        },
-                      ]}
-                    /> */}
+                      <Image
+                        source={
+                          index == 0
+                            ? require('../../assets/icons/travel.png')
+                            : require('../../assets/icons/moneygbp.png')
+                        }
+                        style={[
+                          // StyleSheet.absoluteFillObject,
+                          {
+                            width: 25,
+                            height: 25,
+                            position: 'absolute',
+                            resizeMode: 'contain',
+                            opacity: 0.1,
+                            right: 10,
+                            top: 10,
+                          },
+                        ]}
+                      />
 
                       <View style={{padding: 10}}>
                         <Title fontSize={16} color={colors.primary}>

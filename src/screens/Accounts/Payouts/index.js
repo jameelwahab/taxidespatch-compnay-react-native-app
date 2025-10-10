@@ -121,6 +121,21 @@ const Payouts = ({navigation, route}) => {
         style={styles.earning_states_container}
         colors={['#c8e6c9', '#ecf6e5']}>
         <Flex style={{padding: 10}}>
+          <Image
+            source={require('../../../assets/icons/moneygbp.png')}
+            style={[
+              // StyleSheet.absoluteFillObject,
+              {
+                width: 25,
+                height: 25,
+                position: 'absolute',
+                resizeMode: 'contain',
+                opacity: 0.1,
+                right: 11,
+                top: 10,
+              },
+            ]}
+          />
           <Heading fontSize={16}>Amount</Heading>
           <Row justifyContent="space-between" marginTop={5}>
             <Heading fontSize={12}>Total</Heading>

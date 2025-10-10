@@ -35,14 +35,16 @@ import RootView from '../../components/RootView';
 import {showErrorToast} from '../../functions/showToast';
 import {isObject} from 'formik';
 import isArray from '../../functions/isArray';
+import {useSelector} from 'react-redux';
+import {selectCompanySettings} from '../../redux/reducers/companySettingsSlice';
 
 const DriverPayouts = ({navigation, route}) => {
   const {userId} = route?.params;
-  console.log(userId, 'userId____');
   const [tab, setTab] = useState(0);
   const ref_options = useRef();
   const ref_confirm = useRef();
   const isFirstRender = useRef(true);
+  const companySettings = useSelector(selectCompanySettings);
   const ref_filter = useRef({
     startDate: '',
     endDate: '',
@@ -106,10 +108,15 @@ const DriverPayouts = ({navigation, route}) => {
           <Flex>
             <Row style={styles.row_gap} alignItems="center">
               <Flex flex={1}>
-                <Title>£{item?.amount}.00</Title>
+                <Title>
+                  {`${companySettings?.currency == '$' ? '$' : '£'}${
+                    item?.amount
+                  }`}
+                  .00
+                </Title>
                 <Flex mt={5}>
                   <Description fontSize={10}>
-                    {dayjs(item?.createdAt).format('DD-MM-YYYY')}
+                    {dayjs(item?.date).format('DD-MM-YYYY')}
                   </Description>
                 </Flex>
               </Flex>

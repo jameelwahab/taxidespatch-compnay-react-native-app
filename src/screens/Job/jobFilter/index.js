@@ -108,33 +108,32 @@ const JobFilter = ({navigation, route}) => {
           }) => {
             return (
               <>
-                {from == 'payout' ||
-                  (from == 'dashboard' && (
-                    <MyInputs
-                      labelRightView={() => {
-                        if (!!values?.type) {
-                          return (
-                            <TouchableOpacity
-                              hitSlop={{top: 5, left: 5, bottom: 5, right: 5}}
-                              onPress={() => setFieldValue('type', null)}>
-                              <Regular underlined color={colors.tomato}>
-                                Clear
-                              </Regular>
-                            </TouchableOpacity>
-                          );
-                        }
-                      }}
-                      label="Select Drivers Type"
-                      value={values?.type?.title || ''}
-                      placeholder="select drivers type"
-                      rightIcon={() => icons.down2(colors.primary, 17)}
-                      onPress={() =>
-                        ref_driver_type_selection?.current?.openModal()
+                {from == 'payout' && (
+                  <MyInputs
+                    labelRightView={() => {
+                      if (!!values?.type) {
+                        return (
+                          <TouchableOpacity
+                            hitSlop={{top: 5, left: 5, bottom: 5, right: 5}}
+                            onPress={() => setFieldValue('type', null)}>
+                            <Regular underlined color={colors.tomato}>
+                              Clear
+                            </Regular>
+                          </TouchableOpacity>
+                        );
                       }
-                      errorMessage={errors.type}
-                      showError={touched?.type && errors?.type}
-                    />
-                  ))}
+                    }}
+                    label="Select Drivers Type"
+                    value={values?.type?.title || ''}
+                    placeholder="Select drivers type"
+                    rightIcon={() => icons.down2(colors.primary, 17)}
+                    onPress={() =>
+                      ref_driver_type_selection?.current?.openModal()
+                    }
+                    errorMessage={errors.type}
+                    showError={touched?.type && errors?.type}
+                  />
+                )}
                 <MyInputs
                   labelRightView={() => {
                     if (!!values?.startDate) {

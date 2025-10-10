@@ -610,7 +610,7 @@ const JobView = ({
                 </Flex>
 
                 <Flex flex={1}>
-                  <Regular fontFamily="b">Driver Relased Fare</Regular>
+                  <Regular fontFamily="b">Driver Released Fare</Regular>
                   <Row marginTop={5} alignItems="center">
                     <CircaleIconView
                       icon={() => {

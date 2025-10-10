@@ -225,7 +225,7 @@ const Driver = ({navigation}) => {
               </Description>
               <Description fontFamily="B">{`${
                 companySettings.currency == '$' ? '$' : '£'
-              } ${item?.total_earnings}`}</Description>
+              }${item?.total_earnings}`}</Description>
             </Row>
             <Row
               justifyContent="space-between"
@@ -236,7 +236,7 @@ const Driver = ({navigation}) => {
               </Description>
               <Description fontFamily="B">{`${
                 companySettings.currency == '$' ? '$' : '£'
-              } ${item?.total_paid}`}</Description>
+              }${item?.total_paid}`}</Description>
             </Row>
             <Row
               justifyContent="space-between"
@@ -247,7 +247,7 @@ const Driver = ({navigation}) => {
               </Description>
               <Description fontFamily="B">{`${
                 companySettings.currency == '$' ? '$' : '£'
-              } ${item?.remaining}`}</Description>
+              }${item?.remaining}`}</Description>
             </Row>
           </Flex>
         </TouchableOpacity>
@@ -313,7 +313,7 @@ const Driver = ({navigation}) => {
           onEndReached={onEndReached}
           style={{marginHorizontal: 5}}
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={{paddingBottom: 60}}
+          contentContainerStyle={{paddingBottom: 10}}
           KeyExtractor={(item, index) => item?._id}
           renderItem={__renderItem}
           ListEmptyComponent={!loaders?.overall && <EmptyView />}
