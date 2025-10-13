@@ -63,19 +63,31 @@ const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
     setVisiblity(false);
     setOther({func: null, icon: null});
   };
-  const validationSchema = Yup.object({
-    // companyFare: Yup.string().required('Company fare required'),
-    // driverFare: Yup.string().required('Driver fare required'),
+  // const validationSchema = Yup.object({
+  //   companyFare: Yup.number()
+  //     .typeError('Company fare must be a number')
+  //     .positive('Company fare must be a positive number')
+  //     .required('Company fare required'),
+  //   driverFare: Yup.number()
+  //     .typeError('Driver fare must be a number')
+  //     .positive('Driver fare must be a positive number')
+  //     .required('Driver fare required'),
+  // });
 
-    companyFare: Yup.number()
-      .typeError('Company fare must be a number')
-      .positive('Company fare must be a positive number')
-      .required('Company fare required'),
-    driverFare: Yup.number()
-      .typeError('Driver fare must be a number')
-      .positive('Driver fare must be a positive number')
-      .required('Driver fare required'),
-  });
+  const validationSchema = job =>
+    Yup.object({
+      companyFare: Yup.number()
+        .typeError('Company fare must be a number')
+        .positive('Company fare must be a positive number')
+        .required('Company fare required')
+        .max(job?.job_fare, `Company fare cannot exceed ${job?.job_fare}`),
+
+      driverFare: Yup.number()
+        .typeError('Driver fare must be a number')
+        .positive('Driver fare must be a positive number')
+        .required('Driver fare required')
+        .max(job?.driver_fare, `Driver fare cannot exceed ${job?.driver_fare}`),
+    });
 
   const onOkPress = (payload: any) => {
     hide();
@@ -164,7 +176,7 @@ const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
                 {/* Formik Form */}
                 <Formik
                   initialValues={{companyFare: '', driverFare: ''}}
-                  validationSchema={validationSchema}
+                  validationSchema={validationSchema(job)}
                   onSubmit={values => {
                     onOkPress({action: 'paid', values});
                   }}>

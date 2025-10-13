@@ -39,6 +39,7 @@ import downloadFile from '../../../functions/downloadFile';
 import CancelModal from '../JobDetail/CancelModal';
 import {useFocusEffect} from '@react-navigation/native';
 import PaymentConfirmationModal from '../../../components/PaymentConfirmationModal';
+import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlice';
 
 const JobList = ({navigation, route}) => {
   const ref_options = useRef();
@@ -46,6 +47,7 @@ const JobList = ({navigation, route}) => {
   const ref_cancel = useRef();
   const ref_paymentConfirmationModal = useRef();
   const {user} = useSelector(selectUser);
+  const companySettings = useSelector(selectCompanySettings);
   const [selectedTab, setSelectedTab] = useState(0);
   const tab_ref = useRef(null);
   const [jobsList, setJobsList] = useState([]);
@@ -211,7 +213,7 @@ const JobList = ({navigation, route}) => {
   const previewThePdf = async job => {
     try {
       setLoaders({overall: true, pagination: false, refresh: false});
-      const resp = await CreatePdf(job, true);
+      const resp = await CreatePdf(job, true, false, companySettings);
       if (resp?.html) {
         navigation.navigate(routes.prereviewPdf, {
           title: 'PDF Preview',
@@ -228,7 +230,7 @@ const JobList = ({navigation, route}) => {
   const downloadThePdf = async job => {
     try {
       setLoaders({overall: true, pagination: false, refresh: false});
-      const resp = await CreatePdf(job, false);
+      const resp = await CreatePdf(job, false, false, companySettings);
       if (resp?.filePath) {
         downloadFile(resp);
       }

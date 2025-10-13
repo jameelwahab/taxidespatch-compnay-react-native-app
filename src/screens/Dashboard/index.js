@@ -165,7 +165,7 @@ const Dashboard = ({navigation, route}) => {
   const previewThePdf = async job => {
     try {
       setLoading(true);
-      const resp = await CreatePdf(job, true);
+      const resp = await CreatePdf(job, true, false, companySettings);
       if (resp?.html) {
         navigation.navigate(routes.prereviewPdf, {
           title: 'PDF Preview',
@@ -182,7 +182,7 @@ const Dashboard = ({navigation, route}) => {
   const downloadThePdf = async job => {
     try {
       setLoading(true);
-      const resp = await CreatePdf(job, false);
+      const resp = await CreatePdf(job, false, false, companySettings);
       if (resp?.filePath) {
         downloadFile(resp);
       }

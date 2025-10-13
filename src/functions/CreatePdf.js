@@ -33,7 +33,6 @@ const CreatePdf = async (
   onlyReceiptHtml = false,
   companySettings,
 ) => {
-  console.log(job, 'job___');
   try {
     const alphabets = [
       'A',
@@ -313,21 +312,25 @@ const CreatePdf = async (
             <div class="details-card">
               <div class="card-heading">Job Details</div>
               <div class="info-grid">
-              ${
-                !!job?.name
-                  ? `<div class="info-item">
-                  <h2>Reference</h2>
-                  <p>${job?.name}</p>
-                </div>`
-                  : ''
-              }
+                ${
+                  !!job?.name
+                    ? `<div class="info-item">
+                    <h2>Reference</h2>
+                    <p>${job?.name}</p>
+                  </div>`
+                    : ''
+                }
                 <div class="info-item">
-                  <h2>Job Fare (£)</h2>
-                  <p>${job?.job_fare}</p>
+                  <h2>Job Fare</h2>
+                  <p>${companySettings?.currency == '$' ? '$' : '£'}${
+      job?.job_fare
+    }</p>
                 </div>
                 <div class="info-item">
-                  <h2>Driver's Fare (£)</h2>
-                  <p>${job?.driver_fare}</p>
+                  <h2>Driver's Fare</h2>
+                  <p>${companySettings?.currency == '$' ? '$' : '£'}${
+      job?.driver_fare
+    }</p>
                 </div>
                 <div class="info-item">
                   <h2>Payment</h2>
@@ -342,9 +345,27 @@ const CreatePdf = async (
                  <h2>Date</h2>
                   <p>${dayjs(job?.createdAt).format('MMM DD, YYYY')}</p>
                 </div>
-             
-  
-                 
+                ${
+                  job?.job_status === 'passenger_not_available' &&
+                  job?.payment_status === 'paid'
+                    ? `
+                      <div class="info-item">
+                        <h2>Company Released Fare</h2>
+                        <p>${companySettings?.currency == '$' ? '$' : '£'}${
+                        job?.no_show_job_fare
+                      }</p>
+                      </div>
+                      <div class="info-item">
+                        <h2>Driver Released Fare</h2>
+                        <p>${companySettings?.currency == '$' ? '$' : '£'}${
+                        job?.no_show_driver_fare
+                      }</p>
+                      </div>
+                    `
+                    : ''
+                }
+                
+                
               </div>
                  ${
                    !!job?.description
@@ -354,7 +375,6 @@ const CreatePdf = async (
                 </div>`
                      : ''
                  }
-  
             </div>
   
             ${
