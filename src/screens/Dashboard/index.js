@@ -357,7 +357,6 @@ const Dashboard = ({navigation, route}) => {
                             : require('../../assets/icons/moneygbp.png')
                         }
                         style={[
-                          // StyleSheet.absoluteFillObject,
                           {
                             width: 25,
                             height: 25,
