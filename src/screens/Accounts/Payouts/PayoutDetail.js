@@ -321,8 +321,7 @@ const PayoutDetail = ({navigation, route}) => {
   const downloadThePdf = async () => {
     try {
       setLoader(true);
-      const resp = await CreatePdf(payout, false, true);
-      console.log(resp?.filePath, '___________');
+      const resp = await CreatePdf(payout, false, true, companySettings);
       if (resp?.filePath) {
         downloadFile(resp);
       }
@@ -335,14 +334,17 @@ const PayoutDetail = ({navigation, route}) => {
 
   const handleOptionSelect = opt => {
     const {value} = opt;
+    console.log(value, 'value_____');
     ref_options?.current?.closeModal();
-    if (value == 'preview') {
-      previewThePdf(payout);
-    } else if (value == 'download') {
-      downloadThePdfConfimration();
-    } else if (value == 'delete') {
-      deletePayoutConfirmation();
-    }
+    setTimeout(() => {
+      if (value == 'preview') {
+        previewThePdf(payout);
+      } else if (value == 'download') {
+        downloadThePdfConfimration();
+      } else if (value == 'delete') {
+        deletePayoutConfirmation();
+      }
+    }, 500);
   };
 
   const getPayoutDetail = async () => {

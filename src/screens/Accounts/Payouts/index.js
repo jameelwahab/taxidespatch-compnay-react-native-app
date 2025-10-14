@@ -124,15 +124,14 @@ const Payouts = ({navigation, route}) => {
           <Image
             source={require('../../../assets/icons/moneygbp.png')}
             style={[
-              // StyleSheet.absoluteFillObject,
               {
                 width: 25,
                 height: 25,
                 position: 'absolute',
                 resizeMode: 'contain',
                 opacity: 0.1,
-                right: 11,
-                top: 10,
+                right: 10,
+                top: 8,
               },
             ]}
           />

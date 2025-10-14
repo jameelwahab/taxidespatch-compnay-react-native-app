@@ -554,7 +554,7 @@ const CreatePdf = async (
       return {html: pdfHtml};
     } else {
       let options = {
-        html: onlyReceiptHtml ? receiptHtml(job) : pdfHtml,
+        html: onlyReceiptHtml ? receiptHtml(job, companySettings) : pdfHtml,
         fileName: job?.name || `job_${dayjs().format('YYYYMMDD_HHmmss')}`,
         directory: 'Documents',
       };

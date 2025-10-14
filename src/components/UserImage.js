@@ -14,7 +14,6 @@ const UserImage = ({
   borderWidth = 1 / 4,
   borderColor = colors.borderColor,
 }) => {
-  console.log(image, 'image_____');
   return (
     <View
       style={{

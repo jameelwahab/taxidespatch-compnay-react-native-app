@@ -31,6 +31,7 @@ import {useDispatch, useSelector} from 'react-redux';
 import {selectUser, setUser} from '../../redux/reducers/userSlice';
 import ConfirmationModal from '../../components/ConfirmationModal';
 import SeparatorView from '../../components/SeparatorView';
+import {ref} from 'yup';
 
 const Notification = ({navigation}) => {
   const rowRef = useRef({});
@@ -200,15 +201,23 @@ const Notification = ({navigation}) => {
     }
   };
 
+  // const deleteNotificationAlert = notification => {
+  //   Alert.alert('Delete', 'Are you sure you want to delete notification?', [
+  //     {text: 'No', onPress: () => rowRef.current[notification._id]?.closeRow()},
+  //     {
+  //       text: 'Yes',
+  //       style: 'destructive',
+  //       onPress: () => deleteNotification(notification),
+  //     },
+  //   ]);
+  // };
+
   const deleteNotificationAlert = notification => {
-    Alert.alert('Delete', 'Are you sure you want to delete notification?', [
-      {text: 'No', onPress: () => rowRef.current[notification._id]?.closeRow()},
-      {
-        text: 'Yes',
-        style: 'destructive',
-        onPress: () => deleteNotification(notification),
-      },
-    ]);
+    ref_confirm?.current?.show({
+      title: 'Delete',
+      desc: 'Are you sure you want to delete notification?',
+      onAgree: () => deleteNotification(notification),
+    });
   };
 
   const deleteNotification = async notification => {

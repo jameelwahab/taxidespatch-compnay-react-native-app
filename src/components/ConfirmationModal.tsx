@@ -59,12 +59,9 @@ const ConfirmationModal = forwardRef(({header}: Props, ref) => {
   const onOkPress = () => {
     hide();
 
-    setTimeout(
-      () => {
-        other?.func?.();
-      },
-       400,
-    );
+    setTimeout(() => {
+      other?.func?.();
+    }, 400);
   };
 
   useImperativeHandle(
@@ -105,7 +102,12 @@ const ConfirmationModal = forwardRef(({header}: Props, ref) => {
                 <View style={{flexDirection: 'row'}}>{header?.()}</View>
               )}
               <ScrollView showsVerticalScrollIndicator={false}>
-                <View style={{paddingVertical: 10, paddingHorizontal: 10}}>
+                <View
+                  style={{
+                    paddingVertical: 0,
+                    paddingHorizontal: 10,
+                    marginTop: -5,
+                  }}>
                   <Heading style={{textAlign: 'center'}}>{text}</Heading>
                   {!!subText && (
                     <View style={{marginTop: 5}}>
@@ -115,7 +117,10 @@ const ConfirmationModal = forwardRef(({header}: Props, ref) => {
                 </View>
               </ScrollView>
 
-              <Row alignItems="center" justifyContent="center" marginTop={-10}>
+              <Row
+                alignItems="center"
+                justifyContent="center"
+                style={{borderWidth: 0}}>
                 <MyButton
                   style={{width: 100}}
                   handlePress={hide}
@@ -150,8 +155,8 @@ const __style = StyleSheet.create({
     // height: utilities.screenHeight() / 2,
     marginTop: 'auto',
     marginBottom: 'auto',
-    padding: 10,
-    // paddingBottom:15
+    paddingVertical: 15,
+    // paddingBottom: 15,
   },
   headingView: {
     // flex: 1,

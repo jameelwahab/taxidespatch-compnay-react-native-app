@@ -28,6 +28,7 @@ import MyCalender from '../../../components/MyCalender';
 import dayjs from 'dayjs';
 import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlice';
 import {useSelector} from 'react-redux';
+import LinearGradient from 'react-native-linear-gradient';
 
 const AddPayout = ({navigation, route}) => {
   const companySettings = useSelector(selectCompanySettings);
@@ -210,44 +211,51 @@ const AddPayout = ({navigation, route}) => {
     return (
       <Flex mt={15}>
         <Title fontSize={13}>Driver Earnings</Title>
-        <Flex style={styles.driver_earning_content} mt={5}>
-          <Row
-            justifyContent="space-between"
-            alignItems="center"
-            marginBottom={5}>
-            <Regular fontFamily="S" color={colors.icons}>
-              Total Earnings Amount
-            </Regular>
-            <Regular fontFamily="B">
-              {`${companySettings.currency == '$' ? '$' : '£'}${
-                driver?.total_earnings ? driver?.total_earnings : '00'
-              }`}
-            </Regular>
-          </Row>
-          <Row justifyContent="space-between" alignItems="center">
-            <Regular fontFamily="S" color={colors.icons}>
-              Total Paid
-            </Regular>
-            <Regular fontFamily="B">
-              {`${companySettings.currency == '$' ? '$' : '£'}${
-                driver?.total_earnings ? driver?.total_paid : '00'
-              }`}
-            </Regular>
-          </Row>
-          <Row
-            justifyContent="space-between"
-            alignItems="center"
-            marginBottom={5}>
-            <Regular fontFamily="S" color={colors.icons}>
-              Remaining Amount
-            </Regular>
-            <Regular fontFamily="B">
-              {`${companySettings.currency == '$' ? '$' : '£'}${
-                driver?.total_earnings ? driver?.remaining : '00'
-              }`}
-            </Regular>
-          </Row>
-        </Flex>
+        <LinearGradient
+          colors={['#c8e6c9', '#ecf6e5']}
+          style={styles.driver_earning_content}>
+          <Flex style={{padding: 10}}>
+            <Row
+              justifyContent="space-between"
+              alignItems="center"
+              marginBottom={5}>
+              <Regular fontFamily="S" color={colors.icons}>
+                Total Earnings
+              </Regular>
+              <Regular fontFamily="B">
+                {`${companySettings.currency == '$' ? '$' : '£'}${
+                  driver?.total_earnings ? driver?.total_earnings : '00'
+                }`}
+              </Regular>
+            </Row>
+            <Row
+              justifyContent="space-between"
+              alignItems="center"
+              marginBottom={5}>
+              <Regular fontFamily="S" color={colors.icons}>
+                Total Paid
+              </Regular>
+              <Regular fontFamily="B">
+                {`${companySettings.currency == '$' ? '$' : '£'}${
+                  driver?.total_earnings ? driver?.total_paid : '00'
+                }`}
+              </Regular>
+            </Row>
+            <Row
+              justifyContent="space-between"
+              alignItems="center"
+              marginBottom={0}>
+              <Regular fontFamily="S" color={colors.icons}>
+                Remaining Amount
+              </Regular>
+              <Regular fontFamily="B">
+                {`${companySettings.currency == '$' ? '$' : '£'}${
+                  driver?.total_earnings ? driver?.remaining : '00'
+                }`}
+              </Regular>
+            </Row>
+          </Flex>
+        </LinearGradient>
       </Flex>
     );
   };
@@ -357,10 +365,9 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   driver_earning_content: {
-    backgroundColor: colors.white,
     borderRadius: 8,
     borderWidth: 0.3,
     borderColor: colors.inputBorder,
-    padding: 10,
+    marginTop: 5,
   },
 });

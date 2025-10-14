@@ -99,7 +99,8 @@ export default OptionModal = forwardRef(
             borderTopRightRadius: 10,
             marginTop: 'auto',
             backgroundColor: colors.white,
-            paddingBottom: getSoftMenuBarHeight(),
+            paddingBottom:
+              Platform.OS == 'ios' ? bottom : getSoftMenuBarHeight(),
             // paddingBottom: bottom,
           }}>
           <View style={ModalStyle.container}>

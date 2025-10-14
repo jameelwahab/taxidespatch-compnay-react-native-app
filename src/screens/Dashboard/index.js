@@ -332,6 +332,7 @@ const Dashboard = ({navigation, route}) => {
               (el, index) => {
                 return (
                   <View
+                    key={index}
                     style={{
                       marginRight: index != 0 ? 5 : 0,
                       marginLeft: index != 0 ? 5 : 0,
