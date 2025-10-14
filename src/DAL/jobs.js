@@ -105,3 +105,10 @@ export const UPDATE_PAYMENT_STATUS = ({navigation, id, data}) =>
     navigation,
     postData: data,
   });
+
+export const COMPLETED_OR_NO_SHOW_JOB_LIST = ({navigation, page, data}) =>
+  invokeApi({
+    path: `api/jobs/fetch_completed_and_no_show_jobs?page=${page}&limit=10`,
+    method: 'POST',
+    postData: data,
+  });

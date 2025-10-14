@@ -10,7 +10,7 @@ import RootView from '../../../components/RootView';
 import MyHeader from '../../../components/MyHeader';
 import {IconsBtnWithTitle, MyButton} from '../../../components/Buttons';
 import routes from '../../../navigations/routes';
-import {colors, icons} from '../../../utils';
+import {colors, gaps, icons} from '../../../utils';
 import {Flex, Row} from '../../../UIComponents/FlexViews';
 import MyKeyboardAvoidingView from '../../../components/MyKeyboardAvoidingView';
 import MyInputs from '../../../components/MyInputs';
@@ -29,6 +29,8 @@ import dayjs from 'dayjs';
 import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlice';
 import {useSelector} from 'react-redux';
 import LinearGradient from 'react-native-linear-gradient';
+import {__addPayoutStyle} from './__styles';
+import {__globalStyle} from '../../../utils/globalStyles';
 
 const AddPayout = ({navigation, route}) => {
   const companySettings = useSelector(selectCompanySettings);
@@ -38,22 +40,12 @@ const AddPayout = ({navigation, route}) => {
   const [loading, setLoading] = useState(false);
 
   const callBackForSetDriver = driv => {
-    console.log(driv);
     setDriver(driv);
     setFieldValue(
       'driverName',
       `${driv.first_name || ''} ${driv.last_name || ''}`.trim(),
     );
   };
-
-  // const validationSchema = Yup.object().shape({
-  //   driverName: Yup.string().trim().required('Please select a driver'),
-  //   amountToPay: Yup.number()
-  //     .typeError('Amount must be a number')
-  //     .required('Amount to pay is required')
-  //     .positive('Amount must be greater than 0'),
-  //   paymentOption: Yup.string().trim().required('Payment method is required'),
-  // });
   const validationSchema = Yup.object().shape({
     driverName: Yup.string().trim().required('Please select a driver'),
     amountToPay: Yup.number()
@@ -68,13 +60,12 @@ const AddPayout = ({navigation, route}) => {
 
           const remainingAmount = driver?.remaining || 0;
 
-          // Check if remaining amount is 0 or less
           if (remainingAmount <= 0) {
             return this.createError({
               message: 'Driver has no remaining amount',
             });
           }
-          // Check if amount is greater than remaining amount
+
           if (value > remainingAmount) {
             return this.createError({
               message: `Amount exceeds the remaining balance`,
@@ -160,13 +151,13 @@ const AddPayout = ({navigation, route}) => {
             from: 'payout',
           })
         }>
-        <Flex mt={10}>
+        <Flex mt={gaps.top}>
           <Title fontSize={13}>Selected Driver*</Title>
           <Row
             alignItems="center"
             marginTop={5}
             paddingHorizontal={10}
-            style={styles.driver_row_container}>
+            style={__addPayoutStyle.driver_row_container}>
             <UserImage image={driver?.image} name={driver?.first_name} />
             <Flex>
               <Regular fontFamily="B" color={colors.primary}>
@@ -187,7 +178,7 @@ const AddPayout = ({navigation, route}) => {
 
               {driver?.driver_type == 'external' && (
                 <Flex>
-                  <Row style={styles.row_gap}>
+                  <Row style={__globalStyle.gap_primary}>
                     <Description fontFamily="S">{`${driver?.vehicle_id?.plate_number}`}</Description>
                     <Description
                       fontSize={10}>{`(${driver?.address})`}</Description>
@@ -213,12 +204,12 @@ const AddPayout = ({navigation, route}) => {
         <Title fontSize={13}>Driver Earnings</Title>
         <LinearGradient
           colors={['#c8e6c9', '#ecf6e5']}
-          style={styles.driver_earning_content}>
-          <Flex style={{padding: 10}}>
+          style={__addPayoutStyle.driver_earning_content}>
+          <Flex style={__globalStyle.parent_card_container}>
             <Row
               justifyContent="space-between"
               alignItems="center"
-              marginBottom={5}>
+              marginBottom={gaps.fromHeading}>
               <Regular fontFamily="S" color={colors.icons}>
                 Total Earnings
               </Regular>
@@ -231,7 +222,7 @@ const AddPayout = ({navigation, route}) => {
             <Row
               justifyContent="space-between"
               alignItems="center"
-              marginBottom={5}>
+              marginBottom={gaps.fromHeading}>
               <Regular fontFamily="S" color={colors.icons}>
                 Total Paid
               </Regular>
@@ -241,10 +232,7 @@ const AddPayout = ({navigation, route}) => {
                 }`}
               </Regular>
             </Row>
-            <Row
-              justifyContent="space-between"
-              alignItems="center"
-              marginBottom={0}>
+            <Row justifyContent="space-between" alignItems="center">
               <Regular fontFamily="S" color={colors.icons}>
                 Remaining Amount
               </Regular>
@@ -323,21 +311,19 @@ const AddPayout = ({navigation, route}) => {
           handleChange={handleChange('note')}
         />
 
-        <Flex mt={5}>
-          <ImageUploader
-            label="Upload Receipt"
-            onImageSelected={res => {
-              setFieldValue('receipt', [res]);
-            }}
-          />
-        </Flex>
-        <Flex mt={10}>
-          <MyButton
-            title="Add Payout"
-            handlePress={handleSubmit}
-            loading={loading}
-          />
-        </Flex>
+        <ImageUploader
+          label="Upload Receipt"
+          onImageSelected={res => {
+            setFieldValue('receipt', [res]);
+          }}
+        />
+
+        <MyButton
+          title="Add Payout"
+          handlePress={handleSubmit}
+          loading={loading}
+        />
+
         <MyCalender
           // minimum={true}
           ref={ref_calender}
@@ -351,23 +337,3 @@ const AddPayout = ({navigation, route}) => {
 };
 
 export default AddPayout;
-
-const styles = StyleSheet.create({
-  driver_row_container: {
-    borderRadius: 8,
-    backgroundColor: colors.inputView,
-    paddingVertical: 8,
-    gap: 10,
-    borderWidth: 0.3,
-    borderColor: colors.inputBorder,
-  },
-  row_gap: {
-    gap: 3,
-  },
-  driver_earning_content: {
-    borderRadius: 8,
-    borderWidth: 0.3,
-    borderColor: colors.inputBorder,
-    marginTop: 5,
-  },
-});

@@ -1,11 +1,4 @@
-import {
-  Image,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import {Pressable, ScrollView, View} from 'react-native';
 import React, {useEffect, useRef, useState} from 'react';
 import RootView from '../../../components/RootView';
 import MyHeader from '../../../components/MyHeader';
@@ -16,13 +9,12 @@ import {
   Title,
 } from '../../../components/Typography';
 import {Flex, Row} from '../../../UIComponents/FlexViews';
-import {bucketUrl, colors, icons} from '../../../utils';
+import {bucketUrl, colors, gaps, icons} from '../../../utils';
 import SeparatorView from '../../../components/SeparatorView';
 import OptionModal from '../../../components/OptionModal';
 import {receiptOptionList} from '../../../utils/constant';
 import routes from '../../../navigations/routes';
 import CreatePdf from '../../../functions/CreatePdf';
-import {receiptHtml} from '../../../html/receipt';
 import ConfirmationModal from '../../../components/ConfirmationModal';
 import downloadFile from '../../../functions/downloadFile';
 import MyLoader from '../../../components/MyLoader';
@@ -32,9 +24,10 @@ import dayjs from 'dayjs';
 import UserImage from '../../../components/UserImage';
 import MyImage from '../../../components/MyImage';
 import isArray from '../../../functions/isArray';
-import FastImage from 'react-native-fast-image';
 import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlice';
 import {useSelector} from 'react-redux';
+import {__globalStyle} from '../../../utils/globalStyles';
+import {__payoutDetailStyle} from './__styles';
 
 const PayoutDetail = ({navigation, route}) => {
   const {payoutId, paramsPayout, callBack} = route?.params;
@@ -47,7 +40,7 @@ const PayoutDetail = ({navigation, route}) => {
 
   const payoutAmountView = () => {
     return (
-      <Flex style={styles.driver_view_container} mt={20}>
+      <Flex style={__globalStyle.shadow_card_container} mt={gaps.top}>
         <Title color={colors.icons} fontSize={14}>
           {payout?.payout_id}
         </Title>
@@ -66,10 +59,10 @@ const PayoutDetail = ({navigation, route}) => {
 
   const driverView = () => {
     return (
-      <Flex mt={20}>
+      <Flex mt={gaps.top}>
         <Title>Driver Information</Title>
-        <Flex style={styles.driver_view_container} mt={5}>
-          <Row alignItems="center" style={[styles.row_gap]}>
+        <Flex style={__globalStyle.shadow_card_container} mt={5}>
+          <Row alignItems="center" style={__globalStyle.gap}>
             <Pressable>
               <UserImage
                 image={payout?.driver_info?.image}
@@ -91,7 +84,7 @@ const PayoutDetail = ({navigation, route}) => {
                 </Description>
               </Row>
               <Flex
-                style={styles.external_view_container}
+                style={__payoutDetailStyle.external_view_container}
                 justifyContent="center"
                 alignItems="center"
                 mt={3}>
@@ -147,8 +140,8 @@ const PayoutDetail = ({navigation, route}) => {
     return (
       <Flex mt={20}>
         <Title>Payment Method</Title>
-        <Flex style={styles.driver_view_container} mt={5}>
-          <Row style={styles.row_gap} alignItems="center">
+        <Flex style={__globalStyle.shadow_card_container} mt={5}>
+          <Row style={__globalStyle.gap} alignItems="center">
             {payout?.payment_method == 'cash'
               ? icons.gbpCurrency(colors.green, 16)
               : paramsPayout?.payment_method == 'account'
@@ -177,9 +170,9 @@ const PayoutDetail = ({navigation, route}) => {
 
   const noteView = () => {
     return (
-      <Flex mt={20}>
+      <Flex mt={gaps.top}>
         <Title>Note</Title>
-        <Flex style={styles.driver_view_container} mt={5}>
+        <Flex style={__globalStyle.shadow_card_container} mt={gaps.fromHeading}>
           <Regular>{payout.note}</Regular>
         </Flex>
       </Flex>
@@ -188,14 +181,14 @@ const PayoutDetail = ({navigation, route}) => {
 
   const receiptView = () => {
     return (
-      <Flex mt={20}>
+      <Flex mt={gaps.top}>
         <Title>Receipt</Title>
-        <Flex mt={5} style={styles.driver_view_container}>
+        <Flex mt={gaps.fromHeading} style={__globalStyle.shadow_card_container}>
           <Pressable onPress={() => setImageZoomerVisible(true)}>
-            <View style={styles.receipt_container}>
+            <View style={__payoutDetailStyle.receipt_container}>
               <MyImage
                 source={{uri: bucketUrl + payout.attachments[0]}}
-                style={styles.receipt_img}
+                style={__payoutDetailStyle.receipt_img}
               />
             </View>
           </Pressable>
@@ -206,9 +199,9 @@ const PayoutDetail = ({navigation, route}) => {
 
   const transactionDetrailView = () => {
     return (
-      <Flex mt={20}>
+      <Flex mt={gaps.top}>
         <Title>Transaction Details</Title>
-        <Flex mt={5} style={styles.driver_view_container}>
+        <Flex mt={gaps.fromHeading} style={__globalStyle.shadow_card_container}>
           <Row justifyContent="space-between" alignItems="center">
             <Regular fontFamily="S" color={colors.icons}>
               Transaction ID:
@@ -259,7 +252,7 @@ const PayoutDetail = ({navigation, route}) => {
               Status
             </Regular>
             <Flex
-              style={styles.status_wrapper}
+              style={__payoutDetailStyle.status_wrapper}
               justifyContent="center"
               alignItems="center">
               <Regular color={colors.green} fontFamily="B">
@@ -372,8 +365,8 @@ const PayoutDetail = ({navigation, route}) => {
         }
       />
       <ScrollView
-        style={styles.container}
-        contentContainerStyle={{paddingBottom: 20}}
+        style={__globalStyle.scroll_view_container}
+        contentContainerStyle={__globalStyle.scroll_view_contant_container}
         showsVerticalScrollIndicator={false}>
         <Flex flex={1}>
           {payoutAmountView()}
@@ -398,46 +391,3 @@ const PayoutDetail = ({navigation, route}) => {
 };
 
 export default PayoutDetail;
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F5F8FA',
-    paddingHorizontal: 10,
-  },
-  driver_view_container: {
-    backgroundColor: colors.white,
-    borderRadius: 8,
-    padding: 10,
-    elevation: 0.3,
-  },
-  driver_profile_img: {
-    width: 60,
-    height: 60,
-    borderRadius: 60 / 2,
-  },
-  row_gap: {
-    gap: 10,
-  },
-  external_view_container: {
-    width: 50,
-    height: 20,
-    backgroundColor: colors.secondaryLight,
-    borderRadius: 50 / 2,
-  },
-  receipt_container: {
-    borderRadius: 8,
-    overflow: 'hidden',
-  },
-  receipt_img: {
-    width: '100%',
-    height: 200,
-    borderRadius: 8,
-  },
-  status_wrapper: {
-    width: 40,
-    height: 20,
-    borderRadius: 8,
-    backgroundColor: colors.lighGreen,
-  },
-});

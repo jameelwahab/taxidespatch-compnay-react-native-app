@@ -1,4 +1,11 @@
-import {View, Text, Linking, StyleSheet, Alert} from 'react-native';
+import {
+  View,
+  Text,
+  Linking,
+  StyleSheet,
+  Alert,
+  TouchableOpacity,
+} from 'react-native';
 import React, {useRef, useState} from 'react';
 import MyHeader from '../../components/MyHeader';
 import {Flex, Row} from '../../UIComponents/FlexViews';
@@ -113,6 +120,25 @@ const ExternalDriverDetail = ({navigation, route}) => {
       </Row>
     );
   };
+  const viewPayouts = () => {
+    return (
+      <Flex alignItems="flex-end">
+        <TouchableOpacity
+          onPress={() =>
+            navigation.navigate(routes.driverPayouts, {
+              userId: driver?._id,
+            })
+          }
+          style={__styles.view_payouts_btn_wrapper}>
+          <Row alignItems="center">
+            <Description color={colors.white} underlined>
+              View Payouts
+            </Description>
+          </Row>
+        </TouchableOpacity>
+      </Flex>
+    );
+  };
 
   const earningView = (icon, value, title, bg) => {
     return (
@@ -208,6 +234,8 @@ const ExternalDriverDetail = ({navigation, route}) => {
             </Flex>
           </Row>
 
+          {viewPayouts()}
+
           {/*======Earning view======*/}
           <Row
             alignItems="center"
@@ -294,6 +322,12 @@ const __styles = StyleSheet.create({
     borderRadius: 15,
     padding: 10,
     flex: 1,
+  },
+  view_payouts_btn_wrapper: {
+    width: 85,
+    height: 20,
+    justifyContent: 'center',
+    alignItems: 'flex-end',
   },
 });
 

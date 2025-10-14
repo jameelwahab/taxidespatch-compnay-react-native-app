@@ -105,10 +105,6 @@ const CompanySetting = ({navigation}) => {
             data: {company_settings},
           });
           if (res.code == 200) {
-            console.log(
-              res?.company_settings?.company_settings,
-              'settings_____',
-            );
             const settings = res?.company_settings?.company_settings;
             if (!!settings) dispatach(setCompanySettings(settings));
             navigation.goBack();
@@ -126,7 +122,6 @@ const CompanySetting = ({navigation}) => {
 
       if (res?.code === 200) {
         const settings = res.company_settings?.company_settings;
-        console.log(settings, 'settings_____');
 
         if (settings) {
           setFieldValue(
@@ -271,11 +266,6 @@ const CompanySetting = ({navigation}) => {
                   },
                   {title: 'Radius', value: '{radius}'},
                 ]}
-                // rightIcon={() => (
-                //   <IconButton
-                //     size={20}
-                //     icon={() => <Title>m</Title>}
-                //   />)}
               />
             </Flex>
             <MyButton

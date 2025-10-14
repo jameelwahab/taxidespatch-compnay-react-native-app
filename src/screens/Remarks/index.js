@@ -12,6 +12,8 @@ import MyInputs from '../../components/MyInputs';
 import {MyButton} from '../../components/Buttons';
 import MyLoader from '../../components/MyLoader';
 import {UPDATE_JOB_STATUS} from '../../DAL/jobs';
+import MySpacer from '../../components/MySpacer';
+import {gaps} from '../../utils';
 
 const Remarks = ({navigation, route}) => {
   const {paramsData} = route?.params;
@@ -83,7 +85,6 @@ const Remarks = ({navigation, route}) => {
           defaultImg={isArray(values?.imgs) ? values?.imgs : null}
           label="Upload Images"
           multiple={true}
-          style={{marginVertical: 10}}
           onImageSelected={res => {
             setFieldValue('imgs', res);
           }}
@@ -99,12 +100,8 @@ const Remarks = ({navigation, route}) => {
           showError={!!errors.notes && touched.notes}
           errorMessage={errors.notes}
         />
-        <MyButton
-          title="Submit"
-          handlePress={handleSubmit}
-          style={{marginTop: 60}}
-          loading={loading}
-        />
+        <MySpacer space={40} />
+        <MyButton title="Submit" handlePress={handleSubmit} loading={loading} />
         <MyLoader enable={loading} />
       </MyKeyboardAvoidingView>
     </RootView>
@@ -112,5 +109,3 @@ const Remarks = ({navigation, route}) => {
 };
 
 export default Remarks;
-
-const styles = StyleSheet.create({});

@@ -17,7 +17,6 @@ import {colors, icons} from '../../utils';
 
 const DashBoardFilter = ({navigation, route}) => {
   const {callBackFilter, filters, from, filterData} = route?.params;
-  console.log(filters, 'filters_____');
   const ref_calender = useRef(null);
   const ref_driver_type_selection = useRef(null);
 
@@ -28,22 +27,7 @@ const DashBoardFilter = ({navigation, route}) => {
     })
     .test('dates-check', 'Invalid dates', function (values) {
       const {startDate, endDate, type} = values;
-      console.log(type, 'type____');
 
-      // if (type?.value === 'customDate') {
-      //   if (!startDate) {
-      //     return this.createError({
-      //       path: 'startDate',
-      //       message: 'Start date is required',
-      //     });
-      //   }
-      //   if (!endDate) {
-      //     return this.createError({
-      //       path: 'endDate',
-      //       message: 'End date is required',
-      //     });
-      //   }
-      // }
       if (type?.value === 'customDate') {
         const errors = [];
 

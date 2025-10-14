@@ -1,20 +1,8 @@
-import {
-  Pressable,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-  Image,
-  Button,
-} from 'react-native';
+import {TouchableOpacity, View, Image} from 'react-native';
 import RootView from '../../components/RootView';
-import {colors, icons, optionList, socketUrl} from '../../utils';
+import {colors, gaps, icons, optionList, socketUrl} from '../../utils';
 import {Flex, Row} from '../../UIComponents/FlexViews';
-import {
-  Description,
-  Heading,
-  Regular,
-  Title,
-} from '../../components/Typography';
+import {Heading, Regular, Title} from '../../components/Typography';
 import MyHeader from '../../components/MyHeader';
 import {FlatList} from 'react-native-gesture-handler';
 import {useState, useCallback, useEffect, useRef} from 'react';
@@ -55,6 +43,8 @@ import {
   setCompanySettings,
 } from '../../redux/reducers/companySettingsSlice';
 import {getDateRange} from '../../functions/dateRange';
+import TabView from '../../components/TabView';
+import {__dashBoardStyle} from './__styles';
 
 const Dashboard = ({navigation, route}) => {
   const ref_options = useRef();
@@ -107,7 +97,6 @@ const Dashboard = ({navigation, route}) => {
   };
 
   const getDashboardData = async (startDate, endDate) => {
-    console.log(startDate, endDate);
     try {
       let res = await DASHBOARD({
         navigation,
@@ -310,6 +299,7 @@ const Dashboard = ({navigation, route}) => {
       </Row>
     );
   };
+
   const statsView = () => {
     const jobs = [
       {
@@ -325,245 +315,121 @@ const Dashboard = ({navigation, route}) => {
     ];
 
     return (
-      <View style={{paddingBottom: 10}}>
-        <View style={{marginTop: 10}}>
+      <Flex>
+        <Flex mt={gaps.content}>
           <Row alignItems="center" justifyContent="space-between">
-            {jobs.map(
-              (el, index) => {
-                return (
-                  <View
-                    key={index}
-                    style={{
-                      marginRight: index != 0 ? 5 : 0,
-                      marginLeft: index != 0 ? 5 : 0,
-                      flex: 1,
-                    }}>
-                    <LinearGradient
-                      colors={
-                        index === 0
-                          ? ['#c0e3ff', '#e2f1fd']
-                          : ['#c8e6c9', '#ecf6e5']
-                      }
-                      start={{x: 0, y: 0}}
-                      end={{x: 1, y: 1}}
-                      key={index}
-                      style={{
-                        flex: 1,
-                        borderRadius: 10,
-                      }}>
-                      <Image
-                        source={
-                          index == 0
-                            ? require('../../assets/icons/travel.png')
-                            : require('../../assets/icons/moneygbp.png')
-                        }
-                        style={[
-                          {
-                            width: 25,
-                            height: 25,
-                            position: 'absolute',
-                            resizeMode: 'contain',
-                            opacity: 0.1,
-                            right: 10,
-                            top: 10,
-                          },
-                        ]}
-                      />
-
-                      <View style={{padding: 10}}>
-                        <Title fontSize={16} color={colors.primary}>
-                          {el.title}
-                        </Title>
-
-                        <Row
-                          alignItems="center"
-                          style={{}}
-                          marginTop={9}
-                          justifyContent="space-between">
-                          <Heading fontSize={12}>
-                            {index == 0 ? 'Total Jobs' : 'Job Fares '}
-                          </Heading>
-                          <Regular
-                            style={{marginLeft: 10}}
-                            color={colors.black}
-                            fontSize={10}>
-                            {index == 0
-                              ? data?.total_jobs_count
-                              : `${
-                                  companySettings.currency == '$' ? '$' : '£'
-                                }${Math.round(
-                                  data?.company_totals?.total_job_fare ?? 0,
-                                )}`}
-                          </Regular>
-                        </Row>
-
-                        <Row
-                          alignItems="center"
-                          style={{}}
-                          marginTop={5}
-                          justifyContent="space-between">
-                          <Heading fontSize={12}>
-                            {index == 0 ? 'Live Jobs' : 'Drivers Fares '}
-                          </Heading>
-                          <Regular
-                            style={{marginLeft: 10}}
-                            color={colors.black}
-                            fontSize={10}>
-                            {index == 0
-                              ? data?.live_jobs_count
-                              : `${
-                                  companySettings.currency == '$' ? '$' : '£'
-                                }${Math.round(
-                                  data?.company_totals?.total_driver_fare ?? 0,
-                                )}`}
-                          </Regular>
-                        </Row>
-
-                        <Row
-                          alignItems="center"
-                          style={{}}
-                          marginTop={5}
-                          justifyContent="space-between">
-                          <Heading fontSize={12}>
-                            {index == 0 ? 'Completed Jobs' : 'Company Revenue'}
-                          </Heading>
-                          <Regular
-                            style={{marginLeft: 10}}
-                            color={colors.black}
-                            fontSize={10}>
-                            {index == 0
-                              ? data?.completed_jobs_count
-                              : `${
-                                  companySettings.currency == '$' ? '$' : '£'
-                                }${Math.round(
-                                  data?.company_totals?.revenue ?? 0,
-                                )}`}
-                          </Regular>
-                        </Row>
-
-                        <Row
-                          alignItems="center"
-                          style={{}}
-                          marginTop={5}
-                          justifyContent="space-between">
-                          <Heading fontSize={12}>
-                            {index == 0 ? 'Waiting Jobs' : 'Total Payouts'}
-                          </Heading>
-                          <Regular
-                            style={{marginLeft: 10}}
-                            color={colors.black}
-                            fontSize={10}>
-                            {index == 0
-                              ? data?.waiting_jobs_count
-                              : `${
-                                  companySettings.currency == '$' ? '$' : '£'
-                                }${Math.round(
-                                  data?.company_totals?.total_paid_amount ?? 0,
-                                )}`}
-                          </Regular>
-                        </Row>
-
-                        {/* 
+            {jobs.map((el, index) => {
+              return (
                 <View
+                  key={index}
                   style={{
-                    backgroundColor: colors.white,
-                    alignItems: 'flex-end',
-                    marginTop: 5,
+                    marginRight: index != 0 ? 5 : 0,
+                    marginLeft: index != 0 ? 5 : 0,
+                    flex: 1,
                   }}>
-                  <Description color={colors.secondary}>
-                    Since last month
-                  </Description>
-                </View> */}
-                      </View>
-                    </LinearGradient>
-                  </View>
-                );
-              },
+                  <LinearGradient
+                    colors={
+                      index === 0
+                        ? ['#c0e3ff', '#e2f1fd']
+                        : ['#c8e6c9', '#ecf6e5']
+                    }
+                    start={{x: 0, y: 0}}
+                    end={{x: 1, y: 1}}
+                    key={index}
+                    style={__dashBoardStyle.Linear_gradient_container}>
+                    <Image
+                      source={
+                        index == 0
+                          ? require('../../assets/icons/travel.png')
+                          : require('../../assets/icons/moneygbp.png')
+                      }
+                      style={__dashBoardStyle.dashboard_states_icons_style}
+                    />
 
-              // <View
-              //   key={index}
-              //   style={[
-              //     {
-              //       backgroundColor:
-              //         index == 0
-              //           ? '#A3D3CD'
-              //           : index == 1
-              //           ? '#DCEFAF'
-              //           : '#E4B4B5',
-              //       flex: 1,
-              //       paddingVertical: 10,
-              //       paddingHorizontal: 10,
-              //       borderRadius: 10,
-              //       marginLeft: index != 0 ? 10 : 0,
-              //     },
-              //     __styles.some_shadow,
-              //   ]}>
-              //   <Row
-              //     justifyContent="flex-end"
-              //     alignItems="flex-end"
-              //     style={{flex: 1}}>
-              //     {el.icon(
-              //       index == 2
-              //         ? '#b8474f'
-              //         : index == 1
-              //         ? '#b6db57'
-              //         : index == 0
-              //         ? '#65b3ab'
-              //         : undefined,
-              //     )}
-              //   </Row>
-              //   <View style={{marginTop: 0}}>
-              //     {console.log(el, 'cjecl')}
-              //     {console.log(data, 'data')}
-              //     <Heading align="right" fontSize={35} color={colors.black}>
-              //       {index == 2 ? '£' : ''}
-              //       {data[el?.valueKey]}
-              //     </Heading>
-              //     <Regular fontFamily="b" fontSize={11}>
-              //       {el.title}
-              //     </Regular>
-              //   </View>
-              // </View>
-            )}
+                    <View style={{padding: 10}}>
+                      <Title fontSize={16} color={colors.primary}>
+                        {el.title}
+                      </Title>
+
+                      <Row
+                        alignItems="center"
+                        marginTop={gaps.fromHeading}
+                        justifyContent="space-between">
+                        <Heading fontSize={12}>
+                          {index == 0 ? 'Total Jobs' : 'Job Fares '}
+                        </Heading>
+                        <Regular color={colors.black} fontSize={10}>
+                          {index == 0
+                            ? data?.total_jobs_count
+                            : `${
+                                companySettings.currency == '$' ? '$' : '£'
+                              }${Math.round(
+                                data?.company_totals?.total_job_fare ?? 0,
+                              )}`}
+                        </Regular>
+                      </Row>
+
+                      <Row
+                        alignItems="center"
+                        marginTop={gaps.fromHeading}
+                        justifyContent="space-between">
+                        <Heading fontSize={12}>
+                          {index == 0 ? 'Live Jobs' : 'Drivers Fares '}
+                        </Heading>
+                        <Regular color={colors.black} fontSize={10}>
+                          {index == 0
+                            ? data?.live_jobs_count
+                            : `${
+                                companySettings.currency == '$' ? '$' : '£'
+                              }${Math.round(
+                                data?.company_totals?.total_driver_fare ?? 0,
+                              )}`}
+                        </Regular>
+                      </Row>
+
+                      <Row
+                        alignItems="center"
+                        marginTop={gaps.fromHeading}
+                        justifyContent="space-between">
+                        <Heading fontSize={12}>
+                          {index == 0 ? 'Completed Jobs' : 'Company Revenue'}
+                        </Heading>
+                        <Regular color={colors.black} fontSize={10}>
+                          {index == 0
+                            ? data?.completed_jobs_count
+                            : `${
+                                companySettings.currency == '$' ? '$' : '£'
+                              }${Math.round(
+                                data?.company_totals?.revenue ?? 0,
+                              )}`}
+                        </Regular>
+                      </Row>
+
+                      <Row
+                        alignItems="center"
+                        marginTop={gaps.fromHeading}
+                        justifyContent="space-between">
+                        <Heading fontSize={12}>
+                          {index == 0 ? 'Waiting Jobs' : 'Total Payouts'}
+                        </Heading>
+                        <Regular color={colors.black} fontSize={10}>
+                          {index == 0
+                            ? data?.waiting_jobs_count
+                            : `${
+                                companySettings.currency == '$' ? '$' : '£'
+                              }${Math.round(
+                                data?.company_totals?.total_paid_amount ?? 0,
+                              )}`}
+                        </Regular>
+                      </Row>
+                    </View>
+                  </LinearGradient>
+                </View>
+              );
+            })}
           </Row>
-        </View>
-      </View>
-    );
-  };
-
-  const tabView = (list, selected, setSelected) => {
-    if (list.length == 0) return null;
-    return (
-      <View
-        style={{
-          backgroundColor: colors.white,
-          padding: 2,
-          borderRadius: 10,
-          borderWidth: 1,
-          borderColor: colors.primary + '22',
-        }}>
-        <Row alignItems="center" justifyContent="center">
-          {list.map((el, index) => (
-            <TouchableOpacity
-              onPress={() => setSelected(index)}
-              key={index}
-              style={{
-                flex: 1,
-                alignItems: 'center',
-                backgroundColor: index == selected ? colors.primary : undefined,
-                paddingVertical: 7,
-                borderRadius: 10,
-              }}>
-              <Regular
-                fontSize={14}
-                fontFamily="b"
-                color={index == selected ? colors.white : undefined}>
-                {el}
-              </Regular>
-            </TouchableOpacity>
-          ))}
-        </Row>
-      </View>
+        </Flex>
+      </Flex>
     );
   };
 
@@ -572,11 +438,15 @@ const Dashboard = ({navigation, route}) => {
       <View style={{}}>
         {filtersView()}
         {statsView()}
-        <Heading color={colors.black} style={{marginBottom: 5}}>
-          {'Jobs'}
-        </Heading>
-        {tabView(['Live Jobs', 'Pending'], jobtab, val => setJobTab(val))}
-        <View style={{marginBottom: 5}} />
+        <Flex mt={gaps.content}>
+          <Heading color={colors.black}>{'Jobs'}</Heading>
+        </Flex>
+        <TabView
+          list={['Live Jobs', 'Pending Jobs']}
+          selected={jobtab}
+          setSelected={val => setJobTab(val)}
+        />
+        <Flex pb={5} />
       </View>
     );
   };
@@ -625,7 +495,6 @@ const Dashboard = ({navigation, route}) => {
           })
         }
       />
-      {/* <Button title="Notification" onPress={notification} /> */}
 
       <Flex flex={1} ph={10}>
         {isObject(data) ? jobsListing() : !loading && <EmptyView />}

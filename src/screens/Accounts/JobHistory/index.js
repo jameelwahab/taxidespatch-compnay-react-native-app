@@ -27,7 +27,10 @@ import {KeyboardStickyView} from 'react-native-keyboard-controller';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import MyInputs from '../../../components/MyInputs';
 import {useFormik} from 'formik';
-import {UPDATE_JOB_STATUS} from '../../../DAL/jobs';
+import {
+  COMPLETED_OR_NO_SHOW_JOB_LIST,
+  UPDATE_JOB_STATUS,
+} from '../../../DAL/jobs';
 import {showSuccessToast} from '../../../functions/showToast';
 import CircleIconView from '../../../components/CircleIconView';
 import dayjs from 'dayjs';
@@ -35,6 +38,8 @@ import OptionModal from '../../../components/OptionModal';
 import CreatePdf from '../../../functions/CreatePdf';
 import downloadFile from '../../../functions/downloadFile';
 import ConfirmationModal from '../../../components/ConfirmationModal';
+import FooterLoader from '../../../components/FooterLoader';
+import MyChip from '../../../components/MyChip';
 
 const JobHistory = ({navigation, route}) => {
   const [selectedTab, setSelectedTab] = useState(0);
@@ -129,13 +134,12 @@ const JobHistory = ({navigation, route}) => {
       startDate: value.startDate,
       endDate: value.endDate,
     });
-    setSelectedTab(selectedTab);
     setFilterView(filterView);
     setLoaders({overall: true, pagination: false, refresh: false});
     pagingRef.current.page = 0;
     pagingRef.current.canLoadMore = false;
     setJobsList([]);
-    getJobsList(false, value, selectedTab);
+    getJobsList(false, value);
   };
 
   const filterRemove = () => {
@@ -149,7 +153,7 @@ const JobHistory = ({navigation, route}) => {
     setLoaders({overall: true, pagination: false, refresh: false});
     setJobsList([]);
     setCount(0);
-    getJobsList(true);
+    getJobsList();
   };
 
   useEffect(() => {
@@ -159,7 +163,7 @@ const JobHistory = ({navigation, route}) => {
     setJobsList([]);
     setCount(0);
     getJobsList();
-  }, [selectedTab]);
+  }, []);
 
   const filterTheOptions = job => {
     let nlist = [...optionList];
@@ -192,29 +196,27 @@ const JobHistory = ({navigation, route}) => {
   };
 
   const getJobsList = async (hideFilter, date, tab) => {
-    let start_date = undefined;
-    let end_date = undefined;
+    let start_date = '';
+    let end_date = '';
+    const data = {};
 
-    if (date?.startDate || filters?.startDate) {
-      start_date = dayjs(
-        date?.startDate ? date.startDate : filters.startDate,
-      ).format('YYYY-MM-DD');
-      end_date = dayjs(date?.endDate ? date.endDate : filters.endDate).format(
-        'YYYY-MM-DD',
-      );
+    if (date?.startDate && date?.endDate) {
+      start_date = dayjs(date?.startDate).format('YYYY-MM-DD');
+      end_date = dayjs(date?.endDate).format('YYYY-MM-DD');
     }
 
-    if (hideFilter === true) {
-      start_date = undefined;
-      end_date = undefined;
+    if (start_date) {
+      data.start_date = start_date;
+    }
+
+    if (end_date) {
+      data.end_date = end_date;
     }
     console.log('DATE', start_date, end_date, tab);
-    const res = await JOBS_LIST({
+    const res = await COMPLETED_OR_NO_SHOW_JOB_LIST({
       navigation,
       page: pagingRef.current.page,
-      jobType: 'completed',
-      start_date,
-      end_date,
+      data,
     });
     if (res.code == 200) {
       setCount(res?.count);
@@ -238,61 +240,32 @@ const JobHistory = ({navigation, route}) => {
     }
   };
 
-  const filteriew = () => {
+  const filtersView = () => {
+    if (!filters.startDate) return null;
     return (
-      <Row
-        marginTop={15}
-        marginBottom={10}
-        paddingHorizontal={15}
-        alignItems="center">
-        <Regular>Filtered by:</Regular>
-        <View
-          style={{
-            marginLeft: 10,
-            backgroundColor: colors.secondary,
-            borderRadius: 15,
-            paddingVertical: 5,
-            paddingHorizontal: 5,
-            paddingLeft: 10,
-            flexDirection: 'row',
-            alignItems: 'center',
-          }}>
-          <Regular color={colors.white} fontFamily="B" fontSize={12}>
-            {`${dayjs(filters.startDate).format('MMM DD, YYYY')} - ${dayjs(
-              filters.endDate,
-            ).format('MMM DD, YYYY')}`}
-          </Regular>
-          <TouchableOpacity
-            onPress={() => {
-              filterRemove();
-            }}
-            style={{
-              marginLeft: 5,
-              borderRadius: 20,
-              width: 22,
-              height: 22,
-              justifyContent: 'center',
-              alignItems: 'center',
-              backgroundColor: colors.white,
-            }}>
-            {icons.cross(colors.icon)}
-          </TouchableOpacity>
-        </View>
+      <Row alignItems="center" marginTop={10}>
+        <Regular>Filtered by: </Regular>
+        <MyChip
+          title={`${dayjs(filters.startDate).format('MMM DD, YYYY')} - ${dayjs(
+            filters.endDate,
+          ).format('MMM DD, YYYY')}`}
+          onPress={filterRemove}
+        />
       </Row>
     );
   };
-
   return (
     <RootView isInBottomTab>
       <MyHeader
         showDrawer
         onFilterPress={() => {
-          navigation.navigate(routes?.jobFilter, {callBackFilter, selectedTab});
+          navigation.navigate(routes?.jobFilter, {callBackFilter});
         }}
         filterView={true}
         title="Jobs History"
       />
-      {filterView && filteriew()}
+
+      {filtersView()}
 
       <Flex flex={1}>
         <Flex flex={1}>
@@ -304,19 +277,21 @@ const JobHistory = ({navigation, route}) => {
               />
             }
             ListEmptyComponent={!loaders?.overall ? <EmptyView /> : null}
+            ListFooterComponent={
+              <FooterLoader isVisible={loaders?.pagination} />
+            }
             onEndReached={onEndReached}
             data={jobsList}
             renderItem={({item, index}) => (
               <JobView
                 item={item}
                 index={index}
-                type={selectedTab}
                 callback={callback}
                 onOptionPress={onOptionPress}
+                type={'0'}
               />
             )}
             showsVerticalScrollIndicator={false}
-            contentContainerStyle={{paddingBottom: 50}}
           />
         </Flex>
 

@@ -10,7 +10,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import RootView from '../../../components/RootView';
 import MyHeader from '../../../components/MyHeader';
 import {IconButton, IconsBtnWithTitle} from '../../../components/Buttons';
-import {colors, icons} from '../../../utils';
+import {colors, gaps, icons} from '../../../utils';
 import routes from '../../../navigations/routes';
 import {
   Description,
@@ -41,17 +41,15 @@ import debounce from '../../../functions/debounce';
 import LinearGradient from 'react-native-linear-gradient';
 import {useSelector} from 'react-redux';
 import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlice';
+import {__payoutListStyle} from './__styles';
+import {__globalStyle} from '../../../utils/globalStyles';
+import MySpacer from '../../../components/MySpacer';
 
-const Payouts = ({navigation, route}) => {
-  const [tab, setTab] = useState(0);
+const Payouts = ({navigation}) => {
   const companySettings = useSelector(selectCompanySettings);
   const ref_options = useRef();
   const ref_confirm = useRef();
   const isFirstRender = useRef(true);
-  const ref_filter = useRef({
-    startDate: '',
-    endDate: '',
-  });
   const pagingRef = useRef({canLoadMore: true, page: 0});
   const [payoutList, setPayoutList] = useState([]);
   const [selectedPayout, setSelectedPayout] = useState();
@@ -72,7 +70,7 @@ const Payouts = ({navigation, route}) => {
 
   const __header = () => {
     return (
-      <Flex pb={10} style={{backgroundColor: colors.lightBG}}>
+      <Flex pb={10}>
         <MyInputs
           leftIcon={() => icons.search(colors.icon, 20)}
           value={searchText}
@@ -92,25 +90,6 @@ const Payouts = ({navigation, route}) => {
             } else return null;
           }}
         />
-        {/* <Flex mt={10}>
-          <LinearGradient
-            style={styles.earning_states_container}
-            colors={['#c8e6c9', '#ecf6e5']}>
-            <Title>Earnings</Title>
-            <Row justifyContent="space-between" marginTop={5}>
-              <Regular>Total Earnings</Regular>
-              <Regular>£{payoutSummary?.total_earnings ?? '00.00'}</Regular>
-            </Row>
-            <Row justifyContent="space-between" marginTop={5}>
-              <Regular>Total Paid</Regular>
-              <Regular>£{payoutSummary?.total_paid ?? '00.00'}</Regular>
-            </Row>
-            <Row justifyContent="space-between" marginTop={5}>
-              <Regular>Total</Regular>
-              <Regular>£{payoutSummary?.remaining ?? '00.00'}</Regular>
-            </Row>
-          </LinearGradient>
-        </Flex> */}
       </Flex>
     );
   };
@@ -118,26 +97,19 @@ const Payouts = ({navigation, route}) => {
   const earningsView = () => {
     return (
       <LinearGradient
-        style={styles.earning_states_container}
+        style={__payoutListStyle.earning_states_container}
         colors={['#c8e6c9', '#ecf6e5']}>
-        <Flex style={{padding: 10}}>
+        <Flex style={__globalStyle.parent_card_container}>
           <Image
             source={require('../../../assets/icons/moneygbp.png')}
-            style={[
-              {
-                width: 25,
-                height: 25,
-                position: 'absolute',
-                resizeMode: 'contain',
-                opacity: 0.1,
-                right: 10,
-                top: 8,
-              },
-            ]}
+            style={__payoutListStyle.earning_states_icons}
           />
-          <Heading fontSize={16}>Amount</Heading>
+          <Flex mt={-5}>
+            <Heading fontSize={16}>Amount</Heading>
+          </Flex>
           <Row justifyContent="space-between" marginTop={5}>
             <Heading fontSize={12}>Total</Heading>
+
             <Regular fontSize={12}>
               {`${companySettings.currency == '$' ? '$' : '£'}${
                 payoutSummary?.total_earnings != null
@@ -174,7 +146,6 @@ const Payouts = ({navigation, route}) => {
   const __renderItem = ({item}) => {
     return (
       <TouchableOpacity
-        style={styles.payout_view_container}
         activeOpacity={0.7}
         onPress={() =>
           navigation.navigate(routes.payoutSetail, {
@@ -183,19 +154,9 @@ const Payouts = ({navigation, route}) => {
             callBack: ammenList,
           })
         }>
-        <Flex style={styles.payout_view_wrapper}>
-          {/* <Row justifyContent="flex-end" marginTop={5}>
-            <TouchableOpacity
-              style={styles.threeDots_wrapper}
-              onPress={() => {
-                setSelectedPayout(item);
-                ref_options?.current?.openModal(receiptOptionList);
-              }}>
-              {icons.threeDots(colors.icons, 14)}
-            </TouchableOpacity>
-          </Row> */}
+        <Flex style={__payoutListStyle.payout_view_wrapper}>
           <Flex>
-            <Row style={styles.row_gap} alignItems="center">
+            <Row style={__globalStyle.gap} alignItems="center">
               <UserImage
                 image={item?.driver_info?.image}
                 name={item?.driver_info?.first_name}
@@ -210,7 +171,7 @@ const Payouts = ({navigation, route}) => {
                 <Flex
                   mt={5}
                   style={[
-                    styles.external_view_conatiner,
+                    __payoutListStyle.external_view_conatiner,
                     {
                       backgroundColor:
                         item?.driver_info?.driver_type == 'internal' &&
@@ -240,13 +201,6 @@ const Payouts = ({navigation, route}) => {
                   }`}
                   .00
                 </Title>
-                {/* <Flex
-                  mt={3}
-                  style={styles.paid_btn_wrapper}
-                  justifyContent="center"
-                  alignItems="center">
-                  <Regular color="#3DA95B">Paid</Regular>
-                </Flex> */}
                 <Description fontSize={10}>
                   {dayjs(item?.date).format('DD-MM-YYYY')}
                 </Description>
@@ -259,7 +213,7 @@ const Payouts = ({navigation, route}) => {
                 alignItems="center
         ">
                 <Flex>
-                  <Row style={styles.row_gap} alignItems="center">
+                  <Row style={__globalStyle.gap_secondary} alignItems="center">
                     {item?.payment_method == 'cash'
                       ? icons.gbpCurrency(colors.green, 14)
                       : item?.payment_method == 'account'
@@ -296,7 +250,7 @@ const Payouts = ({navigation, route}) => {
   const filtersView = () => {
     if (!filters.filterActive) return null;
     return (
-      <Row alignItems="center" marginTop={10}>
+      <Row alignItems="center" marginTop={gaps.content}>
         <Regular>Filtered by: </Regular>
         <MyChip
           title={
@@ -520,7 +474,6 @@ const Payouts = ({navigation, route}) => {
             value?.type?.value == 'all' ? undefined : value?.type?.value,
         },
       });
-      console.log(res, 'res________');
       if (res.code == 200) {
         setPayoutSumary(res?.payout_summary);
         setPayoutList(
@@ -590,20 +543,16 @@ const Payouts = ({navigation, route}) => {
   }, [searchText]);
 
   useEffect(() => {
-    try {
-      pagingRef.current.page = 0;
-      pagingRef.current.canLoadMore = false;
-      setPayoutList([]);
-      setLoaders({
-        overall: true,
-        pagination: false,
-        refresh: false,
-        searching: false,
-      });
-      getPayoutList();
-    } catch (err) {
-      console.log(err, 'err___');
-    }
+    pagingRef.current.page = 0;
+    pagingRef.current.canLoadMore = false;
+    setPayoutList([]);
+    setLoaders({
+      overall: true,
+      pagination: false,
+      refresh: false,
+      searching: false,
+    });
+    getPayoutList();
   }, []);
   return (
     <RootView>
@@ -637,6 +586,8 @@ const Payouts = ({navigation, route}) => {
             />
           }
           ListFooterComponent={<FooterLoader isVisible={loaders?.pagination} />}
+          contentContainerStyle={__payoutListStyle.flatList_container}
+          ItemSeparatorComponent={<MySpacer space={gaps.content} />}
         />
       </Flex>
 
@@ -658,46 +609,3 @@ const Payouts = ({navigation, route}) => {
 };
 
 export default Payouts;
-
-const styles = StyleSheet.create({
-  img: {
-    width: 35,
-    height: 35,
-    borderRadius: 35 / 2,
-  },
-  payout_view_container: {
-    marginBottom: 10,
-  },
-  payout_view_wrapper: {
-    borderRadius: 8,
-    backgroundColor: colors.white,
-    padding: 10,
-  },
-  row_gap: {
-    gap: 10,
-  },
-  paid_btn_wrapper: {
-    width: 40,
-    borderRadius: 40 / 2,
-    backgroundColor: colors.lighGreen,
-  },
-  external_view_conatiner: {
-    width: 55,
-    height: 18,
-    borderRadius: 50 / 2,
-    backgroundColor: '#F3F4F6',
-  },
-  threeDots_wrapper: {
-    width: 25,
-    height: 20,
-    justifyContent: 'center',
-    alignItems: 'center',
-    // borderWidth: 1,
-  },
-  earning_states_container: {
-    backgroundColor: colors.white,
-    // padding: 10,
-    borderRadius: 8,
-    marginBottom: 10,
-  },
-});

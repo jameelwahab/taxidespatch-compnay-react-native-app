@@ -17,7 +17,7 @@ import {JOBS_LIST} from '../../../DAL';
 import JobView from '../../../MajorComponents/JobView';
 import routes from '../../../navigations/routes';
 import {Flex, Row} from '../../../UIComponents/FlexViews';
-import {colors, icons, optionList} from '../../../utils';
+import {colors, gaps, icons, optionList} from '../../../utils';
 import {__styles} from './__styles';
 import {
   DELETE_JOB,
@@ -40,6 +40,7 @@ import CancelModal from '../JobDetail/CancelModal';
 import {useFocusEffect} from '@react-navigation/native';
 import PaymentConfirmationModal from '../../../components/PaymentConfirmationModal';
 import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlice';
+import MyChip from '../../../components/MyChip';
 
 const JobList = ({navigation, route}) => {
   const ref_options = useRef();
@@ -75,7 +76,6 @@ const JobList = ({navigation, route}) => {
   const [filterView, setFilterView] = useState(false);
 
   const callback = (jobId, job) => {
-    console.log(jobId, job, 'callback______');
     if (jobId && job?.job_status == tabs[selectedTab]?.type) {
       let index = jobsList.findIndex(x => x?._id == jobId);
       if (index > -1) {
@@ -90,14 +90,12 @@ const JobList = ({navigation, route}) => {
       pagingRef.current.page = 0;
       pagingRef.current.canLoadMore = false;
       setLoaders({overall: true, pagination: false, refresh: false});
-      // setJobsList([]);
       getJobsList();
     }
   };
 
   const paymentStatusUpdate = job => {
     ref_paymentConfirmationModal?.current?.show({
-      // title: 'Approve Job Cancellation',
       title: 'Manage Payout',
       desc: 'Driver canceled the job as passenger wasn’t present. Do you want to release or cancel the payout?',
       job,
@@ -106,7 +104,6 @@ const JobList = ({navigation, route}) => {
   };
 
   const updatePaymentStatus = async (action, job) => {
-    console.log(action, 'action______');
     try {
       setLoaders({overall: true, pagination: false, refresh: false});
 
@@ -329,7 +326,6 @@ const JobList = ({navigation, route}) => {
   };
 
   const getJobsList = async (hideFilter, date, tab) => {
-    console.log(selectedTab, 'selectedTab___');
     let start_date = undefined;
     let end_date = undefined;
 
@@ -400,46 +396,60 @@ const JobList = ({navigation, route}) => {
   //   return unsubscribe;
   // }, [navigation]);
 
-  const filteriew = () => {
+  // const filteriew = () => {
+  //   return (
+  //     <Row
+  //       marginTop={15}
+  //       marginBottom={10}
+  //       paddingHorizontal={15}
+  //       alignItems="center">
+  //       <Regular>Filtered by:</Regular>
+  //       <View
+  //         style={{
+  //           marginLeft: 10,
+  //           backgroundColor: colors.secondary,
+  //           borderRadius: 20,
+  //           paddingVertical: 5,
+  //           paddingHorizontal: 5,
+  //           paddingLeft: 10,
+  //           flexDirection: 'row',
+  //           alignItems: 'center',
+  //         }}>
+  //         <Regular color={colors.white} fontFamily="B" fontSize={12}>
+  //           {`${dayjs(filters.startDate).format('MMM DD, YYYY')} - ${dayjs(
+  //             filters.endDate,
+  //           ).format('MMM DD, YYYY')}`}
+  //         </Regular>
+  //         <TouchableOpacity
+  //           onPress={() => {
+  //             filterRemove();
+  //           }}
+  //           style={{
+  //             marginLeft: 5,
+  //             borderRadius: 20,
+  //             width: 22,
+  //             height: 22,
+  //             justifyContent: 'center',
+  //             alignItems: 'center',
+  //             backgroundColor: colors.white,
+  //           }}>
+  //           {icons.cross(colors.icon)}
+  //         </TouchableOpacity>
+  //       </View>
+  //     </Row>
+  //   );
+  // };
+  const filtersView = () => {
+    if (!filters.startDate) return null;
     return (
-      <Row
-        marginTop={15}
-        marginBottom={10}
-        paddingHorizontal={15}
-        alignItems="center">
-        <Regular>Filtered by:</Regular>
-        <View
-          style={{
-            marginLeft: 10,
-            backgroundColor: colors.secondary,
-            borderRadius: 20,
-            paddingVertical: 5,
-            paddingHorizontal: 5,
-            paddingLeft: 10,
-            flexDirection: 'row',
-            alignItems: 'center',
-          }}>
-          <Regular color={colors.white} fontFamily="B" fontSize={12}>
-            {`${dayjs(filters.startDate).format('MMM DD, YYYY')} - ${dayjs(
-              filters.endDate,
-            ).format('MMM DD, YYYY')}`}
-          </Regular>
-          <TouchableOpacity
-            onPress={() => {
-              filterRemove();
-            }}
-            style={{
-              marginLeft: 5,
-              borderRadius: 20,
-              width: 22,
-              height: 22,
-              justifyContent: 'center',
-              alignItems: 'center',
-              backgroundColor: colors.white,
-            }}>
-            {icons.cross(colors.icon)}
-          </TouchableOpacity>
-        </View>
+      <Row alignItems="center" marginTop={gaps.content} paddingHorizontal={10}>
+        <Regular>Filtered by: </Regular>
+        <MyChip
+          title={`${dayjs(filters.startDate).format('MMM DD, YYYY')} - ${dayjs(
+            filters.endDate,
+          ).format('MMM DD, YYYY')}`}
+          onPress={filterRemove}
+        />
       </Row>
     );
   };
@@ -448,18 +458,7 @@ const JobList = ({navigation, route}) => {
     return (
       <FlatList
         data={tabs}
-        style={{
-          maxHeight: 50,
-          overflow: 'hidden',
-          // marginVertical: 10,
-          backgroundColor: colors.white,
-          marginHorizontal: 10,
-          borderRadius: 5,
-          paddingVertical: 6,
-          borderWidth: 1,
-          borderColor: colors.primary + '22',
-          marginTop: 10,
-        }}
+        style={__styles.tabs_container}
         ref={tab_ref}
         KeyExtractor={(_, index) => _?.value}
         horizontal
@@ -475,19 +474,15 @@ const JobList = ({navigation, route}) => {
                   animated: true,
                   viewPosition: 0.5,
                 });
-                // setJobsList([]);
                 setSelectedTab(index);
               }}
-              style={{
-                height: 35,
-                borderRadius: 7,
-                paddingHorizontal: 20,
-                justifyContent: 'center',
-                alignItems: 'center',
-                backgroundColor:
-                  index == selectedTab ? colors.primary : undefined,
-                paddingVertical: 9,
-              }}>
+              style={[
+                __styles.tab_wrapper,
+                {
+                  backgroundColor:
+                    index == selectedTab ? colors.primary : undefined,
+                },
+              ]}>
               <Regular
                 fontFamily="b"
                 color={index == selectedTab ? colors.white : undefined}>
@@ -518,7 +513,7 @@ const JobList = ({navigation, route}) => {
         title="Jobs"
         redDot={user.unread_count > 0}
       />
-      {filterView && filteriew()}
+      {filtersView()}
       {tabsViews()}
       <Flex flex={1} ph={10}>
         <Flex flex={1}>
