@@ -76,46 +76,56 @@ const CompanySetting = ({navigation}) => {
       .max(60, 'Maximum waiting time is 60 minutes'),
   });
 
-  const {values, handleChange, handleSubmit, setFieldValue, touched, errors} =
-    useFormik({
-      initialValues: {
-        radiusResriction: true,
-        radius: '',
-        driverLocationStatment: '',
-        waitingTime: '',
-        remarksTime: '',
-        currency: '',
-      },
-      validationSchema: validationSchema,
-      onSubmit: async val => {
-        try {
-          setLoading(true);
+  const {
+    values,
+    handleChange,
+    handleSubmit,
+    setFieldValue,
+    touched,
+    errors,
+    dirty,
+  } = useFormik({
+    initialValues: {
+      radiusResriction: true,
+      radius: '',
+      driverLocationStatment: '',
+      waitingTime: '',
+      remarksTime: '',
+      currency: '',
+    },
+    validationSchema: () => {
+      if (dirty) return validationSchema;
+      return Yup.object();
+    },
+    onSubmit: async val => {
+      try {
+        setLoading(true);
 
-          const company_settings = {
-            radius: Number(val.radius),
-            waitingTime: Number(val.waitingTime),
-            no_show_remarks_time: Number(val.remarksTime),
-            driver_distance_message: val?.driverLocationStatment.trim(),
-            is_radius_restriction_enable: val?.radiusResriction,
-            currency: val.currency,
-          };
+        const company_settings = {
+          radius: Number(val.radius),
+          waitingTime: Number(val.waitingTime),
+          no_show_remarks_time: Number(val.remarksTime),
+          driver_distance_message: val?.driverLocationStatment.trim(),
+          is_radius_restriction_enable: val?.radiusResriction,
+          currency: val.currency,
+        };
 
-          let res = await UPDATE_COMPANY_SETTINGS({
-            navigation,
-            data: {company_settings},
-          });
-          if (res.code == 200) {
-            const settings = res?.company_settings?.company_settings;
-            if (!!settings) dispatach(setCompanySettings(settings));
-            navigation.goBack();
-          }
-        } finally {
-          setTimeout(() => {
-            setLoading(false);
-          }, 1000);
+        let res = await UPDATE_COMPANY_SETTINGS({
+          navigation,
+          data: {company_settings},
+        });
+        if (res.code == 200) {
+          const settings = res?.company_settings?.company_settings;
+          if (!!settings) dispatach(setCompanySettings(settings));
+          navigation.goBack();
         }
-      },
-    });
+      } finally {
+        setTimeout(() => {
+          setLoading(false);
+        }, 1000);
+      }
+    },
+  });
   const getCompanySettings = async () => {
     try {
       let res = await COMPANY_SETTINGS_DETAIL({});

@@ -41,6 +41,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import PaymentConfirmationModal from '../../../components/PaymentConfirmationModal';
 import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlice';
 import MyChip from '../../../components/MyChip';
+import FooterLoader from '../../../components/FooterLoader';
 
 const JobList = ({navigation, route}) => {
   const ref_options = useRef();
@@ -539,7 +540,10 @@ const JobList = ({navigation, route}) => {
               />
             )}
             showsVerticalScrollIndicator={false}
-            contentContainerStyle={{paddingBottom: 50}}
+            contentContainerStyle={{paddingBottom: 10}}
+            ListFooterComponent={
+              <FooterLoader isVisible={loaders?.pagination} />
+            }
           />
         </Flex>
 
