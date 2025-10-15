@@ -1,15 +1,13 @@
-
 export const fonts = {
-	light: 'Nunito-Light',
-	regular: 'Nunito-Regular',
-	medium: 'Nunito-Medium',
-	semibold: 'Nunito-SemiBold',
-	bold: 'Nunito-Bold',
-	italic: 'Nunito-Italic',
+  light: 'Nunito-Light',
+  regular: 'Nunito-Regular',
+  medium: 'Nunito-Medium',
+  semibold: 'Nunito-SemiBold',
+  bold: 'Nunito-Bold',
+  italic: 'Nunito-Italic',
 
-	lightItalic: 'Nunito-LightItalic',
-	mediumItalic: 'Nunito-MediumItalic',
-	semiboldItalic: 'Nunito-SemiBoldItalic',
-	boldItalic: 'Nunito-BoldItalic',
-}
-
+  lightItalic: 'Nunito-LightItalic',
+  mediumItalic: 'Nunito-MediumItalic',
+  semiboldItalic: 'Nunito-SemiBoldItalic',
+  boldItalic: 'Nunito-BoldItalic',
+};

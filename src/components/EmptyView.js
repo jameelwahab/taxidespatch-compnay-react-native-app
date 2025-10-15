@@ -5,7 +5,12 @@ import {Regular} from './Typography';
 
 const EmptyView = ({label}) => {
   return (
-    <View style={{alignItems: 'center', flex: 1, justifyContent: 'center'}}>
+    <View
+      style={{
+        alignItems: 'center',
+        flex: 1,
+        justifyContent: 'center',
+      }}>
       <View
         style={{
           height: 250,

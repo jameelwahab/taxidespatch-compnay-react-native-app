@@ -13,6 +13,9 @@ import UserImage from '../components/UserImage';
 import moreIcon from '../assets/icons/more.png';
 import {Menu, MenuDivider, MenuItem} from 'react-native-material-menu';
 import {IconButton, IconsBtnWithTitle, MyButton} from '../components/Buttons';
+import PaymentStatusView from '../components/PaymentStatusView';
+import {selectCompanySettings} from '../redux/reducers/companySettingsSlice';
+import {useSelector} from 'react-redux';
 
 const JobView = ({
   item,
@@ -21,8 +24,11 @@ const JobView = ({
   callback,
   onOptionPress,
   onDriverSelect,
+  onChosePayment,
 }) => {
   const navigation = useNavigation();
+  const companySettings = useSelector(selectCompanySettings);
+
   const [selecteVisibleMenuId, setSelectedVisibleMenuId] = useState(null);
   const route = useRoute();
 
@@ -49,6 +55,7 @@ const JobView = ({
   };
 
   const selectDriverView = () => {
+    // if (item?.job_status == 'cancelled') return null;
     return (
       <View
         style={{
@@ -103,7 +110,7 @@ const JobView = ({
           marginTop: 10,
         }}>
         <Row alignItems="center">
-          {!!item?.driver_info && !item?.is_manual && (
+          {/* {!!item?.driver_info && !item?.is_manual && (
             <UserImage
               image={item?.driver_info?.image}
               name={item?.driver_info?.first_name}
@@ -111,7 +118,19 @@ const JobView = ({
               borderWidth={0}
               borderColor={colors.primary}
             />
-          )}
+          )} */}
+
+          <UserImage
+            image={item?.driver_info?.image}
+            name={
+              item?.is_manual
+                ? item?.external_driver_info?.name
+                : item?.driver_info?.first_name
+            }
+            size={30}
+            borderWidth={0}
+            borderColor={colors.primary}
+          />
 
           <Flex flex={1} ml={10}>
             <Description fontFamily="B" underlined>
@@ -225,6 +244,17 @@ const JobView = ({
               {"Active"}
             </Regular>
           </Row> */}
+          {item?.job_status == 'passenger_not_available' && (
+            <PaymentStatusView
+              handlePress={() => onChosePayment(item)}
+              // pending={item?.payment_status == 'pending'}
+              paid={item?.payment_status == 'paid'}
+              cancel={item?.payment_status == 'cancle'}
+            />
+          )}
+          {/* {item?.job_status == 'passenger_not_available' && item?.is_manual && (
+            <PaymentStatusView paid={true} />
+          )} */}
         </Row>
       </View>
     );
@@ -417,7 +447,11 @@ const JobView = ({
               <Regular fontFamily="b">Job Fare</Regular>
               <Row marginTop={5} alignItems="center">
                 <CircaleIconView
-                  icon={() => icons.pound(colors.primary, 10)}
+                  icon={() => {
+                    return companySettings.currency == '$'
+                      ? icons.usd(colors.primary, 10)
+                      : icons.pound(colors.primary, 10);
+                  }}
                   color={colors.secondary}
                   size={18}
                 />
@@ -433,7 +467,11 @@ const JobView = ({
               <Regular fontFamily="b">Driver's Fare</Regular>
               <Row marginTop={5} alignItems="center">
                 <CircaleIconView
-                  icon={() => icons.pound(colors.primary, 10)}
+                  icon={() => {
+                    return companySettings.currency == '$'
+                      ? icons.usd(colors.primary, 10)
+                      : icons.pound(colors.primary, 10);
+                  }}
                   color={colors.secondary}
                   size={18}
                 />
@@ -547,6 +585,52 @@ const JobView = ({
             </Flex>
           </Row>
         </View>
+        {item?.payment_status == 'paid' &&
+          item?.job_status == 'passenger_not_available' && (
+            <View style={{marginTop: 15}}>
+              <Row alignItems="center" justifyContent="space-between">
+                <Flex flex={1}>
+                  <Regular fontFamily="b">Company Released Fare</Regular>
+                  <Row marginTop={5} alignItems="center">
+                    <CircaleIconView
+                      icon={() => {
+                        return companySettings.currency == '$'
+                          ? icons.usd(colors.primary, 10)
+                          : icons.pound(colors.primary, 10);
+                      }}
+                      color={colors.secondary}
+                      size={18}
+                    />
+                    <Flex ml={3}>
+                      <Description fontFamily="s">
+                        {item?.no_show_job_fare}
+                      </Description>
+                    </Flex>
+                  </Row>
+                </Flex>
+
+                <Flex flex={1}>
+                  <Regular fontFamily="b">Driver Released Fare</Regular>
+                  <Row marginTop={5} alignItems="center">
+                    <CircaleIconView
+                      icon={() => {
+                        return companySettings.currency == '$'
+                          ? icons.usd(colors.primary, 10)
+                          : icons.pound(colors.primary, 10);
+                      }}
+                      color={colors.secondary}
+                      size={18}
+                    />
+                    <Flex ml={3}>
+                      <Description fontFamily="s">
+                        {item?.no_show_driver_fare}
+                      </Description>
+                    </Flex>
+                  </Row>
+                </Flex>
+              </Row>
+            </View>
+          )}
       </View>
 
       <View style={{marginTop: 15}}>
@@ -554,7 +638,10 @@ const JobView = ({
           <Row alignItems="center" marginTop={5} key={i}>
             {icons.location(x?.purpose == 'pickup' ? '#428D4D' : '#D73131', 15)}
             <Flex ml={5}>
-              <Description fontFamily="s" numberOfLines={1}>
+              <Description
+                fontFamily="s"
+                numberOfLines={1}
+                style={{marginRight: 10}}>
                 {x?.location?.address}
               </Description>
             </Flex>

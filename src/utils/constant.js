@@ -54,6 +54,8 @@ export const optionList = [
     icon: () => icons.cross(colors.icon, 25),
     value: 'cancel',
     onShow: ['live', 'assigned', 'pending'],
+    forExternalDriver: true,
+    forInternalDriver: true,
   },
 
   {
@@ -61,18 +63,24 @@ export const optionList = [
     icon: () => icons.clock_outlined(colors.icon),
     value: 'pending',
     onShow: ['assigned', 'cancelled'],
+    forExternalDriver: true,
+    forInternalDriver: true,
   },
   {
     title: 'Complete',
     icon: () => icons.check(colors.icon),
     value: 'complete',
-    onShow: ['live', 'pending', 'assigned', 'waiting'],
+    onShow: ['assigned', 'live', 'pending', 'waiting'],
+    forExternalDriver: true,
+    forInternalDriver: true,
   },
   {
     title: 'Edit',
     icon: () => icons.edit2(colors.icon),
     value: 'edit',
     onShow: ['waiting', 'pending', 'waiting', 'assigned'],
+    forExternalDriver: true,
+    forInternalDriver: true,
   },
 
   {
@@ -80,6 +88,24 @@ export const optionList = [
     icon: () => icons.trashFilled(colors.icon),
     value: 'delete',
     onShow: ['waiting', 'pending', 'assigned'],
+    forExternalDriver: true,
+    forInternalDriver: true,
+  },
+  {
+    title: 'No Show',
+    icon: () => icons.eyeClose(colors.icon),
+    value: 'noshow',
+    onShow: ['assigned'],
+    forExternalDriver: true,
+    forInternalDriver: false,
+  },
+  {
+    title: 'Manage Payout',
+    icon: () => icons.managePayout(colors.icon),
+    value: 'managePayout',
+    onShow: ['passenger_not_available'],
+    forExternalDriver: true,
+    forInternalDriver: true,
   },
   {
     title: 'Preview Pdf',
@@ -95,6 +121,8 @@ export const optionList = [
       'cancelled',
       'passenger_not_available',
     ],
+    forExternalDriver: true,
+    forInternalDriver: true,
   },
   {
     title: 'Download Pdf',
@@ -110,5 +138,111 @@ export const optionList = [
       'cancelled',
       'passenger_not_available',
     ],
+    forExternalDriver: true,
+    forInternalDriver: true,
+  },
+];
+
+export const receiptOptionList = [
+  {
+    title: 'Preview Pdf',
+    icon: () => icons.eyeOpen(colors.icon),
+    value: 'preview',
+  },
+  {
+    title: 'Download Pdf',
+    icon: () => icons.download(colors.icon),
+    value: 'download',
+  },
+  {
+    title: 'Delete',
+    icon: () => icons.trashFilled(colors.icon, 25),
+    value: 'delete',
+  },
+];
+
+export const jobPaymentOptionList = [
+  {
+    title: 'Cash',
+    value: 'cash',
+  },
+  {
+    title: 'Account',
+    value: 'account',
+  },
+  {
+    title: 'Card',
+    value: 'card',
+  },
+];
+
+export const payoutPaymentOptionList = [
+  {
+    title: 'Cash',
+    value: 'cash',
+  },
+  {
+    title: 'Account',
+    value: 'account',
+  },
+  {
+    title: 'Cheque Deposit',
+    value: 'check',
+  },
+];
+
+export const payoutTypeList = [
+  {
+    title: 'Internal Drivers',
+    value: 'internal',
+  },
+  {
+    title: 'External Drivers',
+    value: 'external',
+  },
+];
+
+export const currenciesList = [
+  {title: 'US Dollar (USD)', value: '$'},
+  // {title: 'Australian Dollar (AUD)', value: 'A$'},
+  // {title: 'Canadian Dollar (CAD)', value: 'C$'},
+  // {title: 'New Zealand Dollar (NZD)', value: 'NZ$'},
+  // {title: 'Singapore Dollar (SGD)', value: 'S$'},
+  // {title: 'Euro (EUR)', value: '€'},
+  {title: 'British Pound (GBP)', value: '£'},
+];
+
+export const filtersDateList = [
+  {
+    title: 'Last 30 Days',
+    value: 'last30days',
+  },
+  {
+    title: 'Yesterday',
+    value: 'yesterday',
+  },
+  {
+    title: 'Last 7 Days',
+    value: 'last7days',
+  },
+  {
+    title: 'Current Month',
+    value: 'currentMonth',
+  },
+  {
+    title: 'Last Month',
+    value: 'lastMonth',
+  },
+  {
+    title: 'Current Year',
+    value: 'currentYear',
+  },
+  {
+    title: 'Last Year',
+    value: 'lastYear',
+  },
+  {
+    title: 'Custom Date Range',
+    value: 'customDate',
   },
 ];

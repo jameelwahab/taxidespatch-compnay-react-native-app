@@ -7,7 +7,8 @@ import {Row} from '../UIComponents/FlexViews';
 import {IconButton} from './Buttons';
 import {FlatList} from 'react-native-gesture-handler';
 
-const MyModalList = forwardRef(({list = [], title, onSelected}, ref) => {
+const MyModalList = forwardRef(({list = [], title, onSelected, from}, ref) => {
+  console.log(from, 'from____');
   const [isVisible, setIsVisible] = useState(false);
 
   useImperativeHandle(
@@ -55,22 +56,39 @@ const MyModalList = forwardRef(({list = [], title, onSelected}, ref) => {
             />
           </Row>
 
-          <FlatList
-            data={list}
-            style={{marginHorizontal: -15}}
-            KeyExtector={(item, index) => item?._id}
-            renderItem={({item}) => (
-              <TouchableHighlight
-                onPress={() => {
-                  onSelected(item);
-                  closeModal();
-                }}
-                style={{padding: 15}}
-                underlayColor={colors.lightBG}>
-                <Regular fontFamily="S">{item?.name}</Regular>
-              </TouchableHighlight>
-            )}
-          />
+          {!!from ? (
+            list.map(item => {
+              return (
+                <TouchableHighlight
+                  key={item?.value}
+                  onPress={() => {
+                    onSelected(item);
+                    closeModal();
+                  }}
+                  style={{paddingVertical: 10}}
+                  underlayColor={colors.lightBG}>
+                  <Regular fontFamily="S">{item?.title}</Regular>
+                </TouchableHighlight>
+              );
+            })
+          ) : (
+            <FlatList
+              data={list}
+              style={{marginHorizontal: -15}}
+              KeyExtector={(item, index) => item?._id}
+              renderItem={({item}) => (
+                <TouchableHighlight
+                  onPress={() => {
+                    onSelected(item);
+                    closeModal();
+                  }}
+                  style={{padding: 15}}
+                  underlayColor={colors.lightBG}>
+                  <Regular fontFamily="S">{item?.name}</Regular>
+                </TouchableHighlight>
+              )}
+            />
+          )}
         </SafeAreaView>
       </View>
     </Modal>

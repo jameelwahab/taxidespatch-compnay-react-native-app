@@ -1,25 +1,24 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { View, StatusBar, StyleSheet, Image } from 'react-native';
-import { colors, defaultLocation } from '../../../utils';
-import MapView, { Marker } from 'react-native-maps';
+import React, {useEffect, useRef, useState} from 'react';
+import {View, StatusBar, StyleSheet, Image} from 'react-native';
+import {colors, defaultLocation} from '../../../utils';
+import MapView, {Marker} from 'react-native-maps';
 import isObject from '../../../functions/isObject';
-import { useSelector } from 'react-redux';
-import { selectUser } from '../../../redux/reducers/userSlice';
+import {useSelector} from 'react-redux';
+import {selectUser} from '../../../redux/reducers/userSlice';
 import MyHeader from '../../../components/MyHeader';
 import RootView from '../../../components/RootView';
-import { Flex } from '../../../UIComponents/FlexViews';
+import {Flex} from '../../../UIComponents/FlexViews';
 
-
-const DriverTracking = ({ navigation, route }) => {
-  const { jobId, location } = route.params;
+const DriverTracking = ({navigation, route}) => {
+  const {jobId, location} = route.params;
   const [driverLocation, setDriverLocation] = useState(
     isObject(location) ? location : null,
   );
-  const { socket } = useSelector(selectUser);
+  const {socket} = useSelector(selectUser);
   const mapRef = useRef(null);
 
   const socketEvents = () => {
-    console.log(socket, "socket")
+    console.log(socket, 'socket');
     if (socket?.connected) {
       enableSocket?.();
     }
@@ -62,7 +61,7 @@ const DriverTracking = ({ navigation, route }) => {
         if (data?.job_id == jobId) {
           console.log(data?.location, setDriverLocation, 'here');
           setDriverLocation(data?.location);
-          console.log(mapRef.current, "mapRef.current")
+          console.log(mapRef.current, 'mapRef.current');
           mapRef.current?.animateToRegion({
             latitude: data?.location?.lat,
             longitude: data?.location?.lng,
@@ -97,11 +96,11 @@ const DriverTracking = ({ navigation, route }) => {
           initialRegion={
             isObject(driverLocation)
               ? {
-                latitude: driverLocation?.lat,
-                longitude: driverLocation?.lng,
-                latitudeDelta: 0.01,
-                longitudeDelta: 0.01,
-              }
+                  latitude: driverLocation?.lat,
+                  longitude: driverLocation?.lng,
+                  latitudeDelta: 0.01,
+                  longitudeDelta: 0.01,
+                }
               : defaultLocation
           }>
           {console.log(isObject(driverLocation), 'isObject(driverLocation)')}
@@ -111,7 +110,7 @@ const DriverTracking = ({ navigation, route }) => {
                 latitude: driverLocation?.lat,
                 longitude: driverLocation?.lng,
               }}
-              anchor={{ x: 0.5, y: 1 }}
+              anchor={{x: 0.5, y: 1}}
               image={require('../../../assets/icons/carpin.png')}
             />
           )}

@@ -1,30 +1,36 @@
-import { StyleSheet, Text, View } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import {StyleSheet, Text, View} from 'react-native';
+import React, {useEffect, useRef, useState} from 'react';
 import RootView from '../../../components/RootView';
 import MyHeader from '../../../components/MyHeader';
 import MyKeyboardAvoidingView from '../../../components/MyKeyboardAvoidingView';
-import { Flex } from '../../../UIComponents/FlexViews';
+import {Flex} from '../../../UIComponents/FlexViews';
 import MyInputs from '../../../components/MyInputs';
-import { colors, icons } from '../../../utils';
+import {colors, icons} from '../../../utils';
 import MyDateTimePicker from '../../../components/MyDateTimePicker';
-import { useFormik } from 'formik';
-import { formRatioBtn, IconButton, MyButton } from '../../../components/Buttons';
+import {useFormik} from 'formik';
+import {formRatioBtn, IconButton, MyButton} from '../../../components/Buttons';
 import * as Yup from 'yup';
 import {
   COMPANY_SETTINGS_DETAIL,
   UPDATE_COMPANY_SETTINGS,
 } from '../../../DAL/company';
 import MyLoader from '../../../components/MyLoader';
-import { Title } from '../../../components/Typography';
+import {Title} from '../../../components/Typography';
 import SelectionView from '../../../components/SelectionView';
+import OptionModal from '../../../components/OptionModal';
+import MyModalList from '../../../components/MyModalList';
+import {currenciesList} from '../../../utils/constant';
+import {useDispatch} from 'react-redux';
+import {setCompanySettings} from '../../../redux/reducers/companySettingsSlice';
 
-const CompanySetting = ({ navigation }) => {
+const CompanySetting = ({navigation}) => {
+  const ref_currency_select = useRef();
+  const dispatach = useDispatch();
   const [loading, setLoading] = useState(false);
   const [loader, setLoader] = useState(false);
   const [dateTime, setDateTime] = useState({
     isVisible: false,
     time: '',
-
   });
 
   const validationSchema = Yup.object().shape({
@@ -32,26 +38,30 @@ const CompanySetting = ({ navigation }) => {
       .typeError('Radius must be a number')
       .when('radiusResriction', {
         is: true,
-        then: (schema) => schema
-          .required('Radius is required')
-          .positive('Radius must be greater than 0')
-          .min(50, 'Minimum radius is 50 meters')
-          .max(5000, 'Maximum radius is 5000 meters'),
-        otherwise: (schema) => schema.notRequired()
+        then: schema =>
+          schema
+            .required('Radius is required')
+            .positive('Radius must be greater than 0')
+            .min(50, 'Minimum radius is 50 meters')
+            .max(5000, 'Maximum radius is 5000 meters'),
+        otherwise: schema => schema.notRequired(),
       }),
 
-    driverLocationStatment: Yup.string()
-      .when('radiusResriction', {
-        is: true,
-        then: (schema) => schema
+    driverLocationStatment: Yup.string().when('radiusResriction', {
+      is: true,
+      then: schema =>
+        schema
           .required('Driver location message is required')
           .test('min-words', 'Minimum 5 words are required', function (value) {
             if (!value) return false;
-            const words = value.trim().split(/\s+/).filter(word => word.length > 0);
+            const words = value
+              .trim()
+              .split(/\s+/)
+              .filter(word => word.length > 0);
             return words.length >= 5;
           }),
-        otherwise: (schema) => schema.notRequired()
-      }),
+      otherwise: schema => schema.notRequired(),
+    }),
 
     waitingTime: Yup.number()
       .typeError('Waiting time must be a number')
@@ -66,7 +76,7 @@ const CompanySetting = ({ navigation }) => {
       .max(60, 'Maximum waiting time is 60 minutes'),
   });
 
-  const { values, handleChange, handleSubmit, setFieldValue, touched, errors } =
+  const {values, handleChange, handleSubmit, setFieldValue, touched, errors} =
     useFormik({
       initialValues: {
         radiusResriction: true,
@@ -74,6 +84,7 @@ const CompanySetting = ({ navigation }) => {
         driverLocationStatment: '',
         waitingTime: '',
         remarksTime: '',
+        currency: '',
       },
       validationSchema: validationSchema,
       onSubmit: async val => {
@@ -86,13 +97,18 @@ const CompanySetting = ({ navigation }) => {
             no_show_remarks_time: Number(val.remarksTime),
             driver_distance_message: val?.driverLocationStatment.trim(),
             is_radius_restriction_enable: val?.radiusResriction,
+            currency: val.currency,
           };
 
           let res = await UPDATE_COMPANY_SETTINGS({
             navigation,
-            data: { company_settings },
+            data: {company_settings},
           });
-          if (res.code == 200) navigation.goBack();
+          if (res.code == 200) {
+            const settings = res?.company_settings?.company_settings;
+            if (!!settings) dispatach(setCompanySettings(settings));
+            navigation.goBack();
+          }
         } finally {
           setTimeout(() => {
             setLoading(false);
@@ -120,8 +136,17 @@ const CompanySetting = ({ navigation }) => {
               : '60',
           );
 
-          setFieldValue('radiusResriction', settings?.is_radius_restriction_enable != undefined ? settings?.is_radius_restriction_enable : true);
-          setFieldValue('driverLocationStatment', settings.driver_distance_message || "");
+          setFieldValue(
+            'radiusResriction',
+            settings?.is_radius_restriction_enable != undefined
+              ? settings?.is_radius_restriction_enable
+              : true,
+          );
+          setFieldValue(
+            'driverLocationStatment',
+            settings.driver_distance_message || '',
+          );
+          setFieldValue('currency', settings.currency || '');
         }
       }
     } finally {
@@ -134,15 +159,28 @@ const CompanySetting = ({ navigation }) => {
     getCompanySettings();
   }, []);
 
-  const closeTimePicker = () => setDateTime({ isVisible: false });
+  const closeTimePicker = () => setDateTime({isVisible: false});
   return (
     <RootView isInBottomTab>
       <MyHeader title="Company Settings" />
       {!loader && (
         <MyKeyboardAvoidingView noScrollView>
-          <Flex flex={1} mt={10} >
-
-            <Flex >
+          <Flex flex={1} mt={10}>
+            <Flex>
+              <MyInputs
+                label="Select Currency"
+                // lableSporter="Driver’s waiting time (in minutes) before status update."
+                placeholder="Select currency"
+                rightIcon={() => icons.down2(colors.primary)}
+                isNumber={true}
+                onPress={() => ref_currency_select.current.openModal()}
+                value={values.currency}
+                // handleChange={handleChange('waitingTime')}
+                // showError={!!errors.waitingTime && touched.waitingTime}
+                // errorMessage={errors.waitingTime}
+              />
+            </Flex>
+            <Flex>
               <MyInputs
                 label='Wait Time Before "Passenger No Show"'
                 lableSporter="Enter the time (in minutes) the driver should wait at the passenger’s location before the ride status becomes available to change to Passenger No Show."
@@ -176,9 +214,10 @@ const CompanySetting = ({ navigation }) => {
                 title: 'Pickup Point Radius Restriction',
                 list: ['Enable', 'Disable'],
                 selected: values.radiusResriction ? 'Enable' : 'Disable',
-                handleSelect: (val) => {
+                handleSelect: val => {
                   if (val == 'Enable') setFieldValue('radiusResriction', true);
-                  else if (val == 'Disable') setFieldValue('radiusResriction', false);
+                  else if (val == 'Disable')
+                    setFieldValue('radiusResriction', false);
                 },
               })}
             </Flex>
@@ -197,10 +236,11 @@ const CompanySetting = ({ navigation }) => {
                 errorMessage={errors.radius}
                 rightIcon={() => (
                   <IconButton
-                    color='transparent'
+                    color="transparent"
                     size={20}
                     icon={() => <Title>m</Title>}
-                  />)}
+                  />
+                )}
               />
             </Flex>
 
@@ -214,17 +254,18 @@ const CompanySetting = ({ navigation }) => {
                 placeholder="write message here"
                 value={values.driverLocationStatment}
                 handleChange={handleChange('driverLocationStatment')}
-                showError={!!errors.driverLocationStatment && touched.driverLocationStatment}
+                showError={
+                  !!errors.driverLocationStatment &&
+                  touched.driverLocationStatment
+                }
                 errorMessage={errors.driverLocationStatment}
-                keywordsList={[{
-                  title: "Total Distance",
-                  value: "{total_distance}"
-                }, { title: "Radius", value: "{radius}" }]}
-              // rightIcon={() => (
-              //   <IconButton
-              //     size={20}
-              //     icon={() => <Title>m</Title>}
-              //   />)}
+                keywordsList={[
+                  {
+                    title: 'Total Distance',
+                    value: '{total_distance}',
+                  },
+                  {title: 'Radius', value: '{radius}'},
+                ]}
               />
             </Flex>
             <MyButton
@@ -241,6 +282,13 @@ const CompanySetting = ({ navigation }) => {
         </MyKeyboardAvoidingView>
       )}
       <MyLoader enable={loader} />
+      <MyModalList
+        ref={ref_currency_select}
+        title="Please select the currency"
+        list={currenciesList}
+        onSelected={data => setFieldValue('currency', data.value)}
+        from={'settings'}
+      />
     </RootView>
   );
 };

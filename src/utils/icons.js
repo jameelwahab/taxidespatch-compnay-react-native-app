@@ -84,6 +84,87 @@ export const icons = {
       style={{width: size, height: size, tintColor: color}}
     />
   ),
+  // noShow: (color = undefined, size = 20) => (
+  //   <Image
+  //     source={require('../assets/icons/no-vision.png')}
+  //     style={{width: size, height: size, tintColor: color}}
+  //   />
+  // ),
+
+  payout: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/atm-machine.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
+
+  circleTick: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/check-mark.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
+  alertCircle: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/alert-sign.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
+  rejectedCircle: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/delete-button.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
+
+  gbpCurrency: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/moneygbp1.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
+  totalEarning: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/money-bag.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
+  remainingEarning: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/money-remaining.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
+  totalPaid: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/pay.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
+  accountDeposit: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/wallet.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
+  cheque: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/check.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
+  managePayout: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/return.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
+  managePayout1: (color = undefined, size = 20) => (
+    <Image
+      source={require('../assets/icons/payment.png')}
+      style={{width: size, height: size, tintColor: color}}
+    />
+  ),
 
   lock: (color = colors.icon, size = 20) => (
     <Feather name="lock" size={size} color={color} />
@@ -160,6 +241,12 @@ export const icons = {
 
   job: (color = colors.icon, size = 20) => (
     <FontAwesome6 name="route" size={size} color={color} />
+  ),
+  usd: (color = colors.icon, size = 20) => (
+    <FontAwesome name="usd" size={size} color={color} />
+  ),
+  euro: (color = colors.icon, size = 20) => (
+    <FontAwesome name="euro" size={size} color={color} />
   ),
 
   cross: (color = colors.icon, size = 20) => (

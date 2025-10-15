@@ -27,11 +27,14 @@ import isObject from '../../functions/isObject';
 import {showSuccessToast} from '../../functions/showToast';
 import routes from '../../navigations/routes';
 import {Flex, Row} from '../../UIComponents/FlexViews';
-import {bucketUrl, colors, icons} from '../../utils';
+import {bucketUrl, colors, gaps, icons} from '../../utils';
 import UserAvatar from '../../components/UserAvatar';
+import {selectCompanySettings} from '../../redux/reducers/companySettingsSlice';
+import {useSelector} from 'react-redux';
 
 const DriverDetails = ({navigation, route}) => {
   const ref_options = useRef();
+  const companySettings = useSelector(selectCompanySettings);
   const {item, edit, driverId, callback} = route.params;
   const [selectedImg, setSelectedImg] = useState({
     isVisible: false,
@@ -72,6 +75,13 @@ const DriverDetails = ({navigation, route}) => {
         });
       }
     }, 200);
+    setTimeout(() => {
+      if (value == 'payouts') {
+        navigation.navigate(routes.driverPayouts, {
+          userId: driver?.user_id,
+        });
+      }
+    }, 200);
   };
 
   const deleteFromServer = async () => {
@@ -100,92 +110,171 @@ const DriverDetails = ({navigation, route}) => {
     getDriverDetails();
   }, []);
 
+  const earningView = (icon, value, title, bg) => {
+    return (
+      <Flex style={[__styles.earning_box_container, {backgroundColor: bg}]}>
+        <View
+          style={{
+            position: 'absolute',
+            top: 8,
+            right: 8,
+            opacity: 0.5,
+          }}>
+          <Flex>{icon}</Flex>
+        </View>
+        <Title style={{marginTop: 5}}>{`${
+          companySettings.currency == '$' ? '$' : '£'
+        }${value}`}</Title>
+        <Description fontFamily="B">{title}</Description>
+      </Flex>
+    );
+  };
+
   const profileView = () => {
     return (
       <View style={[__styles.profile_container, {}]}>
-        <View
-          style={{
-            alignItems: 'center',
-            justifyContent: 'center',
-            marginVertical: 20,
-          }}>
-          <View style={{}}>
-            {!!driver?.image ? (
-              <Pressable
-                onPress={() => {
-                  setSelectedImg({img: [driver?.image], isVisible: true});
-                }}>
-                <MyImage
-                  source={{uri: bucketUrl + driver?.image}}
-                  style={{width: 70, height: 70}}
-                  imageStyle={{borderRadius: 50}}
+        <Flex style={__styles.profile_content} ph={10}>
+          <Row alignItems="center">
+            <Flex>
+              {!!driver?.image ? (
+                <Pressable
+                  onPress={() => {
+                    setSelectedImg({img: [driver?.image], isVisible: true});
+                  }}>
+                  <MyImage
+                    source={{uri: bucketUrl + driver?.image}}
+                    style={{width: 50, height: 50}}
+                    imageStyle={{borderRadius: 50}}
+                  />
+                </Pressable>
+              ) : (
+                <UserAvatar
+                  first_name={driver.first_name}
+                  last_name={driver.last_name}
+                  width={50}
+                  height={50}
+                  size={22}
                 />
-              </Pressable>
-            ) : (
-              <UserAvatar
-                first_name={driver.first_name}
-                last_name={driver.last_name}
-                width={70}
-                height={70}
-                size={22}
-              />
+              )}
+            </Flex>
+            <Flex ml={10}>
+              <Title fontFamily="B" color={colors.white}>
+                {driver?.first_name + ' ' + driver?.last_name}
+              </Title>
+              <Description color={colors.white}>
+                {driver?.contact_number}
+              </Description>
+            </Flex>
+
+            <Flex flex={1} alignItems="flex-end">
+              <Row>
+                <IconButton
+                  handlePress={() => {
+                    Linking.openURL(`sms:${driver?.contact_number}`);
+                  }}
+                  icon={() => icons.message2(colors.white, 15)}
+                  color={colors.secondary}
+                  style={{
+                    marginRight: 10,
+                  }}
+                  size={30}
+                />
+                <IconButton
+                  handlePress={() => {
+                    Linking.openURL(`tel:${driver?.contact_number}`);
+                  }}
+                  icon={() => icons.phone(colors.white, 15)}
+                  color={colors.secondary}
+                  style={{
+                    marginRight: 10,
+                  }}
+                  size={30}
+                />
+                <IconButton
+                  handlePress={() =>
+                    Linking.openURL(
+                      `whatsapp://send?phone=${driver?.contact_number}`,
+                    )
+                  }
+                  icon={() => icons.whatsapp(colors.white, 15)}
+                  color={colors.secondary}
+                  size={30}
+                />
+              </Row>
+            </Flex>
+          </Row>
+
+          {viewPayouts()}
+
+          {/*======Earning view======*/}
+          <Row
+            alignItems="center"
+            justifyContent="space-between"
+            marginTop={gaps.top}>
+            {earningView(
+              icons.totalEarning(colors.green, 20),
+              driver?.total_earnings,
+              'Total Earning',
+              '#c8ffcf',
             )}
-          </View>
-
-          <View style={{alignItems: 'center', marginTop: 10}}>
-            <Heading fontFamily="B" color={colors.white}>
-              {driver?.first_name + ' ' + driver?.last_name}
-            </Heading>
-            <Regular color={colors.white}>{driver?.contact_number}</Regular>
-          </View>
-
-          <View style={{marginTop: 15, marginBottom: 10}}>
-            <Row>
-              <IconButton
-                handlePress={() => {
-                  Linking.openURL(`sms:${driver?.contact_number}`);
-                }}
-                icon={() => icons.message2(colors.white)}
-                color={colors.white + '00'}
-                style={{
-                  borderWidth: 1,
-                  borderColor: colors.white,
-                  marginRight: 15,
-                }}
-                size={40}
-              />
-              <IconButton
-                handlePress={() => {
-                  Linking.openURL(`tel:${driver?.contact_number}`);
-                }}
-                icon={() => icons.phone(colors.white)}
-                color={colors.white + '00'}
-                style={{
-                  borderWidth: 1,
-                  borderColor: colors.white,
-                  marginRight: 15,
-                }}
-                size={40}
-              />
-              <IconButton
-                handlePress={() =>
-                  Linking.openURL(
-                    `whatsapp://send?phone=${driver?.contact_number}`,
-                  )
-                }
-                icon={() => icons.whatsapp(colors.white)}
-                color={colors.white + '00'}
-                style={{
-                  borderWidth: 1,
-                  borderColor: colors.white,
-                  marginRight: 15,
-                }}
-                size={40}
-              />
-            </Row>
-          </View>
-        </View>
+            <View style={{width: 10}} />
+            {earningView(
+              icons.totalPaid(colors.black, 20),
+              driver?.total_paid,
+              'Total Paid',
+              colors.white,
+            )}
+            <View style={{width: 10}} />
+            {earningView(
+              icons.managePayout(colors.yelow, 20),
+              driver?.remaining,
+              'Remaining',
+              colors.lightYellow,
+            )}
+          </Row>
+          {/* <Flex mt={8} alignItems="flex-end">
+            <TouchableOpacity
+              onPress={() =>
+                navigation.navigate(routes.driverPayouts, {
+                  userId: driver?.user_id,
+                })
+              }
+              style={{
+                borderColor: colors.white,
+                width: 85,
+                height: 20,
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}>
+              <Row alignItems="center" style={{gap: 5}}>
+                <Regular color={colors.white} underlined>
+                  View Payouts
+                </Regular>
+              </Row>
+            </TouchableOpacity>
+          </Flex> */}
+        </Flex>
       </View>
+    );
+  };
+
+  const viewPayouts = () => {
+    return (
+      <Flex alignItems="flex-end">
+        <TouchableOpacity
+          onPress={() =>
+            navigation.navigate(routes.driverPayouts, {
+              userId: driver?.user_id,
+            })
+          }
+          style={__styles.view_payouts_btn_wrapper}>
+          <Row alignItems="center" style={{gap: 5}}>
+            <Description color={colors.white} underlined>
+              View Payouts
+            </Description>
+          </Row>
+        </TouchableOpacity>
+      </Flex>
     );
   };
 
@@ -352,6 +441,23 @@ const DriverDetails = ({navigation, route}) => {
           KeyExtractor={(_, index) => index.toString()}
           renderItem={__renderItem}
         />
+
+        {/*========Earnings info=======*/}
+        {/* <FlatList
+          data={earnings}
+          style={{marginBottom: 15}}
+          ListHeaderComponent={
+            <Row
+              marginBottom={10}
+              alignItems="center"
+              justifyContent="space-between">
+              <Heading color={colors.black}>{'Earnings Info'}</Heading>
+            </Row>
+          }
+          ItemSeparatorComponent={<View style={{height: 10}} />}
+          KeyExtractor={(_, index) => index.toString()}
+          renderItem={__renderItem}
+        /> */}
 
         <FlatList
           data={licence}
@@ -530,6 +636,7 @@ const DriverDetails = ({navigation, route}) => {
             renderItem={() => (
               <>
                 {profileView()}
+                {/* {viewPayouts()} */}
                 {summaryView()}
               </>
             )}
@@ -578,11 +685,29 @@ const credentials = [
     icon: icons.message2,
     dontCapitalize: true,
   },
+  // {
+  //   title: 'Password',
+  //   valueKey: 'password',
+  //   icon: icons.lock,
+  //   type: 'password',
+  // },
+];
+
+const earnings = [
   {
-    title: 'Password',
-    valueKey: 'password',
-    icon: icons.lock,
-    type: 'password',
+    title: 'Total earning',
+    valueKey: 'total_earnings',
+    icon: icons.totalEarning,
+  },
+  {
+    title: 'Total paid',
+    valueKey: 'total_paid',
+    icon: icons.totalPaid,
+  },
+  {
+    title: 'Remaining',
+    valueKey: 'remaining',
+    icon: icons.remainingEarning,
   },
 ];
 
@@ -733,21 +858,6 @@ const taxiLicence = [
   },
 ];
 
-const __styles = StyleSheet.create({
-  profile_container: {
-    backgroundColor: colors.primary,
-    borderBottomRightRadius: 20,
-    borderBottomLeftRadius: 20,
-  },
-  box_container: {
-    paddingHorizontal: 7,
-    paddingVertical: 10,
-    borderRadius: 5,
-    backgroundColor: colors.lightBG,
-    marginTop: 5,
-  },
-});
-
 const optionList = () => [
   {
     title: 'Delete',
@@ -759,4 +869,39 @@ const optionList = () => [
     icon: () => icons.resetPassword(colors.icon),
     value: 'changepassword',
   },
+  // {
+  //   title: 'Payouts',
+  //   icon: () => icons.payout(colors.icon),
+  //   value: 'payouts',
+  // },
 ];
+
+const __styles = StyleSheet.create({
+  profile_container: {
+    backgroundColor: colors.primary,
+    borderBottomRightRadius: 20,
+    borderBottomLeftRadius: 20,
+    marginTop: '-10',
+  },
+  profile_content: {
+    paddingVertical: 15,
+  },
+  box_container: {
+    paddingHorizontal: 7,
+    paddingVertical: 10,
+    borderRadius: 5,
+    backgroundColor: colors.lightBG,
+    marginTop: 5,
+  },
+  earning_box_container: {
+    borderRadius: 15,
+    padding: 10,
+    flex: 1,
+  },
+  view_payouts_btn_wrapper: {
+    width: 85,
+    height: 20,
+    justifyContent: 'center',
+    alignItems: 'flex-end',
+  },
+});

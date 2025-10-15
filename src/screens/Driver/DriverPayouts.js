@@ -1,0 +1,521 @@
+import {
+  FlatList,
+  Image,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import React, {useEffect, useRef, useState} from 'react';
+import MyHeader from '../../components/MyHeader';
+import {IconButton, IconsBtnWithTitle} from '../../components/Buttons';
+import {colors, icons} from '../../utils';
+import routes from '../../navigations/routes';
+import {Description, Regular, Title} from '../../components/Typography';
+import {Row, Flex} from '../../UIComponents/FlexViews';
+import SeparatorView from '../../components/SeparatorView';
+import {DELETE_PAYOUT, PAYOUT_LIST} from '../../../DAL/payouts';
+import MyLoader, {SimpleLoader} from '../../components/MyLoader';
+import {DRIVER_PAYOUTS} from '../../DAL/payouts';
+import MyRefreshControl from '../../components/MyRefreshControl';
+import FooterLoader from '../../components/FooterLoader';
+import UserImage from '../../components/UserImage';
+import dayjs from 'dayjs';
+import EmptyView from '../../components/EmptyView';
+import OptionModal from '../../components/OptionModal';
+import ConfirmationModal from '../../components/ConfirmationModal';
+import {ref} from 'yup';
+import {receiptOptionList} from '../../../utils/constant';
+import CreatePdf from '../../functions/CreatePdf';
+import downloadFile from '../../functions/downloadFile';
+import MyChip from '../../components/MyChip';
+import MyInputs from '../../components/MyInputs';
+import debounce from '../../functions/debounce';
+import RootView from '../../components/RootView';
+import {showErrorToast} from '../../functions/showToast';
+import {isObject} from 'formik';
+import isArray from '../../functions/isArray';
+import {useSelector} from 'react-redux';
+import {selectCompanySettings} from '../../redux/reducers/companySettingsSlice';
+
+const DriverPayouts = ({navigation, route}) => {
+  const {userId} = route?.params;
+  const [tab, setTab] = useState(0);
+  const ref_options = useRef();
+  const ref_confirm = useRef();
+  const isFirstRender = useRef(true);
+  const companySettings = useSelector(selectCompanySettings);
+  const ref_filter = useRef({
+    startDate: '',
+    endDate: '',
+  });
+  const pagingRef = useRef({canLoadMore: true, page: 0});
+  const [payoutList, setPayoutList] = useState([]);
+  const [selectedPayout, setSelectedPayout] = useState();
+  const [searchText, setSearchText] = useState('');
+  const [filters, setFilters] = useState({
+    filterActive: '',
+    startDate: '',
+    endDate: '',
+    filterType: '',
+  });
+  const [loaders, setLoaders] = useState({
+    overall: false,
+    pagination: false,
+    refresh: false,
+    searching: false,
+  });
+
+  const __header = () => {
+    return (
+      <Flex pb={10} style={{backgroundColor: colors.lightBG}}>
+        <MyInputs
+          leftIcon={() => icons.search(colors.icon, 20)}
+          value={searchText}
+          handleChange={setSearchText}
+          placeholder={'Search Drivers...'}
+          rightIcon={() => {
+            if (loaders?.searching) {
+              return (
+                <IconButton size={22} icon={() => <SimpleLoader size={22} />} />
+              );
+            } else if (searchText?.length > 0) {
+              return (
+                <TouchableOpacity onPress={() => setSearchText('')}>
+                  {icons.cross()}
+                </TouchableOpacity>
+              );
+            } else return null;
+          }}
+        />
+      </Flex>
+    );
+  };
+
+  const __renderItem = ({item}) => {
+    return (
+      <TouchableOpacity
+        style={styles.payout_view_container}
+        activeOpacity={0.7}
+        onPress={() =>
+          navigation.navigate(routes.payoutSetail, {
+            payoutId: item?._id,
+            paramsPayout: item,
+            callBack: ammenList,
+          })
+        }>
+        <Flex style={styles.payout_view_wrapper}>
+          <Flex>
+            <Row style={styles.row_gap} alignItems="center">
+              <Flex flex={1}>
+                <Title>
+                  {`${companySettings?.currency == '$' ? '$' : '£'}${
+                    item?.amount
+                  }`}
+                  .00
+                </Title>
+                <Flex mt={5}>
+                  <Description fontSize={10}>
+                    {dayjs(item?.date).format('DD-MM-YYYY')}
+                  </Description>
+                </Flex>
+              </Flex>
+              <Flex flex={1} alignItems="flex-end">
+                <Description fontFamily="M">
+                  {item?.payment_method == 'cash'
+                    ? 'Cash'
+                    : item?.payment_method == 'account'
+                    ? 'Account'
+                    : 'Cheque'}
+                </Description>
+                <Flex mt={10}>
+                  <Description fontFamily="M">{item?.payout_id}</Description>
+                </Flex>
+              </Flex>
+              <Flex>{icons.right(colors.icons, 16)}</Flex>
+            </Row>
+          </Flex>
+        </Flex>
+      </TouchableOpacity>
+    );
+  };
+
+  const filtersView = () => {
+    // if (!filters.startDate || !filters.endDate) return null;
+    if (!filters.filterActive) return null;
+    return (
+      <Row alignItems="center" marginTop={10}>
+        <Regular>Filtered by: </Regular>
+        <MyChip
+          title={
+            filters?.filterType?.title && filters?.startDate
+              ? `${filters?.filterType?.title} ${dayjs(
+                  filters.startDate,
+                ).format('MMM DD, YYYY')} - ${dayjs(filters.endDate).format(
+                  'MMM DD, YYYY',
+                )}`
+              : filters?.filterType?.title && !filters?.startDate
+              ? filters.filterType.title
+              : `${dayjs(filters.startDate).format('MMM DD, YYYY')} - ${dayjs(
+                  filters.endDate,
+                ).format('MMM DD, YYYY')}`
+          }
+          onPress={removeFilter}
+        />
+      </Row>
+    );
+  };
+
+  const ammenList = (Id, newPayout) => {
+    try {
+      console.log(Id, newPayout);
+      // if (tab == 0 && newPayout?.driver_info?.driver_type == 'external') {
+      //   setTab(1);
+      //   return;
+      // }
+      // if (tab == 1 && newPayout?.driver_info?.driver_type == 'internal') {
+      //   setTab(0);
+      //   return;
+      // }
+      let index = payoutList.findIndex(el => el._id == Id);
+      if (index != -1) {
+        if (newPayout) {
+          payoutList.splice(index, 1, newPayout);
+        } else {
+          payoutList.splice(index, 1);
+        }
+        // payouts array re-render
+        setPayoutList([...payoutList]);
+      } else {
+        setPayoutList([newPayout, ...payoutList]);
+      }
+    } catch (error) {
+      console.log(error, 'ammenList error');
+    }
+  };
+
+  const callBackFilter = value => {
+    setFilters({
+      startDate: value.startDate,
+      endDate: value.endDate,
+      filterType: value.type,
+      filterActive: !!(value.startDate || value.endDate || value.type),
+    });
+    pagingRef.current.page = 0;
+    pagingRef.current.canLoadMore = false;
+    setPayoutList([]);
+    setLoaders({
+      overall: true,
+      pagination: false,
+      refresh: false,
+      searching: false,
+    });
+    getPayoutList(value);
+  };
+
+  const handleOptionSelect = opt => {
+    const {value} = opt;
+    ref_options?.current?.closeModal();
+    if (value == 'preview') {
+      previewThePdf();
+    } else if (value == 'download') {
+      downloadThePdfConfimration();
+    } else if (value == 'delete') {
+      deletePayoutConfirmation();
+    }
+  };
+
+  const previewThePdf = async payout => {
+    try {
+      setLoaders({
+        overall: true,
+        pagination: false,
+        refresh: false,
+        searching: false,
+      });
+      const resp = await CreatePdf(selectedPayout, true, true);
+      if (resp?.html) {
+        navigation.navigate(routes.prereviewPdf, {
+          title: 'PDF Preview',
+          url: resp.html,
+        });
+      }
+    } catch (error) {
+      console.log(error, 'error in previewThePdf');
+    }
+    disableLoader();
+  };
+
+  const deletePayoutConfirmation = () => {
+    ref_confirm?.current?.show({
+      title: 'Delete Payout',
+      desc: 'Are you sure you want to delete the payout?',
+      onAgree: () => deletePayout(),
+    });
+  };
+
+  const deletePayout = async () => {
+    try {
+      setLoaders({
+        overall: true,
+        pagination: false,
+        refresh: false,
+        searching: false,
+      });
+      const res = await DELETE_PAYOUT({navigation, id: selectedPayout._id});
+      console.log(res);
+      if (res.code == 200) {
+        ammenList?.(selectedPayout._id);
+      }
+    } finally {
+      disableLoader();
+    }
+  };
+
+  const downloadThePdfConfimration = () => {
+    console.log(ref_confirm?.current);
+    ref_confirm?.current?.show({
+      title: 'Download PDF',
+      desc: 'Are you sure you want to download the PDF?',
+      onAgree: () => downloadThePdf(),
+    });
+  };
+  const downloadThePdf = async () => {
+    try {
+      setLoaders({
+        overall: true,
+        pagination: false,
+        refresh: false,
+        searching: false,
+      });
+      const resp = await CreatePdf(selectedPayout, false, true);
+
+      if (resp?.filePath) {
+        downloadFile(resp);
+      }
+    } catch (error) {
+      console.log(error, 'error in downloadThePdf');
+    } finally {
+      disableLoader();
+    }
+  };
+
+  const disableLoader = () => {
+    setLoaders({
+      overall: false,
+      pagination: false,
+      refresh: false,
+      searching: false,
+    });
+  };
+
+  const onRefresh = () => {
+    pagingRef.current.page = 0;
+    pagingRef.current.canLoadMore = false;
+    setLoaders({
+      overall: false,
+      pagination: false,
+      refresh: true,
+      searching: false,
+    });
+    getPayoutList();
+  };
+
+  const onEndReached = () => {
+    if (pagingRef.current.canLoadMore) {
+      pagingRef.current.canLoadMore = false;
+      setLoaders({
+        overall: false,
+        pagination: true,
+        refresh: false,
+        searching: false,
+      });
+      getPayoutList();
+    }
+  };
+
+  const getPayoutList = async () => {
+    try {
+      const res = await DRIVER_PAYOUTS({
+        navigation,
+        id: userId,
+        page: pagingRef?.current?.page,
+      });
+      if (res.code == 200) {
+        setPayoutList(
+          pagingRef.current.page == 0
+            ? res.payouts
+            : [...payoutList, ...res.payouts],
+        );
+        let count =
+          pagingRef.current.page == 0
+            ? res?.payouts.length
+            : res?.payouts.length + payoutList.length;
+        if (count < res?.count) {
+          pagingRef.current.page++;
+          pagingRef.current.canLoadMore = true;
+        } else {
+          pagingRef.current.canLoadMore = false;
+        }
+      } else {
+        showErrorToast(res.message);
+      }
+    } catch (e) {
+      console.log(e, 'Api err');
+    } finally {
+      disableLoader();
+    }
+  };
+
+  const removeFilter = () => {
+    setFilters({
+      startDate: '',
+      endDate: '',
+      filterType: '',
+      filterActive: false,
+    });
+    pagingRef.current.page = 0;
+    pagingRef.current.canLoadMore = false;
+    setPayoutList([]);
+    setLoaders({
+      overall: true,
+      pagination: false,
+      refresh: false,
+      searching: false,
+    });
+    getPayoutList();
+  };
+
+  const callApi = () => {
+    pagingRef.current.page = 0;
+    pagingRef.current.canLoadMore = false;
+    setLoaders({
+      searching: true,
+      pagination: false,
+      refresh: false,
+      overall: false,
+    });
+    getPayoutList();
+  };
+
+  //   useEffect(() => {
+  //     if (isFirstRender.current) {
+  //       isFirstRender.current = false;
+  //       return;
+  //     }
+  //     debounce(() => {
+  //       callApi(true);
+  //     }, 500);
+  //   }, [searchText]);
+
+  useEffect(() => {
+    try {
+      pagingRef.current.page = 0;
+      pagingRef.current.canLoadMore = false;
+      setPayoutList([]);
+      setLoaders({
+        overall: true,
+        pagination: false,
+        refresh: false,
+        searching: false,
+      });
+      getPayoutList();
+    } catch (err) {
+      console.log(err, 'err___');
+    }
+  }, []);
+  return (
+    <RootView>
+      <MyHeader
+        title="Payouts"
+        // filterView={true}
+        onFilterPress={() =>
+          navigation.navigate(routes.jobFilter, {
+            callBackFilter,
+            filterData: filters,
+            from: 'payout',
+          })
+        }
+      />
+
+      {/* {filtersView()} */}
+      {/* {__header()} */}
+      <Flex flex={1}>
+        <FlatList
+          data={payoutList}
+          keyExtractor={item => item?._id}
+          onEndReached={onEndReached}
+          renderItem={__renderItem}
+          showsVerticalScrollIndicator={false}
+          ListEmptyComponent={!loaders?.overall && <EmptyView />}
+          contentContainerStyle={{
+            paddingVertical: 20,
+            justifyContent: 'center',
+            flexGrow: !isArray(payoutList) && 1,
+          }}
+          refreshControl={
+            <MyRefreshControl
+              onRefresh={onRefresh}
+              refreshing={loaders?.refresh}
+            />
+          }
+          ListFooterComponent={<FooterLoader isVisible={loaders?.pagination} />}
+        />
+      </Flex>
+
+      {/* <IconsBtnWithTitle
+        handlePress={() =>
+          navigation.navigate(routes.addPayOut, {
+            callBack: ammenList,
+          })
+        }
+        icon={() => icons.plus(colors.white)}
+        title={'Add Payout'}
+      /> */}
+      <MyLoader enable={loaders.overall} />
+      <OptionModal ref={ref_options} onSelect={handleOptionSelect} />
+      <ConfirmationModal ref={ref_confirm} />
+    </RootView>
+  );
+};
+
+export default DriverPayouts;
+
+const styles = StyleSheet.create({
+  img: {
+    width: 35,
+    height: 35,
+    borderRadius: 35 / 2,
+  },
+  payout_view_container: {
+    marginBottom: 10,
+  },
+  payout_view_wrapper: {
+    borderRadius: 8,
+    backgroundColor: colors.white,
+    paddingVertical: 10,
+    paddingLeft: 15,
+    paddingRight: 8,
+  },
+  row_gap: {
+    gap: 10,
+  },
+  paid_btn_wrapper: {
+    width: 40,
+    borderRadius: 40 / 2,
+    backgroundColor: colors.lighGreen,
+  },
+  external_view_conatiner: {
+    width: 55,
+    height: 18,
+    borderRadius: 50 / 2,
+    backgroundColor: '#F3F4F6',
+  },
+  threeDots_wrapper: {
+    width: 25,
+    height: 20,
+    justifyContent: 'center',
+    alignItems: 'center',
+    // borderWidth: 1,
+  },
+});

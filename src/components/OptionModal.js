@@ -17,11 +17,10 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 export default OptionModal = forwardRef(
   ({noIcon = false, renderItem, onSelect, titleKey}, ref) => {
-    const {bottom} = useSafeAreaInsets();
     const [isVisible, setIsVisible] = useState(false);
     const [list, setList] = useState([]);
     const [selectedItem, setSelectedItem] = useState(null);
-
+    const {bottom} = useSafeAreaInsets();
     const closeModal = () => {
       setIsVisible(false);
       setSelectedItem(null);
@@ -88,22 +87,20 @@ export default OptionModal = forwardRef(
         onBackButtonPress={closeModal}
         onBackdropPress={closeModal}
         useNativeDriverForBackdrop={true}
-        style={{
-          margin: 0,
-          // bottom: Platform.OS == 'ios' ? 30 : getSoftMenuBarHeight() + 5,
-        }}
+        style={{margin: 0}}
         deviceWidth={Dimensions.get('window').width + StatusBar.currentHeight}
         deviceHeight={Dimensions.get('window').height + StatusBar.currentHeight}
         statusBarTranslucent={true}
         animationInTiming={300}
         animationOutTiming={300}>
-        <SafeAreaView
+        <View
           style={{
             borderTopLeftRadius: 10,
             borderTopRightRadius: 10,
             marginTop: 'auto',
             backgroundColor: colors.white,
-            paddingBottom: getSoftMenuBarHeight(),
+            paddingBottom:
+              Platform.OS == 'ios' ? bottom : getSoftMenuBarHeight(),
             // paddingBottom: bottom,
           }}>
           <View style={ModalStyle.container}>
@@ -121,7 +118,7 @@ export default OptionModal = forwardRef(
               />
             </View>
           </View>
-        </SafeAreaView>
+        </View>
       </Modal>
     );
   },

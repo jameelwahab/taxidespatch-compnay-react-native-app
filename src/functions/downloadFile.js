@@ -1,10 +1,10 @@
-
 import share from 'react-native-share';
 import ReactNativeBlobUtil from 'react-native-blob-util';
-import { showSuccessToast } from './showToast';
-import { viewDocument } from '@react-native-documents/viewer';
+import {showSuccessToast} from './showToast';
+import {viewDocument} from '@react-native-documents/viewer';
 
-const downloadFile = async (file) => {
+const downloadFile = async file => {
+  console.log(file, 'file____');
   if (Platform.OS === 'android') {
     try {
       let fileName = file?.filePath?.split('/').pop();
@@ -19,7 +19,8 @@ const downloadFile = async (file) => {
       );
       if (res) {
         showSuccessToast('PDF download successfully!', 'Success');
-        const resolvedUri = typeof res === 'string' ? res : res?.uri || res?.path;
+        const resolvedUri =
+          typeof res === 'string' ? res : res?.uri || res?.path;
         if (resolvedUri) {
           await viewDocument({
             uri: resolvedUri,
@@ -39,11 +40,11 @@ const downloadFile = async (file) => {
       const shareOptions = {
         url: `file://${file.filePath}`,
       };
-      let iShare = await share.open(shareOptions)
+      let iShare = await share.open(shareOptions);
     } catch (error) {
       console.log('Error while sharing:', error);
     }
   }
-}
+};
 
-export default downloadFile
+export default downloadFile;

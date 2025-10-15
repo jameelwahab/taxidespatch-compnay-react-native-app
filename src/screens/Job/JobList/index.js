@@ -17,9 +17,13 @@ import {JOBS_LIST} from '../../../DAL';
 import JobView from '../../../MajorComponents/JobView';
 import routes from '../../../navigations/routes';
 import {Flex, Row} from '../../../UIComponents/FlexViews';
-import {colors, icons, optionList} from '../../../utils';
+import {colors, gaps, icons, optionList} from '../../../utils';
 import {__styles} from './__styles';
-import {DELETE_JOB, SEND_JOB_REQUEST} from '../../../DAL/jobs';
+import {
+  DELETE_JOB,
+  SEND_JOB_REQUEST,
+  UPDATE_PAYMENT_STATUS,
+} from '../../../DAL/jobs';
 import {
   showErrorToast,
   showInfoToast,
@@ -34,12 +38,17 @@ import ConfirmationModal from '../../../components/ConfirmationModal';
 import downloadFile from '../../../functions/downloadFile';
 import CancelModal from '../JobDetail/CancelModal';
 import {useFocusEffect} from '@react-navigation/native';
+import PaymentConfirmationModal from '../../../components/PaymentConfirmationModal';
+import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlice';
+import MyChip from '../../../components/MyChip';
 
 const JobList = ({navigation, route}) => {
   const ref_options = useRef();
   const ref_confirm = useRef();
   const ref_cancel = useRef();
+  const ref_paymentConfirmationModal = useRef();
   const {user} = useSelector(selectUser);
+  const companySettings = useSelector(selectCompanySettings);
   const [selectedTab, setSelectedTab] = useState(0);
   const tab_ref = useRef(null);
   const [jobsList, setJobsList] = useState([]);
@@ -81,8 +90,37 @@ const JobList = ({navigation, route}) => {
       pagingRef.current.page = 0;
       pagingRef.current.canLoadMore = false;
       setLoaders({overall: true, pagination: false, refresh: false});
-      // setJobsList([]);
       getJobsList();
+    }
+  };
+
+  const paymentStatusUpdate = job => {
+    ref_paymentConfirmationModal?.current?.show({
+      title: 'Manage Payout',
+      desc: 'Driver canceled the job as passenger wasn’t present. Do you want to release or cancel the payout?',
+      job,
+      onAction: action => updatePaymentStatus(action, job),
+    });
+  };
+
+  const updatePaymentStatus = async (action, job) => {
+    try {
+      setLoaders({overall: true, pagination: false, refresh: false});
+
+      const res = await UPDATE_PAYMENT_STATUS({
+        navigation,
+        id: job?._id,
+        data: {
+          payment_status: action?.action,
+          no_show_job_fare: Number(action?.values?.companyFare),
+          no_show_driver_fare: Number(action?.values?.driverFare),
+        },
+      });
+      if (res?.code == 200) {
+        callback(res?.job?._id, res?.job);
+      }
+    } finally {
+      disableLoader();
     }
   };
 
@@ -143,7 +181,6 @@ const JobList = ({navigation, route}) => {
   };
 
   useEffect(() => {
-    console.log('FROM USEEFFECT');
     pagingRef.current.page = 0;
     pagingRef.current.canLoadMore = false;
     setLoaders({overall: true, pagination: false, refresh: false});
@@ -159,7 +196,6 @@ const JobList = ({navigation, route}) => {
     pagingRef.current.page = 0;
     pagingRef.current.canLoadMore = false;
     setLoaders({overall: false, pagination: false, refresh: true});
-    console.log('on refresh triggered');
     getJobsList();
   };
 
@@ -174,7 +210,7 @@ const JobList = ({navigation, route}) => {
   const previewThePdf = async job => {
     try {
       setLoaders({overall: true, pagination: false, refresh: false});
-      const resp = await CreatePdf(job, true);
+      const resp = await CreatePdf(job, true, false, companySettings);
       if (resp?.html) {
         navigation.navigate(routes.prereviewPdf, {
           title: 'PDF Preview',
@@ -191,7 +227,7 @@ const JobList = ({navigation, route}) => {
   const downloadThePdf = async job => {
     try {
       setLoaders({overall: true, pagination: false, refresh: false});
-      const resp = await CreatePdf(job, false);
+      const resp = await CreatePdf(job, false, false, companySettings);
       if (resp?.filePath) {
         downloadFile(resp);
       }
@@ -210,21 +246,8 @@ const JobList = ({navigation, route}) => {
       onAgree: () => downloadThePdf(job),
     });
   };
-  const selectDriverAlert = job => {
-    ref_confirm?.current?.show({
-      title: 'Driver Assignment Required',
-      desc: 'You need to assign a driver before marking this job as complete. Would you like to assign a driver now?',
-      onAgree: () =>
-        navigation.navigate(routes.selectDriver, {
-          jobId: job?._id,
-          vehicalCatId: job?.vehicle_category_info,
-          onDriverSelect: assignDriverToJob,
-        }),
-    });
-  };
 
   const handleOptionSelect = async (opt, item) => {
-    console.log(opt, 'option_____');
     const {value} = opt;
     ref_options?.current?.closeModal();
     setTimeout(() => {
@@ -236,10 +259,6 @@ const JobList = ({navigation, route}) => {
         ref_cancel?.current?.openModal(item._id, 'pending');
       } else if (value == 'complete') {
         if (item?.job_status == 'pending') {
-          // showInfoToast(
-          //   'You need to assign a driver before marking this job as complete.',
-          //   'Alert',
-          // );
           showInfoToast(
             'Please assign a driver before marking this job as completed.',
             'Driver Assignment Required',
@@ -267,13 +286,38 @@ const JobList = ({navigation, route}) => {
           desc: 'Are you sure you want to delete this job?',
           onAgree: () => deleteJob(item._id),
         });
+      } else if (value == 'noshow') {
+        navigation.navigate(routes.remarks, {
+          paramsData: {
+            jobId: item._id,
+            jobStatus: 'passenger_not_available',
+            callback,
+          },
+        });
+      } else if (value == 'managePayout') {
+        paymentStatusUpdate(item);
       }
     }, 500);
   };
 
   const filterTheOptions = job => {
     let nlist = [...optionList];
-    nlist = nlist.filter(x => x?.onShow?.includes(job?.job_status));
+    nlist = nlist.filter(x => {
+      if (x?.onShow?.includes(job?.job_status)) {
+        if (x?.value === 'managePayout' && job?.payment_status !== 'pending') {
+          return false;
+        }
+        if (job?.is_manual && x?.forExternalDriver) {
+          return true;
+        } else if (!job?.is_manual && x?.forInternalDriver) {
+          return true;
+        } else {
+          return false;
+        }
+      } else {
+        return false;
+      }
+    });
     return nlist;
   };
 
@@ -336,62 +380,76 @@ const JobList = ({navigation, route}) => {
     }
   };
 
-  React.useEffect(() => {
-    const unsubscribe = navigation.addListener('tabPress', e => {
-      // Prevent default behavior
-      // e.preventDefault();
-      console.log(e, 'tab press');
+  // React.useEffect(() => {
+  //   const unsubscribe = navigation.addListener('tabPress', e => {
+  //     // Prevent default behavior
+  //     // e.preventDefault();
+  //     console.log(e, 'tab press');
 
-      pagingRef.current.page = 0;
-      pagingRef.current.canLoadMore = false;
-      setLoaders({overall: true, pagination: false, refresh: false});
-      setJobsList([]);
-      getJobsList();
-    });
+  //     pagingRef.current.page = 0;
+  //     pagingRef.current.canLoadMore = false;
+  //     setLoaders({overall: true, pagination: false, refresh: false});
+  //     setJobsList([]);
+  //     getJobsList();
+  //   });
 
-    return unsubscribe;
-  }, [navigation]);
+  //   return unsubscribe;
+  // }, [navigation]);
 
-  const filteriew = () => {
+  // const filteriew = () => {
+  //   return (
+  //     <Row
+  //       marginTop={15}
+  //       marginBottom={10}
+  //       paddingHorizontal={15}
+  //       alignItems="center">
+  //       <Regular>Filtered by:</Regular>
+  //       <View
+  //         style={{
+  //           marginLeft: 10,
+  //           backgroundColor: colors.secondary,
+  //           borderRadius: 20,
+  //           paddingVertical: 5,
+  //           paddingHorizontal: 5,
+  //           paddingLeft: 10,
+  //           flexDirection: 'row',
+  //           alignItems: 'center',
+  //         }}>
+  //         <Regular color={colors.white} fontFamily="B" fontSize={12}>
+  //           {`${dayjs(filters.startDate).format('MMM DD, YYYY')} - ${dayjs(
+  //             filters.endDate,
+  //           ).format('MMM DD, YYYY')}`}
+  //         </Regular>
+  //         <TouchableOpacity
+  //           onPress={() => {
+  //             filterRemove();
+  //           }}
+  //           style={{
+  //             marginLeft: 5,
+  //             borderRadius: 20,
+  //             width: 22,
+  //             height: 22,
+  //             justifyContent: 'center',
+  //             alignItems: 'center',
+  //             backgroundColor: colors.white,
+  //           }}>
+  //           {icons.cross(colors.icon)}
+  //         </TouchableOpacity>
+  //       </View>
+  //     </Row>
+  //   );
+  // };
+  const filtersView = () => {
+    if (!filters.startDate) return null;
     return (
-      <Row
-        marginTop={15}
-        marginBottom={10}
-        paddingHorizontal={15}
-        alignItems="center">
-        <Regular>Filtered by:</Regular>
-        <View
-          style={{
-            marginLeft: 10,
-            backgroundColor: colors.secondary,
-            borderRadius: 20,
-            paddingVertical: 5,
-            paddingHorizontal: 5,
-            paddingLeft: 10,
-            flexDirection: 'row',
-            alignItems: 'center',
-          }}>
-          <Regular color={colors.white} fontFamily="B" fontSize={12}>
-            {`${dayjs(filters.startDate).format('MMM DD, YYYY')} - ${dayjs(
-              filters.endDate,
-            ).format('MMM DD, YYYY')}`}
-          </Regular>
-          <TouchableOpacity
-            onPress={() => {
-              filterRemove();
-            }}
-            style={{
-              marginLeft: 5,
-              borderRadius: 20,
-              width: 22,
-              height: 22,
-              justifyContent: 'center',
-              alignItems: 'center',
-              backgroundColor: colors.white,
-            }}>
-            {icons.cross(colors.icon)}
-          </TouchableOpacity>
-        </View>
+      <Row alignItems="center" marginTop={gaps.content} paddingHorizontal={10}>
+        <Regular>Filtered by: </Regular>
+        <MyChip
+          title={`${dayjs(filters.startDate).format('MMM DD, YYYY')} - ${dayjs(
+            filters.endDate,
+          ).format('MMM DD, YYYY')}`}
+          onPress={filterRemove}
+        />
       </Row>
     );
   };
@@ -400,18 +458,7 @@ const JobList = ({navigation, route}) => {
     return (
       <FlatList
         data={tabs}
-        style={{
-          maxHeight: 50,
-          overflow: 'hidden',
-          // marginVertical: 10,
-          backgroundColor: colors.white,
-          marginHorizontal: 10,
-          borderRadius: 5,
-          paddingVertical: 6,
-          borderWidth: 1,
-          borderColor: colors.primary + '22',
-          marginTop: 10,
-        }}
+        style={__styles.tabs_container}
         ref={tab_ref}
         KeyExtractor={(_, index) => _?.value}
         horizontal
@@ -427,19 +474,15 @@ const JobList = ({navigation, route}) => {
                   animated: true,
                   viewPosition: 0.5,
                 });
-                // setJobsList([]);
                 setSelectedTab(index);
               }}
-              style={{
-                height: 35,
-                borderRadius: 7,
-                paddingHorizontal: 20,
-                justifyContent: 'center',
-                alignItems: 'center',
-                backgroundColor:
-                  index == selectedTab ? colors.primary : undefined,
-                paddingVertical: 9,
-              }}>
+              style={[
+                __styles.tab_wrapper,
+                {
+                  backgroundColor:
+                    index == selectedTab ? colors.primary : undefined,
+                },
+              ]}>
               <Regular
                 fontFamily="b"
                 color={index == selectedTab ? colors.white : undefined}>
@@ -470,7 +513,7 @@ const JobList = ({navigation, route}) => {
         title="Jobs"
         redDot={user.unread_count > 0}
       />
-      {filterView && filteriew()}
+      {filtersView()}
       {tabsViews()}
       <Flex flex={1} ph={10}>
         <Flex flex={1}>
@@ -492,6 +535,7 @@ const JobList = ({navigation, route}) => {
                 type={selectedTab}
                 callback={callback}
                 onDriverSelect={assignDriverToJob}
+                onChosePayment={paymentStatusUpdate}
               />
             )}
             showsVerticalScrollIndicator={false}
@@ -511,6 +555,7 @@ const JobList = ({navigation, route}) => {
 
       <OptionModal ref={ref_options} onSelect={handleOptionSelect} />
       <ConfirmationModal ref={ref_confirm} />
+      <PaymentConfirmationModal ref={ref_paymentConfirmationModal} />
       <CancelModal callback={callback} ref={ref_cancel} />
     </RootView>
   );

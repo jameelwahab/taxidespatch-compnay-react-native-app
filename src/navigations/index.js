@@ -17,7 +17,6 @@ import ResetPass from '../screens/Auth/ResetPass.js';
 import OTP from '../screens/Auth/OTP';
 import EditProfile from '../screens/Accounts/EditProfile';
 import WebViewScreen from '../screens/Accounts/WebView';
-import ChangePassword from '../screens/Driver/ChangePassword.js';
 import AddAdress from '../screens/Job/AddAdress';
 import MapViewScreen from '../screens/Job/MapView';
 import Tracking from '../screens/Job/Tracking.js';
@@ -34,6 +33,14 @@ import CompanySetting from '../screens/Accounts/CompanySettings/index.js';
 import PreviewPDF from '../screens/Job/JobDetail/Preview.js';
 import ExternalDriversAddEdit from '../screens/ExternalDrivers/ExternalDriversAddEdit.js';
 import ExternalDriverDetail from '../screens/ExternalDrivers/ExternalDriverDetail.js';
+import Remarks from '../screens/Remarks/index.js';
+import Payouts from '../screens/Accounts/Payouts/index.js';
+import AddPayout from '../screens/Accounts/Payouts/AddPayout.js';
+import PayoutDetail from '../screens/Accounts/Payouts/PayoutDetail.js';
+import DriverPayouts from '../screens/Driver/DriverPayouts.js';
+import DashBoardFilter from '../screens/Dashboard/DashboardFilter.js';
+import ChangePassword from '../screens/Accounts/ChangePassword/index.js';
+import DriverChangePassword from '../screens/Driver/DriverChangePassword.js';
 
 const Stack = createNativeStackNavigator();
 
@@ -123,8 +130,14 @@ const MainStack = () => {
       <Stack.Screen name={routes.prereviewPdf} component={PreviewPDF} />
       <Stack.Screen
         name={routes.driverChangePassword}
-        component={ChangePassword}
+        component={DriverChangePassword}
       />
+      <Stack.Screen name={routes.remarks} component={Remarks} />
+      <Stack.Screen name={routes.payouts} component={Payouts} />
+      <Stack.Screen name={routes.addPayOut} component={AddPayout} />
+      <Stack.Screen name={routes.payoutSetail} component={PayoutDetail} />
+      <Stack.Screen name={routes.driverPayouts} component={DriverPayouts} />
+      <Stack.Screen name={routes.dashboardFilter} component={DashBoardFilter} />
     </Stack.Navigator>
   );
 };

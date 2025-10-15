@@ -40,7 +40,13 @@ const routes = {
   companySetting: 'COMPANY_SETTING_SCREEN',
   prereviewPdf: 'PREREVIEW_PDF_SCREEN',
   externalDriverDetail: 'EXTERNAL_DRIVER_DETAIL_SCREEN',
-  driverChangePassword: 'DRIVER_CHANGE_PASSWORD',
+  driverChangePassword: 'DRIVER_CHANGE_PASSWORD_SCREEN',
+  remarks: 'REMARKS_SCREEN',
+  payouts: 'PAYOUTS_SCREEN',
+  addPayOut: 'ADDPAYOUT_SCREEN',
+  payoutSetail: 'PAYOUT_DETAIL_SCREEN',
+  driverPayouts: 'DRIVER_PAYOUTS_SCREEN',
+  dashboardFilter: 'DASHBOARD_FILTER_SCREEN',
 };
 
 export default routes;

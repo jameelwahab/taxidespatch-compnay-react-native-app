@@ -1,19 +1,12 @@
 import RootView from '../../components/RootView';
 import MyHeader from '../../components/MyHeader';
-import {
-  Alert,
-  Pressable,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import {TouchableHighlight, TouchableOpacity, View} from 'react-native';
 import MyRefreshControl from '../../components/MyRefreshControl';
 import EmptyView from '../../components/EmptyView';
 import {Description, Title} from '../../components/Typography';
 import {Flex, Row} from '../../UIComponents/FlexViews';
 import {useEffect, useRef, useState} from 'react';
-import {colors, icons} from '../../utils';
+import {colors, gaps, icons} from '../../utils';
 import MyLoader from '../../components/MyLoader';
 import {SwipeListView} from 'react-native-swipe-list-view';
 import notifee from '@notifee/react-native';
@@ -30,6 +23,10 @@ import FooterLoader from '../../components/FooterLoader';
 import {useDispatch, useSelector} from 'react-redux';
 import {selectUser, setUser} from '../../redux/reducers/userSlice';
 import ConfirmationModal from '../../components/ConfirmationModal';
+import SeparatorView from '../../components/SeparatorView';
+import {ref} from 'yup';
+import MySpacer from '../../components/MySpacer';
+import {__notificationListStyle} from './__styles';
 
 const Notification = ({navigation}) => {
   const rowRef = useRef({});
@@ -48,61 +45,55 @@ const Notification = ({navigation}) => {
   //   render notification list
   const __notificationlist = ({item}) => {
     return (
-      <View>
-        <TouchableOpacity
-          onPress={() => {
-            closeAllRows();
-            notificationStatusUpdater(item?._id);
-            setTimeout(() => {
-              navigation.navigate(routes.jobDetail, {
-                jobId: item.module_id,
-              });
-            }, 200);
-          }}
-          style={{
-            padding: 15,
+      <TouchableHighlight
+        underlayColor={colors.lightBG}
+        onPress={() => {
+          closeAllRows();
+          notificationStatusUpdater(item?._id);
+          setTimeout(() => {
+            navigation.navigate(routes.jobDetail, {
+              jobId: item.module_id,
+            });
+          }, 200);
+        }}
+        style={[
+          __notificationListStyle.notification_card_container,
+          {
             backgroundColor: item?.is_read ? '#FFFFFF' : '#f2f1f6',
-          }}
-          activeOpacity={1}>
-          <Row style={{gap: 15}} alignItems="center">
-            <UserImage
-              image={item?.driver_info?.image}
-              size={40}
-              borderWidth={0}
-              name={item?.driver_info?.name}
-            />
-            <Flex style={{flex: 1}}>
-              <Title>{item?.title}</Title>
-              <Description>{item?.description} </Description>
-              <Description
-                fontFamily=""
-                style={{marginTop: 10, fontWeight: '600'}}>
-                {dayjs(item.createdAt).format('DD-MM-YYYY  hh:mm A')}
-              </Description>
-            </Flex>
-            {!item?.is_read && (
-              <View
-                style={{
-                  width: 7,
-                  height: 7,
-                  borderRadius: 20,
-                  backgroundColor: '#0b8cfc',
-                }}
-              />
-            )}
-          </Row>
-        </TouchableOpacity>
-        <View style={{width: '100%', height: 1, backgroundColor: '#e0e2e4'}} />
-      </View>
+          },
+        ]}
+        activeOpacity={1}>
+        <Row style={{gap: gaps.content}} alignItems="center">
+          <UserImage
+            image={item?.driver_info?.image}
+            size={40}
+            borderWidth={0}
+            name={item?.driver_info?.name}
+          />
+          <Flex flex={1}>
+            <Title>{item?.title}</Title>
+            <Description>{item?.description} </Description>
+            <MySpacer space={gaps.content} />
+            <Description fontFamily="B">
+              {dayjs(item.createdAt).format('DD-MM-YYYY  hh:mm A')}
+            </Description>
+          </Flex>
+          {!item?.is_read && (
+            <View style={__notificationListStyle.active_dot} />
+          )}
+        </Row>
+      </TouchableHighlight>
     );
   };
 
   const __hiddenItem = ({item}) => {
     return (
-      <Row justifyContent="flex-end" style={{height: '100%'}}>
+      <Row
+        justifyContent="flex-end"
+        style={__notificationListStyle.hidden_item_container}>
         <TouchableOpacity
           activeOpacity={0.8}
-          style={styles.hiddenBtnWrapper}
+          style={__notificationListStyle.hiddenBtnWrapper}
           onPress={() => {
             deleteNotificationAlert(item);
           }}>
@@ -184,20 +175,6 @@ const Notification = ({navigation}) => {
   };
 
   const markAllAsReadAlert = () => {
-    // Alert.alert(
-    //   'Mark all as read',
-    //   'Are you sure you want to mark all notifications as read?',
-    //   [
-    //     {
-    //       text: 'Cancel',
-    //     },
-    //     {
-    //       text: 'Yes, Mark All',
-    //       onPress: markAllAsRead,
-    //     },
-    //   ],
-    //   {cancelable: true},
-    // );
     ref_confirm?.current?.show({
       title: 'Mark all as read',
       desc: 'Are you sure you want to mark all notifications as read?',
@@ -224,14 +201,11 @@ const Notification = ({navigation}) => {
   };
 
   const deleteNotificationAlert = notification => {
-    Alert.alert('Delete', 'Are you sure you want to delete notification?', [
-      {text: 'No', onPress: () => rowRef.current[notification._id]?.closeRow()},
-      {
-        text: 'Yes',
-        style: 'destructive',
-        onPress: () => deleteNotification(notification),
-      },
-    ]);
+    ref_confirm?.current?.show({
+      title: 'Delete',
+      desc: 'Are you sure you want to delete notification?',
+      onAgree: () => deleteNotification(notification),
+    });
   };
 
   const deleteNotification = async notification => {
@@ -282,6 +256,7 @@ const Notification = ({navigation}) => {
         contentContainerStyle={{paddingBottom: 20}}
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={!loading && <EmptyView />}
+        ItemSeparatorComponent={<SeparatorView />}
         renderItem={__notificationlist}
         renderHiddenItem={__hiddenItem}
         rightOpenValue={-90}
@@ -300,43 +275,3 @@ const Notification = ({navigation}) => {
 };
 
 export default Notification;
-
-const styles = StyleSheet.create({
-  notificationbanner_container: {
-    borderWidth: 0.3,
-    marginBottom: 15,
-    padding: 12,
-    borderRadius: 8,
-    backgroundColor: '#FFFFFF',
-  },
-  title: {
-    marginBottom: 5,
-  },
-  notificationbanner_btn_decline: {
-    flex: 1,
-    height: 35,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius: 8,
-    borderWidth: 0.3,
-    borderColor: 'silver',
-    backgroundColor: colors.tomato,
-    marginHorizontal: 20,
-  },
-  notificationbanner_btn_accept: {
-    flex: 1,
-    backgroundColor: '#04A96D',
-    height: 35,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius: 8,
-    marginHorizontal: 20,
-  },
-  // hiddent btn style
-  hiddenBtnWrapper: {
-    width: 90,
-    backgroundColor: colors.danger,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-});
