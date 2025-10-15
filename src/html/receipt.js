@@ -6,7 +6,6 @@ import {useSelector} from 'react-redux';
 const {profileImg} = require('../assets/base64/profileImg');
 
 export const receiptHtml = (payout, companySettings) => {
-  // const companySettings = useSelector(selectCompanySettings);
   console.log(payout, 'payout____');
   return `<!DOCTYPE html>
 <html>
@@ -25,6 +24,9 @@ export const receiptHtml = (payout, companySettings) => {
     <div style="max-width: 450px; margin: auto; border: 1px solid #eee; border-radius: 15px; padding: 25px;">
 
         <div style="text-align: center; padding: 20px; background-color: #f8f9fa; border-radius: 10px; margin-bottom: 30px;">
+                <h2 style="font-size: 16px; color: #333; margin-top: 0px; margin-bottom: 15px; font-weight: bold; border-bottom: 1px solid #eee; padding-bottom: 10px;">${
+                  payout?.company_info?.name
+                }</h2>
             <p style="color: #6c757d; font-size: 14px; margin: 0;">${
               payout?.payout_id
             }</p>
