@@ -1,4 +1,4 @@
-import {StyleSheet, Text, View} from 'react-native';
+import {StyleSheet} from 'react-native';
 import React, {useEffect, useRef, useState} from 'react';
 import RootView from '../../../components/RootView';
 import MyHeader from '../../../components/MyHeader';
@@ -16,12 +16,14 @@ import {
 } from '../../../DAL/company';
 import MyLoader from '../../../components/MyLoader';
 import {Title} from '../../../components/Typography';
-import SelectionView from '../../../components/SelectionView';
-import OptionModal from '../../../components/OptionModal';
 import MyModalList from '../../../components/MyModalList';
-import {currenciesList} from '../../../utils/constant';
+import {
+  companySettingsRadiusMessageKeywordList,
+  currenciesList,
+} from '../../../utils/constant';
 import {useDispatch} from 'react-redux';
 import {setCompanySettings} from '../../../redux/reducers/companySettingsSlice';
+import strings from '../../../utils/strings';
 
 const CompanySetting = ({navigation}) => {
   const ref_currency_select = useRef();
@@ -35,45 +37,49 @@ const CompanySetting = ({navigation}) => {
 
   const validationSchema = Yup.object().shape({
     radius: Yup.number()
-      .typeError('Radius must be a number')
-      .when('radiusResriction', {
+      .typeError(strings.radiusMustbeaNumber)
+      .when(strings.radiusResriction, {
         is: true,
         then: schema =>
           schema
-            .required('Radius is required')
-            .positive('Radius must be greater than 0')
-            .min(50, 'Minimum radius is 50 meters')
-            .max(5000, 'Maximum radius is 5000 meters'),
+            .required(strings.radiusRequiredMessage)
+            .positive(strings.radiusMustbeGreaterThanZero)
+            .min(50, strings.radiusMinErrorMessage)
+            .max(5000, strings.radiusMaxErrorMessage),
         otherwise: schema => schema.notRequired(),
       }),
 
-    driverLocationStatment: Yup.string().when('radiusResriction', {
+    driverLocationStatment: Yup.string().when(strings.radiusResriction, {
       is: true,
       then: schema =>
         schema
-          .required('Driver location message is required')
-          .test('min-words', 'Minimum 5 words are required', function (value) {
-            if (!value) return false;
-            const words = value
-              .trim()
-              .split(/\s+/)
-              .filter(word => word.length > 0);
-            return words.length >= 5;
-          }),
+          .required(strings.driverLocationMessageRequired)
+          .test(
+            strings.minWords,
+            strings.driverLocationMinWordErrorMessage,
+            function (value) {
+              if (!value) return false;
+              const words = value
+                .trim()
+                .split(/\s+/)
+                .filter(word => word.length > 0);
+              return words.length >= 5;
+            },
+          ),
       otherwise: schema => schema.notRequired(),
     }),
 
     waitingTime: Yup.number()
-      .typeError('Waiting time must be a number')
-      .required('Waiting time is required')
-      .min(0, 'Minimum waiting time is 0 minute')
-      .max(60, 'Maximum waiting time is 60 minutes'),
+      .typeError(strings.waitingTimeMustbeaNumber)
+      .required(strings.waitingTimeRequiredMessage)
+      .min(0, strings.minWaitingTimeErrorMessage)
+      .max(60, strings.maxWaitingTimeErrorMessage),
 
     remarksTime: Yup.number()
-      .typeError('Waiting time must be a number')
-      .required('Waiting time is required')
-      .min(0, 'Minimum waiting time is 0 minute')
-      .max(60, 'Maximum waiting time is 60 minutes'),
+      .typeError(strings.waitingTimeMustbeaNumber)
+      .required(strings.waitingTimeRequiredMessage)
+      .min(0, strings.minWaitingTimeErrorMessage)
+      .max(60, strings.maxWaitingTimeErrorMessage),
   });
 
   const {
@@ -172,30 +178,24 @@ const CompanySetting = ({navigation}) => {
   const closeTimePicker = () => setDateTime({isVisible: false});
   return (
     <RootView isInBottomTab>
-      <MyHeader title="Company Settings" />
+      <MyHeader title={strings.companySettings} />
       {!loader && (
         <MyKeyboardAvoidingView noScrollView>
           <Flex flex={1} mt={10}>
             <Flex>
               <MyInputs
-                label="Select Currency"
-                // lableSporter="Driver’s waiting time (in minutes) before status update."
-                placeholder="Select currency"
+                label={strings.selectCurrency}
                 rightIcon={() => icons.down2(colors.primary)}
                 isNumber={true}
                 onPress={() => ref_currency_select.current.openModal()}
                 value={values.currency}
-                // handleChange={handleChange('waitingTime')}
-                // showError={!!errors.waitingTime && touched.waitingTime}
-                // errorMessage={errors.waitingTime}
               />
             </Flex>
             <Flex>
               <MyInputs
-                label='Wait Time Before "Passenger No Show"'
-                lableSporter="Enter the time (in minutes) the driver should wait at the passenger’s location before the ride status becomes available to change to Passenger No Show."
-                // lableSporter="Driver’s waiting time (in minutes) before status update."
-                placeholder="Enter waiting time in minutes"
+                label={strings.passengerNoShowWaitingTimeLable}
+                lableSporter={strings.passengerNoShowWaitingTimeLableSporter}
+                placeholder={strings.passengerNoShowWaitingTimePlaceholder}
                 rightIcon={() => icons.clock(colors.primary)}
                 isNumber={true}
                 value={values.waitingTime}
@@ -206,10 +206,9 @@ const CompanySetting = ({navigation}) => {
             </Flex>
             <Flex mt={5}>
               <MyInputs
-                label={'Remarks Time (in minutes)*'}
-                // lableSporter="Driver should wait at passenger’s location before status update."
-                lableSporter="Driver can update remarks within the allowed time limit (in minutes) before moving the status to Passenger No Show.."
-                placeholder="Enter remarks time"
+                label={strings.remarksTimeInMinutesLable}
+                lableSporter={strings.remarksTimeInMinutesLableSporter}
+                placeholder={strings.remarksTimeInMinutesPlaceholder}
                 rightIcon={() => icons.clock(colors.primary)}
                 isNumber={true}
                 value={values.remarksTime}
@@ -221,12 +220,15 @@ const CompanySetting = ({navigation}) => {
 
             <Flex mt={5}>
               {formRatioBtn({
-                title: 'Pickup Point Radius Restriction',
-                list: ['Enable', 'Disable'],
-                selected: values.radiusResriction ? 'Enable' : 'Disable',
+                title: strings.pickupPointRadiusRestrictionLable,
+                list: [strings.enable, strings.disable],
+                selected: values.radiusResriction
+                  ? strings.enable
+                  : strings.disable,
                 handleSelect: val => {
-                  if (val == 'Enable') setFieldValue('radiusResriction', true);
-                  else if (val == 'Disable')
+                  if (val == strings.enable)
+                    setFieldValue('radiusResriction', true);
+                  else if (val == strings.disable)
                     setFieldValue('radiusResriction', false);
                 },
               })}
@@ -236,9 +238,9 @@ const CompanySetting = ({navigation}) => {
               <MyInputs
                 enabled={values.radiusResriction}
                 showDisabled={true}
-                label="Pickup Radius (Meters)"
-                lableSporter="Driver can update the job status only when within the specified radius (in meters) of the passenger pickup point."
-                placeholder="Enter radius in meters"
+                label={strings.pickupRadiusLable}
+                lableSporter={strings.pickupRadiuslableSporter}
+                placeholder={strings.pickupRadiusPlaceholder}
                 isNumber={true}
                 value={values.radius}
                 handleChange={handleChange('radius')}
@@ -259,9 +261,9 @@ const CompanySetting = ({navigation}) => {
                 enabled={values.radiusResriction}
                 showDisabled={true}
                 multiline={true}
-                label="Driver Out of Radius Message"
-                lableSporter="This note will be shown when the driver is outside the allowed radius ({radius} km). You can use {total_distance} and {radius} in the message, and they will be replaced with the actual values at runtime."
-                placeholder="write message here"
+                label={strings.driverOutofRadiusMessageLable}
+                lableSporter={strings.driverOutofRadiusMessageLableSporter}
+                placeholder={strings.driverOutofRadiusMessagePlaceholder}
                 value={values.driverLocationStatment}
                 handleChange={handleChange('driverLocationStatment')}
                 showError={
@@ -269,17 +271,11 @@ const CompanySetting = ({navigation}) => {
                   touched.driverLocationStatment
                 }
                 errorMessage={errors.driverLocationStatment}
-                keywordsList={[
-                  {
-                    title: 'Total Distance',
-                    value: '{total_distance}',
-                  },
-                  {title: 'Radius', value: '{radius}'},
-                ]}
+                keywordsList={companySettingsRadiusMessageKeywordList}
               />
             </Flex>
             <MyButton
-              title="Save"
+              title={strings.save}
               loading={loading}
               handlePress={handleSubmit}
             />
@@ -294,7 +290,7 @@ const CompanySetting = ({navigation}) => {
       <MyLoader enable={loader} />
       <MyModalList
         ref={ref_currency_select}
-        title="Please select the currency"
+        title={strings.currencySelectMessage}
         list={currenciesList}
         onSelected={data => setFieldValue('currency', data.value)}
         from={'settings'}

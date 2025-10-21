@@ -34,6 +34,8 @@ import debounce from '../../../functions/debounce';
 import ConfirmationModal from '../../../components/ConfirmationModal';
 import {useSelector} from 'react-redux';
 import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlice';
+import strings from '../../../utils/strings';
+import {internalExternalDriversList} from '../../../utils/constant';
 
 const Driver = ({navigation, route}) => {
   const ref_confirm = useRef();
@@ -68,7 +70,6 @@ const Driver = ({navigation, route}) => {
   };
 
   const driverInfo = () => {
-    console.log('driver info');
     if (callBackForSetDriver) {
       callBackForSetDriver(selectedDriver);
       navigation.goBack();
@@ -82,7 +83,7 @@ const Driver = ({navigation, route}) => {
         selectedDriver?.vehicle_id?.vehicle_category_info?._id
     ) {
       ref_confirm.current?.show({
-        title: 'Alert',
+        title: strings.alert,
         desc:
           'Job demands ' +
           vehicalCatId?.name +
@@ -126,7 +127,7 @@ const Driver = ({navigation, route}) => {
           leftIcon={() => icons.search(colors.icon, 20)}
           value={searchText}
           handleChange={setSearchText}
-          placeholder={'Search Drivers...'}
+          placeholder={strings.searchDriversPlaceholder}
           rightIcon={() => {
             if (searching) {
               return (
@@ -142,7 +143,7 @@ const Driver = ({navigation, route}) => {
           }}
         />
         <TabView
-          list={['Internal Drivers', 'External Drivers']}
+          list={internalExternalDriversList}
           selected={tab}
           setSelected={setTab}
         />
@@ -170,7 +171,7 @@ const Driver = ({navigation, route}) => {
         <Row alignItems="center">
           {icons.plus(colors.white, 18)}
           <Regular fontFamily="B" color={colors.white}>
-            Add Driver
+            {strings.addDriver}
           </Regular>
         </Row>
       </TouchableOpacity>
@@ -180,7 +181,7 @@ const Driver = ({navigation, route}) => {
   return (
     <RootView paddingHorizontal={0}>
       <Flex ph={10}>
-        <MyHeader title="Select Driver" rightView={!from && rightView} />
+        <MyHeader title={strings.selectDriver} rightView={!from && rightView} />
       </Flex>
       {/*=====external driver====*/}
       <Flex ph={10}>
@@ -316,7 +317,7 @@ const Driver = ({navigation, route}) => {
       {!!selectedDriver && (
         <Flex ph={10} pb={5}>
           <MyButton
-            title="Select"
+            title={strings.select}
             handlePress={!!from ? driverInfo : onSubmit}
           />
         </Flex>

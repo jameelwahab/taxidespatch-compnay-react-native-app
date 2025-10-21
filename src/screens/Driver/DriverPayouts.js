@@ -9,7 +9,7 @@ import {
 import React, {useEffect, useRef, useState} from 'react';
 import MyHeader from '../../components/MyHeader';
 import {IconButton, IconsBtnWithTitle} from '../../components/Buttons';
-import {colors, icons} from '../../utils';
+import {colors, gaps, icons} from '../../utils';
 import routes from '../../navigations/routes';
 import {Description, Regular, Title} from '../../components/Typography';
 import {Row, Flex} from '../../UIComponents/FlexViews';
@@ -19,7 +19,6 @@ import MyLoader, {SimpleLoader} from '../../components/MyLoader';
 import {DRIVER_PAYOUTS} from '../../DAL/payouts';
 import MyRefreshControl from '../../components/MyRefreshControl';
 import FooterLoader from '../../components/FooterLoader';
-import UserImage from '../../components/UserImage';
 import dayjs from 'dayjs';
 import EmptyView from '../../components/EmptyView';
 import OptionModal from '../../components/OptionModal';
@@ -37,6 +36,7 @@ import {isObject} from 'formik';
 import isArray from '../../functions/isArray';
 import {useSelector} from 'react-redux';
 import {selectCompanySettings} from '../../redux/reducers/companySettingsSlice';
+import strings from '../../utils/strings';
 
 const DriverPayouts = ({navigation, route}) => {
   const {userId} = route?.params;
@@ -109,24 +109,26 @@ const DriverPayouts = ({navigation, route}) => {
             <Row style={styles.row_gap} alignItems="center">
               <Flex flex={1}>
                 <Title>
-                  {`${companySettings?.currency == '$' ? '$' : '£'}${
-                    item?.amount
-                  }`}
+                  {`${
+                    companySettings?.currency == strings.USD
+                      ? strings.USD
+                      : strings.GBP
+                  }${item?.amount}`}
                   .00
                 </Title>
                 <Flex mt={5}>
                   <Description fontSize={10}>
-                    {dayjs(item?.date).format('DD-MM-YYYY')}
+                    {dayjs(item?.date).format(strings.DD_MM_YYYY)}
                   </Description>
                 </Flex>
               </Flex>
               <Flex flex={1} alignItems="flex-end">
                 <Description fontFamily="M">
                   {item?.payment_method == 'cash'
-                    ? 'Cash'
+                    ? strings.cash
                     : item?.payment_method == 'account'
-                    ? 'Account'
-                    : 'Cheque'}
+                    ? strings.account
+                    : strings.cheque}
                 </Description>
                 <Flex mt={10}>
                   <Description fontFamily="M">{item?.payout_id}</Description>
@@ -427,7 +429,7 @@ const DriverPayouts = ({navigation, route}) => {
   return (
     <RootView>
       <MyHeader
-        title="Payouts"
+        title={strings.payouts}
         // filterView={true}
         onFilterPress={() =>
           navigation.navigate(routes.jobFilter, {
@@ -449,7 +451,7 @@ const DriverPayouts = ({navigation, route}) => {
           showsVerticalScrollIndicator={false}
           ListEmptyComponent={!loaders?.overall && <EmptyView />}
           contentContainerStyle={{
-            paddingVertical: 20,
+            paddingVertical: gaps.top,
             justifyContent: 'center',
             flexGrow: !isArray(payoutList) && 1,
           }}

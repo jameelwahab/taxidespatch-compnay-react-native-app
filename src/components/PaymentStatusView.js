@@ -16,13 +16,17 @@ const PaymentStatusView = ({
     <Flex>
       <Flex>{/* <Description fontFamily="B">Payout</Description> */}</Flex>
       {pending && (
-        <TouchableOpacity
-          style={styles.chose_btn_wrapper}
-          onPress={handlePress}>
-          <Description color={colors.white} style={{marginTop: '-1'}}>
-            Manage
-          </Description>
-        </TouchableOpacity>
+        <Flex>
+          <Description fontFamily="B">Payout</Description>
+          <View style={styles.paid_btn_wrapper}>
+            <Row alignItems="center" style={styles.row_gap}>
+              <Regular fontSize={12} color={colors.yelow} underlined>
+                Pending
+              </Regular>
+              {/* {icons.circleTick(colors.green, 10)} */}
+            </Row>
+          </View>
+        </Flex>
       )}
       {/* {pending && (
         <IconsBtnWithTitle

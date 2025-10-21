@@ -1,38 +1,17 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {
-  FlatList,
-  Image,
-  Pressable,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import {IconsBtnWithTitle, MyButton} from '../../../components/Buttons';
+import {FlatList} from 'react-native';
 import EmptyView from '../../../components/EmptyView';
 import MyHeader from '../../../components/MyHeader';
 import MyLoader from '../../../components/MyLoader';
 import MyRefreshControl from '../../../components/MyRefreshControl';
 import RootView from '../../../components/RootView';
-import {Description, Regular, Title} from '../../../components/Typography';
-import {JOBS_LIST} from '../../../DAL';
+import {Regular} from '../../../components/Typography';
 import JobView from '../../../MajorComponents/JobView';
 import routes from '../../../navigations/routes';
 import {Flex, Row} from '../../../UIComponents/FlexViews';
-import {colors, icons, optionList} from '../../../utils';
+import {optionList} from '../../../utils';
 import {__styles} from './__styles';
-import * as Yup from 'yup';
-import Modal from 'react-native-modal';
-import {KeyboardStickyView} from 'react-native-keyboard-controller';
-import {SafeAreaView} from 'react-native-safe-area-context';
-import MyInputs from '../../../components/MyInputs';
-import {useFormik} from 'formik';
-import {
-  COMPLETED_OR_NO_SHOW_JOB_LIST,
-  UPDATE_JOB_STATUS,
-} from '../../../DAL/jobs';
-import {showSuccessToast} from '../../../functions/showToast';
-import CircleIconView from '../../../components/CircleIconView';
+import {COMPLETED_OR_NO_SHOW_JOB_LIST} from '../../../DAL/jobs';
 import dayjs from 'dayjs';
 import OptionModal from '../../../components/OptionModal';
 import CreatePdf from '../../../functions/CreatePdf';
@@ -40,17 +19,13 @@ import downloadFile from '../../../functions/downloadFile';
 import ConfirmationModal from '../../../components/ConfirmationModal';
 import FooterLoader from '../../../components/FooterLoader';
 import MyChip from '../../../components/MyChip';
+import strings from '../../../utils/strings';
 
 const JobHistory = ({navigation, route}) => {
-  const [selectedTab, setSelectedTab] = useState(0);
   const ref_options = useRef(null);
   const ref_confirm = useRef(null);
-  const tab_ref = useRef(null);
   const [jobsList, setJobsList] = useState([]);
-  const [feedbackModalVisible, setFeedbackModalVisible] = useState(false);
-  const [jobId, setJobId] = useState(null);
   const pagingRef = useRef({canLoadMore: true, page: 0});
-  const [count, setCount] = useState(0);
   const [loaders, setLoaders] = useState({
     overall: false,
     pagination: false,
@@ -60,7 +35,6 @@ const JobHistory = ({navigation, route}) => {
     startDate: '',
     endDate: '',
   });
-  const [filterView, setFilterView] = useState(false);
 
   const callback = (jobId, job) => {
     if (jobId) {
@@ -134,7 +108,6 @@ const JobHistory = ({navigation, route}) => {
       startDate: value.startDate,
       endDate: value.endDate,
     });
-    setFilterView(filterView);
     setLoaders({overall: true, pagination: false, refresh: false});
     pagingRef.current.page = 0;
     pagingRef.current.canLoadMore = false;
@@ -147,13 +120,32 @@ const JobHistory = ({navigation, route}) => {
       startDate: '',
       endDate: '',
     });
-    setFilterView(false);
     pagingRef.current.page = 0;
     pagingRef.current.canLoadMore = false;
     setLoaders({overall: true, pagination: false, refresh: false});
     setJobsList([]);
-    setCount(0);
     getJobsList();
+  };
+
+  const filterTheOptions = job => {
+    let nlist = [...optionList];
+    nlist = nlist.filter(x => {
+      if (x?.onShow?.includes(job?.job_status)) {
+        if (x?.value === 'managePayout' && job?.payment_status !== 'pending') {
+          return false;
+        }
+        if (job?.is_manual && x?.forExternalDriver) {
+          return true;
+        } else if (!job?.is_manual && x?.forInternalDriver) {
+          return true;
+        } else {
+          return false;
+        }
+      } else {
+        return false;
+      }
+    });
+    return nlist;
   };
 
   useEffect(() => {
@@ -161,15 +153,8 @@ const JobHistory = ({navigation, route}) => {
     pagingRef.current.canLoadMore = false;
     setLoaders({overall: true, pagination: false, refresh: false});
     setJobsList([]);
-    setCount(0);
     getJobsList();
   }, []);
-
-  const filterTheOptions = job => {
-    let nlist = [...optionList];
-    nlist = nlist.filter(x => x?.onShow?.includes(job?.job_status));
-    return nlist;
-  };
 
   const onOptionPress = (item, index) => {
     ref_options?.current?.openModal(filterTheOptions(item), item);
@@ -183,7 +168,6 @@ const JobHistory = ({navigation, route}) => {
     pagingRef.current.page = 0;
     pagingRef.current.canLoadMore = false;
     setLoaders({overall: false, pagination: false, refresh: true});
-    console.log('on refresh triggered');
     getJobsList();
   };
 
@@ -219,7 +203,6 @@ const JobHistory = ({navigation, route}) => {
       data,
     });
     if (res.code == 200) {
-      setCount(res?.count);
       setJobsList(
         pagingRef.current.page == 0 ? res?.jobs : [...jobsList, ...res.jobs],
       );
@@ -262,7 +245,7 @@ const JobHistory = ({navigation, route}) => {
           navigation.navigate(routes?.jobFilter, {callBackFilter});
         }}
         filterView={true}
-        title="Jobs History"
+        title={strings.jobsHistory}
       />
 
       {filtersView()}

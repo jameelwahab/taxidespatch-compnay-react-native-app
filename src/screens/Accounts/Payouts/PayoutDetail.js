@@ -28,6 +28,7 @@ import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlic
 import {useSelector} from 'react-redux';
 import {__globalStyle} from '../../../utils/globalStyles';
 import {__payoutDetailStyle} from './__styles';
+import strings from '../../../utils/strings';
 
 const PayoutDetail = ({navigation, route}) => {
   const {payoutId, paramsPayout, callBack} = route?.params;
@@ -46,11 +47,15 @@ const PayoutDetail = ({navigation, route}) => {
         </Title>
         <Flex alignItems="center" mt={15}>
           <Heading fontSize={35}>
-            {`${companySettings.currency == '$' ? '$' : '£'}${payout?.amount}`}
+            {`${
+              companySettings.currency == strings.USD
+                ? strings.USD
+                : strings.GBP
+            }${payout?.amount}`}
             .00
           </Heading>
           <Title color={colors.icons} fontSize={14}>
-            {dayjs(payout?.date).format('DD-MM-YYYY')}
+            {dayjs(payout?.date).format(strings.DD_MM_YYYY)}
           </Title>
         </Flex>
       </Flex>
@@ -60,7 +65,7 @@ const PayoutDetail = ({navigation, route}) => {
   const driverView = () => {
     return (
       <Flex mt={gaps.top}>
-        <Title>Driver Information</Title>
+        <Title>{strings.driverInfo}</Title>
         <Flex style={__globalStyle.shadow_card_container} mt={5}>
           <Row alignItems="center" style={__globalStyle.gap}>
             <Pressable>
@@ -77,7 +82,7 @@ const PayoutDetail = ({navigation, route}) => {
               </Regular>
               <Row>
                 <Description color={colors.black} fontFamily="s" fontSize={10}>
-                  Toyota 2026 Corolla{' '}
+                  Toyota 2026 Corolla
                 </Description>
                 <Description color={colors.black} fontFamily="s" fontSize={10}>
                   (Saloon)
@@ -171,7 +176,7 @@ const PayoutDetail = ({navigation, route}) => {
   const noteView = () => {
     return (
       <Flex mt={gaps.top}>
-        <Title>Note</Title>
+        <Title>{strings.note}</Title>
         <Flex style={__globalStyle.shadow_card_container} mt={gaps.fromHeading}>
           <Regular>{payout.note}</Regular>
         </Flex>
@@ -182,7 +187,7 @@ const PayoutDetail = ({navigation, route}) => {
   const receiptView = () => {
     return (
       <Flex mt={gaps.top}>
-        <Title>Receipt</Title>
+        <Title>{strings.receipt}</Title>
         <Flex mt={gaps.fromHeading} style={__globalStyle.shadow_card_container}>
           <Pressable onPress={() => setImageZoomerVisible(true)}>
             <View style={__payoutDetailStyle.receipt_container}>
@@ -200,63 +205,61 @@ const PayoutDetail = ({navigation, route}) => {
   const transactionDetrailView = () => {
     return (
       <Flex mt={gaps.top}>
-        <Title>Transaction Details</Title>
+        <Title>{strings.transactionDetails}</Title>
         <Flex mt={gaps.fromHeading} style={__globalStyle.shadow_card_container}>
           <Row justifyContent="space-between" alignItems="center">
             <Regular fontFamily="S" color={colors.icons}>
-              Transaction ID:
+              {strings.transactionID}
             </Regular>
             <Regular fontFamily="B">{payout?.payout_id}</Regular>
           </Row>
           <SeparatorView mtb={7} />
           <Row justifyContent="space-between" alignItems="center">
             <Regular fontFamily="S" color={colors.icons}>
-              {/* Date & Time: */}
-              Payout Date
+              {strings.payoutDate}
             </Regular>
-            {/* <Regular fontFamily="B">
-              {dayjs(payout?.createdAt).format('YYYY-MM-DD hh:mm A')}
-            </Regular> */}
             <Regular fontFamily="B">
-              {dayjs(payout?.date).format('DD-MM-YYYY')}
+              {dayjs(payout?.date).format(strings.DD_MM_YYYY)}
             </Regular>
           </Row>
           <SeparatorView mtb={7} />
           <Row justifyContent="space-between" alignItems="center">
             <Regular fontFamily="S" color={colors.icons}>
-              Amount
+              {strings.amount}
             </Regular>
             <Regular fontFamily="B">
-              {`${companySettings.currency == '$' ? '$' : '£'}${
-                payout?.amount
-              }`}
+              {`${
+                companySettings.currency == strings.USD
+                  ? strings.USD
+                  : strings.GBP
+              }${payout?.amount}`}
               .00
             </Regular>
           </Row>
           <SeparatorView mtb={7} />
           <Row justifyContent="space-between" alignItems="center">
             <Regular fontFamily="S" color={colors.icons}>
-              Payment Type
+              {strings.paymentType}
             </Regular>
             <Regular fontFamily="B">
               {paramsPayout?.payment_method == 'cash'
-                ? 'Cash'
+                ? strings.cash
                 : paramsPayout?.payment_method == 'account'
-                ? 'Account'
-                : 'Cheque'}
+                ? strings.account
+                : strings.cheque}
             </Regular>
           </Row>
           <SeparatorView mtb={7} />
           <Row justifyContent="space-between" alignItems="center">
             <Regular fontFamily="S" color={colors.icons}>
-              Status
+              {strings.status}
             </Regular>
             <Flex
               style={__payoutDetailStyle.status_wrapper}
               justifyContent="center"
               alignItems="center">
               <Regular color={colors.green} fontFamily="B">
-                Paid
+                {strings.paid}
               </Regular>
             </Flex>
           </Row>
@@ -271,7 +274,7 @@ const PayoutDetail = ({navigation, route}) => {
       const resp = await CreatePdf(payout, true, true, companySettings);
       if (resp?.html) {
         navigation.navigate(routes.prereviewPdf, {
-          title: 'PDF Preview',
+          title: strings.PDFPreview,
           url: resp.html,
         });
       }
@@ -283,8 +286,8 @@ const PayoutDetail = ({navigation, route}) => {
 
   const deletePayoutConfirmation = () => {
     ref_confirm?.current?.show({
-      title: 'Delete Payout',
-      desc: 'Are you sure you want to delete the payout?',
+      title: strings.deletePayout,
+      desc: strings.deletePayoutAlertMessage,
       onAgree: () => deletePayout(),
     });
   };
@@ -306,8 +309,8 @@ const PayoutDetail = ({navigation, route}) => {
   const downloadThePdfConfimration = () => {
     console.log(ref_confirm?.current);
     ref_confirm?.current?.show({
-      title: 'Download PDF',
-      desc: 'Are you sure you want to download the PDF?',
+      title: strings.downloadPDF,
+      desc: strings.downloadPDFAlertMessage,
       onAgree: () => downloadThePdf(),
     });
   };
@@ -327,7 +330,6 @@ const PayoutDetail = ({navigation, route}) => {
 
   const handleOptionSelect = opt => {
     const {value} = opt;
-    console.log(value, 'value_____');
     ref_options?.current?.closeModal();
     setTimeout(() => {
       if (value == 'preview') {
@@ -357,7 +359,7 @@ const PayoutDetail = ({navigation, route}) => {
   return (
     <RootView paddingHorizontal={0}>
       <MyHeader
-        title="Payout"
+        title={strings.payout}
         style={{paddingHorizontal: 10}}
         rightIcon={() => icons.threeDots(colors.white, 16)}
         rightIconOnPress={() =>

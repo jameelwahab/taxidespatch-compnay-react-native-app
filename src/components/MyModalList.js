@@ -8,7 +8,6 @@ import {IconButton} from './Buttons';
 import {FlatList} from 'react-native-gesture-handler';
 
 const MyModalList = forwardRef(({list = [], title, onSelected, from}, ref) => {
-  console.log(from, 'from____');
   const [isVisible, setIsVisible] = useState(false);
 
   useImperativeHandle(

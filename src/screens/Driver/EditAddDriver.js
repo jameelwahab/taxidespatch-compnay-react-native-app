@@ -1,7 +1,7 @@
 import dayjs from 'dayjs';
 import {Formik} from 'formik';
 import React, {useEffect, useRef, useState} from 'react';
-import {Dimensions, Keyboard, Platform, Pressable, View} from 'react-native';
+import {Dimensions, Keyboard, Pressable, View} from 'react-native';
 import SwiperFlatList from 'react-native-swiper-flatlist';
 import * as Yup from 'yup';
 import {IconButton, MyButton, formRatioBtn} from '../../components/Buttons';
@@ -30,25 +30,29 @@ import validatePhoneNumber from '../../functions/validatePhoneNumber';
 import useBackHandler from '../../hooks/useBackHandler';
 import {Flex, Row} from '../../UIComponents/FlexViews';
 import {bucketUrl, colors, icons} from '../../utils';
+import strings from '../../utils/strings';
+import {driverActiveOrInActiveList, genderList} from '../../utils/constant';
 
 const width = Dimensions.get('screen').width;
 
 const EditAddDriver = ({navigation, route}) => {
   const {item, index: headerIndex, callback, editType} = route.params;
-  console.log('Item', editType);
+
   const data = useRef(
     !!item
       ? {
           firstName: item?.first_name,
           lastName: item?.last_name,
           gender: item?.gender,
-          dateofbirth: dayjs(item?.date_of_birth).format('DD-MM-YYYY'),
+          dateofbirth: dayjs(item?.date_of_birth).format(strings.DD_MM_YYYY),
           contactnumber: item?.contact_number,
           address: item?.address,
           profile: item?.image,
           email: item?.email.toLowerCase(),
           licenceID: item?.licence_no,
-          licenceExpiry: dayjs(item?.licence_expiry_date).format('DD-MM-YYYY'),
+          licenceExpiry: dayjs(item?.licence_expiry_date).format(
+            strings.DD_MM_YYYY,
+          ),
           licenceFrontImg: item?.licence_front_image,
           licenceBackImg: item?.licence_back_image,
           brand: item?.vehicle_id?.make,
@@ -61,16 +65,16 @@ const EditAddDriver = ({navigation, route}) => {
           insuranceid: item?.vehicle_id?.insurance_info?.insurance_id,
           insuranceExpiry: dayjs(
             item?.vehicle_id?.insurance_info?.insurance_expiry_date,
-          ).format('DD-MM-YYYY'),
+          ).format(strings.DD_MM_YYYY),
           insuranceImges: item?.vehicle_id?.insurance_info?.insurance_documents,
           taxiID: item?.vehicle_id?.taxi_licence_info?.licence_id,
           taxiExpiry: dayjs(
             item?.vehicle_id?.taxi_licence_info?.licence_expiry_date,
-          ).format('DD-MM-YYYY'),
+          ).format(strings.DD_MM_YYYY),
           taxiImages: item?.vehicle_id?.taxi_licence_info?.licence_documents,
           motID: item?.vehicle_id?.mot_info?.mot_id,
           motExpiry: dayjs(item?.vehicle_id?.mot_info?.mot_expiry_date).format(
-            'DD-MM-YYYY',
+            strings.DD_MM_YYYY,
           ),
           motImages: item?.vehicle_id?.mot_info?.mot_documents,
         }
@@ -88,21 +92,20 @@ const EditAddDriver = ({navigation, route}) => {
   console.log('edit______', isEdit);
 
   const validationSchema = Yup.object().shape({
-    firstName: Yup.string().required('First name is required'),
+    firstName: Yup.string().required(strings.firstNameRequired),
 
-    lastName: Yup.string().required('Last name is required'),
+    lastName: Yup.string().required(strings.lastNameRequired),
 
     gender: Yup.string()
-      .oneOf(['male', 'female'], 'Invalid gender')
-      .required('Gender is required'),
+      .oneOf(genderList, strings.invalidGender)
+      .required(strings.genderRequired),
 
-    dateofbirth: Yup.date()
-      .required('Date of birth is required')
-      .max(new Date(), 'Date of birth cannot be in the future'),
+    dateofbirth: Yup.date().required(strings.dateofBirthRequired),
+    // .max(new Date(), 'Date of birth cannot be in the future'),
 
     contactnumber: Yup.string().test(
-      'is-valid-phone-number',
-      'Please enter a valid phone number',
+      strings.isValidPhoneNumber,
+      strings.phoneNumberRequiredMessage,
       (value, param) => {
         if (!value) return false;
         return validatePhoneNumber(value, param?.parent?.countryCode);
@@ -113,82 +116,86 @@ const EditAddDriver = ({navigation, route}) => {
     //   .required('Address is required')
     //   .min(5, 'Address must be at least 5 characters'),
     address: Yup.string()
-      .required('Address is required')
-      .min(5, 'Address must be at least 5 characters')
+      .required(strings.addressRequiredMessage)
+      .min(5, strings.addressMinErrorMessage)
       .trim()
-      .matches(/^(?!\s*$).+$/, 'Address cannot be empty or spaces only'),
+      .matches(/^(?!\s*$).+$/, strings.addressRequiredMessage),
 
     profile: Yup.mixed()
       .nullable()
       .optional()
-      .test(
-        'is-valid-profile',
-        'Profile must be a valid string or object with uri',
-        value => {
-          // Allow null, undefined, or empty values
-          if (!value || value === '' || value === null || value === undefined) {
-            return true;
-          }
+      .test(strings.is_valid_profile, strings.validProfile, value => {
+        // Allow null, undefined, or empty values
+        if (!value || value === '' || value === null || value === undefined) {
+          return true;
+        }
 
-          // If it's a string, check it's not empty
-          if (typeof value === 'string') {
-            return value.trim() !== '';
-          }
+        // If it's a string, check it's not empty
+        if (typeof value === 'string') {
+          return value.trim() !== '';
+        }
 
-          // If it's an object, check it has a valid uri
-          if (typeof value === 'object' && value !== null) {
-            return typeof value.uri === 'string' && value.uri.trim() !== '';
-          }
+        // If it's an object, check it has a valid uri
+        if (typeof value === 'object' && value !== null) {
+          return typeof value.uri === 'string' && value.uri.trim() !== '';
+        }
 
-          return false;
-        },
-      ),
+        return false;
+      }),
   });
 
   const validationAuth = Yup.object().shape({
     email: Yup.string()
-      .required('Email is required')
-      .test('is-valid-email', 'Please enter a valid email', value => {
+      .required(strings.emailRequiredMessage)
+      .test(strings.isValidEmail, strings.emailRequiredMessage, value => {
         if (!value) return false;
         return isValidEmail(value);
       }),
 
     password: Yup.string()
-      .min(6, 'Password must be at least 6 characters')
-      .max(25, 'Password must be less than 25 characters')
-      .required('Password is required'),
+      .min(6, strings.passwordMinErrorMessage)
+      .max(25, strings.passwordMaxErrorMessage)
+      .required(strings.passwordRequiredErrorMessage),
   });
 
   const licenceAuth = Yup.object().shape({
-    licenceID: Yup.string().required('Licence ID is required'),
+    licenceID: Yup.string().required(strings.licenceIDisRequired),
 
     // licenceExpiry: Yup.date().required('Licence expiry date is required'),
-    licenceExpiry: Yup.date().required('Licence expiry date is required'),
+    licenceExpiry: Yup.date().required(strings.licenceIDisRequired),
     // .min(new Date(), 'Licence expiry date cannot be in the past'),
 
     licenceFrontImg: Yup.mixed()
       .nullable()
       .optional()
-      .test('is-string-or-object-with-uri', 'Invalid image format', value => {
-        if (!value) return true;
-        if (typeof value === 'string') return true;
-        if (typeof value === 'object' && value !== null) {
-          return typeof value.uri === 'string' && value.uri.trim() !== '';
-        }
-        return false;
-      }),
+      .test(
+        strings.is_string_or_object_with_uri,
+        strings.invalidImageFormat,
+        value => {
+          if (!value) return true;
+          if (typeof value === 'string') return true;
+          if (typeof value === 'object' && value !== null) {
+            return typeof value.uri === 'string' && value.uri.trim() !== '';
+          }
+          return false;
+        },
+      ),
 
     licenceBackImg: Yup.mixed()
       .nullable()
       .optional()
-      .test('is-string-or-object-with-uri', 'Invalid image format', value => {
-        if (!value) return true;
-        if (typeof value === 'string') return true;
-        if (typeof value === 'object' && value !== null) {
-          return typeof value.uri === 'string' && value.uri.trim() !== '';
-        }
-        return false;
-      }),
+      .test(
+        strings.is_string_or_object_with_uri,
+        strings.invalidImageFormat,
+        value => {
+          if (!value) return true;
+          if (typeof value === 'string') return true;
+          if (typeof value === 'object' && value !== null) {
+            return typeof value.uri === 'string' && value.uri.trim() !== '';
+          }
+          return false;
+        },
+      ),
 
     // licenceBackImg: Yup.object().nullable().optional().shape({
     //   uri: Yup.string().optional(),
@@ -196,25 +203,27 @@ const EditAddDriver = ({navigation, route}) => {
   });
 
   const carAuth = Yup.object().shape({
-    brand: Yup.string().required('Brand is required'),
-    modelname: Yup.string().required('Model name is required'),
-    modelyear: Yup.string().required('Model year is required'),
-    carnumber: Yup.string().required('Vehicle registration number is required'),
+    brand: Yup.string().required(strings.brandIsRequired),
+    modelname: Yup.string().required(strings.modelNameIsRequired),
+    modelyear: Yup.string().required(strings.modelYearIsRequired),
+    carnumber: Yup.string().required(
+      strings.vehicleRegistrationNumberIsRequired,
+    ),
     seats: Yup.number()
-      .typeError('Seats must be a number')
-      .required('Seats is required'),
+      .typeError(strings.seatsMustBeaNumber)
+      .required(strings.seatsIsRequired),
     carType: Yup.object()
       .nullable(false)
-      .required('Vehicle type is required')
+      .required(strings.vehicleTypeisRequired)
       .shape({
-        name: Yup.string().required('Vehicle type is required'),
-        _id: Yup.string().required('Vehicle type is required'),
+        name: Yup.string().required(strings.vehicleTypeisRequired),
+        _id: Yup.string().required(strings.vehicleTypeisRequired),
       }),
     carImages: Yup.array()
       .of(
         Yup.mixed().test(
-          'image-format',
-          'Each Vehicle image must be a string or an object with a valid uri',
+          strings.image_format,
+          strings.validVehicleImages,
           value => {
             if (typeof value === 'string') {
               return !!value.trim();
@@ -230,13 +239,13 @@ const EditAddDriver = ({navigation, route}) => {
       // .required('Car Images are required'),
       .nullable()
       .optional(),
-    insuranceid: Yup.string().required('Insurance ID is required'),
-    insuranceExpiry: Yup.date().required('Insurance expiry date is required'),
+    insuranceid: Yup.string().required(strings.insuranceIDisRequired),
+    insuranceExpiry: Yup.date().required(strings.insuranceExpiryDateisRequired),
     insuranceImges: Yup.array()
       .of(
         Yup.mixed().test(
-          'image-format',
-          'Each insurance image must be a string or an object with a valid uri',
+          strings.image_format,
+          strings.validInsuranceImages,
           value => {
             if (typeof value === 'string') {
               return !!value.trim();
@@ -253,13 +262,13 @@ const EditAddDriver = ({navigation, route}) => {
       // .required('Insurance Images are required'),
       .nullable()
       .optional(),
-    taxiID: Yup.string().required('Taxi ID is required'),
-    taxiExpiry: Yup.date().required('Taxi expiry date is required'),
+    taxiID: Yup.string().required(strings.taxiIDisRequired),
+    taxiExpiry: Yup.date().required(strings.taxiExpiryDateisRequired),
     taxiImages: Yup.array()
       .of(
         Yup.mixed().test(
-          'image-format',
-          'Each taxi image must be a string or an object with a valid uri',
+          strings.image_format,
+          strings.validTaxiImages,
           value => {
             if (typeof value === 'string') {
               return !!value.trim();
@@ -276,13 +285,13 @@ const EditAddDriver = ({navigation, route}) => {
       // .required('Taxi Images are required'),
       .nullable()
       .optional(),
-    motID: Yup.string().required('MOT ID is required'),
-    motExpiry: Yup.date().required('MOT expiry date is required'),
+    motID: Yup.string().required(strings.MOTIDisRequired),
+    motExpiry: Yup.date().required(strings.MOTExpiryDateisRequired),
     motImages: Yup.array()
       .of(
         Yup.mixed().test(
-          'image-format',
-          'Each mot image must be a string or an object with a valid uri',
+          strings.image_format,
+          strings.validMOTimages,
           value => {
             if (typeof value === 'string') {
               return !!value.trim();
@@ -449,9 +458,10 @@ const EditAddDriver = ({navigation, route}) => {
       let obj = {
         first_name: data.current.firstName,
         last_name: data.current.lastName,
-        date_of_birth: dayjs(data.current.dateofbirth, 'DD-MM-YYYY').format(
-          'YYYY-MM-DD',
-        ),
+        date_of_birth: dayjs(
+          data.current.dateofbirth,
+          strings.DD_MM_YYYY,
+        ).format(strings.YYYY_MM_DD),
         contact_number: !!data.current.countryCode
           ? data.current.countryCode + data.current.contactnumber
           : data.current.contactnumber,
@@ -463,8 +473,8 @@ const EditAddDriver = ({navigation, route}) => {
         licence_no: data.current.licenceID,
         licence_expiry_date: dayjs(
           data.current.licenceExpiry,
-          'DD-MM-YYYY',
-        ).format('YYYY-MM-DD'),
+          strings.DD_MM_YYYY,
+        ).format(strings.YYYY_MM_DD),
         licence_front_image: licenceFrontImg,
         licence_back_image: licenceBackImg,
         // status: true,
@@ -483,23 +493,24 @@ const EditAddDriver = ({navigation, route}) => {
             insurance_id: data.current.insuranceid,
             insurance_expiry_date: dayjs(
               data.current.insuranceExpiry,
-              'DD-MM-YYYY',
-            ).format('YYYY-MM-DD'),
+              strings.DD_MM_YYYY,
+            ).format(strings.YYYY_MM_DD),
             insurance_documents: insuranceImges,
           },
           mot_info: {
             mot_id: data.current.motID,
-            mot_expiry_date: dayjs(data.current.motExpiry, 'DD-MM-YYYY').format(
-              'YYYY-MM-DD',
-            ),
+            mot_expiry_date: dayjs(
+              data.current.motExpiry,
+              strings.DD_MM_YYYY,
+            ).format(strings.YYYY_MM_DD),
             mot_documents: motImages,
           },
           taxi_licence_info: {
             licence_id: data.current.taxiID,
             licence_expiry_date: dayjs(
               data.current.taxiExpiry,
-              'DD-MM-YYYY',
-            ).format('YYYY-MM-DD'),
+              strings.DD_MM_YYYY,
+            ).format(strings.YYYY_MM_DD),
             licence_documents: taxiImages,
           },
         },
@@ -527,7 +538,7 @@ const EditAddDriver = ({navigation, route}) => {
       ) {
         let isExist = await checkDriverExistAlready(data.current);
         if (!isExist) {
-          showErrorToast('Driver already exist with this email', 'Alert');
+          showErrorToast(strings.driverEmailAlreadyExist, strings.alert);
           return;
         }
       }
@@ -565,7 +576,7 @@ const EditAddDriver = ({navigation, route}) => {
     let curIndex = currSwiper;
 
     return (
-      <Row paddingHorizontal={10} style={{paddingTop: 20}}>
+      <Row paddingHorizontal={10} style={{paddingVertical: 10}}>
         {headerList.map((el, index) => (
           <React.Fragment key={index}>
             <Pressable style={{alignItems: 'center', justifyContent: 'center'}}>
@@ -660,7 +671,7 @@ const EditAddDriver = ({navigation, route}) => {
                   : 'male',
               dateofbirth:
                 isEdit && headerIndex == 0 && !!item?.date_of_birth
-                  ? dayjs(item.date_of_birth).format('DD-MM-YYYY')
+                  ? dayjs(item.date_of_birth).format(strings.DD_MM_YYYY)
                   : '',
               contactnumber:
                 isEdit && headerIndex == 0 && !!item?.contact_number
@@ -696,23 +707,20 @@ const EditAddDriver = ({navigation, route}) => {
                     paddingHorizontal: 10,
                     marginTop: isEdit ? 10 : 20,
                   }}>
-                  <Title>Personal Info</Title>
-                  <Description>
-                    Please fill the driver personal information in belows
-                    fields.
-                  </Description>
+                  <Title>{strings.personalInfo}</Title>
+                  <Description>{strings.personalInfoLableSporter}</Description>
                   <View>
                     <MyInputs
-                      label="First Name"
+                      label={strings.firstName}
                       value={values.firstName}
-                      placeholder="John"
+                      placeholder={strings.firstNamePlaceholder}
                       handleChange={handleChange('firstName')}
                       showError={touched.firstName && errors.firstName}
                       errorMessage={errors.firstName}
                     />
                     <MyInputs
-                      label="Last Name"
-                      placeholder="Smith"
+                      label={strings.lastName}
+                      placeholder={strings.lastNamePlaceholder}
                       value={values.lastName}
                       handleChange={handleChange('lastName')}
                       showError={touched.lastName && errors.lastName}
@@ -729,8 +737,8 @@ const EditAddDriver = ({navigation, route}) => {
                     />
 
                     {formRatioBtn({
-                      title: 'Gender',
-                      list: ['male', 'female'],
+                      title: strings.gender,
+                      list: genderList,
                       selected: values.gender,
                       handleSelect: el => setFieldValue('gender', el),
                       style: {marginBottom: -5},
@@ -742,14 +750,14 @@ const EditAddDriver = ({navigation, route}) => {
                       onDateSelected={(date, type) => {
                         setFieldValue(
                           'dateofbirth',
-                          dayjs(date).format('DD-MM-YYYY'),
+                          dayjs(date).format(strings.DD_MM_YYYY),
                         );
                       }}
                     />
 
                     <MyInputs
-                      label="Date of Birth"
-                      placeholder="DD-MM-YYYY"
+                      label={strings.dateofBirth}
+                      placeholder={strings.DD_MM_YYYY}
                       value={values.dateofbirth}
                       onPress={() =>
                         ref_calender1.current.openModal(
@@ -763,8 +771,8 @@ const EditAddDriver = ({navigation, route}) => {
                     />
 
                     <PhoneInput
-                      label="Contact Number"
-                      placeholder="0101000661"
+                      label={strings.contactNumber}
+                      placeholder={strings.contactNumber}
                       isNumber={true}
                       value={values.contactnumber}
                       handleChange={handleChange('contactnumber')}
@@ -773,8 +781,8 @@ const EditAddDriver = ({navigation, route}) => {
                       errorMessage={errors.contactnumber}
                     />
                     <MyInputs
-                      label="Address"
-                      placeholder="Uk, London, Street 145"
+                      label={strings.address}
+                      placeholder={strings.addressPlaceholder}
                       value={values.address}
                       handleChange={handleChange('address')}
                       showError={touched.address && errors.address}
@@ -782,8 +790,8 @@ const EditAddDriver = ({navigation, route}) => {
                     />
 
                     {formRatioBtn({
-                      title: 'Status',
-                      list: ['active', 'inactive'],
+                      title: strings.status,
+                      list: driverActiveOrInActiveList,
                       selected: values.status,
                       handleSelect: el => setFieldValue('status', el),
                       style: {marginTop: 10},
@@ -792,7 +800,9 @@ const EditAddDriver = ({navigation, route}) => {
                   <MyButton
                     style={{marginTop: 15}}
                     handlePress={handleSubmit}
-                    title={currSwiper != 3 && !isEdit ? 'Next' : 'Submit'}
+                    title={
+                      currSwiper != 3 && !isEdit ? strings.next : strings.submit
+                    }
                   />
                 </View>
               );
@@ -831,18 +841,17 @@ const EditAddDriver = ({navigation, route}) => {
                   marginBottom: 25,
                   marginTop: isEdit ? 10 : 20,
                 }}>
-                <Title>Account Credentials</Title>
+                <Title>{strings.accountCredentials}</Title>
                 <Description>
-                  Please Enter the email and password that driver would use to
-                  login into the app.
+                  {strings.accountCredentialsLableSporter}
                 </Description>
                 <View style={{marginTop: 10}}>
                   <MyInputs
                     isEmail={true}
-                    label="Email"
+                    label={strings.email}
                     value={values.email}
                     handleChange={handleChange('email')}
-                    placeholder="Johnsmith@gmail.com"
+                    placeholder={strings.emailPlaceholder}
                     style={{width: '100%'}}
                     showError={touched.email && errors.email}
                     errorMessage={errors.email}
@@ -850,8 +859,8 @@ const EditAddDriver = ({navigation, route}) => {
 
                   {!isEdit && (
                     <MyInputs
-                      label="Password"
-                      placeholder="Enter password"
+                      label={strings.password}
+                      placeholder={strings.passwordPlaceholder}
                       value={values.password}
                       handleChange={handleChange('password')}
                       onBlur={handleBlur('password')}
@@ -867,7 +876,9 @@ const EditAddDriver = ({navigation, route}) => {
                     Keyboard.dismiss();
                     handleSubmit();
                   }}
-                  title={currSwiper != 3 && !isEdit ? 'Next' : 'Submit'}
+                  title={
+                    currSwiper != 3 && !isEdit ? strings.next : strings.submit
+                  }
                 />
               </View>
             );
@@ -888,7 +899,7 @@ const EditAddDriver = ({navigation, route}) => {
                 : '',
             licenceExpiry:
               isEdit && headerIndex == 2 && !!item?.licence_expiry_date
-                ? dayjs(item.licence_expiry_date).format('DD-MM-YYYY')
+                ? dayjs(item.licence_expiry_date).format(strings.DD_MM_YYYY)
                 : '',
             licenceFrontImg:
               isEdit && headerIndex == 2 && !!item?.licence_front_image
@@ -919,21 +930,21 @@ const EditAddDriver = ({navigation, route}) => {
                   marginTop: isEdit ? 10 : 20,
                   marginBottom: 25,
                 }}>
-                <Title>Licence Info</Title>
-                <Description>{`Please fill out the license form required below, as it is important to know whether the driver is eligible to drive.`}</Description>
+                <Title>{strings.licenceInfo}</Title>
+                <Description>{strings.licenceInfoLableSporter}</Description>
                 <View style={{marginTop: 0}}>
                   <MyInputs
-                    label="Licence Number"
+                    label={strings.licenceNumberLable}
                     value={values.licenceID}
                     handleChange={handleChange('licenceID')}
-                    placeholder="Enter licence number"
+                    placeholder={strings.licenceNumberPlaceholder}
                     style={{width: '100%'}}
                     showError={touched.licenceID && errors.licenceID}
                     errorMessage={errors.licenceID}
                   />
 
                   <MyInputs
-                    label="Expiry Date"
+                    label={strings.expiryDateLable}
                     value={values.licenceExpiry}
                     onPress={() =>
                       ref_calender2.current.openModal(
@@ -943,14 +954,14 @@ const EditAddDriver = ({navigation, route}) => {
                     }
                     rightIcon={() => icons.calendar()}
                     handleChange={handleChange('expiry')}
-                    placeholder="DD-MM-YYYY"
+                    placeholder={strings.DD_MM_YYYY}
                     style={{width: '100%'}}
                     showError={touched.licenceExpiry && errors.licenceExpiry}
                     errorMessage={errors.licenceExpiry}
                   />
 
                   <ImageUploader
-                    label="Licence Front Image"
+                    label={strings.licenceFrontImageLable}
                     style={{marginVertical: 10}}
                     defaultImg={
                       values?.licenceFrontImg
@@ -967,7 +978,7 @@ const EditAddDriver = ({navigation, route}) => {
                   />
 
                   <ImageUploader
-                    label="Licence Back Image"
+                    label={strings.licenceBackImageLable}
                     style={{marginVertical: 10}}
                     defaultImg={
                       values?.licenceBackImg
@@ -985,14 +996,19 @@ const EditAddDriver = ({navigation, route}) => {
                     ref={ref_calender2}
                     minimum={true}
                     onDateSelected={(date, type) => {
-                      setFieldValue(type, dayjs(date).format('DD-MM-YYYY'));
+                      setFieldValue(
+                        type,
+                        dayjs(date).format(strings.DD_MM_YYYY),
+                      );
                     }}
                   />
 
                   <MyButton
                     style={{marginTop: 15}}
                     handlePress={handleSubmit}
-                    title={currSwiper != 3 && !isEdit ? 'Next' : 'Submit'}
+                    title={
+                      currSwiper != 3 && !isEdit ? strings.next : strings.submit
+                    }
                   />
                 </View>
               </View>
@@ -1050,7 +1066,7 @@ const EditAddDriver = ({navigation, route}) => {
               !!item?.vehicle_id?.insurance_info?.insurance_expiry_date
                 ? dayjs(
                     item?.vehicle_id?.insurance_info?.insurance_expiry_date,
-                  ).format('DD-MM-YYYY')
+                  ).format(strings.DD_MM_YYYY)
                 : '',
             insuranceImges:
               isEdit &&
@@ -1070,7 +1086,7 @@ const EditAddDriver = ({navigation, route}) => {
               !!item?.vehicle_id?.taxi_licence_info?.licence_expiry_date
                 ? dayjs(
                     item?.vehicle_id?.taxi_licence_info?.licence_expiry_date,
-                  ).format('DD-MM-YYYY')
+                  ).format(strings.DD_MM_YYYY)
                 : '',
             taxiImages:
               isEdit &&
@@ -1087,7 +1103,7 @@ const EditAddDriver = ({navigation, route}) => {
               headerIndex == 3 &&
               !!item?.vehicle_id?.mot_info?.mot_expiry_date
                 ? dayjs(item?.vehicle_id?.mot_info?.mot_expiry_date).format(
-                    'DD-MM-YYYY',
+                    strings.DD_MM_YYYY,
                   )
                 : '',
             motImages:
@@ -1120,15 +1136,17 @@ const EditAddDriver = ({navigation, route}) => {
                 <View style={{marginTop: 0}}>
                   {(!isEdit || (editType === 'carInfo' && isEdit)) && (
                     <>
-                      <Title>Vehicle information</Title>
-                      <Description>{`Please fill the vehicle detail of the driver. It's would be nice to see if vehicle is alright or not.`}</Description>
+                      <Title>{strings.vehicleInformationLable}</Title>
+                      <Description>
+                        {strings.vehicleInformationLableSporter}
+                      </Description>
 
                       <Row>
                         <Flex flex={1}>
                           <MyInputs
-                            label="Vehicle Brand"
+                            label={strings.vehicleBrandLable}
                             value={values.brand}
-                            placeholder="Toyota"
+                            placeholder={strings.vehicleBrandPlaceholder}
                             handleChange={handleChange('brand')}
                             style={{width: '100%'}}
                             showError={touched.brand && errors.brand}
@@ -1137,9 +1155,9 @@ const EditAddDriver = ({navigation, route}) => {
                         </Flex>
                         <Flex flex={1} ml={10}>
                           <MyInputs
-                            label="Vehicle Model"
+                            label={strings.vehicleModelLable}
                             value={values.modelname}
-                            placeholder="Supra"
+                            placeholder={strings.vehicleModelPlaceholder}
                             handleChange={handleChange('modelname')}
                             style={{width: '100%'}}
                             showError={touched.modelname && errors.modelname}
@@ -1149,10 +1167,10 @@ const EditAddDriver = ({navigation, route}) => {
                       </Row>
 
                       <MyInputs
-                        label="Year"
+                        label={strings.year}
                         value={values.modelyear}
                         isNumber={true}
-                        placeholder="2024"
+                        placeholder={strings.yearPlaceholder}
                         handleChange={handleChange('modelyear')}
                         style={{width: '100%'}}
                         showError={touched.modelyear && errors.modelyear}
@@ -1160,8 +1178,8 @@ const EditAddDriver = ({navigation, route}) => {
                       />
 
                       <MyInputs
-                        label="Registration Number"
-                        placeholder="Enter registration number"
+                        label={strings.registrationNumberLable}
+                        placeholder={strings.registrationNumberPlaceholder}
                         value={values.carnumber}
                         handleChange={handleChange('carnumber')}
                         style={{width: '100%'}}
@@ -1171,25 +1189,25 @@ const EditAddDriver = ({navigation, route}) => {
 
                       <MyInputs
                         onPress={() => ref_car_selection.current.openModal()}
-                        label="Vehicle type"
+                        label={strings.vehicleTypeLable}
                         enabled={false}
                         rightIcon={icons.down2}
                         value={values?.carType?.name || ''}
-                        placeholder="7 seater"
+                        placeholder={strings.vehicleTypePlaceholder}
                         style={{width: '100%'}}
                         showError={touched.carType && errors.carType}
                         errorMessage={
                           typeof errors.carType === 'string'
                             ? errors.carType
-                            : 'Car type is required'
+                            : strings.carTypeRequiredErrorMessage
                         }
                       />
 
                       <MyInputs
-                        label="Number of Seats"
+                        label={strings.numberofSeatsLable}
                         isNumber={true}
                         value={values.seats}
-                        placeholder="2"
+                        placeholder={strings.numberofSeatsPlaceholder}
                         handleChange={handleChange('seats')}
                         style={{width: '100%'}}
                         showError={touched.seats && errors.seats}
@@ -1198,14 +1216,14 @@ const EditAddDriver = ({navigation, route}) => {
 
                       <MyModalList
                         list={carCategoriesList}
-                        title="Please select the vehicle type"
+                        title={strings.selectVehicelTypeLable}
                         ref={ref_car_selection}
                         onSelected={data => setFieldValue('carType', data)}
                         showError={touched.carType && errors.carType}
                         errorMessage={
                           typeof errors.carType === 'string'
                             ? errors.carType
-                            : 'Vehicle type is required'
+                            : strings.vehicleTypeisRequired
                         }
                       />
 
@@ -1213,7 +1231,7 @@ const EditAddDriver = ({navigation, route}) => {
                         defaultImg={
                           isArray(values?.carImages) ? values?.carImages : null
                         }
-                        label="Vehicle Images"
+                        label={strings.vehicleImagesLable}
                         style={{marginVertical: 10}}
                         multiple={true}
                         onImageSelected={img => setFieldValue('carImages', img)}
@@ -1226,15 +1244,14 @@ const EditAddDriver = ({navigation, route}) => {
                   {(!isEdit || (editType === 'insuranceInfo' && isEdit)) && (
                     <View>
                       <Title style={{marginTop: !isEdit && 20}}>
-                        Insurance information
+                        {strings.insuranceInformationLable}
                       </Title>
                       <Description>
-                        Vehicle Insurance information is required to make sure
-                        the vechicle is not illegal
+                        {strings.insuranceInformationLableSporter}
                       </Description>
                       <MyInputs
-                        label="ID"
-                        placeholder="ID"
+                        label={strings.ID}
+                        placeholder={strings.ID}
                         value={values.insuranceid}
                         handleChange={handleChange('insuranceid')}
                         style={{width: '100%'}}
@@ -1243,10 +1260,10 @@ const EditAddDriver = ({navigation, route}) => {
                       />
 
                       <MyInputs
-                        label="Expiry Date"
+                        label={strings.expiryDateLable}
                         value={values.insuranceExpiry}
                         handleChange={handleChange('insuranceExpiry')}
-                        placeholder="DD-MM-YYYY"
+                        placeholder={strings.DD_MM_YYYY}
                         style={{width: '100%'}}
                         onPress={() =>
                           ref_calender3.current.openModal(
@@ -1267,7 +1284,7 @@ const EditAddDriver = ({navigation, route}) => {
                             ? values?.insuranceImges
                             : null
                         }
-                        label="Insurance Images"
+                        label={strings.insuranceImagesLable}
                         multiple={true}
                         style={{marginVertical: 10}}
                         onImageSelected={img =>
@@ -1284,16 +1301,14 @@ const EditAddDriver = ({navigation, route}) => {
                   {(!isEdit || (editType == 'liceneceInfo' && isEdit)) && (
                     <View>
                       <Title style={{marginTop: !isEdit && 20}}>
-                        Taxi Licence
+                        {strings.taxiLicenceLable}
                       </Title>
                       <Description>
-                        {
-                          "Please provide the driver's taxi licence, so we can be sure that the driver can drive a taxi."
-                        }
+                        {strings.taxiLicenceLableSporter}
                       </Description>
                       <MyInputs
-                        label="ID"
-                        placeholder="ID"
+                        label={strings.ID}
+                        placeholder={strings.ID}
                         value={values.taxiID}
                         handleChange={handleChange('taxiID')}
                         style={{width: '100%'}}
@@ -1302,10 +1317,10 @@ const EditAddDriver = ({navigation, route}) => {
                       />
 
                       <MyInputs
-                        label="Expiry Date"
+                        label={strings.expiryDateLable}
                         value={values.taxiExpiry}
                         handleChange={handleChange('taxiImamges')}
-                        placeholder="DD-MM-YYYY"
+                        placeholder={strings.DD_MM_YYYY}
                         style={{width: '100%'}}
                         onPress={() =>
                           ref_calender3.current.openModal(
@@ -1324,7 +1339,7 @@ const EditAddDriver = ({navigation, route}) => {
                             ? values?.taxiImages
                             : null
                         }
-                        label="Taxi Licence Image"
+                        label={strings.taxiLicenceImageLable}
                         multiple={true}
                         style={{marginVertical: 10}}
                         onImageSelected={img =>
@@ -1339,16 +1354,14 @@ const EditAddDriver = ({navigation, route}) => {
                   {(!isEdit || (editType == 'motInfo' && isEdit)) && (
                     <View>
                       <Title style={{marginTop: !isEdit && 20}}>
-                        MOT information
+                        {strings.MOTInformationLable}
                       </Title>
                       <Description>
-                        {
-                          'Vehicle MOT is require to make sure your vehicle is alright and is ready for the customers'
-                        }
+                        {strings.MOTInformationLableSporter}
                       </Description>
                       <MyInputs
-                        label="ID"
-                        placeholder="ID"
+                        label={strings.ID}
+                        placeholder={strings.ID}
                         value={values.motID}
                         handleChange={handleChange('motID')}
                         style={{width: '100%'}}
@@ -1357,10 +1370,10 @@ const EditAddDriver = ({navigation, route}) => {
                       />
 
                       <MyInputs
-                        label="Expiry Date"
+                        label={strings.expiryDateLable}
                         value={values.motExpiry}
                         handleChange={handleChange('motExpiry')}
-                        placeholder="DD-MM-YYYY"
+                        placeholder={strings.DD_MM_YYYY}
                         style={{width: '100%'}}
                         onPress={() =>
                           ref_calender3.current.openModal(
@@ -1377,7 +1390,7 @@ const EditAddDriver = ({navigation, route}) => {
                         defaultImg={
                           isArray(values?.motImages) ? values?.motImages : null
                         }
-                        label="MOT Image"
+                        label={strings.MOTImageLable}
                         multiple={true}
                         style={{marginVertical: 10}}
                         onImageSelected={img => setFieldValue('motImages', img)}
@@ -1390,14 +1403,19 @@ const EditAddDriver = ({navigation, route}) => {
                   <MyButton
                     style={{marginTop: 15}}
                     handlePress={handleSubmit}
-                    title={currSwiper != 3 && !isEdit ? 'Next' : 'Submit'}
+                    title={
+                      currSwiper != 3 && !isEdit ? strings.next : strings.submit
+                    }
                   />
 
                   <MyCalender
                     ref={ref_calender3}
                     minimum={true}
                     onDateSelected={(date, type) =>
-                      setFieldValue(type, dayjs(date).format('DD-MM-YYYY'))
+                      setFieldValue(
+                        type,
+                        dayjs(date).format(strings.DD_MM_YYYY),
+                      )
                     }
                   />
                 </View>

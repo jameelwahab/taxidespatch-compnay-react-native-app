@@ -1,11 +1,4 @@
-import {
-  FlatList,
-  Image,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import {FlatList, Image, TouchableOpacity} from 'react-native';
 import React, {useEffect, useRef, useState} from 'react';
 import RootView from '../../../components/RootView';
 import MyHeader from '../../../components/MyHeader';
@@ -19,7 +12,6 @@ import {
   Title,
 } from '../../../components/Typography';
 import {Flex, Row} from '../../../UIComponents/FlexViews';
-import TabView from '../../../components/TabView';
 import SeparatorView from '../../../components/SeparatorView';
 import {DELETE_PAYOUT, PAYOUT_LIST} from '../../../DAL/payouts';
 import MyLoader, {SimpleLoader} from '../../../components/MyLoader';
@@ -31,8 +23,6 @@ import dayjs from 'dayjs';
 import EmptyView from '../../../components/EmptyView';
 import OptionModal from '../../../components/OptionModal';
 import ConfirmationModal from '../../../components/ConfirmationModal';
-import {ref} from 'yup';
-import {receiptOptionList} from '../../../utils/constant';
 import CreatePdf from '../../../functions/CreatePdf';
 import downloadFile from '../../../functions/downloadFile';
 import MyChip from '../../../components/MyChip';
@@ -44,6 +34,7 @@ import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlic
 import {__payoutListStyle} from './__styles';
 import {__globalStyle} from '../../../utils/globalStyles';
 import MySpacer from '../../../components/MySpacer';
+import strings from '../../../utils/strings';
 
 const Payouts = ({navigation}) => {
   const companySettings = useSelector(selectCompanySettings);
@@ -75,7 +66,7 @@ const Payouts = ({navigation}) => {
           leftIcon={() => icons.search(colors.icon, 20)}
           value={searchText}
           handleChange={setSearchText}
-          placeholder={'Search Drivers...'}
+          placeholder={strings.searchPayoutPlaceholder}
           rightIcon={() => {
             if (loaders?.searching) {
               return (
@@ -105,13 +96,17 @@ const Payouts = ({navigation}) => {
             style={__payoutListStyle.earning_states_icons}
           />
           <Flex mt={-5}>
-            <Heading fontSize={16}>Amount</Heading>
+            <Heading fontSize={16}>{strings.amount}</Heading>
           </Flex>
           <Row justifyContent="space-between" marginTop={5}>
-            <Heading fontSize={12}>Total</Heading>
+            <Heading fontSize={12}>{strings.total}</Heading>
 
             <Regular fontSize={12}>
-              {`${companySettings.currency == '$' ? '$' : '£'}${
+              {`${
+                companySettings.currency == strings.USD
+                  ? strings.USD
+                  : strings.GBP
+              }${
                 payoutSummary?.total_earnings != null
                   ? Math.round(Number(payoutSummary.total_earnings))
                   : '00'
@@ -119,9 +114,13 @@ const Payouts = ({navigation}) => {
             </Regular>
           </Row>
           <Row justifyContent="space-between" marginTop={5}>
-            <Heading fontSize={12}>Total Paid</Heading>
+            <Heading fontSize={12}>{strings.totalPaid}</Heading>
             <Regular fontSize={12}>
-              {`${companySettings.currency == '$' ? '$' : '£'}${
+              {`${
+                companySettings.currency == strings.USD
+                  ? strings.USD
+                  : strings.GBP
+              }${
                 payoutSummary?.total_earnings != null
                   ? Math.round(Number(payoutSummary.total_paid))
                   : '00'
@@ -129,9 +128,13 @@ const Payouts = ({navigation}) => {
             </Regular>
           </Row>
           <Row justifyContent="space-between" marginTop={5}>
-            <Heading fontSize={12}>Remaining</Heading>
+            <Heading fontSize={12}>{strings.remainingAmount}</Heading>
             <Regular fontSize={12}>
-              {`${companySettings.currency == '$' ? '$' : '£'}${
+              {`${
+                companySettings.currency == strings.USD
+                  ? strings.USD
+                  : strings.GBP
+              }${
                 payoutSummary?.total_earnings != null
                   ? Math.round(Number(payoutSummary.remaining))
                   : '00'
@@ -196,9 +199,11 @@ const Payouts = ({navigation}) => {
 
               <Flex flex={1} justifyContent="center" alignItems="flex-end">
                 <Title>
-                  {`${companySettings.currency == '$' ? '$' : '£'}${
-                    item?.amount
-                  }`}
+                  {`${
+                    companySettings.currency == strings.USD
+                      ? strings.USD
+                      : strings.GBP
+                  }${item?.amount}`}
                   .00
                 </Title>
                 <Description fontSize={10}>
@@ -230,10 +235,10 @@ const Payouts = ({navigation}) => {
                           : colors.yelow
                       }>
                       {item?.payment_method == 'cash'
-                        ? 'Cash'
+                        ? strings.cash
                         : item?.payment_method == 'account'
-                        ? 'Account'
-                        : 'Cheque'}
+                        ? strings.account
+                        : strings.cheque}
                     </Regular>
                   </Row>
                 </Flex>
@@ -274,7 +279,6 @@ const Payouts = ({navigation}) => {
 
   const ammenList = (Id, newPayout) => {
     try {
-      console.log(Id, newPayout);
       // if (tab == 0 && newPayout?.driver_info?.driver_type == 'external') {
       //   setTab(1);
       //   return;
@@ -454,7 +458,6 @@ const Payouts = ({navigation}) => {
   };
 
   const getPayoutList = async value => {
-    console.log(filters);
     try {
       let start_date = undefined;
       let end_date = undefined;
@@ -538,7 +541,7 @@ const Payouts = ({navigation}) => {
       return;
     }
     debounce(() => {
-      callApi(true);
+      callApi();
     }, 500);
   }, [searchText]);
 
@@ -557,7 +560,7 @@ const Payouts = ({navigation}) => {
   return (
     <RootView>
       <MyHeader
-        title="Payouts"
+        title={strings.payouts}
         filterView={true}
         onFilterPress={() =>
           navigation.navigate(routes.jobFilter, {
@@ -599,7 +602,7 @@ const Payouts = ({navigation}) => {
           })
         }
         icon={() => icons.plus(colors.white)}
-        title={'Add Payout'}
+        title={strings.addPayout}
       />
       <MyLoader enable={loaders.overall} />
       <OptionModal ref={ref_options} onSelect={handleOptionSelect} />

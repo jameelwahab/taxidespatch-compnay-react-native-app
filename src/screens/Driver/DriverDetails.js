@@ -31,6 +31,8 @@ import {bucketUrl, colors, gaps, icons} from '../../utils';
 import UserAvatar from '../../components/UserAvatar';
 import {selectCompanySettings} from '../../redux/reducers/companySettingsSlice';
 import {useSelector} from 'react-redux';
+import strings from '../../utils/strings';
+import MySpacer from '../../components/MySpacer';
 
 const DriverDetails = ({navigation, route}) => {
   const ref_options = useRef();
@@ -54,16 +56,16 @@ const DriverDetails = ({navigation, route}) => {
     ref_options?.current?.closeModal();
     if (driver?.has_active_jobs) {
       return Alert.alert(
-        'Alert',
-        'Driver has an active job so you cannot delete the driver!',
-        [{text: 'Ok'}],
+        strings.alert,
+        strings.DriverhasanActiveJobAlertMessage,
+        [{text: strings.ok}],
       );
     }
     setTimeout(() => {
       if (value == 'delete') {
-        Alert.alert('Delete', 'Are you sure you want to delete this driver?', [
-          {text: 'No'},
-          {text: 'Yes', onPress: () => deleteFromServer()},
+        Alert.alert(strings.delete, strings.deleteDriverAlertMessage, [
+          {text: strings.no},
+          {text: strings.yes, onPress: () => deleteFromServer()},
         ]);
       }
     }, 200);
@@ -113,17 +115,11 @@ const DriverDetails = ({navigation, route}) => {
   const earningView = (icon, value, title, bg) => {
     return (
       <Flex style={[__styles.earning_box_container, {backgroundColor: bg}]}>
-        <View
-          style={{
-            position: 'absolute',
-            top: 8,
-            right: 8,
-            opacity: 0.5,
-          }}>
+        <View style={__styles.earning_box_icon_wrapper}>
           <Flex>{icon}</Flex>
         </View>
         <Title style={{marginTop: 5}}>{`${
-          companySettings.currency == '$' ? '$' : '£'
+          companySettings.currency == strings.USD ? strings.USD : strings.GBP
         }${value}`}</Title>
         <Description fontFamily="B">{title}</Description>
       </Flex>
@@ -214,45 +210,25 @@ const DriverDetails = ({navigation, route}) => {
             {earningView(
               icons.totalEarning(colors.green, 20),
               driver?.total_earnings,
-              'Total Earning',
+              strings.totalEarnings,
               '#c8ffcf',
             )}
-            <View style={{width: 10}} />
+
+            <MySpacer width={10} />
             {earningView(
               icons.totalPaid(colors.black, 20),
               driver?.total_paid,
-              'Total Paid',
+              strings.totalPaid,
               colors.white,
             )}
-            <View style={{width: 10}} />
+            <MySpacer width={10} />
             {earningView(
               icons.managePayout(colors.yelow, 20),
               driver?.remaining,
-              'Remaining',
+              strings.remaining,
               colors.lightYellow,
             )}
           </Row>
-          {/* <Flex mt={8} alignItems="flex-end">
-            <TouchableOpacity
-              onPress={() =>
-                navigation.navigate(routes.driverPayouts, {
-                  userId: driver?.user_id,
-                })
-              }
-              style={{
-                borderColor: colors.white,
-                width: 85,
-                height: 20,
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}>
-              <Row alignItems="center" style={{gap: 5}}>
-                <Regular color={colors.white} underlined>
-                  View Payouts
-                </Regular>
-              </Row>
-            </TouchableOpacity>
-          </Flex> */}
         </Flex>
       </View>
     );
@@ -270,7 +246,7 @@ const DriverDetails = ({navigation, route}) => {
           style={__styles.view_payouts_btn_wrapper}>
           <Row alignItems="center" style={{gap: 5}}>
             <Description color={colors.white} underlined>
-              View Payouts
+              {strings.viewPayouts}
             </Description>
           </Row>
         </TouchableOpacity>
@@ -392,7 +368,7 @@ const DriverDetails = ({navigation, route}) => {
               marginBottom={10}
               alignItems="center"
               justifyContent="space-between">
-              <Heading color={colors.black}>{'Personal Info'}</Heading>
+              <Heading color={colors.black}>{strings.personalInfo}</Heading>
               {edit != false && (
                 <TouchableOpacity
                   style={{padding: 5}}
@@ -421,7 +397,7 @@ const DriverDetails = ({navigation, route}) => {
               marginBottom={10}
               alignItems="center"
               justifyContent="space-between">
-              <Heading color={colors.black}>{'Credentials Info'}</Heading>
+              <Heading color={colors.black}>{strings.credentialsInfo}</Heading>
               {edit != false && (
                 <TouchableOpacity
                   style={{padding: 5}}
@@ -442,23 +418,6 @@ const DriverDetails = ({navigation, route}) => {
           renderItem={__renderItem}
         />
 
-        {/*========Earnings info=======*/}
-        {/* <FlatList
-          data={earnings}
-          style={{marginBottom: 15}}
-          ListHeaderComponent={
-            <Row
-              marginBottom={10}
-              alignItems="center"
-              justifyContent="space-between">
-              <Heading color={colors.black}>{'Earnings Info'}</Heading>
-            </Row>
-          }
-          ItemSeparatorComponent={<View style={{height: 10}} />}
-          KeyExtractor={(_, index) => index.toString()}
-          renderItem={__renderItem}
-        /> */}
-
         <FlatList
           data={licence}
           style={{marginBottom: 15}}
@@ -467,7 +426,7 @@ const DriverDetails = ({navigation, route}) => {
               marginBottom={10}
               alignItems="center"
               justifyContent="space-between">
-              <Heading color={colors.black}>{'Licences Info'}</Heading>
+              <Heading color={colors.black}>{strings.licencesInfo}</Heading>
               {edit != false && (
                 <TouchableOpacity
                   style={{padding: 5}}
@@ -496,7 +455,7 @@ const DriverDetails = ({navigation, route}) => {
               marginBottom={10}
               alignItems="center"
               justifyContent="space-between">
-              <Heading color={colors.black}>{'Vehicle Info'}</Heading>
+              <Heading color={colors.black}>{strings.vehicleInfo}</Heading>
               {edit != false && (
                 <TouchableOpacity
                   style={{padding: 5}}
@@ -527,7 +486,7 @@ const DriverDetails = ({navigation, route}) => {
               alignItems="center"
               justifyContent="space-between">
               <Heading color={colors.black} fontSize={15}>
-                {'Vehicle Insurance Info'}
+                {strings.vehicleInsuranceInfo}
               </Heading>
               {edit != false && (
                 <TouchableOpacity
@@ -559,7 +518,7 @@ const DriverDetails = ({navigation, route}) => {
               alignItems="center"
               justifyContent="space-between">
               <Heading color={colors.black} fontSize={15}>
-                {'Vehicle MOT Info'}
+                {strings.vehicleMOTInfo}
               </Heading>
               {edit != false && (
                 <TouchableOpacity
@@ -591,7 +550,7 @@ const DriverDetails = ({navigation, route}) => {
               alignItems="center"
               justifyContent="space-between">
               <Heading color={colors.black} fontSize={15}>
-                {'Taxi licence Info'}
+                {strings.taxilicenceInfo}
               </Heading>
               {edit != false && (
                 <TouchableOpacity
@@ -903,5 +862,11 @@ const __styles = StyleSheet.create({
     height: 20,
     justifyContent: 'center',
     alignItems: 'flex-end',
+  },
+  earning_box_icon_wrapper: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    opacity: 0.5,
   },
 });

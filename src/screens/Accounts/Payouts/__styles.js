@@ -1,7 +1,7 @@
 import {StyleSheet} from 'react-native';
 import {colors} from '../../../utils';
 
-// payout list style
+// screen ==> payout list
 export const __payoutListStyle = StyleSheet.create({
   earning_states_container: {
     backgroundColor: colors.white,
@@ -36,7 +36,7 @@ export const __payoutListStyle = StyleSheet.create({
   },
 });
 
-// add payout style
+// screen ==> add payout
 export const __addPayoutStyle = StyleSheet.create({
   driver_row_container: {
     borderRadius: 8,
@@ -54,7 +54,7 @@ export const __addPayoutStyle = StyleSheet.create({
   },
 });
 
-// payout detail style
+// screen ==> payout detail
 export const __payoutDetailStyle = StyleSheet.create({
   external_view_container: {
     width: 50,

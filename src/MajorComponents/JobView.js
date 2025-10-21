@@ -16,6 +16,7 @@ import {IconButton, IconsBtnWithTitle, MyButton} from '../components/Buttons';
 import PaymentStatusView from '../components/PaymentStatusView';
 import {selectCompanySettings} from '../redux/reducers/companySettingsSlice';
 import {useSelector} from 'react-redux';
+import {__jobViewStyles} from './styles';
 
 const JobView = ({
   item,
@@ -247,9 +248,9 @@ const JobView = ({
           {item?.job_status == 'passenger_not_available' && (
             <PaymentStatusView
               handlePress={() => onChosePayment(item)}
-              // pending={item?.payment_status == 'pending'}
+              pending={item?.payment_status == 'pending'}
               paid={item?.payment_status == 'paid'}
-              cancel={item?.payment_status == 'cancle'}
+              // cancel={item?.payment_status == 'cancle'}
             />
           )}
           {/* {item?.job_status == 'passenger_not_available' && item?.is_manual && (
@@ -257,6 +258,19 @@ const JobView = ({
           )} */}
         </Row>
       </View>
+    );
+  };
+
+  const paymentPendingView = () => {
+    return (
+      <Flex
+        mt={15}
+        style={__jobViewStyles.pending_payout_view_container}
+        ph={5}>
+        <Regular fontFamily="b" color={colors.yelow}>
+          Payout pending
+        </Regular>
+      </Flex>
     );
   };
   return (
@@ -585,10 +599,13 @@ const JobView = ({
             </Flex>
           </Row>
         </View>
-        {item?.payment_status == 'paid' &&
+        {/* {item?.payment_status == 'paid' &&
           item?.job_status == 'passenger_not_available' && (
-            <View style={{marginTop: 15}}>
-              <Row alignItems="center" justifyContent="space-between">
+            <Flex mt={15} style={__jobViewStyles.released_payout_container}>
+              <Row
+                alignItems="center"
+                justifyContent="space-between"
+                marginTop={-3.5}>
                 <Flex flex={1}>
                   <Regular fontFamily="b">Company Released Fare</Regular>
                   <Row marginTop={5} alignItems="center">
@@ -629,11 +646,70 @@ const JobView = ({
                   </Row>
                 </Flex>
               </Row>
-            </View>
-          )}
+            </Flex>
+          )} */}
       </View>
+      {item?.payment_status == 'paid' &&
+        item?.job_status == 'passenger_not_available' && (
+          <Flex
+            mt={15}
+            style={__jobViewStyles.released_payout_container}
+            ph={5}>
+            <Row
+              alignItems="center"
+              justifyContent="space-between"
+              marginTop={-3}>
+              <Flex flex={1}>
+                <Regular fontFamily="b" color={colors.green}>
+                  Company Released Fare
+                </Regular>
+                <Row marginTop={5} alignItems="center">
+                  <CircaleIconView
+                    icon={() => {
+                      return companySettings.currency == '$'
+                        ? icons.usd(colors.green, 10)
+                        : icons.pound(colors.green, 10);
+                    }}
+                    color={colors.green}
+                    size={18}
+                  />
+                  <Flex ml={3}>
+                    <Description fontFamily="s">
+                      {item?.no_show_job_fare}
+                    </Description>
+                  </Flex>
+                </Row>
+              </Flex>
 
-      <View style={{marginTop: 15}}>
+              <Flex flex={1}>
+                <Regular fontFamily="b" color={colors.green}>
+                  Driver Released Fare
+                </Regular>
+                <Row marginTop={5} alignItems="center">
+                  <CircaleIconView
+                    icon={() => {
+                      return companySettings.currency == '$'
+                        ? icons.usd(colors.green, 10)
+                        : icons.pound(colors.green, 10);
+                    }}
+                    color={colors.green}
+                    size={18}
+                  />
+                  <Flex ml={3}>
+                    <Description fontFamily="s">
+                      {item?.no_show_driver_fare}
+                    </Description>
+                  </Flex>
+                </Row>
+              </Flex>
+            </Row>
+          </Flex>
+        )}
+      {item?.payment_status == 'pending' &&
+        item?.job_status == 'passenger_not_available' &&
+        paymentPendingView()}
+
+      <View style={{marginTop: 5}}>
         {item?.job_routes.map((x, i) => (
           <Row alignItems="center" marginTop={5} key={i}>
             {icons.location(x?.purpose == 'pickup' ? '#428D4D' : '#D73131', 15)}

@@ -29,7 +29,6 @@ const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
   const [text, setText] = useState('');
   const [subText, setSubText] = useState('');
   const [job, setJob] = useState(null);
-  console.log(job, 'job_____');
   const [other, setOther] = useState<{
     func: null | ((data: any) => void);
     icon: null | (() => void);
@@ -75,16 +74,29 @@ const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
   // });
 
   const validationSchema = job =>
+    // Yup.object({
+    //   companyFare: Yup.number()
+    //     .typeError('Company fare must be a number')
+    //     .positive('Company fare must be a positive number')
+    //     .required('Company fare required')
+    //     .max(job?.job_fare, `Company fare cannot exceed ${job?.job_fare}`),
+
+    //   driverFare: Yup.number()
+    //     .typeError('Driver fare must be a number')
+    //     .positive('Driver fare must be a positive number')
+    //     .required('Driver fare required')
+    //     .max(job?.driver_fare, `Driver fare cannot exceed ${job?.driver_fare}`),
+    // });
     Yup.object({
       companyFare: Yup.number()
         .typeError('Company fare must be a number')
-        .positive('Company fare must be a positive number')
+        .min(0, 'Company fare cannot be negative')
         .required('Company fare required')
         .max(job?.job_fare, `Company fare cannot exceed ${job?.job_fare}`),
 
       driverFare: Yup.number()
         .typeError('Driver fare must be a number')
-        .positive('Driver fare must be a positive number')
+        .min(0, 'Driver fare cannot be negative')
         .required('Driver fare required')
         .max(job?.driver_fare, `Driver fare cannot exceed ${job?.driver_fare}`),
     });
@@ -117,11 +129,11 @@ const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
       statusBarTranslucent={true}>
       <KeyboardAvoidingView behavior={'padding'}>
         <View style={{marginVertical: 20}}>
-          <View style={__style.headingView}>
+          {/* <View style={__style.headingView}>
             <TouchableOpacity onPress={hide}>
               {icons.cross(colors.white, 25)}
             </TouchableOpacity>
-          </View>
+          </View> */}
           <View style={__style.rootView}>
             {!!other?.icon ? (
               <Row justifyContent="center">{other.icon?.()}</Row>
@@ -223,12 +235,14 @@ const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
                       <Row marginTop={20} style={__style.row_container}>
                         <Flex flex={1}>
                           <TouchableOpacity
-                            onPress={() => onOkPress({action: 'cancle'})}
+                            onPress={hide}
                             style={[
                               __style.bt_wrapper,
                               {backgroundColor: colors.tomato},
                             ]}>
-                            <Regular color={colors.white}>Cancel</Regular>
+                            <Regular color={colors.white} fontFamily="B">
+                              Cancel
+                            </Regular>
                           </TouchableOpacity>
                         </Flex>
                         <Flex flex={1}>
@@ -238,7 +252,9 @@ const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
                               Keyboard.dismiss();
                               handleSubmit();
                             }}>
-                            <Regular color={colors.white}>Release</Regular>
+                            <Regular color={colors.white} fontFamily="B">
+                              Release
+                            </Regular>
                           </TouchableOpacity>
                         </Flex>
                       </Row>

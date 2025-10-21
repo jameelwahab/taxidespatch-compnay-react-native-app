@@ -24,9 +24,9 @@ import {useDispatch, useSelector} from 'react-redux';
 import {selectUser, setUser} from '../../redux/reducers/userSlice';
 import ConfirmationModal from '../../components/ConfirmationModal';
 import SeparatorView from '../../components/SeparatorView';
-import {ref} from 'yup';
 import MySpacer from '../../components/MySpacer';
 import {__notificationListStyle} from './__styles';
+import strings from '../../utils/strings';
 
 const Notification = ({navigation}) => {
   const rowRef = useRef({});
@@ -74,7 +74,7 @@ const Notification = ({navigation}) => {
             <Title>{item?.title}</Title>
             <Description>{item?.description} </Description>
             <MySpacer space={gaps.content} />
-            <Description fontFamily="B">
+            <Description>
               {dayjs(item.createdAt).format('DD-MM-YYYY  hh:mm A')}
             </Description>
           </Flex>
@@ -176,8 +176,8 @@ const Notification = ({navigation}) => {
 
   const markAllAsReadAlert = () => {
     ref_confirm?.current?.show({
-      title: 'Mark all as read',
-      desc: 'Are you sure you want to mark all notifications as read?',
+      title: strings.markAllasRead,
+      desc: strings.markAllasReadAlertMessage,
       onAgree: markAllAsRead,
     });
   };
@@ -202,8 +202,8 @@ const Notification = ({navigation}) => {
 
   const deleteNotificationAlert = notification => {
     ref_confirm?.current?.show({
-      title: 'Delete',
-      desc: 'Are you sure you want to delete notification?',
+      title: strings.deleteNotification,
+      desc: strings.deleteNotificationAlertMessage,
       onAgree: () => deleteNotification(notification),
     });
   };
@@ -233,7 +233,7 @@ const Notification = ({navigation}) => {
       {/*=====header=====*/}
       <View style={{paddingHorizontal: 10}}>
         <MyHeader
-          title="Notifications"
+          title={strings.notifications}
           markAllAsRead
           rightIconOnPress={markAllAsReadAlert}
         />

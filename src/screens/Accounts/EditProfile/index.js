@@ -1,68 +1,58 @@
 import MyHeader from '../../../components/MyHeader';
 import RootView from '../../../components/RootView';
-import { Image, KeyboardAvoidingView, Pressable, View } from 'react-native';
-import { bucketUrl, colors, icons } from '../../../utils';
-import { IconButton } from '../../../components/Buttons';
-import { useEffect, useState } from 'react';
+import {Pressable, View} from 'react-native';
+import {bucketUrl, colors, icons} from '../../../utils';
+import {IconButton} from '../../../components/Buttons';
+import {useEffect, useState} from 'react';
 import ImageSelector from '../../../components/ImageSelector';
-import { MyButton } from '../../../components/Buttons';
-import { useFormik } from 'formik';
+import {MyButton} from '../../../components/Buttons';
+import {useFormik} from 'formik';
 import MyInputs from '../../../components/MyInputs';
 import MyKeyboardAvoidingView from '../../../components/MyKeyboardAvoidingView';
-import { storage } from '../../../functions/mmkv';
-import { Description, Title } from '../../../components/Typography';
-import { object, string } from 'yup';
-import { UPDATE_COMPANY_INFO, UPLOAD_SINGAL_IMAGE } from '../../../DAL';
-import routes from '../../../navigations/routes';
+import {storage} from '../../../functions/mmkv';
+import {Title} from '../../../components/Typography';
+import {object, string} from 'yup';
+import {UPDATE_COMPANY_INFO, UPLOAD_SINGAL_IMAGE} from '../../../DAL';
 import MyImage from '../../../components/MyImage';
 import PhoneInput from '../../../components/PhoneInput';
 import validatePhoneNumber from '../../../functions/validatePhoneNumber';
 import getPhoneNumberAnditsCounrtyCode from '../../../functions/getPhoneNumberAnditsCounrtyCode';
-import { isValidEmail } from '../../../functions/isValidEmail';
-import { useDispatch, useSelector } from 'react-redux';
-import { selectUser, setUserAndToken } from '../../../redux/reducers/userSlice';
-import { showSuccessToast } from '../../../functions/showToast';
-import * as Yup from 'yup';
+import {isValidEmail} from '../../../functions/isValidEmail';
+import {useDispatch, useSelector} from 'react-redux';
+import {selectUser, setUserAndToken} from '../../../redux/reducers/userSlice';
+import {showSuccessToast} from '../../../functions/showToast';
+import strings from '../../../utils/strings';
 
 const schema = object().shape({
   name: string()
-    .min(5, 'Name Should be at least 5 characters long')
-    .max(29, "Company can't be more then 20 characters")
-    .required('Please Enter the Company name'),
+    .min(5, strings.nameMinErrorMessage)
+    .max(29, strings.nameMaxErrorMessage)
+    .required(strings.companyNameRequiredMessage),
   email: string().test(
-    'is-valid-email',
-    'Please enter a valid email',
+    strings.isValidEmail,
+    strings.emailRequiredMessage,
     value => {
       if (!value) return false;
       return isValidEmail(value);
     },
   ),
-  // contact_number: string().test(
-  //   'is-valid-phone-number',
-  //   'Please enter a valid phone number',
-  //   (value, param) => {
-  //     if (!value) return false;
-  //     return validatePhoneNumber(value, param?.parent?.countryCode);
-  //   },
-  // ),
+
   contact_number: string().test(
-    'is-valid-phone-number',
-    'Please enter a valid phone number',
+    strings.isValidPhoneNumber,
+    strings.phoneNumberRequiredMessage,
     (value, param) => {
       if (!value) return false;
-      console.log('CODE', value, param?.parent?.countryCode);
       return validatePhoneNumber(value, param?.parent?.countryCode);
     },
   ),
 
-  // contact_number: string().required('Please enter contact number'),
-  address: string().required('Please enter the company address'),
+  address: string().required(strings.companyAddressRequiredMessage),
 });
 
-const EditProfile = ({ navigation }) => {
+const EditProfile = ({navigation}) => {
   const [showCameraModel, setShowCameraModel] = useState(false);
   const [loading, setLoading] = useState(false);
-  const { user } = useSelector(selectUser);
+  const {user} = useSelector(selectUser);
   const dispatch = useDispatch();
 
   const {
@@ -108,9 +98,9 @@ const EditProfile = ({ navigation }) => {
           },
         });
         if (!!res && res.code == 200) {
-          showSuccessToast('Profile updated successfully');
+          showSuccessToast(strings.profileUpdatedSeccess);
           storage.set('user', JSON.stringify(res.company));
-          dispatch(setUserAndToken({ user: res.company, token: res.token }));
+          dispatch(setUserAndToken({user: res.company, token: res.token}));
           navigation.goBack();
         }
       }
@@ -122,7 +112,7 @@ const EditProfile = ({ navigation }) => {
   const uploadImg = async () => {
     const file = new FormData();
     file.append('file', values.logo);
-    return UPLOAD_SINGAL_IMAGE({ file })
+    return UPLOAD_SINGAL_IMAGE({file})
       .then(res => res.path)
       .catch(_ => undefined);
   };
@@ -142,17 +132,6 @@ const EditProfile = ({ navigation }) => {
       }
     }
   }, []);
-  // useEffect(() => {
-  //   for (const [key, value] of Object.entries(user || {})) {
-  //     if (key === 'contact_number' && value) {
-  //       const result = getPhoneNumberAnditsCounrtyCode(value) || {};
-  //       setFieldValue('contact_number', result.phone || '');
-  //       setFieldValue('countryCode', result.country?.dial_code || '');
-  //     } else {
-  //       setFieldValue(key, value || '');
-  //     }
-  //   }
-  // }, []);
 
   const headerView = () => {
     function imgCheck() {
@@ -162,14 +141,14 @@ const EditProfile = ({ navigation }) => {
     }
     return (
       <View
-        style={{ alignItems: 'center', justifyContent: 'center', marginTop: 20 }}>
-        <View style={{ borderRadius: 100 }}>
+        style={{alignItems: 'center', justifyContent: 'center', marginTop: 20}}>
+        <View style={{borderRadius: 100}}>
           {!!values.logo ? (
             <Pressable>
               <MyImage
-                source={{ uri: imgCheck() }}
-                style={{ height: 80, width: 80 }}
-                imageStyle={{ borderRadius: 100 }}
+                source={{uri: imgCheck()}}
+                style={{height: 80, width: 80}}
+                imageStyle={{borderRadius: 100}}
               />
             </Pressable>
           ) : (
@@ -189,7 +168,7 @@ const EditProfile = ({ navigation }) => {
             handlePress={() => setShowCameraModel(true)}
             icon={() => icons.edit2(undefined, 15)}
             color={colors.lightBG}
-            style={{ position: 'absolute', right: 0, bottom: 0 }}
+            style={{position: 'absolute', right: 0, bottom: 0}}
             size={25}
           />
         </View>
@@ -201,8 +180,8 @@ const EditProfile = ({ navigation }) => {
     return (
       <View style={{}}>
         <MyInputs
-          label="Company Name"
-          placeholder="your company name"
+          label={strings.companyName}
+          placeholder={strings.companyNamePlaceholder}
           value={values.name}
           handleChange={handleChange('name')}
           showError={touched.name && errors.name}
@@ -210,8 +189,8 @@ const EditProfile = ({ navigation }) => {
         />
 
         <MyInputs
-          label="Email"
-          placeholder="company@example.com"
+          label={strings.email}
+          placeholder={strings.companyEmailPlaceholdr}
           value={values.email}
           handleChange={handleChange('email')}
           showError={touched.email && errors.email}
@@ -219,8 +198,8 @@ const EditProfile = ({ navigation }) => {
         />
 
         <PhoneInput
-          label="Contact Number"
-          placeholder="Your number"
+          label={strings.contactNumber}
+          placeholder={strings.companyContactNumberPlaceholder}
           isNumber={true}
           value={values.contact_number}
           handleChange={handleChange('contact_number')}
@@ -231,8 +210,8 @@ const EditProfile = ({ navigation }) => {
         />
 
         <MyInputs
-          label="Address"
-          placeholder="Some place only you know"
+          label={strings.address}
+          placeholder={strings.address}
           value={values.address}
           handleChange={handleChange('address')}
           showError={touched.address && errors.address}
@@ -244,11 +223,15 @@ const EditProfile = ({ navigation }) => {
 
   return (
     <RootView>
-      <MyHeader title="Edit Profile" />
+      <MyHeader title={strings.editProfile} />
       <MyKeyboardAvoidingView>
         {headerView()}
         {formsView()}
-        <MyButton loading={loading} title="Save" handlePress={handleSubmit} />
+        <MyButton
+          loading={loading}
+          title={strings.save}
+          handlePress={handleSubmit}
+        />
         <ImageSelector
           isVisible={showCameraModel}
           closeModal={() => setShowCameraModel(false)}

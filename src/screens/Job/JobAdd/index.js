@@ -251,7 +251,7 @@ const JobAdd = ({navigation, route}) => {
             <MyInputs
               label="Job's Fare"
               isNumber={true}
-              placeholder="200..."
+              placeholder="00.00"
               rightIcon={() => {
                 return companySettings.currency == '$'
                   ? icons.usd(colors.primary, 15)
@@ -267,7 +267,7 @@ const JobAdd = ({navigation, route}) => {
             <MyInputs
               label="Driver's Fare"
               isNumber={true}
-              placeholder="200..."
+              placeholder="00.00"
               rightIcon={() => {
                 return companySettings.currency == '$'
                   ? icons.usd(colors.primary, 15)

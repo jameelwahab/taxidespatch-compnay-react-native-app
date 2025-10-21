@@ -1,29 +1,28 @@
 import {View, StyleSheet} from 'react-native';
 import RootView from '../../../components/RootView';
-import {Formik, useFormik} from 'formik';
+import {useFormik} from 'formik';
 import MyInputs from '../../../components/MyInputs';
-import {IconButton, MyButton} from '../../../components/Buttons';
-import routes from '../../../navigations/routes';
+import {MyButton} from '../../../components/Buttons';
 import MyKeyboardAvoidingView from '../../../components/MyKeyboardAvoidingView';
 import MyHeader from '../../../components/MyHeader';
-import {storage} from '../../../functions/mmkv';
 import {CHANGE_PASSWORD} from '../../../DAL';
-import {string, object, ref} from 'yup';
+import {string, object} from 'yup';
 import {Regular} from '../../../components/Typography';
-import {colors, icons} from '../../../utils';
+import {colors} from '../../../utils';
 import {showSuccessToast} from '../../../functions/showToast';
 import {useState} from 'react';
+import strings from '../../../utils/strings';
 
 const scheme = object().shape({
-  old_password: string().required('Please enter your old password'),
+  old_password: string().required(strings.oldPasswordRequiredMessage),
   new_password: string()
-    .min(6, 'Password must be at least 6 characters')
-    .max(25, 'Password must be less than 25 characters')
-    .required('Password is required'),
+    .min(6, strings.passwordMinErrorMessage)
+    .max(25, strings.passwordMaxErrorMessage)
+    .required(strings.passwordRequiredErrorMessage),
   confirm_password: string()
-    .min(6, 'Password must be at least 6 characters')
-    .max(25, 'Password must be less than 25 characters')
-    .required('Password is required'),
+    .min(6, strings.passwordMinErrorMessage)
+    .max(25, strings.passwordMaxErrorMessage)
+    .required(strings.passwordRequiredErrorMessage),
 });
 
 const ChangeAccountPassword = ({navigation}) => {
@@ -37,7 +36,7 @@ const ChangeAccountPassword = ({navigation}) => {
         const res = await CHANGE_PASSWORD({data: {...val, logout_from: 'all'}});
         setLoader(false);
         if (!!res && res.code == 200) {
-          showSuccessToast('Password changed successfully');
+          showSuccessToast(strings.changePasswordSuccessMessage);
           navigation.goBack();
         }
       },
@@ -46,13 +45,13 @@ const ChangeAccountPassword = ({navigation}) => {
 
   return (
     <RootView>
-      <MyHeader title="Change Password" />
+      <MyHeader title={strings.changePassword} />
       <MyKeyboardAvoidingView>
         <View style={__styles.container}>
           <View style={{marginTop: 10}}>
             <MyInputs
-              label="Old Password"
-              placeholder="********"
+              label={strings.oldPassword}
+              placeholder={strings.passwordPlaceholder}
               value={values?.old_password}
               handleChange={handleChange('old_password')}
               onBlur={handleBlur('old_password')}
@@ -64,8 +63,8 @@ const ChangeAccountPassword = ({navigation}) => {
             )}
 
             <MyInputs
-              label="New Password"
-              placeholder="********"
+              label={strings.newPassword}
+              placeholder={strings.passwordPlaceholder}
               value={values?.new_password}
               handleChange={handleChange('new_password')}
               onBlur={handleBlur('new_password')}
@@ -77,8 +76,8 @@ const ChangeAccountPassword = ({navigation}) => {
             )}
 
             <MyInputs
-              label="Confirm Password"
-              placeholder="********"
+              label={strings.confirmPassword}
+              placeholder={strings.passwordPlaceholder}
               value={values?.confirm_password}
               handleChange={handleChange('confirm_password')}
               onBlur={handleBlur('confirm_password')}
@@ -91,7 +90,7 @@ const ChangeAccountPassword = ({navigation}) => {
 
             <MyButton
               handlePress={handleSubmit}
-              title="Reset"
+              title={strings.reset}
               loading={loader}
               style={{marginTop: 30}}
               letterSpacing={3}

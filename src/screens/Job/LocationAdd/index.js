@@ -1,12 +1,12 @@
-import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
-import React, { useRef, useState } from 'react';
+import {View, Text, ScrollView, TouchableOpacity} from 'react-native';
+import React, {useRef, useState} from 'react';
 import RootView from '../../../components/RootView';
 import MyHeader from '../../../components/MyHeader';
-import { Flex, Row } from '../../../UIComponents/FlexViews';
+import {Flex, Row} from '../../../UIComponents/FlexViews';
 import MyInputs from '../../../components/MyInputs';
 import SelectionView from '../../../components/SelectionView';
-import { colors, icons } from '../../../utils';
-import { MyButton } from '../../../components/Buttons';
+import {colors, icons} from '../../../utils';
+import {MyButton} from '../../../components/Buttons';
 import {
   Description,
   Label,
@@ -17,22 +17,22 @@ import PhoneInput from '../../../components/PhoneInput';
 import MyCheckBox from '../../../components/MyCheckBox';
 import MyKeyboardAvoidingView from '../../../components/MyKeyboardAvoidingView';
 import CounterView from '../../../components/CounterView';
-import { isObject, useFormik } from 'formik';
+import {isObject, useFormik} from 'formik';
 import MyCalender from '../../../components/MyCalender';
 import dayjs from 'dayjs';
 import MyDateTimePicker from '../../../components/MyDateTimePicker';
 import routes from '../../../navigations/routes';
 import * as Yup from 'yup';
-import GooglePlacesSDK, { PLACE_FIELDS } from 'react-native-google-places-sdk';
+import GooglePlacesSDK, {PLACE_FIELDS} from 'react-native-google-places-sdk';
 import Collapsible from 'react-native-collapsible';
-import { __styles } from './__styles';
+import {__styles} from './__styles';
 import validatePhoneNumber from '../../../functions/validatePhoneNumber';
 import isArray from '../../../functions/isArray';
-import { showErrorToast } from '../../../functions/showToast';
+import {showErrorToast} from '../../../functions/showToast';
 import debounce from '../../../functions/debounce';
-import { SimpleLoader } from '../../../components/MyLoader';
+import {SimpleLoader} from '../../../components/MyLoader';
 
-const LocationAdd = ({ navigation, route }) => {
+const LocationAdd = ({navigation, route}) => {
   const data = route?.params?.data;
   const index = route?.params?.index;
   const [loader, setLoader] = useState(false);
@@ -48,7 +48,7 @@ const LocationAdd = ({ navigation, route }) => {
     time: '',
   });
 
-  const closeTimePicker = () => setDateTime({ isVisible: false });
+  const closeTimePicker = () => setDateTime({isVisible: false});
 
   const getPlacesFromGoogle = async text => {
     setIsLocating(true);
@@ -63,7 +63,7 @@ const LocationAdd = ({ navigation, route }) => {
 
   const onSubmitForm = async values => {
     let routeObj = {};
-    let resp = { status: 'OK' };
+    let resp = {status: 'OK'};
     try {
       if (values?.placeId != data?.location?.placeId) {
         setLoader(true);
@@ -103,7 +103,7 @@ const LocationAdd = ({ navigation, route }) => {
               ? values?.countryCode + values?.numnber
               : '',
             note: values?.notes,
-            passenger_name: values?.passengerName || "",
+            passenger_name: values?.passengerName || '',
           };
         } else {
           routeObj = {
@@ -130,7 +130,7 @@ const LocationAdd = ({ navigation, route }) => {
     }
   };
 
-  const { handleSubmit, values, handleChange, errors, touched, setFieldValue } =
+  const {handleSubmit, values, handleChange, errors, touched, setFieldValue} =
     useFormik({
       initialValues: {
         address: data?.location?.address || '',
@@ -149,7 +149,7 @@ const LocationAdd = ({ navigation, route }) => {
         numnber: data?.contact_number || '',
         notes: data?.note || '',
         countryCode: '',
-        passengerName: data?.passenger_name || "",
+        passengerName: data?.passenger_name || '',
       },
       validationSchema:
         type?.value == 'pickup' ? pickupValidationSchema : dropValidationSchema,
@@ -214,7 +214,7 @@ const LocationAdd = ({ navigation, route }) => {
                   }}>
                   <Row alignItems="center">
                     {icons.location(undefined, 15)}
-                    <View style={{ width: 5 }} />
+                    <View style={{width: 5}} />
                     <Flex flex={1}>
                       <Description>{item.description}</Description>
                     </Flex>
@@ -244,7 +244,7 @@ const LocationAdd = ({ navigation, route }) => {
                 <MyInputs
                   label="Time*"
                   value={values.time}
-                  onPress={() => setDateTime({ isVisible: true })}
+                  onPress={() => setDateTime({isVisible: true})}
                   // style={{textTransform: 'uppercase'}}
                   placeholder="HH:MM AM/PM"
                   rightIcon={() => icons.clock(colors.primary)}
@@ -255,26 +255,27 @@ const LocationAdd = ({ navigation, route }) => {
             </Row>
           ) : null}
 
-{type?.value == 'pickup' &&
-          <MyInputs
-            label={'Passenger Name'}
-            value={values?.passengerName}
-            handleChange={handleChange('passengerName')}
-            errorMessage={errors.passengerName}
-            showError={touched.passengerName && errors.passengerName}
-            placeholder="Enter passenger name"
-          />}
+          {type?.value == 'pickup' && (
+            <MyInputs
+              label={'Passenger Name'}
+              value={values?.passengerName}
+              handleChange={handleChange('passengerName')}
+              errorMessage={errors.passengerName}
+              showError={touched.passengerName && errors.passengerName}
+              placeholder="Enter passenger name"
+            />
+          )}
 
           {type?.value == 'pickup' && (
-            <View style={{ marginTop: 10 }}>
-              <Label>Pessengers</Label>
+            <View style={{marginTop: 10}}>
+              <Label>Passengers</Label>
               {/* <View style={{ height: 5 }} /> */}
               <CounterView
                 label="Adults"
                 val={values?.adults}
                 onValChange={val => setFieldValue('adults', val)}
               />
-              <View style={{ height: 10 }} />
+              <View style={{height: 10}} />
               <CounterView
                 label="Childs"
                 val={values?.childs}
@@ -284,7 +285,7 @@ const LocationAdd = ({ navigation, route }) => {
           )}
 
           {type?.value == 'pickup' && (
-            <View style={{ marginTop: 10 }}>
+            <View style={{marginTop: 10}}>
               <Label>Luggages</Label>
               {/* <View style={{ height: 5 }} /> */}
               <CounterView
@@ -292,13 +293,13 @@ const LocationAdd = ({ navigation, route }) => {
                 val={values?.handsBags}
                 onValChange={val => setFieldValue('handsBags', val)}
               />
-              <View style={{ height: 10 }} />
+              <View style={{height: 10}} />
               <CounterView
                 label="Large Bags"
                 val={values?.bigBags}
                 onValChange={val => setFieldValue('bigBags', val)}
               />
-              <View style={{ height: 10 }} />
+              <View style={{height: 10}} />
               <CounterView
                 label="Extra Large Bags"
                 val={values?.extraLargeBags}
@@ -348,7 +349,7 @@ const LocationAdd = ({ navigation, route }) => {
           onCancel={closeTimePicker}
           onConfirm={date => {
             setFieldValue('time', dayjs(date).format('h:mm a'));
-            setDateTime({ isVisible: false });
+            setDateTime({isVisible: false});
           }}
           mode="time"
         />
@@ -366,7 +367,7 @@ const pickupValidationSchema = Yup.object().shape({
   time: Yup.string()
     .required('Time is required')
     .test('is-future-time', 'Past time is not allowed', function (value) {
-      const { date } = this.parent;
+      const {date} = this.parent;
       if (!value || !date) return true;
 
       const selectedDateTime = dayjs(`${date} ${value}`, 'DD-MM-YYYY h:mm a');

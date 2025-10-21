@@ -1,14 +1,8 @@
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import {TouchableOpacity} from 'react-native';
 import React, {useRef, useState} from 'react';
 import RootView from '../../../components/RootView';
 import MyHeader from '../../../components/MyHeader';
-import {IconsBtnWithTitle, MyButton} from '../../../components/Buttons';
+import {MyButton} from '../../../components/Buttons';
 import routes from '../../../navigations/routes';
 import {colors, gaps, icons} from '../../../utils';
 import {Flex, Row} from '../../../UIComponents/FlexViews';
@@ -16,7 +10,12 @@ import MyKeyboardAvoidingView from '../../../components/MyKeyboardAvoidingView';
 import MyInputs from '../../../components/MyInputs';
 import ImageUploader from '../../../components/ImageUploader';
 import UserImage from '../../../components/UserImage';
-import {Description, Regular, Title} from '../../../components/Typography';
+import {
+  Description,
+  Heading,
+  Regular,
+  Title,
+} from '../../../components/Typography';
 import isObject from '../../../functions/isObject';
 import {useFormik} from 'formik';
 import * as Yup from 'yup';
@@ -31,6 +30,7 @@ import {useSelector} from 'react-redux';
 import LinearGradient from 'react-native-linear-gradient';
 import {__addPayoutStyle} from './__styles';
 import {__globalStyle} from '../../../utils/globalStyles';
+import strings from '../../../utils/strings';
 
 const AddPayout = ({navigation, route}) => {
   const companySettings = useSelector(selectCompanySettings);
@@ -47,14 +47,16 @@ const AddPayout = ({navigation, route}) => {
     );
   };
   const validationSchema = Yup.object().shape({
-    driverName: Yup.string().trim().required('Please select a driver'),
+    driverName: Yup.string()
+      .trim()
+      .required(strings.selectDriverRequiredMessage),
     amountToPay: Yup.number()
-      .typeError('Amount must be a number')
-      .required('Amount to pay is required')
-      .positive('Amount must be greater than 0')
+      .typeError(strings.amountMustbeaNumber)
+      .required(strings.amounttoPayisRequired)
+      .positive(strings.amountMustbeGreaterThanZero)
       .test(
-        'check-remaining-amount',
-        'Amount cannot exceed driver remaining amount',
+        strings.checkRemainingAmount,
+        strings.amountCannotExceedDriverRemainingAmount,
         function (value) {
           const {driverName} = this.parent;
 
@@ -62,21 +64,20 @@ const AddPayout = ({navigation, route}) => {
 
           if (remainingAmount <= 0) {
             return this.createError({
-              message: 'Driver has no remaining amount',
+              message: strings.driverhasnoRemainingAmount,
             });
           }
 
           if (value > remainingAmount) {
             return this.createError({
-              message: `Amount exceeds the remaining balance`,
+              message: strings.amountExceedstheRemainingBalance,
             });
           }
 
           return true;
         },
       ),
-    paymentOption: Yup.string().trim().required('Payment method is required'),
-    date: Yup.mixed().required('Date is required'),
+    date: Yup.mixed().required(strings.payoutDateisRequired),
   });
 
   const {handleSubmit, values, handleChange, errors, touched, setFieldValue} =
@@ -94,9 +95,8 @@ const AddPayout = ({navigation, route}) => {
       onSubmit: async val => {
         setLoading(true);
         try {
-          console.log(val.date);
-          let formattedDate = dayjs(val.date, 'DD-MM-YYYY').format(
-            'YYYY-MM-DD',
+          let formattedDate = dayjs(val.date, strings.DD_MM_YYYY).format(
+            strings.YYYY_MM_DD,
           );
           const img_res =
             val.receipt != undefined ? await uploadImg() : undefined;
@@ -152,7 +152,7 @@ const AddPayout = ({navigation, route}) => {
           })
         }>
         <Flex mt={gaps.top}>
-          <Title fontSize={13}>Selected Driver*</Title>
+          <Title fontSize={13}>{strings.selectedDriver}</Title>
           <Row
             alignItems="center"
             marginTop={5}
@@ -201,7 +201,7 @@ const AddPayout = ({navigation, route}) => {
   const driverEarningView = () => {
     return (
       <Flex mt={15}>
-        <Title fontSize={13}>Driver Earnings</Title>
+        <Title fontSize={13}>{strings.driverEarnings}</Title>
         <LinearGradient
           colors={['#c8e6c9', '#ecf6e5']}
           style={__addPayoutStyle.driver_earning_content}>
@@ -210,36 +210,36 @@ const AddPayout = ({navigation, route}) => {
               justifyContent="space-between"
               alignItems="center"
               marginBottom={gaps.fromHeading}>
-              <Regular fontFamily="S" color={colors.icons}>
-                Total Earnings
-              </Regular>
-              <Regular fontFamily="B">
-                {`${companySettings.currency == '$' ? '$' : '£'}${
-                  driver?.total_earnings ? driver?.total_earnings : '00'
-                }`}
+              <Heading fontSize={12}>{strings.totalEarnings}</Heading>
+              <Regular fontSize={12}>
+                {`${
+                  companySettings.currency == strings.USD
+                    ? strings.USD
+                    : strings.GBP
+                }${driver?.total_earnings ? driver?.total_earnings : '00'}`}
               </Regular>
             </Row>
             <Row
               justifyContent="space-between"
               alignItems="center"
               marginBottom={gaps.fromHeading}>
-              <Regular fontFamily="S" color={colors.icons}>
-                Total Paid
-              </Regular>
-              <Regular fontFamily="B">
-                {`${companySettings.currency == '$' ? '$' : '£'}${
-                  driver?.total_earnings ? driver?.total_paid : '00'
-                }`}
+              <Heading fontSize={12}>{strings.totalPaid}</Heading>
+              <Regular fontSize={12}>
+                {`${
+                  companySettings.currency == strings.USD
+                    ? strings.USD
+                    : strings.GBP
+                }${driver?.total_earnings ? driver?.total_paid : '00'}`}
               </Regular>
             </Row>
             <Row justifyContent="space-between" alignItems="center">
-              <Regular fontFamily="S" color={colors.icons}>
-                Remaining Amount
-              </Regular>
-              <Regular fontFamily="B">
-                {`${companySettings.currency == '$' ? '$' : '£'}${
-                  driver?.total_earnings ? driver?.remaining : '00'
-                }`}
+              <Heading fontSize={12}>{strings.remainingAmount}</Heading>
+              <Regular fontSize={12}>
+                {`${
+                  companySettings.currency == strings.USD
+                    ? strings.USD
+                    : strings.GBP
+                }${driver?.total_earnings ? driver?.remaining : '00'}`}
               </Regular>
             </Row>
           </Flex>
@@ -250,13 +250,13 @@ const AddPayout = ({navigation, route}) => {
 
   return (
     <RootView>
-      <MyHeader title="Add Payout" />
+      <MyHeader title={strings.addPayout} />
       <MyKeyboardAvoidingView>
         {isObject(driver) && driverView()}
         {!isObject(driver) && (
           <MyInputs
-            label="Select Driver*"
-            placeholder="Select driver"
+            label={`${strings.selectDriver}*`}
+            placeholder={strings.selectDriverPlaceholder}
             enabled={false}
             onPress={() => {
               navigation.navigate(routes.selectDriver, {
@@ -274,8 +274,8 @@ const AddPayout = ({navigation, route}) => {
 
         {isObject(driver) && driverEarningView()}
         <MyInputs
-          label="Amount to Pay*"
-          placeholder="Enter amount to pay driver"
+          label={`${strings.amountToPay}*`}
+          placeholder={strings.amountToPayPlaceholder}
           handleChange={handleChange('amountToPay')}
           isNumber={true}
           leftIcon={() => {
@@ -287,39 +287,39 @@ const AddPayout = ({navigation, route}) => {
           errorMessage={errors?.amountToPay}
         />
         <MyInputs
-          label="Payout Date*"
+          label={`${strings.payoutDate}*`}
           value={values.date}
           onPress={() => ref_calender.current.openModal(undefined, 'date')}
-          placeholder="DD-MM-YYYY"
+          placeholder={strings.datePlaceholder}
           rightIcon={() => icons.calendar(colors.primary)}
           errorMessage={errors.date}
           showError={touched.date && errors.date}
         />
 
         <SelectPaymentOption
-          title="Payment Type"
+          title={strings.paymentType}
           list={payoutPaymentOptionList}
           activeValue={values.paymentOption}
           onOptionSelect={val => setFieldValue('paymentOption', val)}
         />
 
         <MyInputs
-          label="Note"
-          placeholder="Add a note...."
+          label={strings.note}
+          placeholder={strings.notePlaceholder}
           multiline
           value={values.note}
           handleChange={handleChange('note')}
         />
 
         <ImageUploader
-          label="Upload Receipt"
+          label={strings.uploadReceipt}
           onImageSelected={res => {
             setFieldValue('receipt', [res]);
           }}
         />
 
         <MyButton
-          title="Add Payout"
+          title={strings.addPayout}
           handlePress={handleSubmit}
           loading={loading}
         />
@@ -328,7 +328,7 @@ const AddPayout = ({navigation, route}) => {
           // minimum={true}
           ref={ref_calender}
           onDateSelected={(date, type) =>
-            setFieldValue(type, dayjs(date).format('DD-MM-YYYY'))
+            setFieldValue(type, dayjs(date).format(strings.DD_MM_YYYY))
           }
         />
       </MyKeyboardAvoidingView>

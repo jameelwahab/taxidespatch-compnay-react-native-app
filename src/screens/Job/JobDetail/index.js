@@ -458,10 +458,10 @@ const JobDetail = ({navigation, route}) => {
 
           {job?.job_status == 'passenger_not_available' && (
             <PaymentStatusView
-              handlePress={() => paymentStatusUpdate()}
-              // pending={job?.payment_status == 'pending'}
+              // handlePress={() => paymentStatusUpdate()}
+              pending={job?.payment_status == 'pending'}
               paid={job?.payment_status == 'paid'}
-              cancel={job?.payment_status == 'cancle'}
+              // cancel={job?.payment_status == 'cancle'}
             />
           )}
         </Row>
@@ -518,10 +518,10 @@ const JobDetail = ({navigation, route}) => {
 
           {job?.job_status == 'passenger_not_available' && (
             <PaymentStatusView
-              handlePress={() => paymentStatusUpdate()}
-              // pending={job?.payment_status == 'pending'}
+              // handlePress={() => paymentStatusUpdate()}
+              pending={job?.payment_status == 'pending'}
               paid={job?.payment_status == 'paid'}
-              cancel={job?.payment_status == 'cancle'}
+              // cancel={job?.payment_status == 'cancle'}
             />
           )}
         </Row>

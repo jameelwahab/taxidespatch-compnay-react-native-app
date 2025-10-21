@@ -1,33 +1,25 @@
-import {TouchableOpacity, View, Image} from 'react-native';
+import {View, Image} from 'react-native';
 import RootView from '../../components/RootView';
 import {colors, gaps, icons, optionList, socketUrl} from '../../utils';
 import {Flex, Row} from '../../UIComponents/FlexViews';
 import {Heading, Regular, Title} from '../../components/Typography';
 import MyHeader from '../../components/MyHeader';
 import {FlatList} from 'react-native-gesture-handler';
-import {useState, useCallback, useEffect, useRef} from 'react';
+import {useState, useCallback, useRef} from 'react';
 import routes from '../../navigations/routes';
-import Divider from '../../UIComponents/Divider';
 import JobView from '../../MajorComponents/JobView';
-import {COMPANY_DETAILS, DASHBOARD} from '../../DAL';
+import {DASHBOARD} from '../../DAL';
 import MyLoader from '../../components/MyLoader';
-import {isObject, useFormik} from 'formik';
+import {isObject} from 'formik';
 import EmptyView from '../../components/EmptyView';
 import MyRefreshControl from '../../components/MyRefreshControl';
 import {useFocusEffect} from '@react-navigation/native';
-import CircleIconView from '../../components/CircleIconView';
 import {setSettings} from '../../redux/reducers/settingSlice';
 import {useDispatch, useSelector} from 'react-redux';
 import {setUser, selectUser, setSocket} from '../../redux/reducers/userSlice';
 import {storage} from '../../functions/mmkv';
 import io from 'socket.io-client';
-import Modal from 'react-native-modal';
-import * as Yup from 'yup';
-import {KeyboardStickyView} from 'react-native-keyboard-controller';
-import {SafeAreaView} from 'react-native-safe-area-context';
-import MyInputs from '../../components/MyInputs';
-import {MyButton} from '../../components/Buttons';
-import {DELETE_JOB, SEND_JOB_REQUEST, UPDATE_JOB_STATUS} from '../../DAL/jobs';
+import {DELETE_JOB, SEND_JOB_REQUEST} from '../../DAL/jobs';
 import {showInfoToast, showSuccessToast} from '../../functions/showToast';
 import LinearGradient from 'react-native-linear-gradient';
 import OptionModal from '../../components/OptionModal';
@@ -45,6 +37,11 @@ import {
 import {getDateRange} from '../../functions/dateRange';
 import TabView from '../../components/TabView';
 import {__dashBoardStyle} from './__styles';
+import strings from '../../utils/strings';
+import {
+  dashboardActiveFilterVlaue,
+  dashboardTabList,
+} from '../../utils/constant';
 
 const Dashboard = ({navigation, route}) => {
   const ref_options = useRef();
@@ -61,10 +58,7 @@ const Dashboard = ({navigation, route}) => {
   const [filters, setFilters] = useState({
     startDate: '',
     endDate: '',
-    type: {
-      title: 'Last 7 Days',
-      value: 'last7days',
-    },
+    type: dashboardActiveFilterVlaue,
   });
 
   const callback = (jobId, job) => {
@@ -75,8 +69,8 @@ const Dashboard = ({navigation, route}) => {
     isFilterApplied.current = true;
 
     if (value?.type?.value == 'customDate') {
-      let startDate = dayjs(value?.startDate).format('YYYY-MM-DD');
-      let endDate = dayjs(value?.endDate).format('YYYY-MM-DD');
+      let startDate = dayjs(value?.startDate).format(strings.YYYY_MM_DD);
+      let endDate = dayjs(value?.endDate).format(strings.YYYY_MM_DD);
       setFilters({
         startDate: startDate,
         endDate: endDate,
@@ -157,7 +151,7 @@ const Dashboard = ({navigation, route}) => {
       const resp = await CreatePdf(job, true, false, companySettings);
       if (resp?.html) {
         navigation.navigate(routes.prereviewPdf, {
-          title: 'PDF Preview',
+          title: strings.PDFPreview,
           url: resp.html,
           job: job,
         });
@@ -184,8 +178,8 @@ const Dashboard = ({navigation, route}) => {
   const downloadThePdfConfimration = job => {
     console.log(ref_confirm?.current);
     ref_confirm?.current?.show({
-      title: 'Download PDF',
-      desc: 'Are you sure you want to download the PDF?',
+      title: strings.downloadPDF,
+      desc: strings.downloadPDFAlertMessage,
       onAgree: () => downloadThePdf(job),
     });
   };
@@ -220,8 +214,8 @@ const Dashboard = ({navigation, route}) => {
       } else if (value == 'complete') {
         if (item?.job_status == 'pending') {
           showInfoToast(
-            'Please assign a driver before marking this job as completed.',
-            'Driver Assignment Required',
+            strings.assignDriverBeforeMarkingJobasCompleted,
+            strings.driverAssignmentRequired,
           );
           return;
         }
@@ -235,8 +229,8 @@ const Dashboard = ({navigation, route}) => {
         });
       } else if (value == 'delete') {
         ref_confirm?.current?.show({
-          title: 'Delete Job',
-          desc: 'Are you sure you want to delete this job?',
+          title: strings.deleteJob,
+          desc: strings.deleteJobAlertMessage,
           onAgree: () => deleteJob(item._id),
         });
       }
@@ -263,14 +257,10 @@ const Dashboard = ({navigation, route}) => {
     getDashboardData();
   };
   const removeFilter = () => {
-    console.log('remove');
     setFilters({
       startDate: '',
       endDate: '',
-      type: {
-        title: 'Last 7 Days',
-        value: 'last7days',
-      },
+      type: dashboardActiveFilterVlaue,
     });
     setLoading(true);
     getDashboardData('', '');
@@ -289,11 +279,11 @@ const Dashboard = ({navigation, route}) => {
     if (!filters.startDate) return null;
     return (
       <Row alignItems="center" marginTop={10}>
-        <Regular>Filtered by: </Regular>
+        <Regular>{strings.filteredBy} </Regular>
         <MyChip
-          title={`${dayjs(filters.startDate).format('MMM DD, YYYY')} - ${dayjs(
-            filters.endDate,
-          ).format('MMM DD, YYYY')}`}
+          title={`${dayjs(filters.startDate).format(
+            strings.MMM_DD_YYYY,
+          )} - ${dayjs(filters.endDate).format(strings.MMM_DD_YYYY)}`}
           onPress={removeFilter}
         />
       </Row>
@@ -303,14 +293,14 @@ const Dashboard = ({navigation, route}) => {
   const statsView = () => {
     const jobs = [
       {
-        title: 'Jobs',
+        title: strings.jobs,
         icon: icons.job,
-        valueKey: 'live_jobs_count',
+        valueKey: strings.live_jobs_count,
       },
       {
-        title: 'Payments',
+        title: strings.payments,
         icon: icons.checkfill,
-        valueKey: 'completed_jobs_count',
+        valueKey: strings.completed_jobs_count,
       },
     ];
 
@@ -356,7 +346,7 @@ const Dashboard = ({navigation, route}) => {
                         marginTop={gaps.fromHeading}
                         justifyContent="space-between">
                         <Heading fontSize={12}>
-                          {index == 0 ? 'Total Jobs' : 'Job Fares '}
+                          {index == 0 ? strings.totalJobs : strings.jobFares}
                         </Heading>
                         <Regular color={colors.black} fontSize={10}>
                           {index == 0
@@ -374,7 +364,7 @@ const Dashboard = ({navigation, route}) => {
                         marginTop={gaps.fromHeading}
                         justifyContent="space-between">
                         <Heading fontSize={12}>
-                          {index == 0 ? 'Live Jobs' : 'Drivers Fares '}
+                          {index == 0 ? strings.liveJobs : strings.driversFares}
                         </Heading>
                         <Regular color={colors.black} fontSize={10}>
                           {index == 0
@@ -392,7 +382,9 @@ const Dashboard = ({navigation, route}) => {
                         marginTop={gaps.fromHeading}
                         justifyContent="space-between">
                         <Heading fontSize={12}>
-                          {index == 0 ? 'Completed Jobs' : 'Company Revenue'}
+                          {index == 0
+                            ? strings.completedJobs
+                            : strings.companyRevenue}
                         </Heading>
                         <Regular color={colors.black} fontSize={10}>
                           {index == 0
@@ -410,7 +402,9 @@ const Dashboard = ({navigation, route}) => {
                         marginTop={gaps.fromHeading}
                         justifyContent="space-between">
                         <Heading fontSize={12}>
-                          {index == 0 ? 'Waiting Jobs' : 'Total Payouts'}
+                          {index == 0
+                            ? strings.waitingJobs
+                            : strings.totalPayouts}
                         </Heading>
                         <Regular color={colors.black} fontSize={10}>
                           {index == 0
@@ -442,7 +436,7 @@ const Dashboard = ({navigation, route}) => {
           <Heading color={colors.black}>{'Jobs'}</Heading>
         </Flex>
         <TabView
-          list={['Live Jobs', 'Pending Jobs']}
+          list={dashboardTabList}
           selected={jobtab}
           setSelected={val => setJobTab(val)}
         />
@@ -468,7 +462,7 @@ const Dashboard = ({navigation, route}) => {
             <JobView
               item={item}
               index={index}
-              type="dashboard"
+              type={strings.fromDashboard}
               onOptionPress={onOptionPress}
               onDriverSelect={assignDriverToJob}
             />
@@ -481,7 +475,7 @@ const Dashboard = ({navigation, route}) => {
   return (
     <RootView isInBottomTab paddingHorizontal={0}>
       <MyHeader
-        title="Dashboard"
+        title={strings.dashboard}
         hideBackButton
         notificationView={true}
         rightIconOnPress={() => navigation.navigate(routes.notification)}
@@ -491,7 +485,7 @@ const Dashboard = ({navigation, route}) => {
           navigation.navigate(routes.dashboardFilter, {
             filters,
             callBackFilter,
-            from: 'dashboard',
+            from: strings.fromDashboard,
           })
         }
       />

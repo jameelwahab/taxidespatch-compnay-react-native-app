@@ -1,53 +1,55 @@
-import { StyleSheet, Text, View } from 'react-native';
-import React, { useState } from 'react';
+import {StyleSheet, Text, View} from 'react-native';
+import React, {useState} from 'react';
 import RootView from '../../components/RootView';
 import MyHeader from '../../components/MyHeader';
 import MyInputs from '../../components/MyInputs';
 import MyKeyboardAvoidingView from '../../components/MyKeyboardAvoidingView';
 import PhoneInput from '../../components/PhoneInput';
-import { MyButton } from '../../components/Buttons';
-import { useFormik } from 'formik';
-import { object, string } from 'yup';
+import {MyButton} from '../../components/Buttons';
+import {useFormik} from 'formik';
+import {object, string} from 'yup';
 import validatePhoneNumber from '../../functions/validatePhoneNumber';
-import { ADD_EXTERNAL_DRIVER, UPDATE_EXTERNAL_DRIVER, } from '../../DAL/externalDriver';
-import { showSuccessToast } from '../../functions/showToast';
-import { Flex, Row } from '../../UIComponents/FlexViews';
+import {
+  ADD_EXTERNAL_DRIVER,
+  UPDATE_EXTERNAL_DRIVER,
+} from '../../DAL/externalDriver';
+import {showSuccessToast} from '../../functions/showToast';
+import {Flex, Row} from '../../UIComponents/FlexViews';
+import strings from '../../utils/strings';
 
-
-const ExternalDriversAddEdit = ({ navigation, route }) => {
+const ExternalDriversAddEdit = ({navigation, route}) => {
   const callback = route?.params?.callback;
   const driver = route?.params?.item;
   const [loading, setLoading] = useState(false);
   const schema = object().shape({
-    first_name: string().required('First name is required'),
-    last_name: string().required('Last name is required'),
-    vehicle_number: string().required('Vehical number is required'),
+    first_name: string().required(strings.firstNameRequired),
+    last_name: string().required(strings.lastNameRequired),
+    vehicle_number: string().required(strings.vehicalNumberrequired),
     contact_number: string().test(
-      'is-valid-phone-number',
-      'Please enter a valid phone number',
+      strings.isValidPhoneNumber,
+      strings.phoneNumberRequiredMessage,
       (value, param) => {
         if (!value) return false;
         return validatePhoneNumber(value, param?.parent?.countryCode);
       },
     ),
-    address: string().required('Address is required'),
+    address: string().required(strings.addressRequiredMessage),
   });
 
-
-  const addDriverToServer = async (payload) => {
+  const addDriverToServer = async payload => {
     const res = await ADD_EXTERNAL_DRIVER({
       navigation,
       data: payload,
     });
     if (res.code == 200) {
       callback?.(res?.driver?._id, res?.driver);
-      showSuccessToast('External driver add successfully');
+      showSuccessToast(strings.externalDriveraddSuccessfully);
       navigation.goBack();
     }
     setLoading(false);
-  }
+  };
 
-  const updateDriverToServer = async (payload) => {
+  const updateDriverToServer = async payload => {
     try {
       const res = await UPDATE_EXTERNAL_DRIVER({
         navigation,
@@ -56,16 +58,16 @@ const ExternalDriversAddEdit = ({ navigation, route }) => {
       });
       if (res.code == 200) {
         callback?.(res?.driver?._id, res?.driver);
-        showSuccessToast('External driver updated successfully');
+        showSuccessToast(strings.externalDriverUpdatedSuccessfully);
         navigation.goBack();
       }
       setLoading(false);
     } catch (e) {
-      console.log("Error in updating driver", e)
+      console.log('Error in updating driver', e);
       setLoading(false);
     }
-  }
-  const { values, handleChange, setFieldValue, handleSubmit, errors, touched } =
+  };
+  const {values, handleChange, setFieldValue, handleSubmit, errors, touched} =
     useFormik({
       initialValues: {
         first_name: driver?.first_name || '',
@@ -91,11 +93,8 @@ const ExternalDriversAddEdit = ({ navigation, route }) => {
         } else {
           addDriverToServer(payload);
         }
-
       },
     });
-
-
 
   // form view
   const formView = () => {
@@ -104,19 +103,19 @@ const ExternalDriversAddEdit = ({ navigation, route }) => {
         <Row>
           <Flex flex={1}>
             <MyInputs
-              label="First Name*"
-              placeholder="Enter first name"
+              label={`${strings.firstName}*`}
+              placeholder={strings.firstNamePlaceholder}
               value={values.first_name}
               handleChange={handleChange('first_name')}
               showError={touched.first_name && errors.first_name}
               errorMessage={errors.first_name}
             />
           </Flex>
-          <View style={{ width: 10 }} />
+          <View style={{width: 10}} />
           <Flex flex={1}>
             <MyInputs
-              label="Last Name*"
-              placeholder="Enter last name"
+              label={`${strings.lastName}*`}
+              placeholder={strings.lastNamePlaceholder}
               value={values.last_name}
               handleChange={handleChange('last_name')}
               showError={touched.last_name && errors.last_name}
@@ -125,8 +124,8 @@ const ExternalDriversAddEdit = ({ navigation, route }) => {
           </Flex>
         </Row>
         <MyInputs
-          label="Vehicle Number*"
-          placeholder="Enter vehical number"
+          label={`${strings.vehicleNumber}*`}
+          placeholder={strings.vehicalNumberPlaceholder}
           value={values.vehicle_number}
           handleChange={handleChange('vehicle_number')}
           showError={touched.vehicle_number && errors.vehicle_number}
@@ -134,8 +133,7 @@ const ExternalDriversAddEdit = ({ navigation, route }) => {
         />
 
         <PhoneInput
-          label="Contact Number"
-          placeholder="0101000661"
+          label={strings.contactNumber}
           isNumber={true}
           value={values.contact_number}
           handleChange={handleChange('contact_number')}
@@ -155,8 +153,8 @@ const ExternalDriversAddEdit = ({ navigation, route }) => {
         /> */}
 
         <MyInputs
-          label="Address*"
-          placeholder="Enter address"
+          label={`${strings.address}*`}
+          placeholder={strings.addressPlaceholder}
           value={values.address}
           handleChange={handleChange('address')}
           showError={touched.address && errors.address}
@@ -167,12 +165,16 @@ const ExternalDriversAddEdit = ({ navigation, route }) => {
   };
   return (
     <RootView>
-      <MyHeader title={driver ? "Update External Driver" : "Add External Driver"} />
+      <MyHeader
+        title={
+          driver ? strings.updateExternalDriver : strings.addExternalDriver
+        }
+      />
       {/*=====form view======*/}
       <MyKeyboardAvoidingView>
         {formView()}
         <MyButton
-          title={"Submit"}
+          title={strings.submit}
           handlePress={handleSubmit}
           loading={loading}
         />

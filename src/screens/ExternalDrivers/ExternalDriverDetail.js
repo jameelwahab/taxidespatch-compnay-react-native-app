@@ -1,11 +1,4 @@
-import {
-  View,
-  Text,
-  Linking,
-  StyleSheet,
-  Alert,
-  TouchableOpacity,
-} from 'react-native';
+import {View, Linking, StyleSheet, Alert, TouchableOpacity} from 'react-native';
 import React, {useRef, useState} from 'react';
 import MyHeader from '../../components/MyHeader';
 import {Flex, Row} from '../../UIComponents/FlexViews';
@@ -28,6 +21,7 @@ import MyLoader from '../../components/MyLoader';
 import {showSuccessToast} from '../../functions/showToast';
 import {useSelector} from 'react-redux';
 import {selectCompanySettings} from '../../redux/reducers/companySettingsSlice';
+import strings from '../../utils/strings';
 
 const ExternalDriverDetail = ({navigation, route}) => {
   const ref_options = useRef();
@@ -65,15 +59,15 @@ const ExternalDriverDetail = ({navigation, route}) => {
       if (value == 'delete') {
         if (driver?.has_active_jobs) {
           return Alert.alert(
-            'Alert',
-            'Driver has an active job so you cannot delete the driver!',
-            [{text: 'Ok'}],
+            strings.alert,
+            strings.DriverhasanActiveJobAlertMessage,
+            [{text: strings.ok}],
           );
         }
 
-        Alert.alert('Delete', 'Are you sure you want to delete this driver?', [
-          {text: 'No'},
-          {text: 'Yes', onPress: () => deleteFromServer()},
+        Alert.alert(strings.delete, strings.deleteDriverAlertMessage, [
+          {text: strings.no},
+          {text: strings.yes, onPress: () => deleteFromServer()},
         ]);
       } else if (value == 'edit') {
         navigation.navigate(routes.addExternalDriver, {
@@ -132,7 +126,7 @@ const ExternalDriverDetail = ({navigation, route}) => {
           style={__styles.view_payouts_btn_wrapper}>
           <Row alignItems="center">
             <Description color={colors.white} underlined>
-              View Payouts
+              {strings.viewPayouts}
             </Description>
           </Row>
         </TouchableOpacity>
@@ -143,17 +137,11 @@ const ExternalDriverDetail = ({navigation, route}) => {
   const earningView = (icon, value, title, bg) => {
     return (
       <Flex style={[__styles.earning_box_container, {backgroundColor: bg}]}>
-        <View
-          style={{
-            position: 'absolute',
-            top: 8,
-            right: 8,
-            opacity: 0.5,
-          }}>
+        <View style={__styles.earning_box_icon_wrapper}>
           <Flex>{icon}</Flex>
         </View>
         <Title style={{marginTop: 5}}>{`${
-          companySettings.currency == '$' ? '$' : '£'
+          companySettings.currency == strings.USD ? strings.USD : strings.GBP
         }${value}`}</Title>
         <Description fontFamily="B">{title}</Description>
       </Flex>
@@ -244,21 +232,21 @@ const ExternalDriverDetail = ({navigation, route}) => {
             {earningView(
               icons.totalEarning(colors.green, 20),
               driver?.total_earnings,
-              'Total Earning',
+              strings.totalEarnings,
               '#c8ffcf',
             )}
             <View style={{width: 10}} />
             {earningView(
               icons.totalPaid(colors.black, 20),
               driver?.total_paid,
-              'Total Paid',
+              strings.totalPaid,
               colors.white,
             )}
             <View style={{width: 10}} />
             {earningView(
               icons.managePayout(colors.yelow, 20),
               driver?.remaining,
-              'Remaining',
+              strings.remaining,
               colors.lightYellow,
             )}
           </Row>
@@ -279,16 +267,16 @@ const ExternalDriverDetail = ({navigation, route}) => {
         <MyKeyboardAvoidingView>
           {profileView()}
           <Flex ph={10} mt={10}>
-            <Heading color={colors.black}>{'Other Info'}</Heading>
+            <Heading color={colors.black}>{strings.otherInfo}</Heading>
           </Flex>
           {driverStatView({
             icon: icons.car,
-            title: "Car's Registration Number",
+            title: strings.carsRegistrationNumber,
             value: driver?.vehicle_id?.plate_number,
           })}
           {driverStatView({
             icon: icons.point,
-            title: 'Address',
+            title: strings.address,
             value: driver?.address,
           })}
         </MyKeyboardAvoidingView>
@@ -329,6 +317,12 @@ const __styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'flex-end',
   },
+  earning_box_icon_wrapper: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    opacity: 0.5,
+  },
 });
 
 const optionList = () => [
@@ -342,9 +336,9 @@ const optionList = () => [
     icon: () => icons.trashFilled(colors.icon),
     value: 'delete',
   },
-  {
-    title: 'Payouts',
-    icon: () => icons.payout(colors.icon),
-    value: 'payouts',
-  },
+  // {
+  //   title: 'Payouts',
+  //   icon: () => icons.payout(colors.icon),
+  //   value: 'payouts',
+  // },
 ];

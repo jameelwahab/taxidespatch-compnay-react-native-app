@@ -14,6 +14,7 @@ import MyCalender from '../../components/MyCalender';
 import MyModalList from '../../components/MyModalList';
 import {filtersDateList} from '../../utils/constant';
 import {colors, icons} from '../../utils';
+import strings from '../../utils/strings';
 
 const DashBoardFilter = ({navigation, route}) => {
   const {callBackFilter, filters, from, filterData} = route?.params;
@@ -25,7 +26,7 @@ const DashBoardFilter = ({navigation, route}) => {
       startDate: Yup.date().nullable(),
       endDate: Yup.date().nullable(),
     })
-    .test('dates-check', 'Invalid dates', function (values) {
+    .test(strings.dates_check, strings.invalidDates, function (values) {
       const {startDate, endDate, type} = values;
 
       if (type?.value === 'customDate') {
@@ -35,7 +36,7 @@ const DashBoardFilter = ({navigation, route}) => {
           errors.push(
             this.createError({
               path: 'startDate',
-              message: 'Start date is required',
+              message: strings.startDateRequired,
             }),
           );
         }
@@ -43,7 +44,7 @@ const DashBoardFilter = ({navigation, route}) => {
           errors.push(
             this.createError({
               path: 'endDate',
-              message: 'End date is required',
+              message: strings.endDateRequired,
             }),
           );
         }
@@ -56,21 +57,21 @@ const DashBoardFilter = ({navigation, route}) => {
       if (startDate && !endDate) {
         return this.createError({
           path: 'endDate',
-          message: 'End date is required',
+          message: strings.endDateRequired,
         });
       }
 
       if (!startDate && endDate) {
         return this.createError({
           path: 'startDate',
-          message: 'Start date is required',
+          message: strings.startDateRequired,
         });
       }
 
       if (startDate && endDate && endDate < startDate) {
         return this.createError({
           path: 'endDate',
-          message: 'End date must be after start date',
+          message: strings.endDateMustbeAfterStartDate,
         });
       }
 
@@ -79,7 +80,7 @@ const DashBoardFilter = ({navigation, route}) => {
 
   return (
     <RootView>
-      <MyHeader title="Filter" />
+      <MyHeader title={strings.filter} />
       <Flex flex={1}>
         <Formik
           initialValues={{
@@ -111,15 +112,14 @@ const DashBoardFilter = ({navigation, route}) => {
                           hitSlop={{top: 5, left: 5, bottom: 5, right: 5}}
                           onPress={() => setFieldValue('type', null)}>
                           <Regular underlined color={colors.tomato}>
-                            Clear
+                            {strings.clear}
                           </Regular>
                         </TouchableOpacity>
                       );
                     }
                   }}
-                  label="Select Filter Type"
+                  label={strings.selectFilterType}
                   value={values?.type?.title || ''}
-                  placeholder="select filter type"
                   rightIcon={() => icons.down2(colors.primary, 17)}
                   onPress={() =>
                     ref_driver_type_selection?.current?.openModal()
@@ -144,15 +144,15 @@ const DashBoardFilter = ({navigation, route}) => {
                           );
                         }
                       }}
-                      label={'Start Date'}
-                      placeholder="Enter start date"
+                      label={strings.startDate}
+                      placeholder={strings.startDatePlaceholder}
                       rightIcon={() => icons.calendar(colors.primary)}
                       onPress={() =>
                         ref_calender.current.openModal(undefined, 'startDate')
                       }
                       value={
                         values.startDate
-                          ? dayjs(values.startDate).format('DD-MM-YYYY')
+                          ? dayjs(values.startDate).format(strings.DD_MM_YYYY)
                           : ''
                       }
                       showError={!!errors.startDate && touched.startDate}
@@ -167,21 +167,21 @@ const DashBoardFilter = ({navigation, route}) => {
                               hitSlop={{top: 5, left: 5, bottom: 5, right: 5}}
                               onPress={() => setFieldValue('endDate', null)}>
                               <Regular underlined color={colors.tomato}>
-                                Clear
+                                {strings.clear}
                               </Regular>
                             </TouchableOpacity>
                           );
                         }
                       }}
-                      label={'End Date'}
-                      placeholder="Enter end date"
+                      label={strings.endDate}
+                      placeholder={strings.endDatePlaceholder}
                       rightIcon={() => icons.calendar(colors.primary)}
                       onPress={() =>
                         ref_calender.current.openModal(undefined, 'endDate')
                       }
                       value={
                         values.endDate
-                          ? dayjs(values.endDate).format('DD-MM-YYYY')
+                          ? dayjs(values.endDate).format(strings.DD_MM_YYYY)
                           : ''
                       }
                       showError={!!errors.endDate && touched.endDate}
@@ -190,7 +190,7 @@ const DashBoardFilter = ({navigation, route}) => {
                   </>
                 )}
 
-                <MyButton title="Apply" handlePress={handleSubmit} />
+                <MyButton title={strings.apply} handlePress={handleSubmit} />
 
                 <MyCalender
                   ref={ref_calender}
@@ -200,7 +200,7 @@ const DashBoardFilter = ({navigation, route}) => {
                 />
                 <MyModalList
                   list={filtersDateList}
-                  title="Select filter type"
+                  title={strings.selectFilterType}
                   ref={ref_driver_type_selection}
                   onSelected={val => {
                     setFieldValue('type', val);

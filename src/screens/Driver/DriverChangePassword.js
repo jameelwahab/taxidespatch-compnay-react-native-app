@@ -11,21 +11,22 @@ import {MyButton} from '../../components/Buttons';
 import {CHANGE_DRIVER_PASSWORD} from '../../DAL/driver';
 import {colors} from '../../utils';
 import {showSuccessToast} from '../../functions/showToast';
+import strings from '../../utils/strings';
+import MySpacer from '../../components/MySpacer';
 
 const scheme = object().shape({
   new_password: string()
-    .min(6, 'Password must be at least 6 characters')
-    .max(25, 'Password must be less than 25 characters')
-    .required('New password is required'),
+    .min(6, strings.passwordMinErrorMessage)
+    .max(25, strings.passwordMaxErrorMessage)
+    .required(strings.newPasswordRequiredErrorMessage),
   confirm_password: string()
-    .min(6, 'Password must be at least 6 characters')
-    .max(25, 'Password must be less than 25 characters')
-    .required('Confirm password is required'),
+    .min(6, strings.passwordMinErrorMessage)
+    .max(25, strings.passwordMaxErrorMessage)
+    .required(strings.confirmPasswordRequiredErrorMessage),
 });
 
 const DriverChangePassword = ({navigation, route}) => {
   const {userId} = route?.params;
-  console.log(userId, 'userId____');
 
   const [loader, setLoader] = useState(false);
 
@@ -43,7 +44,7 @@ const DriverChangePassword = ({navigation, route}) => {
         const res = await CHANGE_DRIVER_PASSWORD({navigation, data});
         setLoader(false);
         if (!!res && res.code == 200) {
-          showSuccessToast('Password changed successfully');
+          showSuccessToast(strings.changePasswordSuccessMessage);
           navigation.goBack();
         }
       },
@@ -52,44 +53,39 @@ const DriverChangePassword = ({navigation, route}) => {
 
   return (
     <RootView>
-      <MyHeader title="Change Password" />
+      <MyHeader title={strings.changePassword} />
       <MyKeyboardAvoidingView>
         <View>
-          <View style={{marginTop: 10}}>
-            <MyInputs
-              label="New Password"
-              placeholder="********"
-              value={values?.new_password}
-              handleChange={handleChange('new_password')}
-              onBlur={handleBlur('new_password')}
-              style={{width: '100%'}}
-              isPassword={true}
-            />
-            {!!errors.new_password && touched.new_password && (
-              <Regular color={colors.tomato}>{errors.new_password}</Regular>
-            )}
+          <MyInputs
+            label={`${strings.newPassword}*`}
+            placeholder={strings.passwordPlaceholder}
+            value={values?.new_password}
+            handleChange={handleChange('new_password')}
+            onBlur={handleBlur('new_password')}
+            isPassword={true}
+          />
+          {!!errors.new_password && touched.new_password && (
+            <Regular color={colors.tomato}>{errors.new_password}</Regular>
+          )}
 
-            <MyInputs
-              label="Confirm Password"
-              placeholder="********"
-              value={values?.confirm_password}
-              handleChange={handleChange('confirm_password')}
-              onBlur={handleBlur('confirm_password')}
-              style={{width: '100%'}}
-              isPassword={true}
-            />
-            {!!errors.confirm_password && touched.confirm_password && (
-              <Regular color={colors.tomato}>{errors.confirm_password}</Regular>
-            )}
-
-            <MyButton
-              handlePress={handleSubmit}
-              title="Reset"
-              loading={loader}
-              style={{marginTop: 30}}
-              letterSpacing={3}
-            />
-          </View>
+          <MyInputs
+            label={`${strings.confirmPassword}*`}
+            placeholder={strings.passwordPlaceholder}
+            value={values?.confirm_password}
+            handleChange={handleChange('confirm_password')}
+            onBlur={handleBlur('confirm_password')}
+            isPassword={true}
+          />
+          {!!errors.confirm_password && touched.confirm_password && (
+            <Regular color={colors.tomato}>{errors.confirm_password}</Regular>
+          )}
+          <MySpacer />
+          <MyButton
+            handlePress={handleSubmit}
+            title={strings.reset}
+            loading={loader}
+            letterSpacing={3}
+          />
         </View>
       </MyKeyboardAvoidingView>
     </RootView>

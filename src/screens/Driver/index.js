@@ -1,8 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
-import {FlatList, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {FlatList, StyleSheet, TouchableOpacity, View} from 'react-native';
 import {DRIVERS_LIST} from '../../DAL';
 import {Flex, Row} from '../../UIComponents/FlexViews';
-import avatar from '../../assets/icons/avatar.png';
 import {IconButton, IconsBtnWithTitle} from '../../components/Buttons';
 import EmptyView from '../../components/EmptyView';
 import FooterLoader from '../../components/FooterLoader';
@@ -21,8 +20,9 @@ import {selectUser} from '../../redux/reducers/userSlice';
 import TabView from '../../components/TabView';
 import MyInputs from '../../components/MyInputs';
 import debounce from '../../functions/debounce';
-import {RotateInDownLeft} from 'react-native-reanimated';
 import {selectCompanySettings} from '../../redux/reducers/companySettingsSlice';
+import strings from '../../utils/strings';
+import {internalExternalDriversList} from '../../utils/constant';
 
 const Driver = ({navigation}) => {
   const isFirstRender = useRef(true);
@@ -221,10 +221,12 @@ const Driver = ({navigation}) => {
           <Flex mt={10}>
             <Row justifyContent="space-between" alignItems="center">
               <Description fontFamily="B" color={colors.border}>
-                Total Earnings:
+                {strings.totalEarnings}
               </Description>
               <Description fontFamily="B">{`${
-                companySettings.currency == '$' ? '$' : '£'
+                companySettings.currency == strings.USD
+                  ? strings.USD
+                  : strings.GBP
               }${item?.total_earnings}`}</Description>
             </Row>
             <Row
@@ -232,10 +234,12 @@ const Driver = ({navigation}) => {
               marginTop={5}
               alignItems="center">
               <Description fontFamily="B" color={colors.border}>
-                Total Paid:
+                {strings.totalPaid}
               </Description>
               <Description fontFamily="B">{`${
-                companySettings.currency == '$' ? '$' : '£'
+                companySettings.currency == strings.USD
+                  ? strings.USD
+                  : strings.GBP
               }${item?.total_paid}`}</Description>
             </Row>
             <Row
@@ -243,10 +247,12 @@ const Driver = ({navigation}) => {
               marginTop={5}
               alignItems="center">
               <Description fontFamily="B" color={colors.border}>
-                Remaining:
+                {strings.remaining}
               </Description>
               <Description fontFamily="B">{`${
-                companySettings.currency == '$' ? '$' : '£'
+                companySettings.currency == strings.USD
+                  ? strings.USD
+                  : strings.GBP
               }${item?.remaining}`}</Description>
             </Row>
           </Flex>
@@ -262,7 +268,7 @@ const Driver = ({navigation}) => {
           leftIcon={() => icons.search(colors.icon, 20)}
           value={searchText}
           handleChange={setSearchText}
-          placeholder={'Search Drivers...'}
+          placeholder={strings.searchDriversPlaceholder}
           rightIcon={() => {
             if (loaders?.searching) {
               return (
@@ -278,7 +284,7 @@ const Driver = ({navigation}) => {
           }}
         />
         <TabView
-          list={['Internal Drivers', 'External Drivers']}
+          list={internalExternalDriversList}
           selected={tab}
           setSelected={setTab}
         />
@@ -289,7 +295,7 @@ const Driver = ({navigation}) => {
   return (
     <RootView isInBottomTab paddingHorizontal={0}>
       <MyHeader
-        title="Drivers"
+        title={strings.drivers}
         hideBackButton
         showDrawer
         notificationView={true}
@@ -331,8 +337,7 @@ const Driver = ({navigation}) => {
         }
         icon={() => icons.plus(colors.white)}
         color={colors.secondary}
-        // style={{ position: "absolute", bottom: 20, right: 20 }}
-        title="Add Driver"
+        title={strings.addDriver}
       />
 
       <MyLoader enable={loaders.overall} />
@@ -345,8 +350,6 @@ const __styles = StyleSheet.create({
     backgroundColor: colors.white,
     padding: 10,
     borderRadius: 10,
-    // borderWidth: 1,
-    // borderColor: colors.primary + "22"
   },
 });
 

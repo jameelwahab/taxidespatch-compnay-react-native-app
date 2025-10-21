@@ -15,6 +15,7 @@ import {selectSettings} from '../../../redux/reducers/settingSlice';
 import ImageZoomer from '../../../components/ImageZoomer';
 import ConfirmationModal from '../../../components/ConfirmationModal';
 import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlice';
+import strings from '../../../utils/strings';
 
 const Accounts = ({navigation}) => {
   const {user} = useSelector(selectUser);
@@ -48,51 +49,51 @@ const Accounts = ({navigation}) => {
 
   const options = [
     {
-      title: 'Edit Profile',
+      title: strings.editProfile,
       icon: icons.person,
       action: () => navigation.navigate(routes.editProfile),
     },
 
     {
-      title: 'Change Password',
+      title: strings.changePassword,
       icon: icons.lock2,
       action: () => navigation.navigate(routes.changePassword),
     },
     {
-      title: 'Job History',
+      title: strings.jobsHistory,
       icon: icons.history,
       action: () => navigation.navigate(routes.jobHistory),
     },
     {
-      title: 'Company Settings',
+      title: strings.companySettings,
       icon: icons.setting,
       action: () => navigation.navigate(routes.companySetting),
     },
     {
-      title: 'Payouts',
+      title: strings.payouts,
       icon: icons.payout,
       action: () => navigation.navigate(routes.payouts),
     },
     {
-      title: 'Term of Use',
+      title: strings.termOfUse,
       icon: icons.shield,
       action: () =>
         navigation.navigate(routes.webView, {
           url: termsURL,
-          title: 'Term of Use',
+          title: strings.termOfUse,
         }),
     },
     {
-      title: 'Privacy Policy',
+      title: strings.privacyPolicy,
       icon: icons.privacy,
       action: () =>
         navigation.navigate(routes.webView, {
           url: privacyURL,
-          title: 'Privacy Policy',
+          title: strings.privacyPolicy,
         }),
     },
     {
-      title: 'Logout',
+      title: strings.logout,
       icon: icons.logout,
       action: () => {
         logoutAlert();
@@ -159,8 +160,8 @@ const Accounts = ({navigation}) => {
 
   const logoutAlert = () => {
     ref_confirm?.current?.show({
-      title: 'Logout?',
-      desc: 'Are you sure you want to logout?',
+      title: strings.logoutAlert,
+      desc: strings.logoutAlertDescription,
       onAgree: logOut,
     });
   };
@@ -179,7 +180,7 @@ const Accounts = ({navigation}) => {
     <RootView isInBottomTab>
       <View style={{marginHorizontal: -10}}>
         <MyHeader
-          title="Profile"
+          title={strings.profile}
           hideBackButton
           notificationView={true}
           rightIconOnPress={() => navigation.navigate(routes.notification)}

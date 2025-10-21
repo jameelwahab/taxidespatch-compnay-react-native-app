@@ -246,3 +246,24 @@ export const filtersDateList = [
     value: 'customDate',
   },
 ];
+
+export const companySettingsRadiusMessageKeywordList = [
+  {
+    title: 'Total Distance',
+    value: '{total_distance}',
+  },
+  {title: 'Radius', value: '{radius}'},
+];
+
+export const dashboardActiveFilterVlaue = {
+  title: 'Last 7 Days',
+  value: 'last7days',
+};
+
+export const dashboardTabList = ['Live Jobs', 'Pending Jobs'];
+export const genderList = ['male', 'female'];
+export const driverActiveOrInActiveList = ['active', 'inactive'];
+export const internalExternalDriversList = [
+  'Internal Drivers',
+  'External Drivers',
+];
