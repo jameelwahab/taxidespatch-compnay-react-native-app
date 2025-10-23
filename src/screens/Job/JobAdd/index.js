@@ -34,6 +34,7 @@ import SelectPaymentOption from '../../../components/SelectPaymentOption';
 import {jobPaymentOptionList} from '../../../utils/constant';
 import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlice';
 import {useSelector} from 'react-redux';
+import strings from '../../../utils/strings';
 
 const JobAdd = ({navigation, route}) => {
   const job = route?.params?.job;
@@ -124,7 +125,7 @@ const JobAdd = ({navigation, route}) => {
                     lng: item?.location?.lng,
                     placeId: item?.location?.placeId || '',
                   },
-                  date: dayjs(item?.date).format('YYYY-MM-DD'),
+                  date: dayjs(item?.date).format(strings.YYYY_MM_DD),
                   time: item?.time,
                   number_of_adults: item?.number_of_adults,
                   number_of_children: item?.number_of_children,
@@ -206,10 +207,10 @@ const JobAdd = ({navigation, route}) => {
           defaultParams: route?.params,
         });
       } else if (value == 'delete') {
-        Alert.alert('Delete', 'Are you sure you want to delete this route', [
-          {text: 'No'},
+        Alert.alert(strings.delete, strings.deleteRouteAlert, [
+          {text: strings.no},
           {
-            text: 'Yes',
+            text: strings.yes,
             onPress: () => {
               setFieldValue(
                 'routes',
@@ -228,8 +229,8 @@ const JobAdd = ({navigation, route}) => {
     return (
       <View style={{width, paddingHorizontal: 10}}>
         <MyInputs
-          label="Detail"
-          placeholder="Any instruction or detail about job"
+          label={strings.detail}
+          placeholder={strings.addJobDetailPlaceholder}
           value={values?.detail}
           handleChange={handleChange('detail')}
           errorMessage={errors?.detail}
@@ -237,9 +238,9 @@ const JobAdd = ({navigation, route}) => {
         />
 
         <MyInputs
-          label="Car Type"
+          label={strings.carType}
           value={values?.carType?.name || ''}
-          placeholder="Add your car type"
+          placeholder={strings.carTypePlaceholder}
           rightIcon={() => icons.down2(colors.primary, 17)}
           onPress={() => ref_car_selection.current.openModal()}
           errorMessage={errors?.carType}
@@ -249,11 +250,11 @@ const JobAdd = ({navigation, route}) => {
         <Row>
           <Flex flex={1}>
             <MyInputs
-              label="Job's Fare"
+              label={strings.jobsFare}
               isNumber={true}
-              placeholder="00.00"
+              placeholder={strings.jobsFarePlaceholder}
               rightIcon={() => {
-                return companySettings.currency == '$'
+                return companySettings.currency == strings.USD
                   ? icons.usd(colors.primary, 15)
                   : icons?.pound(colors.primary, 15);
               }}
@@ -265,11 +266,11 @@ const JobAdd = ({navigation, route}) => {
           </Flex>
           <Flex flex={1} ml={10}>
             <MyInputs
-              label="Driver's Fare"
+              label={strings.driversFare}
               isNumber={true}
-              placeholder="00.00"
+              placeholder={strings.jobsFarePlaceholder}
               rightIcon={() => {
-                return companySettings.currency == '$'
+                return companySettings.currency == strings.USD
                   ? icons.usd(colors.primary, 15)
                   : icons?.pound(colors.primary, 15);
               }}
@@ -281,8 +282,8 @@ const JobAdd = ({navigation, route}) => {
           </Flex>
         </Row>
         <MyInputs
-          label="Reference"
-          placeholder="Add a reference name for this booking"
+          label={strings.reference}
+          placeholder={strings.referenceLablePlaceholder}
           value={values?.referenceName}
           handleChange={handleChange('referenceName')}
           errorMessage={errors?.referenceName}
@@ -290,7 +291,7 @@ const JobAdd = ({navigation, route}) => {
         />
 
         <SelectPaymentOption
-          title="Payment Type"
+          title={strings.paymentType}
           list={jobPaymentOptionList}
           activeValue={values.paymentOption}
           onOptionSelect={val => setFieldValue('paymentOption', val)}
@@ -298,7 +299,7 @@ const JobAdd = ({navigation, route}) => {
 
         <Flex mt={15}>
           <Row alignItems="baseline">
-            <Regular fontFamily="B">{'Job Routes'}</Regular>
+            <Regular fontFamily="B">{strings.jobRoutes}</Regular>
             {errors?.routes && touched?.routes && (
               <Description
                 fontSize={12}
@@ -324,7 +325,7 @@ const JobAdd = ({navigation, route}) => {
               defaultParams: route?.params,
             })
           }
-          title="Add Route"
+          title={strings.addRoute}
         />
       </View>
     );
@@ -378,14 +379,16 @@ const JobAdd = ({navigation, route}) => {
                 <Row>
                   <Flex flex={1}>
                     <Title fontFamily="B" style={{textTransform: 'capitalize'}}>
-                      {item?.purpose == 'pickup' ? 'Pickup' : 'Dropoff'}
+                      {item?.purpose == 'pickup'
+                        ? strings.pickup
+                        : strings.dropoff}
                     </Title>
                   </Flex>
 
                   {item?.purpose != 'dropoff' && (
                     <>
                       <Regular color={colors.secondary} fontFamily="B">
-                        {dayjs(item?.date, 'YYYY-MM-DD').format(
+                        {dayjs(item?.date, strings.YYYY_MM_DD).format(
                           'MMM DD, YYYY',
                         ) + ' '}
                       </Regular>
@@ -588,7 +591,7 @@ const JobAdd = ({navigation, route}) => {
           // paddingVertical: 5,
         }}>
         <Regular fontFamily="B" color={colors.white}>
-          SAVE
+          {strings.SAVE}
         </Regular>
       </TouchableOpacity>
     );
@@ -607,8 +610,8 @@ const JobAdd = ({navigation, route}) => {
 
       if (r1.purpose === 'pickup') {
         if (
-          dayjs(r1.date).format('YYYY-MM-DD') !==
-          dayjs(r2.date).format('YYYY-MM-DD')
+          dayjs(r1.date).format(strings.YYYY_MM_DD) !==
+          dayjs(r2.date).format(strings.YYYY_MM_DD)
         )
           return false;
         else if (r1.time !== r2.time) return false;
@@ -635,8 +638,8 @@ const JobAdd = ({navigation, route}) => {
         isSameRoutes(job?.job_routes, values?.routes) === false
       ) {
         ref_confirmation?.current?.show({
-          title: 'Discard changes?',
-          desc: 'Going back will lose data you have entered',
+          title: strings.discardChanges,
+          desc: strings.discardChangesDescription,
           onAgree: () => navigation.goBack(),
         });
       } else {
@@ -651,8 +654,8 @@ const JobAdd = ({navigation, route}) => {
       values?.routes?.length > 0
     ) {
       ref_confirmation?.current?.show({
-        title: 'Discard changes?',
-        desc: 'Going back will lose data you have entered',
+        title: strings.discardChanges,
+        desc: strings.discardChangesDescription,
         onAgree: () => navigation.goBack(),
       });
     } else {
@@ -669,7 +672,7 @@ const JobAdd = ({navigation, route}) => {
         <View style={{paddingHorizontal: 10}}>
           <MyHeader
             customBackPress={onBackPress}
-            title={job ? 'Edit Job' : 'Add Job'}
+            title={job ? strings.editJob : strings.addJob}
             rightView={rightView}
           />
         </View>
@@ -690,7 +693,7 @@ const JobAdd = ({navigation, route}) => {
 
       <MyModalList
         list={carCategoriesList}
-        title="Please select the car type"
+        title={strings.selectCarTypeMessage}
         ref={ref_car_selection}
         onSelected={data => setFieldValue('carType', data)}
       />
@@ -708,56 +711,30 @@ const validationSchema = Yup.object().shape({
   detail: Yup.string().optional(),
   carType: Yup.object()
     .nullable(false)
-    .required('Car type is required')
+    .required(strings.carTypeRequiredErrorMessage)
     .shape({
-      name: Yup.string().required('Car type is required'),
-      _id: Yup.string().required('Car type is required'),
+      name: Yup.string().required(strings.carTypeRequiredErrorMessage),
+      _id: Yup.string().required(strings.carTypeRequiredErrorMessage),
     }),
-  // jobFare: Yup.number().required('Job fare is required'),
-  // driverFare: Yup.number()
-  //   .required('Driver fare is required')
-  //   .test(
-  //     'is-less-than-jobFare',
-  //     // 'Driver fare must be less than Job fare',
-  //     'Must be less than Job fare',
-  //     function (value) {
-  //       const {jobFare} = this.parent;
-  //       if (!value || !jobFare) return true;
-  //       return value < jobFare;
-  //     },
-  //   ),
-  // jobFare: Yup.number()
-  //   .typeError('Job fare must be a number')
-  //   .required('Job fare is required')
-  //   .test('no-dot-semicolon', 'Dots and semicolons are not allowed', value => {
-  //     if (value === undefined || value === null) return true;
-  //     return !/[.;]/.test(value.toString());
-  //   }),
+
   jobFare: Yup.string()
-    .required('Job fare is required')
-    .matches(/^\d+(\.\d+)?$/, 'Enter a valid number')
-    .test('not-only-dot-or-semicolon', 'Invalid value', value => {
+    .required(strings.jobFareRequired)
+    .matches(/^\d+(\.\d+)?$/, strings.validNumber)
+    .test(strings.not_only_dot_or_semicolon, strings.invalidValue, value => {
       if (!value) return false;
       return !(value === '.' || value === ';');
     }),
 
-  // driverFare: Yup.number()
-  //   .typeError('Driver fare must be a number')
-  //   .required('Driver fare is required')
-  //   .test('no-dot-semicolon', 'Dots and semicolons are not allowed', value => {
-  //     if (value === undefined || value === null) return true;
-  //     return !/[.;]/.test(value.toString());
-  //   })
   driverFare: Yup.string()
-    .required('Driver fare is required')
-    .matches(/^\d+(\.\d+)?$/, 'Enter a valid number')
-    .test('not-only-dot-or-semicolon', 'Invalid value', value => {
+    .required(strings.driverFareRequired)
+    .matches(/^\d+(\.\d+)?$/, strings.validNumber)
+    .test(strings.not_only_dot_or_semicolon, strings.invalidValue, value => {
       if (!value) return false;
       return !(value === '.' || value === ';');
     })
     .test(
-      'is-less-than-jobFare',
-      'Must be less than Job fare',
+      strings.is_less_than_jobFare,
+      strings.lessThanJobFare,
       function (value) {
         const {jobFare} = this.parent;
         if (!value || !jobFare) return true;
@@ -771,30 +748,30 @@ const validationSchema = Yup.object().shape({
       },
     ),
 
-  paymentOption: Yup.string().required('Payment option is required'),
+  paymentOption: Yup.string().required(strings.paymentOptionRequired),
   routes: Yup.array()
     .of(
       Yup.object({
         purpose: Yup.string()
           .oneOf(['pickup', 'dropoff'])
-          .required('Purpose is required'),
+          .required(strings.purposeRequired),
       }),
     )
-    .min(2, 'At least one pickup and one dropoff are required')
+    .min(2, strings.pickupDropoffRequired)
     .test(
-      'has-pickup-dropoff',
-      'Must include at least one pickup and one dropoff',
+      strings.has_pickup_dropoff,
+      strings.mustIncludeatLeastOnePickupandOneDropoff,
       stops => {
         if (!Array.isArray(stops)) return false;
         const purposes = stops.map(s => s.purpose);
         return purposes.includes('pickup') && purposes.includes('dropoff');
       },
     )
-    .test('first-is-pickup', 'First stop must be pickup', stops => {
+    .test(strings.first_is_pickup, strings.firstStopMustbePickup, stops => {
       if (!Array.isArray(stops) || stops.length === 0) return false;
       return stops[0].purpose === 'pickup';
     })
-    .test('last-is-dropoff', 'Last stop must be dropoff', stops => {
+    .test(strings.last_is_dropoff, strings.lastStopMustbeDropoff, stops => {
       if (!Array.isArray(stops) || stops.length === 0) return false;
       return stops[stops.length - 1].purpose === 'dropoff';
     }),

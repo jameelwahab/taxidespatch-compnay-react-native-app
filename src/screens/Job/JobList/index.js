@@ -1,11 +1,5 @@
-import React, {useCallback, useEffect, useRef, useState} from 'react';
-import {
-  FlatList,
-  Pressable,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import React, {useEffect, useRef, useState} from 'react';
+import {FlatList, Pressable} from 'react-native';
 import {IconsBtnWithTitle} from '../../../components/Buttons';
 import EmptyView from '../../../components/EmptyView';
 import MyHeader from '../../../components/MyHeader';
@@ -24,11 +18,7 @@ import {
   SEND_JOB_REQUEST,
   UPDATE_PAYMENT_STATUS,
 } from '../../../DAL/jobs';
-import {
-  showErrorToast,
-  showInfoToast,
-  showSuccessToast,
-} from '../../../functions/showToast';
+import {showInfoToast, showSuccessToast} from '../../../functions/showToast';
 import dayjs from 'dayjs';
 import {useSelector} from 'react-redux';
 import {selectUser} from '../../../redux/reducers/userSlice';
@@ -37,11 +27,11 @@ import CreatePdf from '../../../functions/CreatePdf';
 import ConfirmationModal from '../../../components/ConfirmationModal';
 import downloadFile from '../../../functions/downloadFile';
 import CancelModal from '../JobDetail/CancelModal';
-import {useFocusEffect} from '@react-navigation/native';
 import PaymentConfirmationModal from '../../../components/PaymentConfirmationModal';
 import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlice';
 import MyChip from '../../../components/MyChip';
 import FooterLoader from '../../../components/FooterLoader';
+import strings from '../../../utils/strings';
 
 const JobList = ({navigation, route}) => {
   const ref_options = useRef();
@@ -97,8 +87,8 @@ const JobList = ({navigation, route}) => {
 
   const paymentStatusUpdate = job => {
     ref_paymentConfirmationModal?.current?.show({
-      title: 'Manage Payout',
-      desc: 'Driver canceled the job as passenger wasn’t present. Do you want to release or cancel the payout?',
+      title: strings.managePayout,
+      desc: strings.managePayoutDescription,
       job,
       onAction: action => updatePaymentStatus(action, job),
     });
@@ -131,7 +121,7 @@ const JobList = ({navigation, route}) => {
       navigation,
       jobId: forJobId,
       driverId:
-        driver?.driver_type == 'external' ? driver?._id : driver?.user_id,
+        driver?.driver_type == strings.external ? driver?._id : driver?.user_id,
     });
     if (res.code == 200) {
       callback(res?.job?._id, res?.job);
@@ -214,7 +204,7 @@ const JobList = ({navigation, route}) => {
       const resp = await CreatePdf(job, true, false, companySettings);
       if (resp?.html) {
         navigation.navigate(routes.prereviewPdf, {
-          title: 'PDF Preview',
+          title: strings.PDFPreview,
           url: resp.html,
           job: job,
         });
@@ -242,8 +232,8 @@ const JobList = ({navigation, route}) => {
   const downloadThePdfConfimration = job => {
     console.log(ref_confirm?.current);
     ref_confirm?.current?.show({
-      title: 'Download PDF',
-      desc: 'Are you sure you want to download the PDF?',
+      title: strings.downloadPDF,
+      desc: strings.downloadPDFAlertMessage,
       onAgree: () => downloadThePdf(job),
     });
   };
@@ -261,15 +251,15 @@ const JobList = ({navigation, route}) => {
       } else if (value == 'complete') {
         if (item?.job_status == 'pending') {
           showInfoToast(
-            'Please assign a driver before marking this job as completed.',
-            'Driver Assignment Required',
+            strings.assignDriverBeforeMarkingJobasCompleted,
+            strings.driverAssignmentRequired,
           );
           return;
         }
         if (item?.job_status == 'waiting') {
           showInfoToast(
-            'The assigned driver must accept the job before it can be completed.',
-            'Job Acceptance Pending',
+            strings.assignedDriverMustAccepttheJobBeforeitCanbeCompleted,
+            strings.jobAcceptancePending,
           );
           return;
         }
@@ -283,19 +273,19 @@ const JobList = ({navigation, route}) => {
         });
       } else if (value == 'delete') {
         ref_confirm?.current?.show({
-          title: 'Delete Job',
-          desc: 'Are you sure you want to delete this job?',
+          title: strings.deleteJob,
+          desc: strings.deleteJobAlertMessage,
           onAgree: () => deleteJob(item._id),
         });
       } else if (value == 'noshow') {
         navigation.navigate(routes.remarks, {
           paramsData: {
             jobId: item._id,
-            jobStatus: 'passenger_not_available',
+            jobStatus: strings.passengerNotAvailableValue,
             callback,
           },
         });
-      } else if (value == 'managePayout') {
+      } else if (value == strings.managePayoutValue) {
         paymentStatusUpdate(item);
       }
     }, 500);
@@ -305,7 +295,10 @@ const JobList = ({navigation, route}) => {
     let nlist = [...optionList];
     nlist = nlist.filter(x => {
       if (x?.onShow?.includes(job?.job_status)) {
-        if (x?.value === 'managePayout' && job?.payment_status !== 'pending') {
+        if (
+          x?.value === strings.managePayoutValue &&
+          job?.payment_status !== strings.pendingValue
+        ) {
           return false;
         }
         if (job?.is_manual && x?.forExternalDriver) {
@@ -333,9 +326,9 @@ const JobList = ({navigation, route}) => {
     if (date?.startDate || filters?.startDate) {
       start_date = dayjs(
         date?.startDate ? date.startDate : filters.startDate,
-      ).format('YYYY-MM-DD');
+      ).format(strings.YYYY_MM_DD);
       end_date = dayjs(date?.endDate ? date.endDate : filters.endDate).format(
-        'YYYY-MM-DD',
+        strings.YYYY_MM_DD,
       );
     }
 
@@ -343,7 +336,6 @@ const JobList = ({navigation, route}) => {
       start_date = undefined;
       end_date = undefined;
     }
-    console.log('DATE', start_date, end_date, tab);
     const res = await JOBS_LIST({
       navigation,
       page: pagingRef.current.page,
@@ -397,58 +389,15 @@ const JobList = ({navigation, route}) => {
   //   return unsubscribe;
   // }, [navigation]);
 
-  // const filteriew = () => {
-  //   return (
-  //     <Row
-  //       marginTop={15}
-  //       marginBottom={10}
-  //       paddingHorizontal={15}
-  //       alignItems="center">
-  //       <Regular>Filtered by:</Regular>
-  //       <View
-  //         style={{
-  //           marginLeft: 10,
-  //           backgroundColor: colors.secondary,
-  //           borderRadius: 20,
-  //           paddingVertical: 5,
-  //           paddingHorizontal: 5,
-  //           paddingLeft: 10,
-  //           flexDirection: 'row',
-  //           alignItems: 'center',
-  //         }}>
-  //         <Regular color={colors.white} fontFamily="B" fontSize={12}>
-  //           {`${dayjs(filters.startDate).format('MMM DD, YYYY')} - ${dayjs(
-  //             filters.endDate,
-  //           ).format('MMM DD, YYYY')}`}
-  //         </Regular>
-  //         <TouchableOpacity
-  //           onPress={() => {
-  //             filterRemove();
-  //           }}
-  //           style={{
-  //             marginLeft: 5,
-  //             borderRadius: 20,
-  //             width: 22,
-  //             height: 22,
-  //             justifyContent: 'center',
-  //             alignItems: 'center',
-  //             backgroundColor: colors.white,
-  //           }}>
-  //           {icons.cross(colors.icon)}
-  //         </TouchableOpacity>
-  //       </View>
-  //     </Row>
-  //   );
-  // };
   const filtersView = () => {
     if (!filters.startDate) return null;
     return (
       <Row alignItems="center" marginTop={gaps.content} paddingHorizontal={10}>
-        <Regular>Filtered by: </Regular>
+        <Regular>{strings.filteredBy}</Regular>
         <MyChip
-          title={`${dayjs(filters.startDate).format('MMM DD, YYYY')} - ${dayjs(
-            filters.endDate,
-          ).format('MMM DD, YYYY')}`}
+          title={`${dayjs(filters.startDate).format(
+            strings.MMM_DD_YYYY,
+          )} - ${dayjs(filters.endDate).format(strings.MMM_DD_YYYY)}`}
           onPress={filterRemove}
         />
       </Row>
@@ -511,7 +460,7 @@ const JobList = ({navigation, route}) => {
         rightIconOnPress={() => navigation.navigate(routes.notification)}
         filterView={true}
         notificationView={true}
-        title="Jobs"
+        title={strings.jobs}
         redDot={user.unread_count > 0}
       />
       {filtersView()}
@@ -550,10 +499,13 @@ const JobList = ({navigation, route}) => {
         <MyLoader enable={loaders?.overall} />
         <IconsBtnWithTitle
           handlePress={() =>
-            navigation.navigate(routes?.addJob, {callback, type: 'add'})
+            navigation.navigate(routes?.addJob, {
+              callback,
+              type: strings.addValue,
+            })
           }
           icon={() => icons.plus(colors.white)}
-          title="Add Job"
+          title={strings.addJob}
         />
       </Flex>
 

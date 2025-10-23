@@ -71,4 +71,15 @@ export const __styles = StyleSheet.create({
     height: 30,
     backgroundColor: colors.green,
   },
+  released_payout_container: {
+    // paddingLeft: 3,
+    // backgroundColor: colors.green,
+    // borderRadius: 5,
+    // marginHorizontal: 0,
+  },
+  released_payout_content: {
+    // padding: 8,
+    // backgroundColor: colors.lighGreen,
+    // borderRadius: 4,
+  },
 });

@@ -1,7 +1,7 @@
-import {View, Text, TouchableOpacity, Image, Alert} from 'react-native';
+import {View, TouchableOpacity, Alert} from 'react-native';
 import React, {useState} from 'react';
 import {useNavigation, useRoute} from '@react-navigation/native';
-import {bucketUrl, colors, fonts, icons, statusColors} from '../utils';
+import {colors, icons, statusColors} from '../utils';
 import {Row, Flex} from '../UIComponents/FlexViews';
 import CircaleIconView from '../components/CircleIconView';
 import {Regular, Title, Description, Heading} from '../components/Typography';
@@ -18,7 +18,7 @@ import {selectCompanySettings} from '../redux/reducers/companySettingsSlice';
 import {useSelector} from 'react-redux';
 import {__jobViewStyles} from './styles';
 
-const JobView = ({
+const JobView = ({ 
   item,
   index,
   type,
@@ -48,7 +48,6 @@ const JobView = ({
   const isMenuVisible = selecteVisibleMenuId == item._id;
 
   const completedJobAlert = jobId => {
-    console.log('JOB ID', jobId);
     Alert.alert('Completed', 'Are you sure you want to complete the job?', [
       {text: 'Ok'},
       {text: 'Yes'},
@@ -263,19 +262,18 @@ const JobView = ({
 
   const paymentPendingView = () => {
     return (
-      <Flex
-        mt={15}
-        style={__jobViewStyles.pending_payout_view_container}
-        ph={5}>
-        <Regular fontFamily="b" color={colors.yelow}>
-          Payout pending
-        </Regular>
+      <Flex mt={15} style={__jobViewStyles.pending_payout_view_container}>
+        <Flex style={__jobViewStyles.pending_payout_view_content}>
+          <Regular fontFamily="b" color={colors.yelow}>
+            Payout pending
+          </Regular>
+        </Flex>
       </Flex>
     );
   };
   return (
     <TouchableOpacity
-      activeOpacity={0.8}
+      activeOpacity={1}
       onPress={() =>
         navigation.navigate(routes.jobDetail, {
           jobId: item?._id,
@@ -651,63 +649,58 @@ const JobView = ({
       </View>
       {item?.payment_status == 'paid' &&
         item?.job_status == 'passenger_not_available' && (
-          <Flex
-            mt={15}
-            style={__jobViewStyles.released_payout_container}
-            ph={5}>
-            <Row
-              alignItems="center"
-              justifyContent="space-between"
-              marginTop={-3}>
-              <Flex flex={1}>
-                <Regular fontFamily="b" color={colors.green}>
-                  Company Released Fare
-                </Regular>
-                <Row marginTop={5} alignItems="center">
-                  <CircaleIconView
-                    icon={() => {
-                      return companySettings.currency == '$'
-                        ? icons.usd(colors.green, 10)
-                        : icons.pound(colors.green, 10);
-                    }}
-                    color={colors.green}
-                    size={18}
-                  />
-                  <Flex ml={3}>
-                    <Description fontFamily="s">
-                      {item?.no_show_job_fare}
-                    </Description>
-                  </Flex>
-                </Row>
-              </Flex>
+          <Flex mt={15} style={__jobViewStyles.released_payout_container}>
+            <Flex style={__jobViewStyles.released_payout_content}>
+              <Row
+                alignItems="center"
+                justifyContent="space-between"
+                marginTop={-3}>
+                <Flex flex={1}>
+                  <Regular fontFamily="b">Company Released Fare</Regular>
+                  <Row marginTop={5} alignItems="center">
+                    <CircaleIconView
+                      icon={() => {
+                        return companySettings.currency == '$'
+                          ? icons.usd(colors.primary, 10)
+                          : icons.pound(colors.primary, 10);
+                      }}
+                      color={colors.secondary}
+                      size={18}
+                    />
+                    <Flex ml={3}>
+                      <Description fontFamily="s">
+                        {item?.no_show_job_fare}
+                      </Description>
+                    </Flex>
+                  </Row>
+                </Flex>
 
-              <Flex flex={1}>
-                <Regular fontFamily="b" color={colors.green}>
-                  Driver Released Fare
-                </Regular>
-                <Row marginTop={5} alignItems="center">
-                  <CircaleIconView
-                    icon={() => {
-                      return companySettings.currency == '$'
-                        ? icons.usd(colors.green, 10)
-                        : icons.pound(colors.green, 10);
-                    }}
-                    color={colors.green}
-                    size={18}
-                  />
-                  <Flex ml={3}>
-                    <Description fontFamily="s">
-                      {item?.no_show_driver_fare}
-                    </Description>
-                  </Flex>
-                </Row>
-              </Flex>
-            </Row>
+                <Flex flex={1}>
+                  <Regular fontFamily="b">Driver Released Fare</Regular>
+                  <Row marginTop={5} alignItems="center">
+                    <CircaleIconView
+                      icon={() => {
+                        return companySettings.currency == '$'
+                          ? icons.usd(colors.primary, 10)
+                          : icons.pound(colors.primary, 10);
+                      }}
+                      color={colors.secondary}
+                      size={18}
+                    />
+                    <Flex ml={3}>
+                      <Description fontFamily="s">
+                        {item?.no_show_driver_fare}
+                      </Description>
+                    </Flex>
+                  </Row>
+                </Flex>
+              </Row>
+            </Flex>
           </Flex>
         )}
-      {item?.payment_status == 'pending' &&
+      {/* {item?.payment_status == 'pending' &&
         item?.job_status == 'passenger_not_available' &&
-        paymentPendingView()}
+        paymentPendingView()} */}
 
       <View style={{marginTop: 5}}>
         {item?.job_routes.map((x, i) => (

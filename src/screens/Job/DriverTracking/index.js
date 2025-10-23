@@ -8,6 +8,7 @@ import {selectUser} from '../../../redux/reducers/userSlice';
 import MyHeader from '../../../components/MyHeader';
 import RootView from '../../../components/RootView';
 import {Flex} from '../../../UIComponents/FlexViews';
+import strings from '../../../utils/strings';
 
 const DriverTracking = ({navigation, route}) => {
   const {jobId, location} = route.params;
@@ -87,7 +88,7 @@ const DriverTracking = ({navigation, route}) => {
   return (
     <RootView paddingHorizontal={0}>
       <Flex ph={10}>
-        <MyHeader title="Driver Tracking" />
+        <MyHeader title={strings.driverTracking} />
       </Flex>
       <Flex flex={1}>
         <MapView

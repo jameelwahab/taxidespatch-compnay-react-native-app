@@ -9,6 +9,7 @@ import {icons} from '../../../utils/icons.js';
 import MyLoader from '../../../components/MyLoader.js';
 import downloadFile from '../../../functions/downloadFile.js';
 import {makePdfFromHtml} from '../../../functions/CreatePdf.js';
+import strings from '../../../utils/strings.js';
 
 const PreviewPDF = ({navigation, route}) => {
   const {title, url, job} = route.params;
@@ -30,8 +31,8 @@ const PreviewPDF = ({navigation, route}) => {
 
   const pdfDownloadAlert = () => {
     ref_confirmation?.current?.show({
-      title: 'Download PDF?',
-      desc: 'Are you sure you want to download the PDF?',
+      title: strings.downloadPDF,
+      desc: strings.downloadPDFAlertMessage,
       onAgree: createAndSharePDF,
     });
   };
@@ -39,7 +40,7 @@ const PreviewPDF = ({navigation, route}) => {
     <RootView paddingHorizontal={0}>
       <View paddingHorizontal={10}>
         <MyHeader
-          title={title || 'Web View Screen'}
+          title={title || strings.webViewScreen}
           rightIcon={() => icons.download(colors.white, 16)}
           rightIconOnPress={() => pdfDownloadAlert()}
         />

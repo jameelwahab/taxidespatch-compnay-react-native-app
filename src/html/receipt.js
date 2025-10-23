@@ -70,10 +70,19 @@ export const receiptHtml = (payout, companySettings) => {
             </div>`
     }
     <div>
-        <p style="font-weight: 600; font-size: 14px; margin: 0; color: #111827;">
-            ${payout?.driver_info?.first_name} ${payout?.driver_info?.last_name}
-        </p>
-        <p style="font-size: 14px; color: #6c757d; margin: 4px 0;">Toyota 2026 Corolla (Saloon)</p>
+       <p
+  style="
+    font-weight: 600;
+    font-size: 14px;
+    margin: 0;
+    margin-bottom: 8px; /* 👈 add this */
+    color: #111827;
+  "
+>
+  ${payout?.driver_info?.first_name} ${payout?.driver_info?.last_name}
+</p>
+
+
         <span style="background-color: #E0E7FF; color: #4338CA; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 500; text-transform: capitalize;">${
           payout?.driver_info?.driver_type
         }</span>

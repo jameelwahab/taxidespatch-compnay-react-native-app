@@ -19,12 +19,16 @@ import {KeyboardAvoidingView} from 'react-native-keyboard-controller';
 import {Formik} from 'formik';
 import * as Yup from 'yup';
 import CircleIconView from './CircleIconView';
+import {useSelector} from 'react-redux';
+import {selectCompanySettings} from '../redux/reducers/companySettingsSlice';
+import strings from '../utils/strings';
 
 interface Props {
   header?: React.ReactNode;
 }
 
 const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
+  const companySettings = useSelector(selectCompanySettings);
   const [isVisible, setVisiblity] = useState(false);
   const [text, setText] = useState('');
   const [subText, setSubText] = useState('');
@@ -157,7 +161,11 @@ const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
                     <Regular fontFamily="b">Job Fare</Regular>
                     <Row marginTop={5} alignItems="center">
                       <CircleIconView
-                        icon={() => icons.pound(colors.primary, 10)}
+                        icon={() => {
+                          return companySettings?.currency == strings.USD
+                            ? icons.usd(colors.primary, 10)
+                            : icons.pound(colors.primary, 10);
+                        }}
                         color={colors.secondary}
                         size={18}
                       />
@@ -172,7 +180,11 @@ const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
                     <Regular fontFamily="b">Driver's Fare</Regular>
                     <Row marginTop={5} alignItems="center">
                       <CircleIconView
-                        icon={() => icons.pound(colors.primary, 10)}
+                        icon={() => {
+                          return companySettings?.currency == strings.USD
+                            ? icons.usd(colors.primary, 10)
+                            : icons.pound(colors.primary, 10);
+                        }}
                         color={colors.secondary}
                         size={18}
                       />
@@ -209,7 +221,11 @@ const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
                             isNumber
                             value={values.companyFare}
                             handleChange={handleChange('companyFare')}
-                            rightIcon={() => icons.pound(colors.primary, 14)}
+                            rightIcon={() => {
+                              return companySettings?.currency == strings.USD
+                                ? icons.usd(colors.primary, 14)
+                                : icons.pound(colors.primary, 14);
+                            }}
                             errorMessage={errors.companyFare}
                             showError={
                               errors?.companyFare && touched?.companyFare
@@ -223,7 +239,11 @@ const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
                             isNumber
                             value={values.driverFare}
                             handleChange={handleChange('driverFare')}
-                            rightIcon={() => icons.pound(colors.primary, 14)}
+                            rightIcon={() => {
+                              return companySettings?.currency == strings.USD
+                                ? icons.usd(colors.primary, 14)
+                                : icons.pound(colors.primary, 14);
+                            }}
                             errorMessage={errors.driverFare}
                             showError={
                               errors?.driverFare && touched?.driverFare

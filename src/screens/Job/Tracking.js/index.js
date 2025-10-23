@@ -9,6 +9,7 @@ import {GET_JOB_TRACKING_HISTORY} from '../../../DAL';
 import dayjs from 'dayjs';
 import MyLoader from '../../../components/MyLoader';
 import {status} from '../../../utils/constant';
+import strings from '../../../utils/strings';
 
 const Tracking = ({navigation, route}) => {
   const {jobId} = route?.params;
@@ -111,7 +112,7 @@ const Tracking = ({navigation, route}) => {
 
   return (
     <RootView>
-      <MyHeader title="Track Driver" />
+      <MyHeader title={strings.trackDriver} />
       <Flex flex={1}>
         <FlatList
           data={list}

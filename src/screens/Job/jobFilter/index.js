@@ -14,10 +14,10 @@ import * as Yup from 'yup';
 import {filtersDateList, payoutTypeList} from '../../../utils/constant';
 import MyModalList from '../../../components/MyModalList';
 import {Regular} from '../../../components/Typography';
+import strings from '../../../utils/strings';
 
 const JobFilter = ({navigation, route}) => {
   const {callBackFilter, selectedTab, from, filterData} = route?.params;
-  console.log(from, 'from_____');
   const ref_calender = useRef(null);
   const ref_driver_type_selection = useRef(null);
 
@@ -26,28 +26,28 @@ const JobFilter = ({navigation, route}) => {
       startDate: Yup.date().nullable(),
       endDate: Yup.date().nullable(),
     })
-    .test('dates-check', 'Invalid dates', function (values) {
+    .test(strings.dates_check, strings.invalidDates, function (values) {
       const {startDate, endDate, type} = values;
 
       if (!startDate && !endDate) return true;
       if (startDate && !endDate) {
         return this.createError({
-          path: 'endDate',
-          message: 'End date is required',
+          path: strings.endDateValue,
+          message: strings.endDateRequired,
         });
       }
 
       if (!startDate && endDate) {
         return this.createError({
-          path: 'startDate',
-          message: 'Start date is required',
+          path: strings.startDateValue,
+          message: strings.startDateRequired,
         });
       }
 
       if (startDate && endDate && endDate < startDate) {
         return this.createError({
-          path: 'endDate',
-          message: 'End date must be after start date',
+          path: strings.endDateValue,
+          message: strings.endDateMustbeAfterStartDate,
         });
       }
 
@@ -55,16 +55,19 @@ const JobFilter = ({navigation, route}) => {
     });
 
   const jobFilterValidationSchema = Yup.object().shape({
-    startDate: Yup.date().nullable().required('Start date is required'),
+    startDate: Yup.date().nullable().required(strings.startDateRequired),
     endDate: Yup.date()
       .nullable()
-      .required('End date is required')
-      .min(Yup.ref('startDate'), 'End date must be after start date'),
+      .required(strings.endDateRequired)
+      .min(
+        Yup.ref(strings.startDateValue),
+        strings.endDateMustbeAfterStartDate,
+      ),
   });
 
   return (
     <RootView>
-      <MyHeader title="Filter" />
+      <MyHeader title={strings.filter} />
       <Flex flex={1}>
         <Formik
           initialValues={{
@@ -78,7 +81,7 @@ const JobFilter = ({navigation, route}) => {
           onSubmit={values => {
             console.log(values);
             if (!values.startDate && !values.endDate && !values.type) return;
-            if (from == 'payout') {
+            if (from == strings.payoutValue) {
               if (
                 values.endDate == null &&
                 values.startDate == null &&
@@ -89,10 +92,7 @@ const JobFilter = ({navigation, route}) => {
               navigation.goBack();
               return;
             }
-            // if (from == 'dashboard') {
-            //   callBackFilter?.(values);
-            //   return navigation.popTo(routes.dashboard, {values});
-            // }
+
             if (callBackFilter) {
               callBackFilter(values, selectedTab, true);
             }
@@ -108,14 +108,16 @@ const JobFilter = ({navigation, route}) => {
           }) => {
             return (
               <>
-                {from == 'payout' && (
+                {from == strings.payoutValue && (
                   <MyInputs
                     labelRightView={() => {
                       if (!!values?.type) {
                         return (
                           <TouchableOpacity
                             hitSlop={{top: 5, left: 5, bottom: 5, right: 5}}
-                            onPress={() => setFieldValue('type', null)}>
+                            onPress={() =>
+                              setFieldValue(strings.typeValue, null)
+                            }>
                             <Regular underlined color={colors.tomato}>
                               Clear
                             </Regular>
@@ -123,9 +125,9 @@ const JobFilter = ({navigation, route}) => {
                         );
                       }
                     }}
-                    label="Select Drivers Type"
+                    label={strings.selectDriversTypeLable}
                     value={values?.type?.title || ''}
-                    placeholder="Select drivers type"
+                    placeholder={strings.selectDriversTypePlaceholder}
                     rightIcon={() => icons.down2(colors.primary, 17)}
                     onPress={() =>
                       ref_driver_type_selection?.current?.openModal()
@@ -140,23 +142,28 @@ const JobFilter = ({navigation, route}) => {
                       return (
                         <TouchableOpacity
                           hitSlop={{top: 5, left: 5, bottom: 5, right: 5}}
-                          onPress={() => setFieldValue('startDate', null)}>
+                          onPress={() =>
+                            setFieldValue(strings.startDateValue, null)
+                          }>
                           <Regular underlined color={colors.tomato}>
-                            Clear
+                            {strings.clear}
                           </Regular>
                         </TouchableOpacity>
                       );
                     }
                   }}
-                  label={'Start Date'}
-                  placeholder="Enter start date"
+                  label={strings.startDate}
+                  placeholder={strings.startDatePlaceholder}
                   rightIcon={() => icons.calendar(colors.primary)}
                   onPress={() =>
-                    ref_calender.current.openModal(undefined, 'startDate')
+                    ref_calender.current.openModal(
+                      undefined,
+                      strings.startDateValue,
+                    )
                   }
                   value={
                     values.startDate
-                      ? dayjs(values.startDate).format('DD-MM-YYYY')
+                      ? dayjs(values.startDate).format(strings.DD_MM_YYYY)
                       : ''
                   }
                   showError={!!errors.startDate && touched.startDate}
@@ -169,30 +176,35 @@ const JobFilter = ({navigation, route}) => {
                       return (
                         <TouchableOpacity
                           hitSlop={{top: 5, left: 5, bottom: 5, right: 5}}
-                          onPress={() => setFieldValue('endDate', null)}>
+                          onPress={() =>
+                            setFieldValue(strings.endDateValue, null)
+                          }>
                           <Regular underlined color={colors.tomato}>
-                            Clear
+                            {strings.clear}
                           </Regular>
                         </TouchableOpacity>
                       );
                     }
                   }}
-                  label={'End Date'}
-                  placeholder="Enter end date"
+                  label={strings.endDate}
+                  placeholder={strings.endDatePlaceholder}
                   rightIcon={() => icons.calendar(colors.primary)}
                   onPress={() =>
-                    ref_calender.current.openModal(undefined, 'endDate')
+                    ref_calender.current.openModal(
+                      undefined,
+                      strings.endDateValue,
+                    )
                   }
                   value={
                     values.endDate
-                      ? dayjs(values.endDate).format('DD-MM-YYYY')
+                      ? dayjs(values.endDate).format(strings.DD_MM_YYYY)
                       : ''
                   }
                   showError={!!errors.endDate && touched.endDate}
                   errorMessage={errors.endDate}
                 />
 
-                <MyButton title="Apply" handlePress={handleSubmit} />
+                <MyButton title={strings.apply} handlePress={handleSubmit} />
 
                 <MyCalender
                   ref={ref_calender}
@@ -201,13 +213,17 @@ const JobFilter = ({navigation, route}) => {
                   }}
                 />
                 <MyModalList
-                  list={from == 'payout' ? payoutTypeList : filtersDateList}
-                  title="Select one from below"
+                  list={
+                    from == strings.payoutValue
+                      ? payoutTypeList
+                      : filtersDateList
+                  }
+                  title={strings.selectOneFromBelow}
                   ref={ref_driver_type_selection}
                   onSelected={val => {
-                    setFieldValue('type', val);
+                    setFieldValue(strings.typeValue, val);
                   }}
-                  from="filter"
+                  from={strings.filterValue}
                 />
               </>
             );

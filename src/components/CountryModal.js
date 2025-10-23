@@ -1,5 +1,5 @@
-"use strict";
-import React, { useState, useEffect } from 'react';
+'use strict';
+import React, {useState, useEffect} from 'react';
 import {
   View,
   Text,
@@ -13,17 +13,19 @@ import {
   Pressable,
 } from 'react-native';
 import Modal from 'react-native-modal';
-import contriesList from "../assets/data/countryList.json"
-import { fonts, colors, icons } from '../utils';
-import { Heading, Regular, Title } from './Typography';
+import contriesList from '../assets/data/countryList.json';
+import {fonts, colors, icons} from '../utils';
+import {Heading, Regular, Title} from './Typography';
 import MyInputs from './MyInputs';
 
-
-
-
-export default function CountryModal({ selectCountry = () => { }, isVisible, closeModal, showCountryCode = true }) {
+export default function CountryModal({
+  selectCountry = () => {},
+  isVisible,
+  closeModal,
+  showCountryCode = true,
+}) {
   const [searchText, setSearchText] = useState('');
-  const [listData, setListData] = useState([])
+  const [listData, setListData] = useState([]);
 
   const searchInList = text => {
     setSearchText(text);
@@ -31,9 +33,7 @@ export default function CountryModal({ selectCountry = () => { }, isVisible, clo
       setListData(contriesList);
     } else {
       let filteredData = contriesList.filter(item => {
-        return item.name
-          .toLowerCase()
-          .includes(text.toLowerCase().trim());
+        return item.name.toLowerCase().includes(text.toLowerCase().trim());
       });
 
       setListData(filteredData);
@@ -43,28 +43,25 @@ export default function CountryModal({ selectCountry = () => { }, isVisible, clo
   useEffect(() => {
     if (isVisible) {
       setTimeout(() => {
-        setListData(contriesList)
+        setListData(contriesList);
       }, 300);
     } else {
       setTimeout(() => {
-        setListData([])
+        setListData([]);
       }, 300);
     }
 
     return () => {
-      setListData([])
-    }
-  }, [isVisible])
+      setListData([]);
+    };
+  }, [isVisible]);
 
-
-  const onSelectCountry = (country) => {
-    closeModal()
+  const onSelectCountry = country => {
+    closeModal();
     selectCountry(country);
-    setSearchText("")
-    setListData(contriesList)
-
-  }
-
+    setSearchText('');
+    setListData(contriesList);
+  };
 
   return (
     <Modal
@@ -72,23 +69,32 @@ export default function CountryModal({ selectCountry = () => { }, isVisible, clo
       onBackButtonPress={closeModal}
       onBackdropPress={closeModal}
       useNativeDriverForBackdrop={true}
-      onModalHide={() => setSearchText("")}
-      style={{ margin: 0 }}
+      onModalHide={() => setSearchText('')}
+      style={{margin: 0}}
       animationInTiming={300}
       animationOutTiming={300}
-      animationIn={"slideInRight"}
-      animationOut={"slideOutRight"}
-    >
-      <SafeAreaView style={{ borderTopLeftRadius: 10, borderTopRightRadius: 10, flex: 1, backgroundColor: colors.white }}>
-
+      animationIn={'slideInRight'}
+      animationOut={'slideOutRight'}>
+      <SafeAreaView
+        style={{
+          borderTopLeftRadius: 10,
+          borderTopRightRadius: 10,
+          flex: 1,
+          backgroundColor: colors.white,
+        }}>
         <View style={ModalStyle.container}>
-          <View style={{ flexDirection: "row", justifyContent: "space-between", padding: 10, }}>
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              padding: 10,
+            }}>
             <View>
-              <Heading color={colors.text} >Countries</Heading>
+              <Heading color={colors.text}>Countries</Heading>
               {/* <MyText color={colors.black2} fontSize={12}>Select your country from list below</MyText> */}
             </View>
             <Pressable
-              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+              hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}
               onPress={closeModal}>
               {/* {icons.crosssWithCircle()} */}
               {icons.cross()}
@@ -101,12 +107,10 @@ export default function CountryModal({ selectCountry = () => { }, isVisible, clo
             </Pressable> */}
           </View>
           <View style={ModalStyle.searchView}>
-            <View>
-              {/* {icons.search()} */}
-            </View>
-            <View style={{ flex: 1 }}>
+            <View>{/* {icons.search()} */}</View>
+            <View style={{flex: 1}}>
               <MyInputs
-                style={{ marginHorizontal: -5 }}
+                style={{marginHorizontal: -5}}
                 value={searchText}
                 handleChange={searchInList}
                 placeholder="Serach your country..."
@@ -114,7 +118,7 @@ export default function CountryModal({ selectCountry = () => { }, isVisible, clo
               />
             </View>
           </View>
-          <View style={{ flex: 1 }}>
+          <View style={{flex: 1}}>
             <FlatList
               showsVerticalScrollIndicator={false}
               data={listData}
@@ -133,10 +137,10 @@ export default function CountryModal({ selectCountry = () => { }, isVisible, clo
                   }}
                 />
               )}
-              contentContainerStyle={{ paddingBottom: 30 }}
-              renderItem={({ item, index }) => (
+              contentContainerStyle={{paddingBottom: 30}}
+              renderItem={({item, index}) => (
                 <TouchableHighlight
-                  underlayColor={colors.white + "11"}
+                  underlayColor={colors.white + '11'}
                   onPress={() => onSelectCountry(item)}>
                   <View
                     style={{
@@ -147,13 +151,13 @@ export default function CountryModal({ selectCountry = () => { }, isVisible, clo
                     }}>
                     <View>
                       {/* <SvgUri width={30} height={30} uri={item.image} /> */}
-                      <Regular >{item.flag}</Regular>
+                      <Regular>{item.flag}</Regular>
                     </View>
-                    <View style={{ marginLeft: 10, flex: 1 }}>
-                      <Title >{item.name} </Title>
+                    <View style={{marginLeft: 10, flex: 1}}>
+                      <Title>{item.name} </Title>
                     </View>
                     <View>
-                      <Title >
+                      <Title>
                         {showCountryCode ? item?.dial_code : item.code}
                       </Title>
                     </View>
@@ -164,7 +168,7 @@ export default function CountryModal({ selectCountry = () => { }, isVisible, clo
           </View>
         </View>
       </SafeAreaView>
-    </Modal >
+    </Modal>
   );
 }
 
@@ -185,17 +189,16 @@ const ModalStyle = StyleSheet.create({
   },
   container: {
     flex: 1,
-
   },
   searchView: {
     flexDirection: 'row',
-    backgroundColor: colors.black3 + "33",
+    backgroundColor: colors.black3 + '33',
     alignItems: 'center',
     paddingHorizontal: 10,
     borderRadius: 10,
     marginHorizontal: 10,
     // marginTop: 10,
-    marginBottom: 10
+    marginBottom: 10,
   },
   flatlistItemText: {
     fontSize: 16,

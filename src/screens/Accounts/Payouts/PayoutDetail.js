@@ -32,6 +32,7 @@ import strings from '../../../utils/strings';
 
 const PayoutDetail = ({navigation, route}) => {
   const {payoutId, paramsPayout, callBack} = route?.params;
+  console.log(paramsPayout, 'params payout');
   const companySettings = useSelector(selectCompanySettings);
   const ref_options = useRef();
   const ref_confirm = useRef();
@@ -80,14 +81,14 @@ const PayoutDetail = ({navigation, route}) => {
                   ' ' +
                   payout?.driver_info?.last_name}
               </Regular>
-              <Row>
+              {/* <Row>
                 <Description color={colors.black} fontFamily="s" fontSize={10}>
                   Toyota 2026 Corolla
                 </Description>
                 <Description color={colors.black} fontFamily="s" fontSize={10}>
                   (Saloon)
                 </Description>
-              </Row>
+              </Row> */}
               <Flex
                 style={__payoutDetailStyle.external_view_container}
                 justifyContent="center"

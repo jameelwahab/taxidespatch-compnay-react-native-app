@@ -16,7 +16,7 @@ const PaymentStatusView = ({
     <Flex>
       <Flex>{/* <Description fontFamily="B">Payout</Description> */}</Flex>
       {pending && (
-        <Flex>
+        <TouchableOpacity onPress={handlePress}>
           <Description fontFamily="B">Payout</Description>
           <View style={styles.paid_btn_wrapper}>
             <Row alignItems="center" style={styles.row_gap}>
@@ -26,7 +26,7 @@ const PaymentStatusView = ({
               {/* {icons.circleTick(colors.green, 10)} */}
             </Row>
           </View>
-        </Flex>
+        </TouchableOpacity>
       )}
       {/* {pending && (
         <IconsBtnWithTitle

@@ -2,21 +2,14 @@ import React, {useRef, useState} from 'react';
 
 import {
   View,
-  Text,
-  ImageBackground,
-  SafeAreaView,
   StatusBar,
   TextInput,
   StyleSheet,
   TouchableOpacity,
 } from 'react-native';
-import MyBottomTabs from '../../../navigations/MyBottomTabs';
 import {IconButton, MyButton} from '../../../components/Buttons';
 import {Flex, Row} from '../../../UIComponents/FlexViews';
 import {colors, fonts, icons} from '../../../utils';
-import MyInputs from '../../../components/MyInputs';
-import MyKeyboardAvoidingView from '../../../components/MyKeyboardAvoidingView';
-import RootView from '../../../components/RootView';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import MapView, {Marker, PROVIDER_GOOGLE} from 'react-native-maps';
 import getCurrentLocation from '../../../functions/getCurrentLocation';
@@ -44,9 +37,8 @@ const MapViewScreen = ({navigation}) => {
     );
   };
 
-  const onRegionChangeComplete =async newRegion => {
+  const onRegionChangeComplete = async newRegion => {
     setRegion(newRegion);
-
   };
 
   const moveToCurrentLocation = async () => {
@@ -64,11 +56,9 @@ const MapViewScreen = ({navigation}) => {
     }
   };
 
-  const onSubmitEditing = async () => {
+  const onSubmitEditing = async () => {};
 
-  };
-
-    return (
+  return (
     <View style={{flex: 1}}>
       <StatusBar
         translucent
@@ -135,7 +125,7 @@ const MapViewScreen = ({navigation}) => {
       </View>
 
       <View style={styles.markerFixed}>
-        {icons.pin(colors.dropPointer,40)}
+        {icons.pin(colors.dropPointer, 40)}
         {/* <Text style={{fontSize: 30}}>📍</Text> */}
       </View>
       <TouchableOpacity
@@ -172,7 +162,6 @@ const styles = StyleSheet.create({
     left: '50%',
     marginLeft: -15,
     marginTop: -30,
-
   },
 
   currentLocationView: {

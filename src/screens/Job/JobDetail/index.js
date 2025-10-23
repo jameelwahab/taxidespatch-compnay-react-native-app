@@ -2,20 +2,12 @@ import {
   View,
   TouchableOpacity,
   Pressable,
-  Alert,
   ScrollView,
-  StyleSheet,
   Dimensions,
-  Platform,
 } from 'react-native';
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import RootView from '../../../components/RootView';
-import {
-  Description,
-  Heading,
-  Regular,
-  Title,
-} from '../../../components/Typography';
+import {Description, Regular, Title} from '../../../components/Typography';
 import MyHeader from '../../../components/MyHeader';
 import {Flex, Row} from '../../../UIComponents/FlexViews';
 import {__styles} from './__styles';
@@ -44,10 +36,6 @@ import isArray from '../../../functions/isArray';
 import ImageZoomer from '../../../components/ImageZoomer';
 import {SEND_JOB_REQUEST, UPDATE_PAYMENT_STATUS} from '../../../DAL/jobs';
 import UserAvatar from '../../../components/UserAvatar';
-import RNHTMLtoPDF from 'react-native-html-to-pdf';
-import share from 'react-native-share';
-import ReactNativeBlobUtil from 'react-native-blob-util';
-import {viewDocument} from '@react-native-documents/viewer';
 import ConfirmationModal from '../../../components/ConfirmationModal';
 import CreatePdf from '../../../functions/CreatePdf';
 import downloadFile from '../../../functions/downloadFile';
@@ -56,13 +44,8 @@ import PaymentConfirmationModal from '../../../components/PaymentConfirmationMod
 import {useFocusEffect} from '@react-navigation/native';
 import {useSelector} from 'react-redux';
 import {selectCompanySettings} from '../../../redux/reducers/companySettingsSlice';
-
-const {logo} = require('../../../assets/base64/logo');
-const {menIcon} = require('../../../assets/base64/menIcon');
-const {boyIcon} = require('../../../assets/base64/boyIcon');
-const {bagIcon} = require('../../../assets/base64/bagIcon');
-const {smLuggageIcon} = require('../../../assets/base64/smLuggageIcon');
-const {lgLuggageIcon} = require('../../../assets/base64/lgLuggageIcon');
+import {string} from 'yup';
+import strings from '../../../utils/strings';
 
 const imageSize = (Dimensions.get('window').width - 55) / 4;
 const JobDetail = ({navigation, route}) => {
@@ -94,7 +77,6 @@ const JobDetail = ({navigation, route}) => {
     }, []),
   );
   const callbackForThisScreen = (jobId, job) => {
-    console.log('callback______');
     callback?.(jobId, job);
     setJob(job);
   };
@@ -165,7 +147,6 @@ const JobDetail = ({navigation, route}) => {
   };
 
   const assignDriverToJob = async driver => {
-    console.log(driver, 'driver to assign');
     setLoader(true);
     const res = await SEND_JOB_REQUEST({
       navigation,
@@ -189,11 +170,9 @@ const JobDetail = ({navigation, route}) => {
   };
 
   const paymentStatusUpdate = () => {
-    console.log('callBack_____');
     ref_paymentConfirmationModal?.current?.show({
-      // title: 'Approve Job Cancellation',
-      title: 'Manage Payout',
-      desc: 'Driver canceled the job as passenger wasn’t present. Do you want to release or cancel the payout?',
+      title: strings.managePayout,
+      desc: strings.managePayoutDescription,
       job,
       onAction: action => updatePaymentStatus(action),
     });
@@ -237,7 +216,7 @@ const JobDetail = ({navigation, route}) => {
       const resp = await CreatePdf(job, true, false, companySettings);
       if (resp?.html) {
         navigation.navigate(routes.prereviewPdf, {
-          title: 'PDF Preview',
+          title: strings.PDFPreview,
           url: resp.html,
           job: job,
         });
@@ -263,7 +242,6 @@ const JobDetail = ({navigation, route}) => {
 
   const onSelect = item => {
     const {value} = item;
-    console.log(value, '_____');
     ref_options?.current?.closeModal();
     setTimeout(() => {
       if (value == 'edit') {
@@ -273,8 +251,8 @@ const JobDetail = ({navigation, route}) => {
         });
       } else if (value == 'delete') {
         ref_confirmModal.current?.show({
-          title: 'Delete',
-          desc: 'Are you sure you want to delete this job?',
+          title: strings.delete,
+          desc: strings.deleteJobAlertMessage,
           onAgree: deleteJob,
         });
       } else if (value == 'cancel') {
@@ -288,15 +266,15 @@ const JobDetail = ({navigation, route}) => {
       } else if (value == 'complete') {
         if (job?.job_status == 'pending') {
           showInfoToast(
-            'Please assign a driver before marking this job as completed.',
-            'Driver Assignment Required',
+            strings.assignDriverBeforeMarkingJobasCompleted,
+            strings.driverAssignmentRequired,
           );
           return;
         }
         if (job?.job_status == 'waiting') {
           showInfoToast(
-            'The assigned driver must accept the job before it can be completed.',
-            'Job Acceptance Pending',
+            strings.assignedDriverMustAccepttheJobBeforeitCanbeCompleted,
+            strings.jobAcceptancePending,
           );
           return;
         }
@@ -329,17 +307,6 @@ const JobDetail = ({navigation, route}) => {
           </Description>
         </Flex>
       </Row>
-    );
-  };
-
-  const paymentStatusView = () => {
-    return (
-      <Flex mt={10}>
-        <Regular fontSize={12} fontFamily="B">
-          Payment Status
-        </Regular>
-        {/* <PaymentStatusView title="Payment Paid" paid={true} /> */}
-      </Flex>
     );
   };
 
@@ -458,7 +425,7 @@ const JobDetail = ({navigation, route}) => {
 
           {job?.job_status == 'passenger_not_available' && (
             <PaymentStatusView
-              // handlePress={() => paymentStatusUpdate()}
+              handlePress={() => paymentStatusUpdate()}
               pending={job?.payment_status == 'pending'}
               paid={job?.payment_status == 'paid'}
               // cancel={job?.payment_status == 'cancle'}
@@ -518,7 +485,7 @@ const JobDetail = ({navigation, route}) => {
 
           {job?.job_status == 'passenger_not_available' && (
             <PaymentStatusView
-              // handlePress={() => paymentStatusUpdate()}
+              handlePress={() => paymentStatusUpdate()}
               pending={job?.payment_status == 'pending'}
               paid={job?.payment_status == 'paid'}
               // cancel={job?.payment_status == 'cancle'}
@@ -533,21 +500,21 @@ const JobDetail = ({navigation, route}) => {
     return (
       <Flex mt={10}>
         <Row alignItems="center" style={{gap: 5}}>
-          <Title>{`Driver Remarks`}</Title>
+          <Title>{strings.driverRemarks}</Title>
           {job?.is_manual && (
-            <Description fontFamily="mi">{`(Added by Manager)`}</Description>
+            <Description fontFamily="mi">{strings.addedbyManager}</Description>
           )}
         </Row>
         <View style={[__styles.profile_container, {marginTop: 5}]}>
           <Title fontSize={12} fontFamily="B">
-            Notes
+            {strings.notes}
           </Title>
           <Description>{job?.feedback?.note}</Description>
 
           {isArray(job?.feedback?.images) && (
             <Flex>
               <Title fontSize={12} fontFamily="B" marginTop={10}>
-                {'Attachments'}
+                {strings.attachments}
               </Title>
               <Row marginTop={5} flexWrap="wrap">
                 {job?.feedback?.images.map((item, index) => (
@@ -589,7 +556,7 @@ const JobDetail = ({navigation, route}) => {
     return (
       <Flex mt={10}>
         <Regular fontSize={12} fontFamily="B">
-          {'Status'}
+          {strings.status}
         </Regular>
         <View
           style={{
@@ -608,9 +575,9 @@ const JobDetail = ({navigation, route}) => {
               : job?.job_status} */}
             {/* {job?.job_status} */}
             {job?.job_status === 'waiting'
-              ? 'Waiting Approval'
+              ? strings.waitingApproval
               : job?.job_status == 'passenger_not_available'
-              ? 'No Show'
+              ? strings.noShow
               : job?.job_status}
           </Description>
           {job?.action_info?.action_by == '1' && (
@@ -621,7 +588,7 @@ const JobDetail = ({navigation, route}) => {
                 color: colors.white,
                 fontStyle: 'italic',
               }}>
-              By Self
+              {strings.bySelf}
             </Description>
           )}
 
@@ -639,7 +606,6 @@ const JobDetail = ({navigation, route}) => {
             jobId: jobId,
             location: job?.driver_current_location,
             callback: (location, jobId) => {
-              console.log(location, jobId, 'callback ƒlocation');
               if (jobId == job?._id) {
                 setJob({...job, driver_current_location: location});
               }
@@ -688,7 +654,7 @@ const JobDetail = ({navigation, route}) => {
     return (
       <Flex mt={10}>
         <Row alignItems="center" justifyContent="space-between">
-          <Title>{'Driver Status'}</Title>
+          <Title>{strings.driverStatus}</Title>
         </Row>
 
         <View style={[__styles.profile_container, {marginTop: 5}]}>
@@ -728,13 +694,13 @@ const JobDetail = ({navigation, route}) => {
             }
             style={{padding: 5}}>
             <Regular color={colors.primary} fontFamily="B" underlined>
-              View all history
+              {strings.viewAllHistory}
             </Regular>
           </TouchableOpacity>
         </Flex>
 
-        {(job?.job_status == 'completed' ||
-          job?.job_status == 'passenger_not_available') &&
+        {(job?.job_status == strings.completedValue ||
+          job?.job_status == strings.passengerNotAvailableValue) &&
           (!!job?.feedback?.note || isArray(job?.feedback?.images)) &&
           jobCompletedView()}
 
@@ -744,7 +710,7 @@ const JobDetail = ({navigation, route}) => {
               marginTop={15}
               alignItems="center"
               justifyContent="space-between">
-              <Title>{"Driver's Location"}</Title>
+              <Title>{strings.driversLocation}</Title>
             </Row>
             {isShowing && mapView()}
           </>
@@ -762,13 +728,13 @@ const JobDetail = ({navigation, route}) => {
   };
 
   const cancelReasonView = () => {
-    if (job?.job_status == 'cancelled' && !!job?.note) {
+    if (job?.job_status == strings.cancelledValue && !!job?.note) {
       return (
         <Row marginTop={10} alignItems="center">
           <Flex mt={0} ml={0}>
             <Regular fontSize={12} color={colors.dropPointer} fontFamily="B">
               {/* {'Cancellation Reason'} */}
-              {'Cancel Reason'}
+              {strings.cancelReason}
             </Regular>
             <Description
               style={{fontStyle: 'italic'}}
@@ -786,7 +752,10 @@ const JobDetail = ({navigation, route}) => {
     let nlist = [...optionList];
     nlist = nlist.filter(x => {
       if (x?.onShow?.includes(job?.job_status)) {
-        if (x?.value === 'managePayout' && job?.payment_status !== 'pending') {
+        if (
+          x?.value === 'managePayout' &&
+          job?.payment_status !== strings.pendingValue
+        ) {
           return false;
         }
         if (job?.is_manual && x?.forExternalDriver) {
@@ -803,31 +772,10 @@ const JobDetail = ({navigation, route}) => {
     return nlist;
   };
 
-  const paymentReleaseView = () => {
-    return (
-      <Flex mt={5} pb={20}>
-        <Title>Payment Status</Title>
-        <Row marginTop={10} style={__styles.row_container}>
-          <Flex flex={1}>
-            <TouchableOpacity
-              style={[__styles.bt_wrapper, {backgroundColor: colors.tomato}]}>
-              <Regular color={colors.white}>Cancel</Regular>
-            </TouchableOpacity>
-          </Flex>
-          <Flex flex={1}>
-            <TouchableOpacity style={__styles.bt_wrapper}>
-              <Regular color={colors.white}>Release</Regular>
-            </TouchableOpacity>
-          </Flex>
-        </Row>
-      </Flex>
-    );
-  };
-
   return (
     <RootView paddingHorizontal={10}>
       <MyHeader
-        title="Job Overview"
+        title={strings.jobOverview}
         rightIcon={() => icons.threeDots(colors.white, 13)}
         rightIconOnPress={() =>
           ref_options?.current?.openModal(filterTheOptions())
@@ -837,25 +785,25 @@ const JobDetail = ({navigation, route}) => {
         {isObject(job) ? (
           <ScrollView showsVerticalScrollIndicator={false}>
             {isObject(job?.driver_info || job?.external_driver_info) &&
-              (job?.job_status == 'live' ||
-                job?.job_status == 'completed' ||
-                job?.job_status == 'passenger_not_available') &&
+              (job?.job_status == strings.liveValue ||
+                job?.job_status == strings.completedValue ||
+                job?.job_status == strings.passengerNotAvailableValue) &&
               trackView()}
 
             {(isObject(job?.driver_info) ||
-              job?.job_status == 'pending' ||
-              job?.job_status == 'completed' ||
-              job?.job_status == 'cancelled' ||
-              job?.job_status == 'assigned' ||
-              job?.job_status == 'passenger_not_available') && (
+              job?.job_status == strings.pendingValue ||
+              job?.job_status == strings.completedValue ||
+              job?.job_status == strings.cancelledValue ||
+              job?.job_status == strings.assignedValue ||
+              job?.job_status == strings.passengerNotAvailableValue) && (
               <Flex mt={15}>
                 <Row alignItems="center" justifyContent="space-between">
                   <Title
                     style={{marginBottom: isObject(job?.driver_info) ? 5 : 0}}>
                     {isObject(job?.driver_info) ||
                     isObject(job?.external_driver_info)
-                      ? 'Assigned Driver'
-                      : 'Assign Driver'}
+                      ? strings.assignedDriver
+                      : strings.assignDriver}
                   </Title>
                 </Row>
               </Flex>
@@ -885,8 +833,8 @@ const JobDetail = ({navigation, route}) => {
               driverView()
             ) : isObject(job?.external_driver_info) ? (
               externalDriverView()
-            ) : job?.job_status == 'pending' ||
-              job?.job_status == 'assigned' ? (
+            ) : job?.job_status == strings.pendingValue ||
+              job?.job_status == strings.assignedValue ? (
               <Flex>
                 <View style={{paddingHorizontal: 10}}>
                   <Pressable
@@ -899,7 +847,7 @@ const JobDetail = ({navigation, route}) => {
                     }
                     style={__styles.addView}>
                     {icons.plus(colors.white)}
-                    <Title color={colors.white}>{'Select Driver'}</Title>
+                    <Title color={colors.white}>{strings.selectDriver}</Title>
                   </Pressable>
                 </View>
               </Flex>
@@ -908,7 +856,7 @@ const JobDetail = ({navigation, route}) => {
             {/* <Title>{"Ava Thompson"}</Title> */}
 
             <Flex mt={15}>
-              <Title>{'Job Information'}</Title>
+              <Title>{strings.jobInformation}</Title>
             </Flex>
 
             <View style={__styles.taskView}>
@@ -923,10 +871,14 @@ const JobDetail = ({navigation, route}) => {
                   <Flex ml={3}>
                     <Regular>
                       {dayjs(
-                        job?.job_routes.find(x => x?.purpose == 'pickup')?.date,
-                      ).format('MMM DD, YYYY') +
+                        job?.job_routes.find(
+                          x => x?.purpose == strings.pickupValue,
+                        )?.date,
+                      ).format(strings.MMM_DD_YYYY) +
                         ' ' +
-                        job?.job_routes.find(x => x?.purpose == 'pickup')?.time}
+                        job?.job_routes.find(
+                          x => x?.purpose == strings.pickupValue,
+                        )?.time}
                     </Regular>
                   </Flex>
                 </Row>
@@ -965,16 +917,18 @@ const JobDetail = ({navigation, route}) => {
                 <Flex flex={1}>
                   {detailView(
                     icons.pound,
-                    `Job Fare`,
-                    `${companySettings.currency == '$' ? '$' : '£'}${
-                      job?.job_fare
-                    }`,
+                    strings.jobFare,
+                    `${
+                      companySettings.currency == strings.USD
+                        ? strings.USD
+                        : strings.GBP
+                    }${job?.job_fare}`,
                   )}
                 </Flex>
                 <Flex flex={1}>
                   {detailView(
                     icons.pound,
-                    'Car Type',
+                    strings.carType,
                     job?.vehicle_category_info?.name,
                   )}
                 </Flex>
@@ -983,91 +937,68 @@ const JobDetail = ({navigation, route}) => {
                 <Flex flex={1}>
                   {detailView(
                     icons.pound,
-                    `Driver's Fare`,
-                    `${companySettings.currency == '$' ? '$' : '£'}${
-                      job?.driver_fare
-                    }`,
+                    strings.driversFare,
+                    `${
+                      companySettings.currency == strings.USD
+                        ? strings.USD
+                        : strings.GBP
+                    }${job?.driver_fare}`,
                   )}
                 </Flex>
                 <Flex flex={1}>{jobStatus()}</Flex>
               </Row>
-              {job?.payment_status == 'paid' &&
-                job?.job_status == 'passenger_not_available' && (
-                  <Row marginTop={5}>
-                    <Flex flex={1}>
-                      {detailView(
-                        icons.payout,
-                        `Company Released Fare`,
-                        `${companySettings.currency == '$' ? '$' : '£'}${
-                          job?.no_show_job_fare
-                        }`,
-                      )}
-                    </Flex>
+              {job?.payment_status == strings.paidValue &&
+                job?.job_status == strings.passengerNotAvailableValue && (
+                  <Flex style={__styles.released_payout_container} mt={15}>
+                    <Flex style={__styles.released_payout_content}>
+                      <Row alignItems="center" marginTop={-10}>
+                        <Flex flex={1}>
+                          {detailView(
+                            icons.payout,
+                            strings.companyReleasedFare,
+                            `${
+                              companySettings.currency == strings.USD
+                                ? strings.USD
+                                : strings.GBP
+                            }${job?.no_show_job_fare}`,
+                          )}
+                        </Flex>
 
-                    <Flex flex={1}>
-                      {detailView(
-                        icons.payout,
-                        `Driver Released Fare`,
-                        `${companySettings.currency == '$' ? '$' : '£'}${
-                          job?.no_show_driver_fare
-                        }`,
-                      )}
+                        <Flex flex={1}>
+                          {detailView(
+                            icons.payout,
+                            strings.driverReleasedFare,
+                            `${
+                              companySettings.currency == strings.USD
+                                ? strings.USD
+                                : strings.GBP
+                            }${job?.no_show_driver_fare}`,
+                          )}
+                        </Flex>
+                      </Row>
                     </Flex>
-                  </Row>
+                  </Flex>
                 )}
               <Row marginTop={5}>
                 <Flex flex={1}>
-                  {detailView(icons.pound, 'Payment Type', job?.payment_method)}
+                  {detailView(
+                    icons.pound,
+                    strings.paymentType,
+                    job?.payment_method,
+                  )}
                 </Flex>
               </Row>
               {!!job?.description &&
-                detailView(icons.pound, 'Detail', job?.description, false)}
-
-              {/* {detailView(icons.pound, 'Detail', job?.description, false)} */}
-              {/* 
-              <Flex mt={10}>
-
-
-                <Regular fontSize={12} fontFamily="B">
-                  Pdf
-                </Regular>
-
-                <Row marginTop={5} style={{gap: 10}} alignItems="center">
-                  <TouchableOpacity
-                    style={__styles.btn_wrapper}
-                    onPress={() =>
-                      navigation.navigate(routes.prereviewPdf, {
-                        title: 'PDF Preview',
-                        url: pdfHtml,
-                      })
-                    }>
-                    <Row alignItems="center">
-                      {icons.eyeOpen(colors.secondary, 14)}
-                      <Flex ml={5}>
-                        <Description fontFamily="B" color={colors.secondary}>
-                          Preview
-                        </Description>
-                      </Flex>
-                    </Row>
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    style={[__styles.btn_wrapper, {marginLeft: 10}]}
-                    onPress={() => pdfShareAlert()}>
-                    <Row alignItems="center">
-                      {icons.download(colors.secondary, 14)}
-                      <Flex ml={2}>
-                        <Description fontFamily="B" color={colors.secondary}>
-                          Download
-                        </Description>
-                      </Flex>
-                    </Row>
-                  </TouchableOpacity>
-                </Row>
-              </Flex> */}
+                detailView(
+                  icons.pound,
+                  strings.detail,
+                  job?.description,
+                  false,
+                )}
             </View>
 
             <Row marginTop={15}>
-              <Title>{'Routes'}</Title>
+              <Title>{strings.routes}</Title>
             </Row>
             <Flex mt={5}>
               {job?.job_routes.map((item, index) => {
@@ -1087,13 +1018,14 @@ const JobDetail = ({navigation, route}) => {
                                 </Title>
                               </Flex>
 
-                              {item.purpose == 'pickup' && (
+                              {item.purpose == strings.pickupValue && (
                                 <>
                                   <Regular
                                     color={colors.secondary}
                                     fontFamily="B">
-                                    {dayjs(item?.date).format('MMM DD, YYYY') +
-                                      ','}
+                                    {dayjs(item?.date).format(
+                                      strings.MMM_DD_YYYY,
+                                    ) + ','}
                                   </Regular>
 
                                   <Flex ml={5}>
@@ -1111,7 +1043,7 @@ const JobDetail = ({navigation, route}) => {
                               <Row>
                                 <View style={{marginTop: 2}}>
                                   {icons.location(
-                                    item.purpose == 'pickup'
+                                    item.purpose == strings.pickupValue
                                       ? colors.pickerPointer
                                       : colors.dropPointer,
                                     14,
@@ -1175,9 +1107,8 @@ const JobDetail = ({navigation, route}) => {
                                     </Flex>
                                   )}
                                 </Flex>
-                                {console.log(item, 'item')}
 
-                                {item.purpose == 'pickup' && (
+                                {item.purpose == strings.pickupValue && (
                                   <>
                                     {!!item?.number_of_adults && (
                                       <Row alignItems="center">
@@ -1301,7 +1232,7 @@ const JobDetail = ({navigation, route}) => {
                                   <Regular
                                     fontFamily="B"
                                     color={colors.primary}>
-                                    Note:{' '}
+                                    {strings.note}:{' '}
                                   </Regular>
                                   {item?.note}
                                 </Regular>
@@ -1315,9 +1246,6 @@ const JobDetail = ({navigation, route}) => {
                 );
               })}
             </Flex>
-
-            {/* {job?.job_status == 'passenger_not_available' &&
-              paymentReleaseView()} */}
           </ScrollView>
         ) : (
           !loader && <EmptyView />

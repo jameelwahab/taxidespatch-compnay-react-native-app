@@ -1,6 +1,5 @@
 import {
   View,
-  Text,
   StyleSheet,
   TouchableOpacity,
   Platform,
@@ -8,7 +7,7 @@ import {
   Dimensions,
 } from 'react-native';
 import React, {forwardRef, useImperativeHandle, useRef, useState} from 'react';
-import {SafeAreaView, useSafeAreaInsets} from 'react-native-safe-area-context';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Modal from 'react-native-modal';
 import {Title} from '../../../components/Typography';
 import {Flex, Row} from '../../../UIComponents/FlexViews';
@@ -18,11 +17,11 @@ import * as Yup from 'yup';
 import MyInputs from '../../../components/MyInputs';
 import {MyButton} from '../../../components/Buttons';
 import {showSuccessToast} from '../../../functions/showToast';
-import {CANCEL_JOB} from '../../../DAL';
 import {useNavigation} from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import {KeyboardStickyView} from 'react-native-keyboard-controller';
 import {UPDATE_JOB_STATUS} from '../../../DAL/jobs';
+import strings from '../../../utils/strings';
 
 const CancelModal = forwardRef(({callback}, ref) => {
   const navigation = useNavigation();
@@ -130,7 +129,7 @@ const CancelModal = forwardRef(({callback}, ref) => {
               </View>
 
               <MyInputs
-                label="Reason"
+                label={strings.reason}
                 name="reason"
                 placeholder={statusPlaceholderOption[jobId?.current?.status]}
                 value={values.reason}
@@ -142,7 +141,7 @@ const CancelModal = forwardRef(({callback}, ref) => {
 
               <MyButton
                 loading={loader}
-                title="Submit"
+                title={strings.submit}
                 handlePress={handleSubmit}
               />
             </View>
