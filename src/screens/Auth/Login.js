@@ -62,7 +62,6 @@ const Login = ({navigation}) => {
       setLoading(true);
       try {
         const fcmToken = await messaging().getToken();
-        console.log('FCM TOKEN', fcmToken);
         const res = await LOGIN({
           data: {
             type: 1,
@@ -82,7 +81,7 @@ const Login = ({navigation}) => {
           });
         }
       } catch (e) {
-        console.log(e, 'login');
+        console.log(e, 'login error');
       } finally {
         setLoading(false);
       }
@@ -164,7 +163,7 @@ const Login = ({navigation}) => {
                       title: 'Term of Use',
                     })
                   }>
-                  <Description color={colors.secondary} underlined>
+                  <Description color={colors.secondary}>
                     Terms of use
                   </Description>
                 </TouchableOpacity>
@@ -178,7 +177,7 @@ const Login = ({navigation}) => {
                       title: 'Privacy Policy',
                     })
                   }>
-                  <Description color={colors.secondary} underlined>
+                  <Description color={colors.secondary}>
                     Privacy Policy
                   </Description>
                 </TouchableOpacity>

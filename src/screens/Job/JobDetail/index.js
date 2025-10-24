@@ -202,11 +202,11 @@ const JobDetail = ({navigation, route}) => {
     }
   };
 
-  function pdfShareAlert() {
-    ref_confirm?.current?.show({
-      title: 'Download PDF',
-      desc: 'Are you sure you want to download the PDF?',
-      onAgree: createAndSharePDF,
+  function pdfDownloadAlert() {
+    ref_confirmModal?.current?.show({
+      title: strings.downloadPDF,
+      desc: strings.downloadPDFAlertMessage,
+      onAgree: downloadPdf,
     });
   }
 
@@ -260,7 +260,8 @@ const JobDetail = ({navigation, route}) => {
       } else if (value == 'preview') {
         previewPdf();
       } else if (value == 'download') {
-        downloadPdf();
+        // downloadPdf();
+        pdfDownloadAlert();
       } else if (value == 'pending') {
         ref_cancelModal?.current?.openModal(jobId, 'pending');
       } else if (value == 'complete') {
