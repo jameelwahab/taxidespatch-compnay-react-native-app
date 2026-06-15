@@ -10,24 +10,24 @@ import {
   Dimensions,
   StatusBar,
 } from 'react-native';
-import React, {forwardRef, useImperativeHandle, useState} from 'react';
+import React, { forwardRef, useImperativeHandle, useState } from 'react';
 import MyModal from 'react-native-modal';
-import {Description, Heading, Regular, Title} from './Typography';
-import {colors, gaps, icons} from '../utils';
-import {Row} from '../UIComponents/FlexViews';
-import {MyButton} from './Buttons';
+import { Description, Heading, Regular, Title } from './Typography';
+import { colors, gaps, icons } from '../utils';
+import { Row } from '../UIComponents/FlexViews';
+import { MyButton } from './Buttons';
 
 interface Props {
   header?: React.ReactNode;
 }
 
-const ConfirmationModal = forwardRef(({header}: Props, ref) => {
+const ConfirmationModal = forwardRef(({ header }: Props, ref) => {
   const [isVisible, setVisiblity] = useState(false);
   const [text, setText] = useState('');
   const [subText, setSubText] = useState('');
   const [icon, setIcon] = useState(null);
   const [isHtml, setIsHtml] = useState(false);
-  const [other, setOther] = useState({func: null, icon: null});
+  const [other, setOther] = useState({ func: null, icon: null });
 
   const show = ({
     title = '',
@@ -46,14 +46,14 @@ const ConfirmationModal = forwardRef(({header}: Props, ref) => {
     setText(title);
     setSubText(desc);
     setIsHtml(isHtml);
-    setOther({func: onAgree, icon: icon});
+    setOther({ func: onAgree, icon: icon });
   };
 
   const hide = () => {
     setText('');
     setIsHtml(false);
     setVisiblity(false);
-    setOther({func: null, icon: null});
+    setOther({ func: null, icon: null });
   };
 
   const onOkPress = () => {
@@ -88,18 +88,18 @@ const ConfirmationModal = forwardRef(({header}: Props, ref) => {
         animationInTiming={300}
         animationOutTiming={300}
         // avoidKeyboard={true}
-        style={{margin: 0, marginHorizontal: gaps.side}}
+        style={{ margin: 0, marginHorizontal: gaps.side }}
         deviceWidth={Dimensions.get('window').width + StatusBar.currentHeight}
         deviceHeight={Dimensions.get('window').height + StatusBar.currentHeight}
         statusBarTranslucent={true}>
         <SafeAreaView>
-          <View style={{marginVertical: 20}}>
+          <View style={{ marginVertical: 20 }}>
             <View style={__style.headingView}></View>
             <View style={__style.rootView}>
               {!!other?.icon ? (
                 <Row justifyContent="center">{other.icon?.()}</Row>
               ) : (
-                <View style={{flexDirection: 'row'}}>{header?.()}</View>
+                <View style={{ flexDirection: 'row' }}>{header?.()}</View>
               )}
               <ScrollView showsVerticalScrollIndicator={false}>
                 <View
@@ -108,10 +108,10 @@ const ConfirmationModal = forwardRef(({header}: Props, ref) => {
                     paddingHorizontal: 10,
                     marginTop: -5,
                   }}>
-                  <Heading style={{textAlign: 'center'}}>{text}</Heading>
+                  <Heading style={{ textAlign: 'center' }}>{text}</Heading>
                   {!!subText && (
-                    <View style={{marginTop: 5}}>
-                      <Regular style={{textAlign: 'center'}}>{subText}</Regular>
+                    <View style={{ marginTop: 5 }}>
+                      <Regular style={{ textAlign: 'center' }}>{subText}</Regular>
                     </View>
                   )}
                 </View>
@@ -120,17 +120,17 @@ const ConfirmationModal = forwardRef(({header}: Props, ref) => {
               <Row
                 alignItems="center"
                 justifyContent="center"
-                style={{borderWidth: 0}}>
+                style={{ borderWidth: 0 }}>
                 <MyButton
-                  style={{width: 100}}
+                  style={{ width: 100 }}
                   handlePress={hide}
                   title={'No'}
                 />
 
-                <View style={{width: 20}} />
+                <View style={{ width: 20 }} />
 
                 <MyButton
-                  style={{width: 100}}
+                  style={{ width: 100 }}
                   handlePress={onOkPress}
                   title={'Yes'}
                 />

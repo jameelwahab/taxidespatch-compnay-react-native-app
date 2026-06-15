@@ -8,26 +8,26 @@ import {
   StatusBar,
   Keyboard,
 } from 'react-native';
-import React, {forwardRef, useImperativeHandle, useState} from 'react';
+import React, { forwardRef, useImperativeHandle, useState } from 'react';
 import MyModal from 'react-native-modal';
-import {Description, Heading, Regular} from './Typography';
-import {colors, gaps, icons} from '../utils';
-import {Flex, Row} from '../UIComponents/FlexViews';
+import { Description, Heading, Regular } from './Typography';
+import { colors, gaps, icons } from '../utils';
+import { Flex, Row } from '../UIComponents/FlexViews';
 
 import MyInputs from './MyInputs';
-import {KeyboardAvoidingView} from 'react-native-keyboard-controller';
-import {Formik} from 'formik';
+import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
+import { Formik } from 'formik';
 import * as Yup from 'yup';
 import CircleIconView from './CircleIconView';
-import {useSelector} from 'react-redux';
-import {selectCompanySettings} from '../redux/reducers/companySettingsSlice';
+import { useSelector } from 'react-redux';
+import { selectCompanySettings } from '../redux/reducers/companySettingsSlice';
 import strings from '../utils/strings';
 
 interface Props {
   header?: React.ReactNode;
 }
 
-const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
+const PaymentConfirmationModal = forwardRef(({ header }: Props, ref) => {
   const companySettings = useSelector(selectCompanySettings);
   const [isVisible, setVisiblity] = useState(false);
   const [text, setText] = useState('');
@@ -57,14 +57,14 @@ const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
     setVisiblity(true);
     setText(title);
     setSubText(desc);
-    setOther({func: onAction || null, icon: icon});
+    setOther({ func: onAction || null, icon: icon });
     setJob(job);
   };
 
   const hide = () => {
     setText('');
     setVisiblity(false);
-    setOther({func: null, icon: null});
+    setOther({ func: null, icon: null });
   };
   // const validationSchema = Yup.object({
   //   companyFare: Yup.number()
@@ -127,12 +127,12 @@ const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
       animationOut="zoomOut"
       animationInTiming={300}
       animationOutTiming={300}
-      style={{margin: 0, marginHorizontal: gaps.side}}
+      style={{ margin: 0, marginHorizontal: gaps.side }}
       deviceWidth={Dimensions.get('window').width + StatusBar.currentHeight}
       deviceHeight={Dimensions.get('window').height + StatusBar.currentHeight}
       statusBarTranslucent={true}>
       <KeyboardAvoidingView behavior={'padding'}>
-        <View style={{marginVertical: 20}}>
+        <View style={{ marginVertical: 20 }}>
           {/* <View style={__style.headingView}>
             <TouchableOpacity onPress={hide}>
               {icons.cross(colors.white, 25)}
@@ -142,18 +142,18 @@ const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
             {!!other?.icon ? (
               <Row justifyContent="center">{other.icon?.()}</Row>
             ) : (
-              <View style={{flexDirection: 'row'}}>{header?.()}</View>
+              <View style={{ flexDirection: 'row' }}>{header?.()}</View>
             )}
             <ScrollView
               showsVerticalScrollIndicator={false}
               keyboardShouldPersistTaps="handled">
-              <View style={{paddingVertical: 10, paddingHorizontal: 10}}>
-                <Heading style={{textAlign: 'center', marginTop: -5}}>
+              <View style={{ paddingVertical: 10, paddingHorizontal: 10 }}>
+                <Heading style={{ textAlign: 'center', marginTop: -5 }}>
                   {text}
                 </Heading>
                 {!!subText && (
-                  <View style={{marginTop: 5}}>
-                    <Regular style={{textAlign: 'center'}}>{subText}</Regular>
+                  <View style={{ marginTop: 5 }}>
+                    <Regular style={{ textAlign: 'center' }}>{subText}</Regular>
                   </View>
                 )}
                 <Row alignItems="center" marginTop={10}>
@@ -199,10 +199,10 @@ const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
 
                 {/* Formik Form */}
                 <Formik
-                  initialValues={{companyFare: '', driverFare: ''}}
+                  initialValues={{ companyFare: '', driverFare: '' }}
                   validationSchema={validationSchema(job)}
                   onSubmit={values => {
-                    onOkPress({action: 'paid', values});
+                    onOkPress({ action: 'paid', values });
                   }}>
                   {({
                     handleChange,
@@ -213,7 +213,7 @@ const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
                     touched,
                   }) => (
                     <>
-                      <Row style={{gap: 10, marginTop: 20}}>
+                      <Row style={{ gap: 10, marginTop: 20 }}>
                         <Flex flex={1}>
                           <MyInputs
                             label="Company Fare*"
@@ -258,7 +258,7 @@ const PaymentConfirmationModal = forwardRef(({header}: Props, ref) => {
                             onPress={hide}
                             style={[
                               __style.bt_wrapper,
-                              {backgroundColor: colors.tomato},
+                              { backgroundColor: colors.tomato },
                             ]}>
                             <Regular color={colors.white} fontFamily="B">
                               Cancel
